@@ -1,0 +1,30 @@
+{
+  "name": "sparks",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./index.css": "./index.css",
+    "./router": "./router.ts",
+    "./shortcuts": "./shortcuts.ts",
+    "./spread": "./spread.ts",
+    "./theme": "./theme.ts",
+    "./*": "./islands/*.tsx"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lucide/solid": "^1.83.0",
+    "psyche": "github:dragonwocky/psyche#semver:^1.1.1"
+  },
+  "devDependencies": {
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4",
+    "tailwindcss": "^4.3.4"
+  }
+}

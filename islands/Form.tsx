@@ -1,0 +1,44 @@
+import type { JSX } from "@solidjs/web";
+import { createSignal, type ParentProps } from "solid-js";
+
+export default function Form(
+  props: ParentProps<{
+    actions?: JSX.Element;
+    onSubmit?: (event: SubmitEvent) => unknown;
+  }>,
+) {
+  let $form: HTMLFormElement | undefined;
+  const [submitting, setSubmitting] = createSignal(false);
+  return (
+    <form
+      method="dialog"
+      ref={(el) => ($form = el)}
+      onSubmit={async (event) => {
+        setSubmitting(true);
+        event.preventDefault();
+        if (await props.onSubmit?.(event)) {
+          if ($form && document.contains($form)) $form?.submit();
+          setTimeout(() => {
+            $form?.reset();
+            setSubmitting(false);
+          }, 150);
+        } else setSubmitting(false);
+      }}
+    >
+      <div class="p-6">{props.children}</div>
+      {props.actions && (
+        <div
+          inert={submitting()}
+          class={[
+            "p-3 flex justify-end gap-2 border-t in-[dialog]:rounded-b-lg",
+            "bg-sp-raised border-sp-border",
+            // the buttons pulse, rather than the footer behind them
+            submitting() && "motion-safe:*:animate-pulse",
+          ]}
+        >
+          {props.actions}
+        </div>
+      )}
+    </form>
+  );
+}

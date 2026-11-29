@@ -1,0 +1,95 @@
+@import url("https://rsms.me/inter/inter.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.0/index.css");
+@import "tailwindcss";
+
+/* found even when installed in node_modules, which tailwind skips */
+@source "./islands";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* semantic colours, swapped by .dark so components don't need dark: pairs */
+@theme inline {
+  --color-sp-canvas: var(--sp-canvas);
+  --color-sp-surface: var(--sp-surface);
+  --color-sp-raised: var(--sp-raised);
+  --color-sp-border: var(--sp-border);
+  --color-sp-hover: var(--sp-hover);
+  --color-sp-selected: var(--sp-selected);
+  --color-sp-fg: var(--sp-fg);
+  --color-sp-muted: var(--sp-muted);
+  --color-sp-subtle: var(--sp-subtle);
+  --color-sp-accent: var(--color-rose-500);
+  --color-sp-danger: var(--color-red-500);
+  --color-sp-success: var(--color-emerald-500);
+  --color-sp-warning: var(--color-amber-500);
+}
+
+:root {
+  color-scheme: light;
+  --sp-canvas: var(--color-zinc-50);
+  --sp-surface: var(--color-zinc-100);
+  --sp-raised: var(--color-zinc-50);
+  --sp-border: var(--color-zinc-200);
+  --sp-hover: rgb(0 0 0 / 0.05);
+  --sp-selected: rgb(0 0 0 / 0.08);
+  --sp-fg: var(--color-zinc-950);
+  --sp-muted: var(--color-zinc-500);
+  --sp-subtle: var(--color-zinc-400);
+}
+
+.dark {
+  color-scheme: dark;
+  --sp-canvas: var(--color-zinc-950);
+  --sp-surface: color-mix(in oklab, var(--color-zinc-900) 20%, var(--color-zinc-950));
+  --sp-raised: var(--color-zinc-900);
+  --sp-border: color-mix(in oklab, var(--color-zinc-700) 40%, transparent);
+  --sp-hover: rgb(255 255 255 / 0.05);
+  --sp-selected: rgb(255 255 255 / 0.08);
+  --sp-fg: var(--color-zinc-50);
+  --sp-muted: var(--color-zinc-400);
+  --sp-subtle: var(--color-zinc-600);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-sp-accent);
+    outline-offset: 2px;
+  }
+
+  /* UI text sits on its cap height and baseline, so centring and padding are optical.
+     text-box doesn't inherit, so it's set on each kind of text element; not in prose (p),
+     on layout containers (which would trim the lines inside them), in truncated text
+     (which clips what a trimmed line no longer holds) or the code editor (whose layers
+     share line boxes) */
+  :where(h1, h2, h3, h4, h5, h6, label, span, a, button, kbd, code, li, th, td, dt, dd):where(
+    :not(.truncate, .truncate *, p *, [data-untrimmed] *)
+  ) {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+@theme {
+  --font-display: "Lora Variable", sans-serif;
+  --font-sans: InterVariable, sans-serif;
+  --font-sans--font-feature-settings: "liga" 1, "calt" 1;
+  --animate-pop: pop 150ms ease;
+
+  --animate-fade-in: fade-in 100ms ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.99);
+    }
+    50% {
+      transform: scale(1.01);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

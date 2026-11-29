@@ -1,0 +1,141 @@
+import type { JSX } from "@solidjs/web";
+import { isShortcut } from "psyche";
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  onSettled,
+  Show,
+} from "solid-js";
+
+import { navigate } from "../router";
+import Kbd from "./Kbd";
+import Modal from "./Modal";
+
+type Command = {
+  group: string;
+  label: string;
+  icon: () => JSX.Element;
+  href?: string;
+  run?: () => void;
+  shortcut?: string[];
+};
+
+const [open, setCommandMenu] = createSignal(false);
+
+export default function CommandMenu(props: {
+  // those to show for what's typed
+  search: (query: string) => Command[];
+  // e.g. to load what's searched, so new records show up
+  onOpen?: () => void;
+}) {
+  const uid = createUniqueId(),
+    [query, setQuery] = createSignal(""),
+    [active, setActive] = createSignal(0),
+    results = createMemo(() => props.search(query().trim()));
+  let $input: HTMLInputElement | undefined;
+  createEffect(open, (open) => {
+    if (!open) return;
+    props.onOpen?.();
+    requestAnimationFrame(() => $input?.focus());
+  });
+
+  const optionId = (i: number) => `${uid}-option-${i}`,
+    close = () => {
+      setCommandMenu(false);
+      setQuery("");
+      setActive(0);
+    },
+    run = (command: Command | undefined) => {
+      if (!command) return;
+      close();
+      if (command.href) navigate(command.href);
+      else command.run?.();
+    };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const count = results().length;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (count) setActive((i) => (i + (event.key === "ArrowDown" ? 1 : -1) + count) % count);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      run(results()[active()]);
+    }
+  };
+
+  onSettled(() => {
+    const onGlobalKeydown = (event: KeyboardEvent) => {
+      if (!isShortcut(event, "k", { mod: true })) return;
+      event.preventDefault();
+      if (open()) close();
+      else setCommandMenu(true);
+    };
+    addEventListener("keydown", onGlobalKeydown);
+    return () => removeEventListener("keydown", onGlobalKeydown);
+  });
+
+  return (
+    <Modal palette open={open()} label="Command menu" onClose={close}>
+      <input
+        ref={(el) => ($input = el)}
+        role="combobox"
+        aria-expanded="true"
+        aria-controls={`${uid}-list`}
+        aria-activedescendant={results().length ? optionId(active()) : undefined}
+        aria-autocomplete="list"
+        placeholder="Type a command or search..."
+        spellcheck="false"
+        value={query()}
+        onInput={(event) => {
+          setQuery(event.currentTarget.value);
+          setActive(0);
+        }}
+        onKeyDown={onKeyDown}
+        class="w-full h-12 px-4 bg-transparent border-b border-sp-border outline-none text-base placeholder:text-sp-subtle"
+      />
+      <ul
+        id={`${uid}-list`}
+        role="listbox"
+        aria-label="Commands"
+        class="max-h-96 overflow-auto p-1.5"
+      >
+        <For
+          each={results()}
+          // loading makes new objects: keep the rows, whose icons are slow to draw
+          keyed={(command) => `${command.group}\0${command.label}`}
+          fallback={<li class="px-3 py-6 text-center text-sm text-sp-muted">No results</li>}
+        >
+          {(command, i) => (
+            <li
+              id={optionId(i())}
+              role="option"
+              aria-selected={active() === i() ? "true" : "false"}
+              onPointerMove={() => setActive(i())}
+              onClick={() => run(command())}
+              class={[
+                "flex items-center gap-3 h-9 px-3 rounded-md text-sm cursor-pointer",
+                active() === i() && "bg-sp-selected",
+              ]}
+            >
+              <span class="shrink-0 text-sp-muted [&>svg]:size-4">{command().icon()}</span>
+              <span class="grow truncate">{command().label}</span>
+              <Show when={command().shortcut}>
+                {(keys) => (
+                  <span class="flex gap-1">
+                    <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+                  </span>
+                )}
+              </Show>
+              <span class="text-xs text-sp-muted">{command().group}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </Modal>
+  );
+}
+
+export { setCommandMenu, type Command };

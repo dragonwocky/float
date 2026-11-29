@@ -1,0 +1,44 @@
+import { type JSX } from "@solidjs/web";
+import { createUniqueId, Show } from "solid-js";
+
+import Label from "./Label";
+
+const inputClass = (error?: string) => [
+  "w-full rounded-md text-current placeholder:text-sp-subtle",
+  // the outline covers the border, rather than going around it
+  "border focus-visible:-outline-offset-1",
+  "bg-sp-raised dark:bg-transparent border-sp-border",
+  error && "ring-1 ring-sp-danger outline-sp-danger",
+];
+
+export default function Input(props: {
+  placeholder: string;
+  class?: JSX.ElementAttributes<HTMLElement>["class"];
+  label?: string;
+  error?: string;
+  value?: string;
+  setValue?: (value: string) => void;
+  ref?: JSX.Ref<HTMLInputElement>;
+}) {
+  const id = createUniqueId();
+  return (
+    <div>
+      <Show when={props.label}>
+        <Label for={id}>{props.label}</Label>
+      </Show>
+      <input
+        id={id}
+        value={props.value}
+        ref={props.ref}
+        onInput={(e) => props.setValue?.(e.currentTarget.value || "")}
+        placeholder={props.placeholder}
+        class={[inputClass(props.error), "h-8 px-3 text-sm", props.class]}
+      />
+      <Show when={props.error}>
+        <p class={["mt-2 text-xs text-sp-danger", props.class]}>{props.error}</p>
+      </Show>
+    </div>
+  );
+}
+
+export { inputClass };
