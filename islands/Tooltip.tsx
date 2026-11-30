@@ -36,7 +36,8 @@ export default function Tooltip(
       id={props.id}
       class={[
         // the trigger is the implicit anchor
-        "inset-auto m-0 w-max whitespace-nowrap open:animate-fade-in",
+        // the margin keeps it from the window's edges
+        "inset-auto m-2 w-max whitespace-nowrap open:animate-fade-in",
         {
           bottom: "mt-1.5 open:[position-area:block-end] open:[position-try-fallbacks:flip-block]",
           right: "ml-5 open:[position-area:inline-end] open:[position-try-fallbacks:flip-inline]",
@@ -44,6 +45,7 @@ export default function Tooltip(
         }[props.side ?? "bottom"],
         // open: only, so closed popovers keep the browser's display: none, and aren't
         // positioned again each time the page's layout changes
+        props.shortcut && "pr-1",
         "open:flex items-center gap-2 px-2 py-1 rounded-md border border-sp-border bg-sp-raised",
         "text-xs font-medium text-sp-fg shadow-xs dark:shadow-md",
         props.class,

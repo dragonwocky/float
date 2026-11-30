@@ -32,7 +32,7 @@ export default function Input(props: {
         ref={props.ref}
         onInput={(e) => props.setValue?.(e.currentTarget.value || "")}
         placeholder={props.placeholder}
-        class={[inputClass(props.error), "h-8 px-3 text-sm", props.class]}
+        class={[inputClass(props.error), "px-3 py-1.25 text-sm/5", props.class]}
       />
       <Show when={props.error}>
         <p class={["mt-2 text-xs text-sp-danger", props.class]}>{props.error}</p>

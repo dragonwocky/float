@@ -25,8 +25,8 @@ export default function Button(props: ButtonProps<{ accent?: boolean }>) {
     <Button
       {...buttonProps(props)}
       class={[
-        "rounded-md transition h-8 px-3 cursor-pointer",
-        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm text-current",
+        "rounded-md transition px-3 py-1.5 cursor-pointer",
+        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/5 text-current",
         props.accent
           ? "ring ring-sp-accent/60 bg-sp-accent/20 hover:bg-sp-accent/30"
           : "hover:bg-sp-hover",

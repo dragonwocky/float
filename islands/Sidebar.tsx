@@ -3,7 +3,14 @@ import PanelLeft from "@lucide/solid/icons/panel-left";
 import Sun from "@lucide/solid/icons/sun";
 import { dynamic, type JSX } from "@solidjs/web";
 import { isShortcut } from "psyche";
-import { createSignal, createUniqueId, onSettled, Show, type ParentProps } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  createUniqueId,
+  onSettled,
+  Show,
+  type ParentProps,
+} from "solid-js";
 
 import { route } from "../router";
 import { shortcuts } from "../shortcuts";
@@ -18,15 +25,15 @@ const RAIL = 52,
   STEP = 16,
   clamp = (width: number, max = Math.min(MAX, innerWidth / 2)) =>
     Math.max(RAIL, Math.min(width, max)),
-  stored = localStorage.getItem("sidebar-collapsed"),
+  // when it's any narrower, it opens over the page
+  wide = matchMedia("(min-width: 48rem)"),
   [collapsed, setCollapsed] = createSignal(
-    // until chosen, only wide windows have room for it expanded
-    stored ? stored === "true" : !matchMedia("(min-width: 48rem)").matches,
+    !wide.matches || localStorage.getItem("sidebar-collapsed") === "true",
   ),
   savedWidth = () => Number(localStorage.getItem("sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
-    localStorage.setItem("sidebar-collapsed", `${to}`);
+    if (wide.matches) localStorage.setItem("sidebar-collapsed", `${to}`);
     setCollapsed(to);
   },
   // once a width is settled on, rather than on every move of a drag
@@ -80,7 +87,7 @@ function SidebarLink(
           <span class="truncate text-sm font-medium">{props.label}</span>
         </div>
       </Link>
-      <Tooltip id={tip} side="right" shortcut={props.shortcut?.keys}>
+      <Tooltip id={tip} side="right" shortcut={props.shortcut?.keys} class={!collapsed() && "pl-1"}>
         {/* already visible when expanded, leaving just the shortcut */}
         <Show when={collapsed()}>{props.label}</Show>
       </Tooltip>
@@ -137,6 +144,11 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       setDragging(false);
     };
 
+  // closes over the page it's opened
+  createEffect(route, () => {
+    if (!wide.matches) setCollapsed(true);
+  });
+
   onSettled(() => {
     getScheme();
     addEventListener("keydown", onKeydown);
@@ -148,12 +160,14 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       ref={(el) => ($aside = el)}
       id={id}
       class={[
-        "relative shrink-0 max-w-1/2 py-3 flex flex-col gap-2",
+        "relative shrink-0 md:max-w-1/2 py-3 flex flex-col gap-2",
+        "max-md:z-2 max-md:mr-[calc(var(--rail)-var(--edge))] max-md:bg-sp-canvas",
+        !collapsed() && "max-md:shadow-lg max-md:border-r border-sp-border",
         // a drag follows the pointer, so only what it settles to is animated
         !dragging()
-          && "motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out",
+          && "motion-safe:transition-[width,margin] motion-safe:duration-200 motion-safe:ease-out",
       ]}
-      style={{ width: edge() }}
+      style={{ width: edge(), "--edge": edge(), "--rail": `${RAIL}px` }}
     >
       {props.children}
       <SidebarLink
@@ -202,7 +216,7 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
           onKeyDown={onResizeKeyDown}
           class={[
             // over the page, whose border it lights
-            "absolute z-1 inset-y-3 left-full -ml-1 w-4 cursor-col-resize touch-none",
+            "pointer-coarse:hidden absolute z-1 inset-y-3 left-full -ml-1 w-4 cursor-col-resize touch-none",
             interestTrigger,
             // lights the page's border, brightest by the pointer
             "after:absolute after:inset-y-0 after:left-3 after:w-px after:mask-y-from-95%",
@@ -217,7 +231,12 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
           id={tip}
           side="none"
           // placed without an anchor, which is slow to follow while dragging
-          class={["-translate-y-1/2", "top-[var(--y,50%)] left-[calc(var(--edge)+20px)]"]}
+          class={[
+            "-translate-y-1/2",
+            "m-0! left-[calc(var(--edge)+20px)]",
+            // half its height, and a margin, from the window's edges
+            "top-[clamp(1.875rem,var(--y,50%),calc(100dvh-1.875rem))]",
+          ]}
         >
           <div>
             <div>Drag to resize</div>

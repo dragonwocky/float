@@ -53,7 +53,7 @@ export default function Tabs(props: {
               onClick={() => open(tab.id)}
               onKeyDown={(event) => onKeyDown(event, i())}
               class={[
-                "h-7 px-3 rounded-md text-sm font-medium transition cursor-pointer",
+                "px-3 py-2.25 rounded-md text-sm font-medium transition cursor-pointer",
                 current() === tab
                   ? "bg-sp-selected text-sp-fg"
                   : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
@@ -83,3 +83,20 @@ export default function Tabs(props: {
     </div>
   );
 }
+
+// while the page loads
+function TabsSkeleton(props: { labels: string[] }) {
+  return (
+    <div aria-hidden="true" class="flex flex-wrap gap-1 mb-6">
+      <For each={props.labels}>
+        {(label) => (
+          <span class="px-3 py-2.25 rounded-md bg-sp-selected text-sm font-medium text-transparent select-none motion-safe:animate-pulse">
+            {label}
+          </span>
+        )}
+      </For>
+    </div>
+  );
+}
+
+export { TabsSkeleton };

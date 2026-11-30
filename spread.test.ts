@@ -29,3 +29,10 @@ test("leaves those already placed where they are, even if they overlap", () => {
   assert.equal(Object.keys(at).length, boxes.length);
   assert.deepEqual(spread([], placed, 50), {});
 });
+
+test("spreads from the middle, wherever those already placed are", () => {
+  const at = spread(boxes, { "3": { x: 5000, y: -20 } }, 50);
+  for (const { id } of boxes) {
+    if (id !== "3") assert(Math.abs(at[id].x) < 4000 && Math.abs(at[id].y) < 4000, id);
+  }
+});

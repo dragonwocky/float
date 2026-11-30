@@ -1,11 +1,13 @@
 import { dynamic, type JSX } from "@solidjs/web";
-import { Show } from "solid-js";
+import { children, Show } from "solid-js";
 
 import { buttonProps, type ButtonProps } from "./Button";
 
 // a link, a button, or static when given neither href nor onClick
 export default function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
   const Row = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
+    // drawn once, though read twice
+    meta = children(() => props.meta),
     interactive = () => "href" in props || "onClick" in props;
   return (
     <li>
@@ -26,9 +28,9 @@ export default function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.
         </Show>
         {/* the meta moves under it once there's no room for both */}
         <span class="grow basis-32 min-w-0 truncate">{props.children}</span>
-        <Show when={props.meta}>
-          <span class="max-w-full flex flex-wrap items-center gap-2 text-xs text-sp-muted">
-            {props.meta}
+        <Show when={meta()}>
+          <span class="max-w-full @xl:ml-auto flex flex-wrap @xl:justify-end items-center gap-2 text-xs text-sp-muted">
+            {meta()}
           </span>
         </Show>
       </Row>

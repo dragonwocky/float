@@ -1,3 +1,5 @@
+import Minus from "@lucide/solid/icons/minus";
+import Plus from "@lucide/solid/icons/plus";
 import type { JSX } from "@solidjs/web";
 import {
   createContext,
@@ -11,13 +13,27 @@ import {
 } from "solid-js";
 
 import { spread, type Box, type Point } from "../spread";
+import IconButton from "./IconButton";
 
-// between boxes, and around them all
+// between items
 const GAP = 64,
-  EDGE = 40;
+  // around them all, to clear the controls floating over the canvas
+  EDGE = 96,
+  // left of the first item, if it's wider than the canvas
+  MARGIN = 40,
+  SIZE = { width: 4096, height: 3072 },
+  DOTS = 16,
+  MIN_ZOOM = 0.25,
+  MAX_ZOOM = 2,
+  ZOOM_STEP = 1.25;
 
 const Place = createContext<{
+  zoom: () => number;
+  selected: (id: string) => boolean;
+  grab: (id: string) => void;
+  drop: () => void;
   at: (id: string) => Point;
+  limit: (id: string, by: Point) => Point;
   move: (id: string, by: Point) => void;
 }>();
 
@@ -75,40 +91,119 @@ export default function Canvas(
       ),
     ),
     position = (id: string) => props.moved[id] ?? placed()[id],
-    // around those shown, so they start at the canvas's corner
-    bounds = createMemo(() => {
-      const all = props.boxes.map((box) => ({ ...box, ...position(box.id) })),
-        left = Math.min(...all.map(({ x }) => x)),
-        top = Math.min(...all.map(({ y }) => y));
-      return {
-        left,
-        top,
-        width: Math.max(0, ...all.map((box) => box.x + box.width - left)),
-        height: Math.max(0, ...all.map((box) => box.y + box.height - top)),
-      };
-    }),
+    // 0,0 is the middle; it only grows to fit items, and never by dragging
+    size = createMemo<{ width: number; height: number }>(
+      (last = SIZE) => {
+        const all = props.boxes.map((box) => ({ ...box, ...placed()[box.id] })),
+          reach = (from: "x" | "y", length: "width" | "height") =>
+            Math.max(
+              last[length],
+              ...all.map((box) => 2 * (EDGE + Math.max(-box[from], box[from] + box[length]))),
+            );
+        return { width: reach("x", "width"), height: reach("y", "height") };
+      },
+      { equals: (a, b) => a.width === b.width && a.height === b.height },
+    ),
     at = (id: string) => {
       const { x, y } = position(id) ?? { x: 0, y: 0 };
-      return { x: EDGE + x - bounds().left, y: y - bounds().top };
+      return { x: size().width / 2 + x, y: size().height / 2 + y };
+    },
+    // keeps it within the edges
+    limit = (id: string, by: Point) => {
+      const box = props.boxes.find((box) => box.id === id)!,
+        { x, y } = at(id),
+        within = (by: number, from: number, length: number, total: number) =>
+          Math.max(EDGE - from, Math.min(by, total - EDGE - length - from));
+      return {
+        x: within(by.x, x, box.width, size().width),
+        y: within(by.y, y, box.height, size().height),
+      };
     },
     move = (id: string, by: Point) => {
-      if (!$canvas) return;
-      const { x, y } = position(id),
-        { left, top } = bounds(),
-        { scrollLeft, scrollTop } = $canvas;
+      const { x, y } = position(id);
       props.setMoved({ ...props.moved, [id]: { x: x + by.x, y: y + by.y } });
-      flush();
-      // the corner may have moved: scroll to keep everything where it was
-      $canvas.scrollTo(scrollLeft + left - bounds().left, scrollTop + top - bounds().top);
+    };
+
+  let dragged = false;
+  // a click selects until the next; a drag only until it's dropped
+  const [clicked, select] = createSignal<string>(),
+    [grabbed, setGrabbed] = createSignal<string>(),
+    selected = (id: string) => id === clicked() || id === grabbed(),
+    grab = (id: string) => {
+      dragged = true;
+      setGrabbed(id);
     },
-    // once, as it keeps track of the press
-    handlers = drag({
-      start: () => {
-        from = { left: $canvas!.scrollLeft, top: $canvas!.scrollTop };
-      },
-      move: ({ x, y }) => $canvas?.scrollTo(from.left - x, from.top - y),
-    });
-  // starts at the biggest, as the corner may be empty
+    drop = () => void setGrabbed(),
+    onClick = (event: MouseEvent) => {
+      // a drag's release also fires a click
+      if (dragged) return;
+      const item = (event.target as Element).closest<HTMLElement>("[data-item]");
+      select(item?.dataset.item);
+    };
+
+  const [zoom, setZoom] = createSignal(1),
+    // around a point in the window, or the middle of the canvas
+    zoomTo = (to: number, at?: Point) => {
+      if (!$canvas) return;
+      const { left, top, width, height } = $canvas.getBoundingClientRect(),
+        x = at ? at.x - left : width / 2,
+        y = at ? at.y - top : height / 2,
+        next = Math.max(MIN_ZOOM, Math.min(to, MAX_ZOOM)),
+        scale = next / zoom(),
+        { scrollLeft, scrollTop } = $canvas;
+      setZoom(next);
+      flush();
+      $canvas.scrollTo((scrollLeft + x) * scale - x, (scrollTop + y) * scale - y);
+    },
+    // browsers report a trackpad's pinch as ctrl and the wheel
+    onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      // a wheel moves much further at once than a pinch
+      const by = Math.max(-25, Math.min(event.deltaY, 25));
+      zoomTo(zoom() * Math.exp(-by / 100), { x: event.clientX, y: event.clientY });
+    },
+    onKeyDown = (event: KeyboardEvent) => {
+      // leave the browser's own shortcuts
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === "Escape") return select();
+      const to = {
+        "+": zoom() * ZOOM_STEP,
+        "=": zoom() * ZOOM_STEP,
+        "-": zoom() / ZOOM_STEP,
+        "0": 1,
+      }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      zoomTo(to);
+    };
+
+  // where two fingers last were, and their distance and the zoom when they began
+  let pinch: { apart: number; zoom: number; middle: Point } | undefined;
+  const fingers = ({ touches: [a, b] }: TouchEvent) => ({
+      apart: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+      middle: { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 },
+    }),
+    onTouch = (event: TouchEvent) => {
+      pinch = event.touches.length === 2 ? { ...fingers(event), zoom: zoom() } : undefined;
+    },
+    onTouchMove = (event: TouchEvent) => {
+      if (!pinch || event.touches.length !== 2) return;
+      event.preventDefault();
+      const { apart, middle } = fingers(event);
+      $canvas?.scrollBy(pinch.middle.x - middle.x, pinch.middle.y - middle.y);
+      pinch.middle = middle;
+      zoomTo((pinch.zoom * apart) / pinch.apart, middle);
+    };
+  // once, as it keeps track of the press
+  const handlers = drag({
+    start: () => {
+      dragged = true;
+      from = { left: $canvas!.scrollLeft, top: $canvas!.scrollTop };
+    },
+    move: ({ x, y }) => $canvas?.scrollTo(from.left - x, from.top - y),
+  });
+  // starts at the biggest item, as the corner is empty
   createEffect(
     () => {
       placed();
@@ -117,34 +212,93 @@ export default function Canvas(
     },
     (first) => {
       if (!first || !$canvas) return;
-      const { clientWidth, clientHeight } = $canvas;
+      const { clientWidth, clientHeight } = $canvas,
+        scale = untrack(zoom);
       $canvas.scrollTo(
-        first.x - Math.max(EDGE, (clientWidth - first.width) / 2),
-        first.y + (first.height - clientHeight) / 2,
+        first.x * scale - Math.max(MARGIN, (clientWidth - first.width * scale) / 2),
+        first.y * scale + (first.height * scale - clientHeight) / 2,
       );
     },
   );
   return (
-    <div
-      ref={(el) => ($canvas = el)}
-      class="grow min-h-0 overflow-auto overscroll-contain scrollbar-thin"
-    >
-      {/* not on the scroller, so its scrollbars still work */}
+    <div class="relative grow min-h-0 flex">
       <div
-        class="w-max min-w-full min-h-full select-none cursor-grab active:cursor-grabbing"
-        {...handlers}
+        ref={(el) => {
+          $canvas = el;
+          // not passive, to stop the browser zooming the page
+          el.addEventListener("wheel", onWheel, { passive: false });
+          el.addEventListener("touchmove", onTouchMove, { passive: false });
+        }}
+        // for the keys that zoom
+        tabindex="0"
+        role="group"
+        aria-label={`${props.label}, zoomable`}
+        onKeyDown={onKeyDown}
+        onTouchStart={onTouch}
+        onTouchEnd={onTouch}
+        onTouchCancel={onTouch}
+        class="grow min-w-0 overflow-auto overscroll-contain scrollbar-none touch-pan-x touch-pan-y focus-visible:-outline-offset-2"
       >
-        <ul
-          role="list"
-          aria-label={props.label}
-          class="relative"
+        <div
+          class={[
+            "flex w-max min-w-full min-h-full select-none cursor-grab active:cursor-grabbing",
+            // dots
+            "bg-[radial-gradient(color-mix(in_oklab,var(--sp-subtle)_45%,transparent)_calc(var(--zoom)*0.75px),transparent_calc(var(--zoom)*1.25px))]",
+          ]}
           style={{
-            width: `${bounds().width + 2 * EDGE}px`,
-            height: `${bounds().height + EDGE}px`,
+            "--zoom": `${zoom()}`,
+            "background-size": `${DOTS * zoom()}px ${DOTS * zoom()}px`,
           }}
+          // captured, before any item stops it
+          ref={(el) => el.addEventListener("pointerdown", () => (dragged = false), true)}
+          onClick={onClick}
+          {...handlers}
         >
-          <Place value={{ at, move }}>{props.children}</Place>
-        </ul>
+          <ul
+            role="list"
+            aria-label={props.label}
+            class="relative shrink-0 m-auto"
+            style={{
+              width: `${size().width}px`,
+              height: `${size().height}px`,
+              // unlike a transform, also resizes what's scrolled
+              zoom: `${zoom()}`,
+            }}
+          >
+            <Place value={{ zoom, selected, grab, drop, at, limit, move }}>{props.children}</Place>
+          </ul>
+        </div>
+      </div>
+      <div
+        role="group"
+        aria-label="Zoom"
+        class="absolute bottom-4 right-4 z-20 rounded-md border border-sp-border bg-sp-raised text-sm"
+      >
+        {/* a border, as padding rounds unevenly at fractional scales */}
+        <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
+          <IconButton
+            label="Zoom out"
+            class="text-sp-subtle! rounded-[inherit]!"
+            onClick={() => zoomTo(zoom() / ZOOM_STEP)}
+          >
+            <Minus />
+          </IconButton>
+          <button
+            type="button"
+            aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
+            onClick={() => zoomTo(1)}
+            class="w-13 self-stretch rounded-[inherit] tabular-nums transition cursor-pointer hover:bg-sp-hover"
+          >
+            {Math.round(zoom() * 100)}%
+          </button>
+          <IconButton
+            label="Zoom in"
+            class="text-sp-subtle! rounded-[inherit]!"
+            onClick={() => zoomTo(zoom() * ZOOM_STEP)}
+          >
+            <Plus />
+          </IconButton>
+        </div>
       </div>
     </div>
   );
@@ -154,19 +308,24 @@ export default function Canvas(
 function CanvasItem(
   props: ParentProps<{ id: string; class?: JSX.ElementAttributes<HTMLElement>["class"] }>,
 ) {
-  const { at, move } = useContext(Place),
+  const { zoom, selected, grab, drop, at, limit, move } = useContext(Place),
     place = () => at(props.id),
     [by, setBy] = createSignal<Point>(),
     handlers = drag({
-      move: setBy,
+      start: () => grab(props.id),
+      // positions are before zooming
+      move: ({ x, y }) => setBy(limit(props.id, { x: x / zoom(), y: y / zoom() })),
       end: () => {
         const moved = by();
         setBy(undefined);
+        drop();
         if (moved) move(props.id, moved);
       },
     });
   return (
     <li
+      data-item={props.id}
+      data-selected={selected(props.id) ? "" : undefined}
       class={["absolute w-max", by() && "z-10 cursor-grabbing", props.class]}
       style={{
         left: `${place().x}px`,

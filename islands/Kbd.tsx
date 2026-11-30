@@ -14,8 +14,8 @@ export default function Kbd(props: ParentProps<{}>) {
   return (
     <kbd
       class={[
-        "inline-flex items-center justify-center min-w-5 h-5 px-1 rounded border",
-        "border-sp-border bg-sp-raised font-sans text-xs text-sp-muted",
+        "inline-flex items-center justify-center min-w-5 h-5 px-1 rounded",
+        "bg-sp-hover font-sans text-xs text-sp-muted",
       ]}
     >
       <Show when={symbol()} fallback={props.children}>

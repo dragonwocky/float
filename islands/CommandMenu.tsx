@@ -94,7 +94,7 @@ export default function CommandMenu(props: {
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        class="w-full h-12 px-4 bg-transparent border-b border-sp-border outline-none text-base placeholder:text-sp-subtle"
+        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-sp-border outline-none text-base placeholder:text-sp-subtle"
       />
       <ul
         id={`${uid}-list`}
