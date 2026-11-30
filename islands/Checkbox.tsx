@@ -16,7 +16,7 @@ export default function Checkbox(props: {
         checked={props.checked}
         onChange={(event) => props.onChange(event.currentTarget.checked)}
         class={[
-          "peer appearance-none size-4 rounded-[5px] border border-sp-border bg-sp-raised cursor-pointer",
+          "peer appearance-none size-4 rounded-sm border border-sp-border bg-sp-raised cursor-pointer",
           "transition hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-accent/25",
         ]}
       />

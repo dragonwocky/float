@@ -18,7 +18,7 @@ import { dark, getScheme, toggleScheme } from "../theme";
 import { buttonProps, type ButtonProps } from "./Button";
 import Tooltip, { interestTrigger } from "./Tooltip";
 
-const RAIL = 52,
+const RAIL = 56,
   // released any narrower, it collapses
   MIN = 120,
   MAX = 400,
@@ -36,6 +36,7 @@ const RAIL = 52,
     if (wide.matches) localStorage.setItem("sidebar-collapsed", `${to}`);
     setCollapsed(to);
   },
+  toggleSidebar = () => collapse(!collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
     if (to >= MIN) localStorage.setItem("sidebar-width", `${clamp(to)}`);
@@ -71,7 +72,7 @@ function SidebarLink(
       >
         <div
           class={[
-            "flex items-center gap-3 rounded-lg p-2 transition [&>svg]:size-5 [&>svg]:shrink-0",
+            "flex items-center gap-3 h-8 px-3 rounded-md text-sm transition",
             // around the entry, rather than the link to the window's edge
             "group-focus-visible:outline-2 outline-sp-accent",
             active()
@@ -82,9 +83,9 @@ function SidebarLink(
               : "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
           ]}
         >
-          {props.children}
+          <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.children}</span>
           {/* squeezed out, rather than removed, as the sidebar narrows */}
-          <span class="truncate text-sm font-medium">{props.label}</span>
+          <span class="truncate font-medium">{props.label}</span>
         </div>
       </Link>
       <Tooltip id={tip} side="right" shortcut={props.shortcut?.keys} class={!collapsed() && "pl-1"}>
@@ -104,6 +105,10 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       if (isShortcut(event, "l", { mod: true, shift: true })) {
         event.preventDefault();
         toggleScheme();
+      }
+      if (isShortcut(event, "[", { mod: true }) && event.ctrlKey) {
+        event.preventDefault();
+        toggleSidebar();
       }
     },
     onResizeKeyDown = (event: KeyboardEvent) => {
@@ -160,7 +165,7 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       ref={(el) => ($aside = el)}
       id={id}
       class={[
-        "relative shrink-0 md:max-w-1/2 py-3 flex flex-col gap-2",
+        "relative shrink-0 md:max-w-1/2 py-3 flex flex-col gap-1",
         "max-md:z-2 max-md:mr-[calc(var(--rail)-var(--edge))] max-md:bg-sp-canvas",
         !collapsed() && "max-md:shadow-lg max-md:border-r border-sp-border",
         // a drag follows the pointer, so only what it settles to is animated
@@ -182,7 +187,8 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       </SidebarLink>
       <SidebarLink
         label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
-        onClick={() => collapse(!collapsed())}
+        shortcut={shortcuts.sidebar}
+        onClick={toggleSidebar}
       >
         <PanelLeft />
       </SidebarLink>
@@ -210,7 +216,7 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
           onPointerMove={onPointerMove}
           onLostPointerCapture={onRelease}
           onClick={() => {
-            if (!dragged) collapse(!collapsed());
+            if (!dragged) toggleSidebar();
             dragged = false;
           }}
           onKeyDown={onResizeKeyDown}
@@ -220,7 +226,7 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
             interestTrigger,
             // lights the page's border, brightest by the pointer
             "after:absolute after:inset-y-0 after:left-3 after:w-px after:mask-y-from-95%",
-            "after:[--from:calc(var(--y,50%)-12.75rem)] after:[--to:calc(var(--y,50%)+11.25rem)]",
+            "after:[--from:calc(var(--y,50%)_-_--spacing(51))] after:[--to:calc(var(--y,50%)_+_--spacing(45))]",
             "after:bg-linear-[transparent,var(--color-sp-subtle)_var(--from)_var(--to),transparent]",
             "after:opacity-0 after:transition-opacity hover:after:opacity-100",
             // focused, the whole border is accented in place of an outline
@@ -233,9 +239,9 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
           // placed without an anchor, which is slow to follow while dragging
           class={[
             "-translate-y-1/2",
-            "m-0! left-[calc(var(--edge)+20px)]",
+            "m-0! left-[calc(var(--edge)_+_--spacing(5))]",
             // half its height, and a margin, from the window's edges
-            "top-[clamp(1.875rem,var(--y,50%),calc(100dvh-1.875rem))]",
+            "top-[clamp(--spacing(7.5),var(--y,50%),calc(100dvh_-_--spacing(7.5)))]",
           ]}
         >
           <div>
@@ -248,4 +254,4 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
   );
 }
 
-export { collapsed, SidebarLink };
+export { collapsed, SidebarLink, toggleSidebar };

@@ -18,36 +18,50 @@
   --color-sp-fg: var(--sp-fg);
   --color-sp-muted: var(--sp-muted);
   --color-sp-subtle: var(--sp-subtle);
-  --color-sp-accent: var(--color-rose-500);
+  --color-sp-accent: var(--sp-accent);
   --color-sp-danger: var(--color-red-500);
   --color-sp-success: var(--color-emerald-500);
   --color-sp-warning: var(--color-amber-500);
 }
 
 :root {
+  /* every other neutral is mixed from the base: override either to retheme */
+  --sp-base: var(--color-zinc-500);
+  --sp-accent: var(--color-rose-500);
+}
+
+:root,
+.dark {
+  /* only its tint is kept, so any base is as readable;
+     in oklab, as chromium drops the hue of greys in oklch */
+  --sp-neutral: oklab(
+    from var(--sp-base) 0.552 calc(a * 0.08 / max(0.08, hypot(a, b)))
+      calc(b * 0.08 / max(0.08, hypot(a, b)))
+  );
+  --sp-hover: color-mix(in oklab, var(--sp-fg) 5%, transparent);
+  --sp-selected: color-mix(in oklab, var(--sp-fg) 8%, transparent);
+}
+
+:root {
   color-scheme: light;
-  --sp-canvas: var(--color-zinc-50);
-  --sp-surface: var(--color-zinc-100);
-  --sp-raised: var(--color-zinc-50);
-  --sp-border: var(--color-zinc-200);
-  --sp-hover: rgb(0 0 0 / 0.05);
-  --sp-selected: rgb(0 0 0 / 0.08);
-  --sp-fg: var(--color-zinc-950);
-  --sp-muted: var(--color-zinc-500);
-  --sp-subtle: var(--color-zinc-400);
+  --sp-canvas: color-mix(in oklab, var(--sp-neutral) 3%, white);
+  --sp-surface: color-mix(in oklab, var(--sp-neutral) 7%, white);
+  --sp-raised: var(--sp-canvas);
+  --sp-border: color-mix(in oklab, var(--sp-neutral) 18%, white);
+  --sp-fg: color-mix(in oklab, var(--sp-neutral) 25%, black);
+  --sp-muted: var(--sp-neutral);
+  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 66%, white);
 }
 
 .dark {
   color-scheme: dark;
-  --sp-canvas: var(--color-zinc-950);
-  --sp-surface: color-mix(in oklab, var(--color-zinc-900) 20%, var(--color-zinc-950));
-  --sp-raised: var(--color-zinc-900);
-  --sp-border: color-mix(in oklab, var(--color-zinc-700) 40%, transparent);
-  --sp-hover: rgb(255 255 255 / 0.05);
-  --sp-selected: rgb(255 255 255 / 0.08);
-  --sp-fg: var(--color-zinc-50);
-  --sp-muted: var(--color-zinc-400);
-  --sp-subtle: var(--color-zinc-600);
+  --sp-canvas: color-mix(in oklab, var(--sp-neutral) 25%, black);
+  --sp-surface: color-mix(in oklab, var(--sp-neutral) 28%, black);
+  --sp-raised: color-mix(in oklab, var(--sp-neutral) 38%, black);
+  --sp-border: --alpha(color-mix(in oklab, var(--sp-neutral) 67%, black) / 40%);
+  --sp-fg: color-mix(in oklab, var(--sp-neutral) 3%, white);
+  --sp-muted: color-mix(in oklab, var(--sp-neutral) 66%, white);
+  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 80%, black);
 }
 
 @layer base {
@@ -99,6 +113,6 @@
   input,
   select,
   textarea {
-    font-size: max(1rem, 16px);
+    font-size: var(--text-base);
   }
 }

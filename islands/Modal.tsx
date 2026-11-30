@@ -46,7 +46,7 @@ export default function Modal(
           "grow relative max-h-192 m-6 sm:m-12",
           props.palette
             ? // moved up on short windows so its list (about 30rem) still fits
-              "max-w-2xl self-start md:mt-[max(3rem,min(25dvh,100dvh-30rem))]"
+              "max-w-2xl self-start md:mt-[max(--spacing(12),min(25dvh,100dvh_-_--spacing(120)))]"
             : "max-w-md",
         ]}
       >

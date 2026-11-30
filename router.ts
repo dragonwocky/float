@@ -6,10 +6,15 @@ const [route, setRoute] = createSignal(new URL(location.href), {
   }),
   duration = (ms: number) => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms);
 
+// identifies a history entry, to find where it was scrolled to
+const entry = () => ({ entry: Math.random() }),
+  // when going back to it, until the page is reloaded
+  scrolls = new Map<number, number>();
+
 const redirect = (href: string) => {
     const dest = new URL(href, location.href);
     if (dest.origin === location.origin) {
-      globalThis?.history.replaceState(null, "", dest);
+      globalThis?.history.replaceState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.replace(dest);
   },
@@ -17,26 +22,73 @@ const redirect = (href: string) => {
     const dest = new URL(href, location.href);
     if (dest.href === route().href) return location.reload();
     if (dest.origin === location.origin) {
-      globalThis?.history.pushState(null, "", dest);
+      globalThis?.history.pushState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.assign(dest);
   };
+
+// keeps an element's scroll for each history entry, going back to it once what's in it loads
+const restoreScroll = (el: HTMLElement) => {
+  let current: number = history.state?.entry,
+    path = location.pathname,
+    target: number | undefined;
+  const settle = () => {
+      if (target !== undefined) el.scrollTop = target;
+    },
+    loading = new MutationObserver(settle),
+    // once it's scrolled or used, it's left alone
+    stop = () => {
+      target = undefined;
+      loading.disconnect();
+    },
+    onScroll = () => {
+      if (target === undefined) scrolls.set(current, el.scrollTop);
+    },
+    onPopState = () => {
+      const { entry } = history.state ?? {};
+      if (entry === undefined || entry === current) return;
+      const moved = path !== location.pathname;
+      current = entry;
+      path = location.pathname;
+      target = scrolls.get(entry) ?? (moved ? 0 : undefined);
+      // a #hash, scrolled to by the browser
+      if (target === undefined) return stop();
+      loading.observe(el, { childList: true, subtree: true });
+      settle();
+    },
+    used = ["wheel", "touchstart", "pointerdown", "keydown"];
+  el.addEventListener("scroll", onScroll);
+  addEventListener("popstate", onPopState);
+  for (const event of used) addEventListener(event, stop, { capture: true, passive: true });
+  return () => {
+    stop();
+    el.removeEventListener("scroll", onScroll);
+    removeEventListener("popstate", onPopState);
+    for (const event of used) removeEventListener(event, stop, { capture: true });
+  };
+};
 
 addEventListener("DOMContentLoaded", () => {
   dispatchEvent(new Event("popstate"));
 });
 
 addEventListener("popstate", () => {
+  // the first, or one for a #hash, which the browser adds and scrolls to
+  if (!history.state?.entry) history.replaceState(entry(), "");
   setRoute(new URL(location.href));
 });
 
 document.addEventListener("click", (event) => {
-  if (event.target instanceof Element) {
-    const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
-    if (!anchor) return;
-    event.preventDefault();
-    navigate(anchor.href);
-  }
+  // those for the browser, e.g. to open a new tab
+  if (event.defaultPrevented || event.button) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!(event.target instanceof Element)) return;
+  const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+  if (!anchor || anchor.hasAttribute("download")) return;
+  if (anchor.target && anchor.target !== "_self") return;
+  if (anchor.hash && anchor.href.split("#")[0] === location.href.split("#")[0]) return;
+  event.preventDefault();
+  navigate(anchor.href);
 });
 
-export { route, navigate, duration, redirect };
+export { route, navigate, duration, redirect, restoreScroll };

@@ -243,7 +243,7 @@ export default function Canvas(
           class={[
             "flex w-max min-w-full min-h-full select-none cursor-grab active:cursor-grabbing",
             // dots
-            "bg-[radial-gradient(color-mix(in_oklab,var(--sp-subtle)_45%,transparent)_calc(var(--zoom)*0.75px),transparent_calc(var(--zoom)*1.25px))]",
+            "bg-radial from-sp-subtle/45 from-[calc(var(--zoom)*0.75px)] to-transparent to-[calc(var(--zoom)*1.25px)]",
           ]}
           style={{
             "--zoom": `${zoom()}`,
@@ -272,7 +272,7 @@ export default function Canvas(
       <div
         role="group"
         aria-label="Zoom"
-        class="absolute bottom-4 right-4 z-20 rounded-md border border-sp-border bg-sp-raised text-sm"
+        class="absolute bottom-4 right-4 z-20 rounded-md border border-sp-border bg-sp-raised text-xs"
       >
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
@@ -287,7 +287,7 @@ export default function Canvas(
             type="button"
             aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
             onClick={() => zoomTo(1)}
-            class="w-13 self-stretch rounded-[inherit] tabular-nums transition cursor-pointer hover:bg-sp-hover"
+            class="w-13 self-stretch rounded-[inherit] tabular-nums transition cursor-pointer hover:bg-sp-hover text-sp-muted"
           >
             {Math.round(zoom() * 100)}%
           </button>

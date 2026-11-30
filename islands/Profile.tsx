@@ -15,9 +15,9 @@ export default function Profile(props: { name: string; email?: string; picture?:
         interestfor={collapsed() ? tip : undefined}
         class={["group block pl-4 text-left text-sm outline-none", interestTrigger]}
       >
-        <div class="flex items-center gap-3 rounded-lg p-2 text-sp-muted transition hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
-          {/* sized like the links' icons */}
-          <div class="relative flex items-center justify-center shrink-0 size-5 rounded-full overflow-hidden bg-sp-selected text-[10px] text-sp-fg font-medium">
+        <div class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sp-muted transition hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
+          {/* centred on the links' icons */}
+          <div class="relative flex items-center justify-center shrink-0 size-5 rounded-full overflow-hidden bg-sp-selected text-xs text-sp-fg font-medium">
             {/* under the picture, so it shows if that's missing or fails to load */}
             <span aria-hidden="true">{props.name.charAt(0).toUpperCase()}</span>
             <Show when={props.picture}>
