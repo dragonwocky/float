@@ -14,7 +14,7 @@ const SPACES = /^ +| {2,}| +$/gm,
   layer = `m-0 py-4 pl-2 pr-4 ${mono}`;
 
 // a stretch of the value to underline and explain; detail marks code with backticks
-type Problem = { start: number; end: number; title: string; detail: string };
+type Warning = { start: number; end: number; title: string; detail: string };
 
 export default function CodeEditor(props: {
   label: string;
@@ -27,29 +27,29 @@ export default function CodeEditor(props: {
   // coloured over the language's tokens, e.g. variables found by the caller
   marks?: (code: string) => Mark[];
   // found by the caller, which knows what the code is for
-  problems?: Problem[];
+  warnings?: Warning[];
   class?: Class;
 }) {
   let $pre: HTMLPreElement | undefined,
     $gutter: HTMLDivElement | undefined,
     $popover: HTMLDivElement | undefined,
-    // each problem's range in the copy, for finding the one under the pointer
-    problemRanges: [Problem, Range][] = [],
+    // each warning's range in the copy, for finding the one under the pointer
+    warningRanges: [Warning, Range][] = [],
     hiding: ReturnType<typeof setTimeout> | undefined,
     // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap
     escaped = false;
   const hint = createUniqueId(),
     lines = createMemo(() => props.value.split("\n").length),
     // dropped if out of range, e.g. found against an older value
-    problems = createMemo(() =>
-      (props.problems ?? []).filter((problem) => problem.end <= props.value.length),
+    warnings = createMemo(() =>
+      (props.warnings ?? []).filter((warning) => warning.end <= props.value.length),
     ),
-    // one line per distinct problem, e.g. the same one in two places
-    titles = createMemo(() => [...new Set(problems().map((problem) => problem.title))]),
-    [shown, setShown] = createSignal<Problem>();
+    // one line per distinct warning, e.g. the same one in two places
+    titles = createMemo(() => [...new Set(warnings().map((warning) => warning.title))]),
+    [shown, setShown] = createSignal<Warning>();
 
   createEffect(
-    () => [props.value, problems(), props.lang, props.languages, props.marks] as const,
+    () => [props.value, warnings(), props.lang, props.languages, props.marks] as const,
     ([code, found, lang, languages, marks]) => {
       const node = $pre?.firstChild;
       if (!(node instanceof Text)) return;
@@ -58,7 +58,7 @@ export default function CodeEditor(props: {
         languages,
         marks: [
           // first, so their ranges are found by index
-          ...found.map((problem) => ({ ...problem, type: "problem" as const, priority: 2 })),
+          ...found.map((warning) => ({ ...warning, type: "warning" as const, priority: 2 })),
           ...(marks?.(code) ?? []),
           ...[...code.matchAll(SPACES)].map((match) => ({
             start: match.index,
@@ -68,16 +68,16 @@ export default function CodeEditor(props: {
           })),
         ],
       });
-      problemRanges = found.map((problem, i) => [problem, painted.ranges[i]]);
+      warningRanges = found.map((warning, i) => [warning, painted.ranges[i]]);
       return painted.clear;
     },
   );
 
-  // the popover sits under the problem's text, or above it near the bottom of the viewport
-  const show = ([problem, range]: [Problem, Range]) => {
+  // the popover sits under the warning's text, or above it near the bottom of the viewport
+  const show = ([warning, range]: [Warning, Range]) => {
       clearTimeout(hiding);
       if (!$popover) return;
-      setShown(problem);
+      setShown(warning);
       const rect = range.getBoundingClientRect(),
         above = rect.bottom + 160 > innerHeight;
       Object.assign($popover.style, {
@@ -98,16 +98,16 @@ export default function CodeEditor(props: {
       hiding = setTimeout(hide, 150);
     },
     underPointer = (x: number, y: number) =>
-      problemRanges.find(([, range]) =>
+      warningRanges.find(([, range]) =>
         [...range.getClientRects()].some(
           (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
         ),
       ),
-    // keyboard users get the popover by moving the caret into the problem
+    // keyboard users get the popover by moving the caret into the warning
     underCaret = (el: HTMLTextAreaElement) =>
       document.activeElement === el
-        ? problemRanges.find(
-            ([problem]) => el.selectionStart >= problem.start && el.selectionStart <= problem.end,
+        ? warningRanges.find(
+            ([warning]) => el.selectionStart >= warning.start && el.selectionStart <= warning.end,
           )
         : undefined,
     sync = (el: HTMLTextAreaElement, pointer?: { x: number; y: number }) => {
@@ -170,7 +170,7 @@ export default function CodeEditor(props: {
           </pre>
           <textarea
             aria-label={props.label}
-            aria-describedby={problems().length ? hint : undefined}
+            aria-describedby={warnings().length ? hint : undefined}
             spellcheck="false"
             autocapitalize="off"
             autocomplete="off"
@@ -212,12 +212,12 @@ export default function CodeEditor(props: {
         ]}
       >
         <Show when={shown()}>
-          {(problem) => (
+          {(warning) => (
             <>
-              <p class="font-medium text-sp-danger">{problem().title}</p>
+              <p class="font-medium text-sp-danger">{warning().title}</p>
               <p class="mt-1 text-sp-muted">
                 <For
-                  each={problem()
+                  each={warning()
                     .detail.split("`")
                     .map((part, i) => ({ part, code: i % 2 === 1 }))}
                 >
@@ -243,4 +243,4 @@ export default function CodeEditor(props: {
   );
 }
 
-export { type Problem };
+export { type Warning };

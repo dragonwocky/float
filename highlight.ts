@@ -1,8 +1,8 @@
 import { tokenize, type ShjLanguages, type ShjTheme, type ShjToken } from "rangi";
 import { github } from "rangi/themes";
 
-// a stretch of code to colour as a token type, or as a problem or a run of spaces
-type Mark = { start: number; end: number; type: ShjToken | "problem" | "space"; priority?: number };
+// a stretch of code to colour as a token type, or as a warning or a run of spaces
+type Mark = { start: number; end: number; type: ShjToken | "warning" | "space"; priority?: number };
 
 // github's light or dark colour, following the page's color-scheme
 const colour = (pick: (theme: ShjTheme) => string | undefined) =>
@@ -15,7 +15,7 @@ style.textContent = [
     (type) => `::highlight(sp-code-${type}) { color: ${colour((theme) => theme.tokens[type])}; }`,
   ),
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
-  "::highlight(sp-code-problem) { text-decoration: underline solid var(--color-sp-danger) 2px; }",
+  "::highlight(sp-code-warning) { text-decoration: underline solid var(--color-sp-danger) 2px; }",
   `::highlight(sp-code-space) { color: color-mix(in oklab, ${colour((theme) => theme.numbers)} 50%, transparent); }`,
 ].join("\n");
 document.head.append(style);
