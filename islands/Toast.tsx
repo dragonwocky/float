@@ -1,6 +1,7 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For } from "solid-js";
 
+import type { Class } from "../types";
 import IconButton from "./IconButton";
 import StatusDot from "./StatusDot";
 import { surfaceClass } from "./Surface";
@@ -23,7 +24,7 @@ function toast(message: string, tone: Tone = "neutral") {
 }
 
 // where toasts appear: render once, in the app's shell
-export default function Toasts() {
+export default function Toasts(props: { class?: Class }) {
   let $region: HTMLDivElement | undefined;
   createEffect(
     () => toasts().length > 0,
@@ -48,7 +49,10 @@ export default function Toasts() {
         popover="manual"
         role="region"
         aria-label="Notifications"
-        class="inset-auto right-4 bottom-4 m-0 p-0 bg-transparent overflow-visible flex-col gap-2 open:flex w-80 max-w-[calc(100vw-2rem)]"
+        class={[
+          "inset-auto right-4 bottom-4 m-0 p-0 bg-transparent overflow-visible flex-col gap-2 open:flex w-80 max-w-[calc(100vw-2rem)]",
+          props.class,
+        ]}
       >
         <For each={toasts()}>
           {(toast) => {
@@ -58,19 +62,23 @@ export default function Toasts() {
                 ref={(el) => ($toast = el)}
                 class={[
                   surfaceClass({ overlay: true, pad: "tight" }),
-                  "flex items-center gap-2 pl-3 text-sm",
+                  // the close button in the corner, its padding around the message
+                  "flex items-start gap-1 text-sm",
                   "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-150",
                 ]}
               >
-                <div class="flex flex-1 items-start gap-2 min-w-0">
+                <div class="flex flex-1 items-start gap-2.5 min-w-0 py-2.5 pl-3">
                   <span class="flex items-center h-lh">
                     <StatusDot tone={toast.tone} />
                   </span>
                   <p class="min-w-0 wrap-break-word">{toast.message}</p>
                 </div>
-                <IconButton label="Close" onClick={() => close(toast, $toast!)}>
-                  <X />
-                </IconButton>
+                {/* centred on the message's first line */}
+                <span class="flex items-center box-content h-lh py-2.5">
+                  <IconButton label="Close" onClick={() => close(toast, $toast!)}>
+                    <X />
+                  </IconButton>
+                </span>
               </div>
             );
           }}
