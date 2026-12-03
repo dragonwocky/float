@@ -72,7 +72,12 @@ addEventListener("DOMContentLoaded", () => {
   dispatchEvent(new Event("popstate"));
 });
 
+// the first is the page loading, rather than a navigation
+let changes = 0;
+const navigated = () => changes > 1;
+
 addEventListener("popstate", () => {
+  changes++;
   // the first, or one for a #hash, which the browser adds and scrolls to
   if (!history.state?.entry) history.replaceState(entry(), "");
   setRoute(new URL(location.href));
@@ -91,4 +96,4 @@ document.addEventListener("click", (event) => {
   navigate(anchor.href);
 });
 
-export { route, navigate, duration, redirect, restoreScroll };
+export { route, navigate, navigated, duration, redirect, restoreScroll };

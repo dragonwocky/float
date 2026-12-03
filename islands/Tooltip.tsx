@@ -2,6 +2,7 @@ import { For, Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
 import Kbd from "./Kbd";
+import { surfaceClass } from "./Surface";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -46,8 +47,8 @@ export default function Tooltip(
         // open: only, so closed popovers keep the browser's display: none, and aren't
         // positioned again each time the page's layout changes
         props.shortcut && "pr-1",
-        "open:flex items-center gap-2 px-2 py-1 rounded-md border border-sp-border bg-sp-raised",
-        "text-xs font-medium text-sp-fg shadow-xs dark:shadow-md",
+        surfaceClass({ overlay: true }),
+        "open:flex items-center gap-2 px-2 py-1 text-xs font-medium text-sp-fg",
         props.class,
       ]}
     >

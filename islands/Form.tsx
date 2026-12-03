@@ -30,8 +30,8 @@ export default function Form(
         <div
           inert={submitting()}
           class={[
-            "p-3 flex justify-end gap-2 border-t in-[dialog]:rounded-b-[calc(var(--radius-lg)-1px)]",
-            "bg-sp-raised border-sp-border",
+            "p-3 flex justify-end gap-2 border-t rounded-b-(--sp-inner)",
+            "bg-sp-surface border-sp-border",
             // the buttons pulse, rather than the footer behind them
             submitting() && "motion-safe:*:animate-pulse",
           ]}

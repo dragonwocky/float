@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, type ParentProps } from "solid-js";
 
-import Page from "./Page";
+import { surfaceClass } from "./Surface";
 
 export default function Modal(
   props: ParentProps<{
@@ -50,7 +50,14 @@ export default function Modal(
             : "max-w-md",
         ]}
       >
-        <Page class="shadow-xs dark:shadow">{props.children}</Page>
+        <div
+          class={[
+            surfaceClass({ overlay: true }),
+            "@container h-full overflow-auto scrollbar-thin",
+          ]}
+        >
+          {props.children}
+        </div>
       </div>
     </dialog>
   );

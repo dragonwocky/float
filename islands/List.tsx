@@ -1,15 +1,13 @@
 import type { ParentProps } from "solid-js";
 
 import type { Class } from "../types";
+import { surfaceClass } from "./Surface";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
   return (
     <ul
       role="list"
-      class={[
-        "rounded-lg border border-sp-border bg-sp-raised divide-y divide-sp-border overflow-hidden",
-        props.class,
-      ]}
+      class={[surfaceClass({}), "divide-y divide-sp-border overflow-hidden", props.class]}
     >
       {props.children}
     </ul>

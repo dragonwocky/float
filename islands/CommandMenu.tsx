@@ -100,7 +100,7 @@ export default function CommandMenu(props: {
         id={`${uid}-list`}
         role="listbox"
         aria-label="Commands"
-        class="max-h-96 overflow-auto p-1.5"
+        class="max-h-96 overflow-auto p-1.5 [--sp-pad:--spacing(1.5)]"
       >
         <For
           each={results()}
@@ -116,7 +116,7 @@ export default function CommandMenu(props: {
               onPointerMove={() => setActive(i())}
               onClick={() => run(command())}
               class={[
-                "flex items-center gap-3 h-9 px-3 rounded-md text-sm cursor-pointer",
+                "flex items-center gap-3 min-h-9 px-3 rounded-(--sp-inner) text-sm cursor-pointer",
                 active() === i() && "bg-sp-selected",
               ]}
             >

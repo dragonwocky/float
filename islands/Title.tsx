@@ -1,32 +1,53 @@
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import { Show, type ParentProps } from "solid-js";
+import { createEffect, onSettled, Show, type ParentProps } from "solid-js";
 
+import { navigated } from "../router";
 import Heading from "./Heading";
+import Icon from "./Icon";
+import { Inline } from "./Stack";
+
+// the document's own title, which each page's is put before
+const site = document.title;
 
 // the top of every page: where it is, as its heading, with its actions on the right
 export default function Title(
   props: ParentProps<{ title: string; parent?: { label: string; href: string } }>,
 ) {
+  let $title: HTMLDivElement | undefined;
+  createEffect(
+    () => props.title,
+    (title) => void (document.title = site ? `${title} – ${site}` : title),
+  );
+  // after following a link, so screen readers start from the new page
+  onSettled(() => {
+    if (navigated()) $title?.querySelector("h1")?.focus({ preventScroll: true });
+  });
   return (
     // as tall with actions as without, so titles don't move between pages
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 min-h-9 mb-6">
-      <div class="flex flex-wrap items-center gap-x-2 gap-y-3 min-w-0">
+    <Inline gap="group" justify="between" class="min-h-9 mb-6">
+      <div ref={(el) => ($title = el)} class="flex flex-wrap items-center gap-x-2 gap-y-3 min-w-0">
         <Show when={props.parent}>
           {(parent) => (
             <nav aria-label="Breadcrumb" class="flex items-center gap-2">
               <a
                 href={parent().href}
-                class="font-display font-semibold text-2xl text-sp-muted transition hover:text-sp-fg"
+                class="font-display font-semibold text-2xl text-sp-muted hover:text-sp-fg"
               >
                 {parent().label}
               </a>
-              <ChevronRight aria-hidden="true" class="size-5 shrink-0 text-sp-subtle" />
+              <span class="text-xl text-sp-subtle">
+                <Icon>
+                  <ChevronRight />
+                </Icon>
+              </span>
             </nav>
           )}
         </Show>
-        <Heading class="min-w-0">{props.title}</Heading>
+        <div class="min-w-0">
+          <Heading level={1}>{props.title}</Heading>
+        </div>
       </div>
       {props.children}
-    </div>
+    </Inline>
   );
 }
