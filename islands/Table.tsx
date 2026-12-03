@@ -31,11 +31,7 @@ export default function Table<T>(props: {
       role="region"
       aria-labelledby={id}
       tabindex="0"
-      class={[
-        surfaceClass({}),
-        "overflow-auto scrollbar-thin focus-visible:-outline-offset-2",
-        props.class,
-      ]}
+      class={[surfaceClass({}), "overflow-auto focus-visible:-outline-offset-2", props.class]}
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">
         <caption

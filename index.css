@@ -41,6 +41,8 @@
       calc(b * 0.08 / max(0.08, hypot(a, b)))
   );
   --sp-hover: color-mix(in oklab, var(--sp-fg) 5%, transparent);
+  /* 3:1 on any surface, so how far it's scrolled can be seen */
+  --sp-scrollbar: var(--sp-subtle);
   --sp-selected: color-mix(in oklab, var(--sp-fg) 8%, transparent);
 }
 
@@ -51,8 +53,9 @@
   --sp-raised: var(--sp-canvas);
   --sp-border: color-mix(in oklab, var(--sp-neutral) 18%, white);
   --sp-fg: color-mix(in oklab, var(--sp-neutral) 25%, black);
-  --sp-muted: color-mix(in oklab, var(--sp-neutral) 90%, black);
-  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 66%, white);
+  /* fg, muted then subtle, each readable as 14px text on any surface */
+  --sp-muted: color-mix(in oklab, var(--sp-neutral) 80%, black);
+  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 95%, black);
   /* no lighter than this, so any accent, and each status, is readable as 14px text */
   --sp-accent-legible: oklch(from var(--sp-accent) min(l, 0.55) c h);
   --sp-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
@@ -67,13 +70,19 @@
   --sp-raised: color-mix(in oklab, var(--sp-neutral) 38%, black);
   --sp-border: --alpha(color-mix(in oklab, var(--sp-neutral) 67%, black) / 40%);
   --sp-fg: color-mix(in oklab, var(--sp-neutral) 3%, white);
-  --sp-muted: color-mix(in oklab, var(--sp-neutral) 66%, white);
-  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 80%, black);
+  --sp-muted: color-mix(in oklab, var(--sp-neutral) 60%, white);
+  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 85%, white);
   /* no darker than this, for the same reason */
   --sp-accent-legible: oklch(from var(--sp-accent) max(l, 0.65) c h);
   --sp-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
   --sp-success: var(--color-emerald-500);
   --sp-warning: var(--color-amber-500);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --sp-scrollbar: var(--sp-fg);
+  }
 }
 
 @layer base {
@@ -86,6 +95,32 @@
   }
   :where(:not(pre) > code) {
     font-size: 0.9em;
+  }
+
+  /* thin, with a rounded thumb on a clear track. Only webkit's pseudo-elements can round
+     it, and any scrollbar-width or scrollbar-color turns them off, so the standard
+     properties are only for browsers without them */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: var(--sp-scrollbar) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sp-muted);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--sp-scrollbar) transparent;
+    }
   }
 
   :focus-visible {

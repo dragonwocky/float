@@ -34,7 +34,7 @@ export default function Code(props: {
       {/* focusable, so it scrolls with the keyboard */}
       <pre
         tabindex="0"
-        class="overflow-x-auto scrollbar-thin rounded-[inherit] py-3 pl-4 pr-12 font-mono text-sm/6 focus-visible:-outline-offset-2 [font-feature-settings:normal]"
+        class="overflow-x-auto rounded-[inherit] py-3 pl-4 pr-12 font-mono text-sm/6 focus-visible:-outline-offset-2 [font-feature-settings:normal]"
       >
         <code ref={(el) => ($code = el)}>{props.code}</code>
       </pre>

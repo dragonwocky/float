@@ -18,7 +18,7 @@ export default function Page(
       <main
         ref={(el) => ($page = el)}
         class={[
-          "@container relative h-full scrollbar-thin overflow-auto rounded-lg border bg-sp-surface border-sp-border",
+          "@container relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
           props.class,
         ]}
       >
