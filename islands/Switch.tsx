@@ -10,8 +10,11 @@ export default function Switch(props: {
   class?: Class;
 }) {
   return (
-    <label class={["inline-flex items-start gap-2 text-sm cursor-pointer", props.class]}>
-      <span class="flex items-center h-[1cap]">
+    <label
+      data-untrimmed
+      class={["inline-flex items-start gap-2 text-sm cursor-pointer", props.class]}
+    >
+      <span class="flex items-center h-lh">
         <input
           type="checkbox"
           // @ts-expect-error -- the switch attribute isn't typed yet

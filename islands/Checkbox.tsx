@@ -15,9 +15,12 @@ export default function Checkbox(props: {
   class?: Class;
 }) {
   return (
-    <label class={["inline-flex items-start gap-2 text-sm cursor-pointer", props.class]}>
-      {/* as tall as a capital, so it centres on the first line */}
-      <span class="flex items-center h-[1cap]">
+    <label
+      data-untrimmed
+      class={["inline-flex items-start gap-2 text-sm cursor-pointer", props.class]}
+    >
+      {/* a line tall, so it centres on the first line of its untrimmed label */}
+      <span class="flex items-center h-lh">
         <input
           type="checkbox"
           data-bone

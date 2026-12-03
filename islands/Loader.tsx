@@ -27,7 +27,7 @@ export default function Loader() {
               { opacity: 0, width: "100%" },
             ],
             {
-              duration: 250,
+              duration: duration(250),
               easing: "ease-in-out",
               fill: "forwards",
             },
@@ -41,6 +41,11 @@ export default function Loader() {
   });
 
   return (
-    <div ref={(el) => ($loader = el)} class="fixed z-100 w-0 h-0.5 inset-0 bg-sp-accent"></div>
+    // decorative: pages announce themselves with their title and loading states
+    <div
+      ref={(el) => ($loader = el)}
+      aria-hidden="true"
+      class="fixed z-100 w-0 h-0.5 inset-0 bg-sp-accent"
+    ></div>
   );
 }

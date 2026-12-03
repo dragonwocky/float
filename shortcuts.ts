@@ -6,7 +6,7 @@ const mod = platformModifier(),
     commandMenu: { keys: [mod, "K"], aria: `${aria}+K` },
     theme: { keys: [mod, "⇧", "L"], aria: `${aria}+Shift+L` },
     // not mod, as ⌘[ goes back
-    sidebar: { keys: ["CTRL", "["], aria: "Control+[" },
+    sidebar: { keys: [mod === "⌘" ? "⌃" : "Ctrl", "["], aria: "Control+[" },
   };
 
 export { shortcuts };

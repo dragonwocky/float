@@ -24,8 +24,11 @@ export default function RadioGroup(props: {
       <div class="flex flex-col gap-y-3">
         <For each={props.options}>
           {(option) => (
-            <label class="flex items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:text-sp-subtle">
-              <span class="flex items-center h-[1cap]">
+            <label
+              data-untrimmed
+              class="flex items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:text-sp-subtle"
+            >
+              <span class="flex items-center h-lh">
                 <input
                   type="radio"
                   data-bone
