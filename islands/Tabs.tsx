@@ -38,7 +38,12 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
 
   return (
     <div class={props.class}>
-      <div role="tablist" aria-label={props.label} class="flex flex-wrap gap-1 mb-6">
+      {/* one row, which scrolls when it doesn't fit; padded so outlines aren't clipped */}
+      <div
+        role="tablist"
+        aria-label={props.label}
+        class="flex gap-1 mb-5.5 -m-0.5 p-0.5 overflow-x-auto scrollbar-none"
+      >
         <For each={props.tabs}>
           {(tab, i) => (
             <button
@@ -47,12 +52,14 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
               data-bone
               type="button"
               aria-selected={current() === tab ? "true" : "false"}
-              aria-controls={panelId(tab)}
               tabindex={current() === tab ? 0 : -1}
               onClick={() => open(tab.id)}
               onKeyDown={(event) => onKeyDown(event, i())}
               class={[
-                "px-3 py-2.25 rounded-md text-sm font-medium transition cursor-pointer",
+                "relative shrink-0 px-3 py-2.25 rounded-md text-sm font-medium cursor-pointer",
+                // forced colours drop backgrounds, so the selected tab is underlined too
+                "forced-colors:aria-selected:after:absolute forced-colors:aria-selected:after:inset-x-2",
+                "forced-colors:aria-selected:after:bottom-0 forced-colors:aria-selected:after:border-b-2",
                 current() === tab
                   ? "bg-sp-selected text-sp-fg"
                   : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
@@ -70,7 +77,9 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
               role="tabpanel"
               id={panelId(tab)}
               aria-labelledby={tabId(tab)}
-              hidden={current() !== tab}
+              // found by the browser's find in page, which opens its tab
+              hidden={current() !== tab ? "until-found" : undefined}
+              onBeforeMatch={() => open(tab.id)}
             >
               <Show when={opened().has(tab.id)} fallback={tab.skeleton?.()}>
                 <Loading fallback={tab.skeleton?.()}>{tab.content()}</Loading>

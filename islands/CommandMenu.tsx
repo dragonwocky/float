@@ -59,7 +59,10 @@ export default function CommandMenu(props: {
     const count = results().length;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (count) setActive((i) => (i + (event.key === "ArrowDown" ? 1 : -1) + count) % count);
+      if (!count) return;
+      const next = (active() + (event.key === "ArrowDown" ? 1 : -1) + count) % count;
+      setActive(next);
+      document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
       event.preventDefault();
       run(results()[active()]);
@@ -94,7 +97,7 @@ export default function CommandMenu(props: {
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-sp-border outline-none text-base placeholder:text-sp-subtle"
+        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-sp-border outline-none text-sm placeholder:text-sp-subtle"
       />
       <ul
         id={`${uid}-list`}

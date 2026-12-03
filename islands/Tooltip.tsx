@@ -17,9 +17,16 @@ declare module "@solidjs/web" {
   }
 }
 
-// for the trigger: once one tooltip is open, moving to the next is instant
-const interestTrigger =
-  "[interest-delay:0.4s_0.1s] [:root:has(:interest-source)_&]:[interest-delay-start:0s]";
+// the polyfill, only where interestfor is missing
+if (!("interestForElement" in HTMLButtonElement.prototype)) void import("interestfor");
+
+// for the trigger: once one tooltip is open, moving to the next is instant; as variables,
+// which the polyfill reads, and :is(), so browsers without :interest-source keep the rule
+const interestTrigger = [
+  "[--interest-delay-start:0.4s] [--interest-delay-end:0.1s]",
+  "[interest-delay:var(--interest-delay-start)_var(--interest-delay-end)]",
+  "[:root:has(:is(:interest-source,.interest-source))_&]:[--interest-delay-start:0s]",
+];
 
 // opens on hover, focus or long-press of the <button> or <a> whose interestfor is this id
 export default function Tooltip(

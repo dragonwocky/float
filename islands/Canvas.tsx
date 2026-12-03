@@ -287,7 +287,7 @@ export default function Canvas(
             type="button"
             aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
             onClick={() => zoomTo(1)}
-            class="w-13 self-stretch rounded-[inherit] tabular-nums transition cursor-pointer hover:bg-sp-hover text-sp-muted"
+            class="w-13 self-stretch rounded-[inherit] tabular-nums cursor-pointer hover:bg-sp-hover text-sp-muted"
           >
             {Math.round(zoom() * 100)}%
           </button>

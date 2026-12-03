@@ -15,7 +15,7 @@ export default function Profile(props: { name: string; email?: string; picture?:
         interestfor={collapsed() ? tip : undefined}
         class={["group block pl-4 text-left text-sm outline-none", interestTrigger]}
       >
-        <div class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sp-muted transition hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
+        <div class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sp-muted hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
           {/* centred on the links' icons */}
           <div
             data-bone

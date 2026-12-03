@@ -32,6 +32,7 @@
   },
   "dependencies": {
     "@lucide/solid": "^1.83.0",
+    "interestfor": "^1.0.14",
     "psyche": "github:dragonwocky/psyche#semver:^1.1.1"
   },
   "devDependencies": {

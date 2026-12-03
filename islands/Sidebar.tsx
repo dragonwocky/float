@@ -72,7 +72,7 @@ function SidebarLink(
       >
         <div
           class={[
-            "flex items-center gap-3 h-8 px-3 rounded-md text-sm transition",
+            "flex items-center gap-3 h-8 px-3 rounded-md text-sm",
             // around the entry, rather than the link to the window's edge
             "group-focus-visible:outline-2 outline-sp-accent",
             active()
@@ -96,8 +96,17 @@ function SidebarLink(
   );
 }
 
-export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
-  const id = createUniqueId(),
+export default function Sidebar(
+  props: ParentProps<{
+    footer?: JSX.Element;
+    // names its links' landmark
+    label?: string;
+  }>,
+) {
+  const [narrow, setNarrow] = createSignal(!wide.matches),
+    // open over the page, which it makes inert, as a dialog would
+    over = () => narrow() && !collapsed(),
+    id = createUniqueId(),
     tip = createUniqueId(),
     edge = () => `${collapsed() ? RAIL : width()}px`,
     [dragging, setDragging] = createSignal(false),
@@ -106,6 +115,7 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
         event.preventDefault();
         toggleScheme();
       }
+      if (event.key === "Escape" && over()) collapse(true);
       if (isShortcut(event, "[", { mod: true }) && event.ctrlKey) {
         event.preventDefault();
         toggleSidebar();
@@ -154,9 +164,20 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
     if (!wide.matches) setCollapsed(true);
   });
 
+  createEffect(over, (over) => {
+    for (const $el of $aside?.parentElement?.children ?? [])
+      // not dialogs and popovers, which open over it
+      if ($el !== $aside && !$el.matches("dialog, [popover]")) ($el as HTMLElement).inert = over;
+  });
+
   onSettled(() => {
+    const onWide = () => setNarrow(!wide.matches);
     addEventListener("keydown", onKeydown);
-    return () => removeEventListener("keydown", onKeydown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      removeEventListener("keydown", onKeydown);
+      wide.removeEventListener("change", onWide);
+    };
   });
 
   return (
@@ -166,14 +187,19 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
       class={[
         "relative shrink-0 md:max-w-1/2 py-3 flex flex-col gap-1",
         "max-md:z-2 max-md:mr-[calc(var(--rail)-var(--edge))] max-md:bg-sp-canvas",
-        !collapsed() && "max-md:shadow-lg max-md:border-r border-sp-border",
+        !collapsed() && "max-md:shadow-lg max-md:ring ring-sp-border",
         // a drag follows the pointer, so only what it settles to is animated
         !dragging()
           && "motion-safe:transition-[width,margin] motion-safe:duration-200 motion-safe:ease-out",
       ]}
       style={{ width: edge(), "--edge": edge(), "--rail": `${RAIL}px` }}
+      role={over() ? "dialog" : undefined}
+      aria-modal={over() ? "true" : undefined}
+      aria-label={over() ? "Sidebar" : undefined}
     >
-      {props.children}
+      <nav aria-label={props.label ?? "Main"} class="flex flex-col gap-1">
+        {props.children}
+      </nav>
       <SidebarLink
         label={dark() ? "Light theme" : "Dark theme"}
         shortcut={shortcuts.theme}

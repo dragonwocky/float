@@ -17,8 +17,7 @@ export default function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.
           "flex flex-wrap items-center gap-x-3 gap-y-1.5 w-full min-h-11 px-4 py-2 text-sm text-left",
           // the list's corners, inside its border, so outlines follow them
           "in-[li:first-child]:rounded-t-(--sp-inner) in-[li:last-child]:rounded-b-(--sp-inner)",
-          interactive()
-            && "cursor-pointer transition hover:bg-sp-hover focus-visible:-outline-offset-2",
+          interactive() && "cursor-pointer hover:bg-sp-hover focus-visible:-outline-offset-2",
           props.class,
         ]}
       >

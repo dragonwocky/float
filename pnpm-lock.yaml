@@ -11,6 +11,9 @@ importers:
       '@lucide/solid':
         specifier: ^1.83.0
         version: 1.86.0(solid-js@2.0.4)
+      interestfor:
+        specifier: ^1.0.14
+        version: 1.0.14
       psyche:
         specifier: github:dragonwocky/psyche#semver:^1.1.1
         version: https://codeload.github.com/dragonwocky/psyche/tar.gz/f361210f8ccef365600b31f60659795874ccc381
@@ -770,6 +773,9 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
+  interestfor@1.0.14:
+    resolution: {integrity: sha512-EVSz6IH9dmbicI+wt51ve5Sylq3aKAFF2ex8c1uM+2J6jf4L4PqWNNcCDu2IogZy1makQWZx/f6kY455JpmxTQ==}
+
   is-what@4.1.16:
     resolution: {integrity: sha512-ZhMwEosbFJkA0YhFnNDgTM4ZxDRsS6HqTo7qsZM08fehyRYIYa0yHu5R6mgo1n/8MgaPBXiPimPD77baVFYg+A==}
     engines: {node: '>=12.13'}
@@ -1437,6 +1443,8 @@ snapshots:
     optional: true
 
   graceful-fs@4.2.12: {}
+
+  interestfor@1.0.14: {}
 
   is-what@4.1.16: {}
 
