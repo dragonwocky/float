@@ -20,10 +20,10 @@
   --color-sp-fg: var(--sp-fg);
   --color-sp-muted: var(--sp-muted);
   --color-sp-subtle: var(--sp-subtle);
-  --color-sp-accent: var(--sp-accent);
-  --color-sp-danger: var(--color-red-500);
-  --color-sp-success: var(--color-emerald-500);
-  --color-sp-warning: var(--color-amber-500);
+  --color-sp-accent: var(--sp-accent-legible);
+  --color-sp-danger: var(--sp-danger);
+  --color-sp-success: var(--sp-success);
+  --color-sp-warning: var(--sp-warning);
 }
 
 :root {
@@ -51,8 +51,13 @@
   --sp-raised: var(--sp-canvas);
   --sp-border: color-mix(in oklab, var(--sp-neutral) 18%, white);
   --sp-fg: color-mix(in oklab, var(--sp-neutral) 25%, black);
-  --sp-muted: var(--sp-neutral);
+  --sp-muted: color-mix(in oklab, var(--sp-neutral) 90%, black);
   --sp-subtle: color-mix(in oklab, var(--sp-neutral) 66%, white);
+  /* no lighter than this, so any accent, and each status, is readable as 14px text */
+  --sp-accent-legible: oklch(from var(--sp-accent) min(l, 0.55) c h);
+  --sp-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
+  --sp-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
+  --sp-warning: oklch(from var(--color-amber-500) min(l, 0.55) c h);
 }
 
 .dark {
@@ -64,6 +69,11 @@
   --sp-fg: color-mix(in oklab, var(--sp-neutral) 3%, white);
   --sp-muted: color-mix(in oklab, var(--sp-neutral) 66%, white);
   --sp-subtle: color-mix(in oklab, var(--sp-neutral) 80%, black);
+  /* no darker than this, for the same reason */
+  --sp-accent-legible: oklch(from var(--sp-accent) max(l, 0.65) c h);
+  --sp-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
+  --sp-success: var(--color-emerald-500);
+  --sp-warning: var(--color-amber-500);
 }
 
 @layer base {
