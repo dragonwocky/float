@@ -5,7 +5,7 @@ export default {
   description: "Sizes an icon to its text, and centres it on the text's first line.",
   enforces: [
     "Icons are the size of the text beside them, so they scale with it.",
-    "An icon is as tall as a line, so beside wrapped text it centres on the first line.",
+    "An icon is as tall as its text's capitals, so beside wrapped text it centres on the first line, and in a sentence it sits on the baseline.",
     "It never shrinks when its text is long.",
   ],
   props: [
