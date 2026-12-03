@@ -4,8 +4,10 @@ import { onSettled } from "solid-js";
 import type { Class } from "../types";
 import Input from "./Input";
 
+// a search landmark, focused by pressing /
 export default function Search(props: {
-  placeholder: string;
+  label: string;
+  placeholder?: string;
   class?: Class;
   value?: string;
   setValue?: (value: string) => void;
@@ -15,7 +17,7 @@ export default function Search(props: {
     // don't steal a typed "/" from other fields
     if (
       event.target instanceof Element
-      && event.target.closest("input, textarea, [contenteditable]")
+      && event.target.closest("input, textarea, select, [contenteditable]")
     ) {
       return;
     }
@@ -31,12 +33,22 @@ export default function Search(props: {
   });
 
   return (
-    <Input
-      value={props.value}
-      setValue={props.setValue}
-      ref={(el) => ($search = el)}
-      placeholder={props.placeholder}
-      class={props.class}
-    />
+    <search>
+      <Input
+        type="search"
+        label={props.label}
+        hideLabel
+        spellcheck={false}
+        autocomplete="off"
+        value={props.value}
+        setValue={props.setValue}
+        ref={(el) => {
+          $search = el;
+          el.setAttribute("aria-keyshortcuts", "/");
+        }}
+        placeholder={props.placeholder}
+        class={props.class}
+      />
+    </search>
   );
 }
