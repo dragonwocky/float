@@ -10,10 +10,18 @@ const levels = {
   3: "mb-2.5 text-base text-sp-muted",
 };
 
-export default function Heading(props: ParentProps<{ level: 1 | 2 | 3; class?: Class }>) {
+export default function Heading(
+  props: ParentProps<{
+    level: 1 | 2 | 3;
+    // to link to it with a #hash
+    id?: string;
+    class?: Class;
+  }>,
+) {
   const H = dynamic(() => `h${props.level}` as const);
   return (
     <H
+      id={props.id}
       // focused by Title after navigating, so screen readers start from it
       tabindex={props.level === 1 ? -1 : undefined}
       class={[

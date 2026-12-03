@@ -31,14 +31,17 @@ const redirect = (href: string) => {
 const restoreScroll = (el: HTMLElement) => {
   let current: number = history.state?.entry,
     path = location.pathname,
-    target: number | undefined;
+    target: number | undefined,
+    // a #hash on another page, whose element isn't there until the page is
+    anchor: string | undefined;
   const settle = () => {
       if (target !== undefined) el.scrollTop = target;
+      if (anchor) document.getElementById(anchor)?.scrollIntoView();
     },
     loading = new MutationObserver(settle),
     // once it's scrolled or used, it's left alone
     stop = () => {
-      target = undefined;
+      target = anchor = undefined;
       loading.disconnect();
     },
     onScroll = () => {
@@ -50,13 +53,23 @@ const restoreScroll = (el: HTMLElement) => {
       const moved = path !== location.pathname;
       current = entry;
       path = location.pathname;
-      target = scrolls.get(entry) ?? (moved ? 0 : undefined);
-      // a #hash, scrolled to by the browser
-      if (target === undefined) return stop();
+      target = scrolls.get(entry);
+      if (target === undefined && moved) {
+        if (location.hash) anchor = decodeURIComponent(location.hash.slice(1));
+        else target = 0;
+      }
+      // a #hash on this page, scrolled to by the browser
+      if (target === undefined && !anchor) return stop();
       loading.observe(el, { childList: true, subtree: true });
       settle();
     },
     used = ["wheel", "touchstart", "pointerdown", "keydown"];
+  // loaded with a #hash, before the page that has it was there
+  if (location.hash) {
+    anchor = decodeURIComponent(location.hash.slice(1));
+    loading.observe(el, { childList: true, subtree: true });
+    settle();
+  }
   el.addEventListener("scroll", onScroll);
   addEventListener("popstate", onPopState);
   for (const event of used) addEventListener(event, stop, { capture: true, passive: true });
