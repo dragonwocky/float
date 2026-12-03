@@ -162,8 +162,10 @@
   }
 }
 
-/* clipped across only, so a trimmed line's ascenders and descenders still show */
+/* clipped across only, so a trimmed line's ascenders and descenders still show. clip,
+   unlike hidden, doesn't let a flex item shrink below its text, so min-width does */
 @utility truncate {
+  min-width: 0;
   overflow-x: clip;
   overflow-y: visible;
   text-overflow: ellipsis;
