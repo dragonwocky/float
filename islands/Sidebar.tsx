@@ -15,6 +15,7 @@ import {
 import { route } from "../router";
 import { shortcuts } from "../shortcuts";
 import { dark, toggleScheme } from "../theme";
+import type { Class } from "../types";
 import { buttonProps, type ButtonProps } from "./Button";
 import Tooltip, { interestTrigger } from "./Tooltip";
 
@@ -46,12 +47,18 @@ const RAIL = 56,
 
 // an icon with its label, which moves to the tooltip when the sidebar is collapsed
 function SidebarLink(
-  props: ButtonProps<{ label: string; shortcut?: { keys: string[]; aria: string } }>,
+  props: ButtonProps<{
+    label: string;
+    shortcut?: { keys: string[]; aria: string };
+    // shown as current, e.g. for a group whose page is open
+    current?: boolean;
+  }>,
 ) {
   const Link = dynamic(() => ("href" in props ? "a" : "button")),
     tip = createUniqueId(),
     // a section stays active on its subpages
     active = () => {
+      if (props.current) return true;
       if (!("href" in props)) return false;
       const path = route().pathname.replace(/\/$/, "");
       return path === props.href || path.startsWith(`${props.href}/`);
@@ -63,10 +70,13 @@ function SidebarLink(
         aria-label={props.label}
         aria-current={active() ? "page" : undefined}
         aria-keyshortcuts={props.shortcut?.aria}
+        // a link without an icon has nothing to show on the collapsed rail
+        data-icon={props.children ? "" : undefined}
         interestfor={collapsed() || props.shortcut ? tip : undefined}
         class={[
           "group relative block pl-4 cursor-pointer text-left outline-none",
           interestTrigger,
+          !props.children && collapsed() && "hidden",
           props.class,
         ]}
       >
@@ -83,7 +93,9 @@ function SidebarLink(
               : "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
           ]}
         >
-          <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.children}</span>
+          <Show when={props.children}>
+            <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.children}</span>
+          </Show>
           {/* squeezed out, rather than removed, as the sidebar narrows */}
           <span class="truncate font-medium">{props.label}</span>
         </div>
@@ -96,11 +108,69 @@ function SidebarLink(
   );
 }
 
+// links under a label; collapsed, it shows only as its icon, linking to an overview of them
+function SidebarGroup(
+  props: ParentProps<{
+    label: string;
+    // what it shows as when collapsed; without them, only its links with icons show
+    icon?: JSX.Element;
+    href?: string;
+    class?: Class;
+  }>,
+) {
+  const id = createUniqueId(),
+    // whether one of its links is the page open, read once they've updated
+    [inside, setInside] = createSignal(false);
+  let $links: HTMLDivElement | undefined;
+  createEffect(route, () => {
+    requestAnimationFrame(() => setInside(!!$links?.querySelector("[aria-current=page]")));
+  });
+  return (
+    <div
+      role="group"
+      aria-labelledby={id}
+      class={[
+        "flex flex-col gap-1 pt-4",
+        // with neither, it'd be an empty gap on the rail
+        collapsed() && !props.icon && "not-has-data-icon:hidden",
+        props.class,
+      ]}
+    >
+      <Show
+        when={collapsed() && props.icon && props.href}
+        fallback={
+          <p
+            id={id}
+            class={[
+              "flex items-center h-8 pl-7 pr-3 text-xs font-medium text-sp-muted",
+              // still names the group on the rail
+              collapsed() && "sr-only",
+            ]}
+          >
+            <span class="truncate">{props.label}</span>
+          </p>
+        }
+      >
+        <SidebarLink label={props.label} href={props.href!} current={inside()}>
+          {props.icon}
+        </SidebarLink>
+        <span id={id} hidden>
+          {props.label}
+        </span>
+      </Show>
+      <div ref={(el) => ($links = el)} class="contents">
+        {props.children}
+      </div>
+    </div>
+  );
+}
+
 export default function Sidebar(
   props: ParentProps<{
     footer?: JSX.Element;
     // names its links' landmark
     label?: string;
+    class?: Class;
   }>,
 ) {
   const [narrow, setNarrow] = createSignal(!wide.matches),
@@ -159,9 +229,12 @@ export default function Sidebar(
       setDragging(false);
     };
 
-  // closes over the page it's opened
+  // closes over the page it's opened, and keeps the link to it in view
   createEffect(route, () => {
     if (!wide.matches) setCollapsed(true);
+    requestAnimationFrame(() =>
+      $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" }),
+    );
   });
 
   createEffect(over, (over) => {
@@ -191,20 +264,25 @@ export default function Sidebar(
         // a drag follows the pointer, so only what it settles to is animated
         !dragging()
           && "motion-safe:transition-[width,margin] motion-safe:duration-200 motion-safe:ease-out",
+        props.class,
       ]}
       style={{ width: edge(), "--edge": edge(), "--rail": `${RAIL}px` }}
       role={over() ? "dialog" : undefined}
       aria-modal={over() ? "true" : undefined}
       aria-label={over() ? "Sidebar" : undefined}
     >
-      <nav aria-label={props.label ?? "Main"} class="flex flex-col gap-1">
+      <nav
+        aria-label={props.label ?? "Main"}
+        class="grow flex flex-col gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+      >
         {props.children}
       </nav>
       <SidebarLink
         label={dark() ? "Light theme" : "Dark theme"}
         shortcut={shortcuts.theme}
         onClick={toggleScheme}
-        class="mt-auto"
+        // as far from the links as their groups are from each other
+        class="mt-4"
       >
         <Show when={dark()} fallback={<Moon />}>
           <Sun />
@@ -279,4 +357,4 @@ export default function Sidebar(
   );
 }
 
-export { collapsed, SidebarLink, toggleSidebar };
+export { collapsed, SidebarGroup, SidebarLink, toggleSidebar };
