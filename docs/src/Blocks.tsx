@@ -89,7 +89,7 @@ function BlockPage() {
         return (
           <Stack gap="group" class="max-w-4xl">
             <div>
-              <Title title={block().title} parent={{ label: "Blocks", href: "/blocks" }} />
+              <Title title={block().title} parents={[{ label: "Blocks", href: "/blocks" }]} />
               <Text tone="muted">{block().description}</Text>
             </div>
             <Example

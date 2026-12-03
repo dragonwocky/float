@@ -23,7 +23,7 @@ const services = [
 export default function DetailPage() {
   return (
     <div>
-      <Title title="Website" parent={{ label: "Projects", href: "/projects" }}>
+      <Title title="Website" parents={[{ label: "Projects", href: "/projects" }]}>
         <Menu
           label="Project actions"
           items={[

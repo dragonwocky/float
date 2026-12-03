@@ -34,7 +34,7 @@ export default function ComponentPage() {
       {(doc) => (
         <Stack gap="section" class="max-w-4xl">
           <div>
-            <Title title={doc().name} parent={{ label: "Components", href: "/components" }} />
+            <Title title={doc().name} parents={[{ label: "Components", href: "/components" }]} />
             <Stack>
               <Text tone="muted">
                 <Prose text={doc().description} />

@@ -3,8 +3,8 @@ import Title from "sparks/Title";
 
 export default function WithActions() {
   return (
-    <Title title="Quarterly report" parent={{ label: "Documents", href: "/components/Title" }}>
-      <Button accent>Share</Button>
+    <Title title="Settings">
+      <Button accent>Save</Button>
     </Title>
   );
 }
