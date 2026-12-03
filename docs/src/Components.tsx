@@ -17,8 +17,10 @@ export default function Components() {
       <Stack gap="section">
         <For each={groups}>
           {(group) => (
-            <section id={groupId(group)} class="scroll-mt-6">
-              <Heading level={2}>{group}</Heading>
+            <section>
+              <Heading level={2} id={groupId(group)} class="scroll-mt-8">
+                {group}
+              </Heading>
               <List>
                 <For each={components.filter((doc) => doc.group === group)}>
                   {(doc) => (
