@@ -2,5 +2,5 @@
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["vite/client"] },
   "include": ["src", "components", "examples", "../blocks"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "**/*.test.ts"]
 }

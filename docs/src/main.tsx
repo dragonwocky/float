@@ -9,12 +9,14 @@ import { shortcuts } from "sparks/shortcuts";
 import Sidebar, { SidebarLink } from "sparks/Sidebar";
 import Toasts from "sparks/Toast";
 
+import Blocks from "./Blocks";
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
 import Components from "./Components";
 import NotFound from "./NotFound";
 import { pages } from "./pages";
 import Start from "./Start";
+import Theming from "./Theming";
 
 render(
   () => (
@@ -45,6 +47,12 @@ render(
           </Route>
           <Route pattern={{ pathname: "/" }}>
             <Start />
+          </Route>
+          <Route pattern={{ pathname: "/theming{/}?" }}>
+            <Theming />
+          </Route>
+          <Route pattern={{ pathname: "/blocks{/}?" }}>
+            <Blocks />
           </Route>
           <Route pattern={{ pathname: "/components{/}?" }}>
             <Components />

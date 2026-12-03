@@ -18,7 +18,9 @@ declare module "@solidjs/web" {
 }
 
 // the polyfill, only where interestfor is missing
-if (!("interestForElement" in HTMLButtonElement.prototype)) void import("interestfor");
+if (!("interestForElement" in HTMLButtonElement.prototype))
+  // @ts-expect-error -- untyped, and only imported for what it does
+  void import("interestfor");
 
 // for the trigger: once one tooltip is open, moving to the next is instant; as variables,
 // which the polyfill reads, and :is(), so browsers without :interest-source keep the rule
