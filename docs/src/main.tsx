@@ -7,6 +7,7 @@ import Page from "sparks/Page";
 import Route from "sparks/Route";
 import { shortcuts } from "sparks/shortcuts";
 import Sidebar, { SidebarLink } from "sparks/Sidebar";
+import Toasts from "sparks/Toast";
 
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
@@ -20,6 +21,7 @@ render(
     <div class="flex w-full h-full bg-sp-canvas text-sp-fg">
       <Loader />
       <CommandMenu search={search} />
+      <Toasts />
       <Sidebar>
         <SidebarLink
           label="Search"
