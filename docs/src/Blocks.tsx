@@ -41,7 +41,7 @@ const blocks = [
     name: "ConfirmDelete",
     title: "Confirm delete",
     description:
-      "A dialog that asks for the name of what's deleted before deleting it, and says how it went in a toast.",
+      "A dialog that asks for the name of what's deleted before deleting it. A failure is shown in the dialog, and success in a toast once it closes.",
   },
 ];
 

@@ -1,4 +1,5 @@
-import { createSignal } from "solid-js";
+import { createSignal, Show } from "solid-js";
+import Banner from "sparks/Banner";
 import Button from "sparks/Button";
 import Form from "sparks/Form";
 import Heading from "sparks/Heading";
@@ -8,7 +9,7 @@ import Stack from "sparks/Stack";
 import Text from "sparks/Text";
 import { toast } from "sparks/Toast";
 
-// stands in for your api; fails now and then, to show the error toast
+// stands in for your api; fails now and then, to show the error
 const remove = (name: string) =>
   new Promise<void>((done, fail) =>
     setTimeout(
@@ -22,10 +23,13 @@ export default function ConfirmDelete(props: { name?: string }) {
     [open, setOpen] = createSignal(false),
     [typed, setTyped] = createSignal(""),
     [error, setError] = createSignal<string>(),
+    // shown in the dialog, as a toast behind it would be missed
+    [failed, setFailed] = createSignal<string>(),
     close = () => {
       setOpen(false);
       setTyped("");
       setError(undefined);
+      setFailed(undefined);
     };
   return (
     <>
@@ -43,12 +47,13 @@ export default function ConfirmDelete(props: { name?: string }) {
           onSubmit={async () => {
             if (typed() !== name()) return void setError(`Type ${name()} to confirm.`);
             try {
+              setFailed(undefined);
               await remove(name());
-              toast(`Deleted ${name()}.`, "success");
               close();
+              toast(`Deleted ${name()}.`, "success");
               return true;
-            } catch (failed) {
-              toast((failed as Error).message, "danger");
+            } catch (failure) {
+              setFailed(`${(failure as Error).message} Try again in a moment.`);
             }
           }}
         >
@@ -59,6 +64,7 @@ export default function ConfirmDelete(props: { name?: string }) {
                 Its services and their data are deleted too, and can't be brought back.
               </Text>
             </Stack>
+            <Show when={failed()}>{(message) => <Banner tone="danger">{message()}</Banner>}</Show>
             <Input
               label={`Type ${name()} to confirm`}
               value={typed()}

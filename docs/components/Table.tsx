@@ -20,7 +20,7 @@ export default {
       name: "columns",
       type: "Column<T>[]",
       description:
-        "`{ label, cell(row), header?, class? }`; `header` makes a column name its rows.",
+        "`{ label, cell(row), header?, class? }`; `header` makes a column name its rows, and `class` is on its cells.",
     },
     { name: "rows", type: "T[]", description: "The data." },
     {
