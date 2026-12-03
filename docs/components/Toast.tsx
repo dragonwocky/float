@@ -14,6 +14,7 @@ export default {
       type: '(string, "neutral" | "success" | "warning" | "danger") => void',
       description: "Shows a toast. Render `<Toasts />` once, in the app's shell.",
     },
+    { name: "class", type: "Class", description: "On `<Toasts />`, its region, e.g. to move it." },
   ],
   accessibility: [
     "Each is announced as it appears, with `ariaNotify` where the browser has it, or a live region; danger ones interrupt.",

@@ -3,17 +3,27 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Navigation",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import Sidebar, { SidebarLink, collapsed, toggleSidebar } from "sparks/Sidebar";',
+  imports:
+    'import Sidebar, { SidebarGroup, SidebarLink, collapsed, toggleSidebar } from "sparks/Sidebar";',
   enforces: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it opens over the page, with a ring and a shadow, and closes when a link is followed.",
     "It includes the theme and collapse toggles, with their shortcuts.",
+    "Its links scroll on their own, with the current page's kept in view, while the toggles stay put.",
+    "Groups are as far apart as the toggles are from the links. Collapsed, a group with an icon shows as it, current when one of its pages is; a link without an icon only shows expanded.",
   ],
   props: [
     {
       name: "children",
       type: "JSX.Element",
-      description: "`SidebarLink`s: `label`, an icon, and an `href` or `onClick`.",
+      description:
+        "`SidebarLink`s: `label`, an optional icon, and an `href` or `onClick`; and `SidebarGroup`s of them.",
+    },
+    {
+      name: "SidebarGroup",
+      type: "{ label, icon?, href? }",
+      description:
+        "Links under a label, like this site's. Its `icon` and `href` stand in for it collapsed, linking to an overview of its pages.",
     },
     {
       name: "label",
@@ -22,12 +32,17 @@ export default {
       description: "Names its links' navigation landmark.",
     },
     { name: "footer", type: "JSX.Element", description: "Below the toggles, e.g. a Profile." },
+    { name: "class", type: "Class", description: "For position." },
   ],
   accessibility: [
     'Its links are in a `<nav>`; the current page\'s link is `aria-current="page"`.',
+    "Each group is a `role=group`, named by its label, which stays for screen readers when collapsed.",
     "Opened over the page, it's a modal dialog: the page is inert, and Escape closes it.",
     "Its edge is a separator that resizes with Arrow left and right, Home and End, and collapses with Enter.",
     "⇧⌘L toggles the theme, and ⌃[ the sidebar.",
   ],
-  dos: ["Keep links to the app's top-level sections, five to eight of them."],
+  dos: [
+    "Put the app's top-level sections first, with icons; group the rest under labels.",
+    "Give groups an icon and an overview page, so they can be reached collapsed.",
+  ],
 } satisfies Doc;

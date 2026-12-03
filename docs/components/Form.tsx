@@ -21,6 +21,7 @@ export default {
       description:
         "Saves it. Returns, or resolves to, something truthy when it's done, which closes a Modal it's in and resets it.",
     },
+    { name: "class", type: "Class", description: "On its `<form>`." },
   ],
   accessibility: [
     "It's a `<form>`, so Enter in a field submits it.",

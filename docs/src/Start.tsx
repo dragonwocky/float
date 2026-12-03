@@ -74,10 +74,11 @@ export default function Start() {
         <Heading level={2}>How it works</Heading>
         <Stack gap="group">
           <Text>
-            Components take content and meaning, not styles. Spacing comes from Stack and Inline,
-            which space things by how closely they're related; type from Text and Heading; and cards
-            from Surface, whose corners nest. Where a component takes a <code>class</code>, it's for
-            its size and position.
+            Components take content and meaning, not styles. Spacing comes from Stack, which spaces
+            things by how closely they're related; type from Text and Heading; and cards from
+            Surface, whose corners nest. Every component takes a <code>class</code> too, as a
+            string, array or object, but it's best kept to size and position: styles beyond those
+            are what the components keep consistent.
           </Text>
           <Text>
             Any of them can be drawn as a loading skeleton: wrap them in a Skeleton, with stand-in

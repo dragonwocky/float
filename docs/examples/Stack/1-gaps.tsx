@@ -1,6 +1,6 @@
 import Button from "sparks/Button";
 import Heading from "sparks/Heading";
-import Stack, { Inline } from "sparks/Stack";
+import Stack from "sparks/Stack";
 import Text from "sparks/Text";
 
 export default function Gaps() {
@@ -10,10 +10,10 @@ export default function Gaps() {
         <Heading level={3}>Notifications</Heading>
         <Text tone="muted">Sent when someone mentions you.</Text>
       </Stack>
-      <Inline gap="related">
+      <Stack direction="horizontal" gap="related">
         <Button accent>Save</Button>
         <Button>Cancel</Button>
-      </Inline>
+      </Stack>
     </Stack>
   );
 }

@@ -19,6 +19,7 @@ export default {
     { name: "children", type: "JSX.Element", description: "The button's content." },
     { name: "label", type: "string", description: "Names a button that's only an icon." },
     { name: "accent", type: "boolean", description: "Styles the button as an accent Button." },
+    { name: "class", type: "Class", description: "On its button." },
   ],
   accessibility: [
     "The button says it opens a menu, and whether it's open. It opens on click, Enter, Space and Arrow down.",

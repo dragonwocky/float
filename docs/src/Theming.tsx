@@ -1,11 +1,11 @@
-import { createMemo, createSignal, For } from "solid-js";
+import { createMemo, createSignal, For, onSettled } from "solid-js";
 import Badge from "sparks/Badge";
 import Button from "sparks/Button";
 import Code from "sparks/Code";
 import Heading from "sparks/Heading";
 import { inputClass } from "sparks/Input";
 import Label from "sparks/Label";
-import Stack, { Inline } from "sparks/Stack";
+import Stack from "sparks/Stack";
 import Table from "sparks/Table";
 import Text from "sparks/Text";
 import { dark } from "sparks/theme";
@@ -34,21 +34,13 @@ const surfaces = {
   backgrounds = { canvas: "bg-sp-canvas", surface: "bg-sp-surface", raised: "bg-sp-raised" },
   themed = ["--sp-base", "--sp-accent"];
 
-// a canvas reads any colour as rgb
-const toRgb = (colour: string): Rgb => {
-    const canvas = document.createElement("canvas").getContext("2d")!;
-    canvas.fillStyle = colour;
-    canvas.fillRect(0, 0, 1, 1);
-    const [r, g, b] = canvas.getImageData(0, 0, 1, 1).data;
+// a canvas reads any colour as rgb; one, kept for reading back
+const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!,
+  toRgb = (colour: string): Rgb => {
+    pixel.fillStyle = colour;
+    pixel.fillRect(0, 0, 1, 1);
+    const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data;
     return [r, g, b];
-  },
-  // a token's colour, as the class that uses it draws it
-  classRgb = (cls: string, property: "color" | "backgroundColor") => {
-    const probe = document.body.appendChild(document.createElement("span"));
-    probe.className = cls;
-    const colour = getComputedStyle(probe)[property];
-    probe.remove();
-    return toRgb(colour);
   },
   varRgb = (name: string) =>
     toRgb(getComputedStyle(document.documentElement).getPropertyValue(name)),
@@ -64,18 +56,38 @@ const level = (ratio: number) =>
 
 export default function Theming() {
   const style = document.documentElement.style,
-    // bumped when a colour is picked, to read them all again
+    // bumped when a colour is set, to read them all again
     [picked, setPicked] = createSignal(0),
-    rows = createMemo(() => {
-      // read again when a colour is picked or the theme changes
+    // the pickers' values, read from the page on load and reset
+    [values, setValues] = createSignal(["#000000", "#000000"]),
+    readValues = () => setValues(themed.map((name) => hexOf(varRgb(name)))),
+    // drawn once, hidden, so every colour is read after one style recalc
+    probes: Record<string, HTMLElement> = {},
+    ratios = createMemo(() => {
       picked();
       dark();
-      const bgs = Object.values(backgrounds).map((bg) => classRgb(bg, "backgroundColor"));
-      return Object.entries(texts).map(([text, cls]) => ({
-        text,
-        ratios: bgs.map((bg) => contrast(classRgb(cls, "color"), bg)),
-      }));
+      if (!probes.canvas) return {};
+      const bgs = Object.keys(backgrounds).map((bg) =>
+          toRgb(getComputedStyle(probes[bg]).backgroundColor),
+        ),
+        fgs = Object.keys(texts).map((text) => toRgb(getComputedStyle(probes[text]).color));
+      return Object.fromEntries(
+        Object.keys(texts).map((text, t) => [text, bgs.map((bg) => contrast(fgs[t], bg))]),
+      ) as Record<string, number[]>;
     });
+  // input fires many times a frame while dragging, but only the last colour is drawn
+  let frame = 0;
+  const pick = (name: string, value: string) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      style.setProperty(name, value);
+      setPicked((n) => n + 1);
+    });
+  };
+  onSettled(() => {
+    readValues();
+    setPicked((n) => n + 1);
+  });
   return (
     <Stack gap="section" class="max-w-4xl">
       <div>
@@ -97,7 +109,7 @@ export default function Theming() {
             code={`:root {\n  --sp-base: var(--color-stone-500);\n  --sp-accent: var(--color-indigo-500);\n}`}
           />
           <Text>Or try some here, on every page, until you reload.</Text>
-          <Inline gap="group" align="end">
+          <Stack direction="horizontal" gap="group" align="end">
             <For each={["Base", "Accent"]}>
               {(label, i) => (
                 <div>
@@ -105,11 +117,8 @@ export default function Theming() {
                   <input
                     id={`theme-${label}`}
                     type="color"
-                    value={(picked(), hexOf(varRgb(themed[i()])))}
-                    onInput={(event) => {
-                      style.setProperty(themed[i()], event.currentTarget.value);
-                      setPicked((n) => n + 1);
-                    }}
+                    value={values()[i()]}
+                    onInput={(event) => pick(themed[i()], event.currentTarget.value)}
                     class={[inputClass(), "w-16 h-8 p-1 cursor-pointer"]}
                   />
                 </div>
@@ -117,13 +126,15 @@ export default function Theming() {
             </For>
             <Button
               onClick={() => {
+                cancelAnimationFrame(frame);
                 themed.forEach((name) => style.removeProperty(name));
+                readValues();
                 setPicked((n) => n + 1);
               }}
             >
               Reset
             </Button>
-          </Inline>
+          </Stack>
         </Stack>
       </section>
       <section>
@@ -146,32 +157,38 @@ export default function Theming() {
         <Stack gap="group">
           <Text>
             Each text colour on each background, as WCAG measures it, for the colours and theme
-            you're seeing. 14px text needs 4.5; subtle text is for placeholders and disabled
-            controls, which needn't pass.
+            you're seeing. 14px text needs 4.5, which every colour meets with any base and accent.
           </Text>
           <Table
             caption="Contrast of text on backgrounds"
             hideCaption
-            rows={rows()}
+            // the same rows throughout, so only their numbers change
+            rows={Object.keys(texts) as (keyof typeof texts)[]}
             columns={[
               {
                 label: "Text",
                 header: true,
-                cell: (row) => (
-                  <span class={texts[row.text as keyof typeof texts]}>sp-{row.text}</span>
-                ),
+                cell: (text) => <span class={texts[text]}>sp-{text}</span>,
               },
               ...Object.keys(backgrounds).map((bg, i) => ({
                 label: `On sp-${bg}`,
-                cell: (row: ReturnType<typeof rows>[number]) => (
-                  <Inline gap="related">
-                    <span class="tabular-nums">{row.ratios[i].toFixed(1)}</span>
-                    <Badge tone={level(row.ratios[i]).tone}>{level(row.ratios[i]).label}</Badge>
-                  </Inline>
-                ),
+                cell: (text: keyof typeof texts) => {
+                  const ratio = () => ratios()[text]?.[i] ?? 0;
+                  return (
+                    <Stack direction="horizontal" gap="related">
+                      <span class="tabular-nums">{ratio().toFixed(1)}</span>
+                      <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
+                    </Stack>
+                  );
+                },
               })),
             ]}
           />
+          <div aria-hidden="true" class="hidden">
+            <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
+              {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
+            </For>
+          </div>
         </Stack>
       </section>
       <section>

@@ -20,6 +20,7 @@ export default {
       type: "JSX.Element",
       description: "An `<svg>` icon, e.g. from `@lucide/solid`.",
     },
+    { name: "class", type: "Class", description: "Recommended for position only." },
   ],
   accessibility: [
     "Without a `label` it's hidden from screen readers, as the text beside it says what it means.",

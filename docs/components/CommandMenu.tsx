@@ -17,6 +17,7 @@ export default {
       type: "() => void",
       description: "Called when it opens, e.g. to load what's searched.",
     },
+    { name: "class", type: "Class", description: "On its panel." },
   ],
   accessibility: [
     "It's a combobox in a Modal: focus stays in the field, and Arrow up and down move through the results, which scroll to keep the active one in view.",

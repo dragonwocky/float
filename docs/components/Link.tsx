@@ -10,6 +10,7 @@ export default {
   props: [
     { name: "href", type: "string", description: "Where it goes." },
     { name: "children", type: "JSX.Element", description: "Words that say where it goes." },
+    { name: "class", type: "Class", description: "Recommended for position only." },
   ],
   accessibility: [
     "It's an `<a>`, so it opens in a new tab, copies as a URL, and works without script.",

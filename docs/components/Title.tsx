@@ -15,6 +15,7 @@ export default {
       description: "The page it's under, linked before it.",
     },
     { name: "children", type: "JSX.Element", description: "The page's actions, on the right." },
+    { name: "class", type: "Class", description: "For position." },
   ],
   accessibility: [
     "Its title is the page's `<h1>`, and its parent is in a breadcrumb `<nav>`.",

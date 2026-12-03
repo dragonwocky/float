@@ -15,6 +15,12 @@ export default {
       description: "`<h1>` to `<h3>`. A page's `<h1>` is given by Title, which places it.",
     },
     { name: "children", type: "JSX.Element", description: "The heading, in sentence case." },
+    {
+      name: "class",
+      type: "Class",
+      description:
+        "Recommended for position only: its size and weight are what keep headings consistent.",
+    },
   ],
   accessibility: [
     "Screen reader users move between headings to skim a page, so levels follow the outline: one `<h1>` per page, then `<h2>` for its sections and `<h3>` within them, without skipping.",

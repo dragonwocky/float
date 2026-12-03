@@ -1,4 +1,4 @@
-import Command from "@lucide/solid/icons/command";
+import SearchIcon from "@lucide/solid/icons/search";
 import { render } from "@solidjs/web";
 import { For } from "solid-js";
 import CommandMenu, { setCommandMenu } from "sparks/CommandMenu";
@@ -6,15 +6,16 @@ import Loader from "sparks/Loader";
 import Page from "sparks/Page";
 import Route from "sparks/Route";
 import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { SidebarLink } from "sparks/Sidebar";
+import Sidebar, { SidebarGroup, SidebarLink } from "sparks/Sidebar";
 import Toasts from "sparks/Toast";
 
-import Blocks from "./Blocks";
+import Blocks, { BlockPage, blocks } from "./Blocks";
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
 import Components from "./Components";
+import { components, groups } from "./docs";
 import NotFound from "./NotFound";
-import { pages } from "./pages";
+import { blocksIcon, groupIcons, groupId, pages } from "./pages";
 import Start from "./Start";
 import Theming from "./Theming";
 
@@ -30,7 +31,7 @@ render(
           shortcut={shortcuts.commandMenu}
           onClick={() => setCommandMenu(true)}
         >
-          <Command />
+          <SearchIcon />
         </SidebarLink>
         <For each={pages}>
           {(page) => (
@@ -39,6 +40,24 @@ render(
             </SidebarLink>
           )}
         </For>
+        <For each={groups}>
+          {(group) => (
+            <SidebarGroup
+              label={group}
+              icon={groupIcons[group]()}
+              href={`/components#${groupId(group)}`}
+            >
+              <For each={components.filter((doc) => doc.group === group)}>
+                {(doc) => <SidebarLink label={doc.name} href={`/components/${doc.name}`} />}
+              </For>
+            </SidebarGroup>
+          )}
+        </For>
+        <SidebarGroup label="Blocks" icon={blocksIcon()} href="/blocks">
+          <For each={blocks}>
+            {(block) => <SidebarLink label={block.title} href={`/blocks/${block.name}`} />}
+          </For>
+        </SidebarGroup>
       </Sidebar>
       <div class="w-full min-w-0 m-2">
         <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
@@ -53,6 +72,9 @@ render(
           </Route>
           <Route pattern={{ pathname: "/blocks{/}?" }}>
             <Blocks />
+          </Route>
+          <Route pattern={{ pathname: "/blocks/:name{/}?" }}>
+            <BlockPage />
           </Route>
           <Route pattern={{ pathname: "/components{/}?" }}>
             <Components />

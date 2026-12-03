@@ -1,11 +1,13 @@
-import type { Component } from "solid-js";
-import { For } from "solid-js";
-import Heading from "sparks/Heading";
+import { For, Show, useContext, type Component } from "solid-js";
+import List from "sparks/List";
+import { Parameters } from "sparks/Route";
+import Row from "sparks/Row";
 import Stack from "sparks/Stack";
 import Text from "sparks/Text";
 import Title from "sparks/Title";
 
 import Example from "./Example";
+import NotFound from "./NotFound";
 
 // the app shell renders itself as it's imported, so only its source is loaded
 const rendered = import.meta.glob<Component>(["../../blocks/*.tsx", "!../../blocks/AppShell.tsx"], {
@@ -59,27 +61,50 @@ export default function Blocks() {
           components alone, with stand-ins where your data goes.
         </Text>
       </div>
-      <For each={blocks}>
-        {(block) => {
-          const path = `../../blocks/${block.name}.tsx`;
-          return (
-            <section>
-              <Heading level={2}>{block.title}</Heading>
-              <Stack gap="group">
-                <Text>{block.description}</Text>
-                <Example
-                  example={{
-                    name: block.name,
-                    title: block.title,
-                    render: rendered[path] ?? note,
-                    source: sources[path],
-                  }}
-                />
+      <List>
+        <For each={blocks}>
+          {(block) => (
+            <Row href={`/blocks/${block.name}`}>
+              <Stack gap="related">
+                <span>{block.title}</span>
+                <Text tone="muted" size="small">
+                  {block.description}
+                </Text>
               </Stack>
-            </section>
-          );
-        }}
-      </For>
+            </Row>
+          )}
+        </For>
+      </List>
     </Stack>
   );
 }
+
+function BlockPage() {
+  const params = useContext(Parameters),
+    block = () => blocks.find((block) => block.name === params?.()?.name);
+  return (
+    <Show when={block()} fallback={<NotFound />}>
+      {(block) => {
+        const path = () => `../../blocks/${block().name}.tsx`;
+        return (
+          <Stack gap="group" class="max-w-4xl">
+            <div>
+              <Title title={block().title} parent={{ label: "Blocks", href: "/blocks" }} />
+              <Text tone="muted">{block().description}</Text>
+            </div>
+            <Example
+              example={{
+                name: block().name,
+                title: block().title,
+                render: rendered[path()] ?? note,
+                source: sources[path()],
+              }}
+            />
+          </Stack>
+        );
+      }}
+    </Show>
+  );
+}
+
+export { BlockPage, blocks };

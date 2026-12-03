@@ -1,12 +1,12 @@
-import { Inline } from "sparks/Stack";
+import Stack from "sparks/Stack";
 import StatusDot from "sparks/StatusDot";
 import Text from "sparks/Text";
 
 export default function Labelled() {
   return (
-    <Inline gap="related">
+    <Stack direction="horizontal" gap="related">
       <StatusDot tone="success" label="Online" />
       <Text>Ada Lovelace</Text>
-    </Inline>
+    </Stack>
   );
 }

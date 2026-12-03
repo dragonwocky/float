@@ -9,6 +9,7 @@ export default {
     { name: "icon", type: "JSX.Element", description: "Before its text." },
     { name: "meta", type: "JSX.Element", description: "After its text, e.g. a Badge or a date." },
     { name: "children", type: "JSX.Element", description: "Its text, truncated to one line." },
+    { name: "class", type: "Class", description: "On its link or button." },
   ],
   accessibility: [
     "It's an `<li>` around an `<a>`, `<button>` or `<div>`, so a row's action is reached with Tab.",

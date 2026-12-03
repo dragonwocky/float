@@ -7,6 +7,7 @@ import Text from "sparks/Text";
 import Title from "sparks/Title";
 
 import { components, groups } from "./docs";
+import { groupId } from "./pages";
 import Prose from "./Prose";
 
 export default function Components() {
@@ -16,7 +17,7 @@ export default function Components() {
       <Stack gap="section">
         <For each={groups}>
           {(group) => (
-            <section>
+            <section id={groupId(group)} class="scroll-mt-6">
               <Heading level={2}>{group}</Heading>
               <List>
                 <For each={components.filter((doc) => doc.group === group)}>

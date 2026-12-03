@@ -3,11 +3,11 @@ import Copy from "@lucide/solid/icons/copy";
 import Trash from "@lucide/solid/icons/trash";
 import X from "@lucide/solid/icons/x";
 import IconButton from "sparks/IconButton";
-import { Inline } from "sparks/Stack";
+import Stack from "sparks/Stack";
 
 export default function Tones() {
   return (
-    <Inline gap="related">
+    <Stack direction="horizontal" gap="related">
       <IconButton label="Copy">
         <Copy />
       </IconButton>
@@ -20,6 +20,6 @@ export default function Tones() {
       <IconButton label="Discard" tone="discard">
         <X />
       </IconButton>
-    </Inline>
+    </Stack>
   );
 }

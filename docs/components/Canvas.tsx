@@ -21,6 +21,7 @@ export default {
       type: "JSX.Element",
       description: "`CanvasItem`s, one for each box, by `id`.",
     },
+    { name: "class", type: "Class", description: "For size and position." },
   ],
   enforces: ["It fills a flex column, so give its parent `flex flex-col` and a height."],
   accessibility: [

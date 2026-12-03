@@ -8,7 +8,6 @@ export default {
     "Emphasis is medium weight, never bold: `<strong>` inside it is styled so.",
     "Inline code is 0.9em, so it sits with the text around it.",
     "Lines are capped at a readable length, and wrapped to avoid a last word on its own.",
-    "It takes no `class`, so none of this can be overridden.",
   ],
   props: [
     {
@@ -25,6 +24,12 @@ export default {
       name: "children",
       type: "JSX.Element",
       description: "Phrasing content: text, `<strong>`, `<code>`, `<small>` and Link.",
+    },
+    {
+      name: "class",
+      type: "Class",
+      description:
+        "Recommended for size and position only: its size and colour are what keep text consistent.",
     },
   ],
   accessibility: [

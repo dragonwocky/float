@@ -23,6 +23,7 @@ export default {
     },
     { name: "palette", type: "boolean", description: "Wide and near the top, for a command menu." },
     { name: "children", type: "JSX.Element", description: "Usually a Form." },
+    { name: "class", type: "Class", description: "On its panel, e.g. a wider max width." },
   ],
   accessibility: [
     "It's a native `<dialog>` opened with `showModal()`, so the page is inert, focus stays inside, and Escape closes it.",

@@ -10,11 +10,11 @@ const variables = (code: string): Mark[] =>
     type: "class",
   }));
 
-export default function WithProblems() {
+export default function WithWarnings() {
   const [config, setConfig] = createSignal(
       ["name: web", "image: nginx:latest", "port: 8080", "host: ${HOST}", ""].join("\n"),
     ),
-    problems = createMemo(() => {
+    warnings = createMemo(() => {
       const at = config().indexOf(":latest");
       return at < 0
         ? []
@@ -34,7 +34,7 @@ export default function WithProblems() {
       value={config()}
       setValue={setConfig}
       marks={variables}
-      problems={problems()}
+      warnings={warnings()}
     />
   );
 }
