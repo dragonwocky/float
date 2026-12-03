@@ -17,6 +17,7 @@
   "type": "module",
   "exports": {
     "./index.css": "./index.css",
+    "./highlight": "./highlight.ts",
     "./router": "./router.ts",
     "./shortcuts": "./shortcuts.ts",
     "./spread": "./spread.ts",
@@ -33,7 +34,8 @@
   "dependencies": {
     "@lucide/solid": "^1.83.0",
     "interestfor": "^1.0.14",
-    "psyche": "github:dragonwocky/psyche#semver:^1.1.1"
+    "psyche": "github:dragonwocky/psyche#semver:^1.1.1",
+    "rangi": "^2.2.0"
   },
   "devDependencies": {
     "@solidjs/web": "^2.0.4",

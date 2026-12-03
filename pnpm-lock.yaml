@@ -17,6 +17,9 @@ importers:
       psyche:
         specifier: github:dragonwocky/psyche#semver:^1.1.1
         version: https://codeload.github.com/dragonwocky/psyche/tar.gz/f361210f8ccef365600b31f60659795874ccc381
+      rangi:
+        specifier: ^2.2.0
+        version: 2.2.0
     devDependencies:
       '@solidjs/web':
         specifier: ^2.0.4
@@ -924,6 +927,10 @@ packages:
     version: 1.2.1
     engines: {node: '>=24'}
 
+  rangi@2.2.0:
+    resolution: {integrity: sha512-zMXLNs+3ejB2dg5kjJdNbllNq6FrdtEbHA9f3POxbSIHb0CyslALbY8qSDCE2r+/6Ku7xaVHKtnC5qHbF2SgNg==}
+    hasBin: true
+
   rolldown@1.3.4:
     resolution: {integrity: sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1573,6 +1580,8 @@ snapshots:
       source-map-js: 1.3.0
 
   psyche@https://codeload.github.com/dragonwocky/psyche/tar.gz/f361210f8ccef365600b31f60659795874ccc381: {}
+
+  rangi@2.2.0: {}
 
   rolldown@1.3.4:
     dependencies:
