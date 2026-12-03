@@ -42,7 +42,7 @@ Every colour is worked out from two, which you can set after importing sparks:
 
 ## Docs
 
-The docs are built from sparks itself: every component's examples, props, the rules it enforces and how it works with a keyboard and screen reader, a theming page, and blocks to copy.
+The docs are built from sparks itself: every component's examples, props, the rules it enforces and how it works with a keyboard and screen reader, a theming page, and examples of whole pages to copy.
 
 ```sh
 pnpm install

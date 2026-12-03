@@ -10,6 +10,7 @@ import Title from "sparks/Title";
 import { components, examples } from "./docs";
 import Example from "./Example";
 import NotFound from "./NotFound";
+import { groupId } from "./pages";
 import Prose from "./Prose";
 
 function Bullets(props: { items: string[] }) {
@@ -34,7 +35,10 @@ export default function ComponentPage() {
       {(doc) => (
         <Stack gap="section" class="max-w-4xl">
           <div>
-            <Title title={doc().name} parents={[{ label: "Components", href: "/components" }]} />
+            <Title
+              title={doc().name}
+              parents={[{ label: doc().group, href: `/components#${groupId(doc().group)}` }]}
+            />
             <Stack>
               <Text tone="muted">
                 <Prose text={doc().description} />

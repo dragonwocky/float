@@ -9,13 +9,13 @@ import { shortcuts } from "sparks/shortcuts";
 import Sidebar, { SidebarGroup, SidebarLink } from "sparks/Sidebar";
 import Toasts from "sparks/Toast";
 
-import Blocks, { BlockPage, blocks } from "./Blocks";
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
 import Components from "./Components";
 import { components, groups } from "./docs";
+import Examples, { ExamplePage, pageExamples } from "./Examples";
 import NotFound from "./NotFound";
-import { blocksIcon, groupIcons, groupId, pages } from "./pages";
+import { examplesIcon, groupIcons, groupId, pages } from "./pages";
 import Start from "./Start";
 import Theming from "./Theming";
 
@@ -53,9 +53,9 @@ render(
             </SidebarGroup>
           )}
         </For>
-        <SidebarGroup label="Blocks" icon={blocksIcon()} href="/blocks">
-          <For each={blocks}>
-            {(block) => <SidebarLink label={block.title} href={`/blocks/${block.name}`} />}
+        <SidebarGroup label="Examples" icon={examplesIcon()} href="/examples">
+          <For each={pageExamples}>
+            {(example) => <SidebarLink label={example.title} href={`/examples/${example.name}`} />}
           </For>
         </SidebarGroup>
       </Sidebar>
@@ -70,11 +70,11 @@ render(
           <Route pattern={{ pathname: "/theming{/}?" }}>
             <Theming />
           </Route>
-          <Route pattern={{ pathname: "/blocks{/}?" }}>
-            <Blocks />
+          <Route pattern={{ pathname: "/examples{/}?" }}>
+            <Examples />
           </Route>
-          <Route pattern={{ pathname: "/blocks/:name{/}?" }}>
-            <BlockPage />
+          <Route pattern={{ pathname: "/examples/:name{/}?" }}>
+            <ExamplePage />
           </Route>
           <Route pattern={{ pathname: "/components{/}?" }}>
             <Components />

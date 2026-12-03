@@ -7,21 +7,21 @@ import { shortcuts } from "sparks/shortcuts";
 import { toggleSidebar } from "sparks/Sidebar";
 import { toggleScheme } from "sparks/theme";
 
-import { blocks } from "./Blocks";
 import { components } from "./docs";
-import { blocksIcon, pages } from "./pages";
+import { pageExamples } from "./Examples";
+import { examplesIcon, pages } from "./pages";
 
 const commands: Command[] = [
   ...[
     ...pages,
     { label: "Components", href: "/components", icon: () => <Shapes /> },
-    { label: "Blocks", href: "/blocks", icon: blocksIcon },
+    { label: "Examples", href: "/examples", icon: examplesIcon },
   ].map(({ label, icon, href }) => ({ group: "Go to", label, icon, href })),
-  ...blocks.map(({ name, title }) => ({
-    group: "Block",
+  ...pageExamples.map(({ name, title }) => ({
+    group: "Example",
     label: title,
-    icon: blocksIcon,
-    href: `/blocks/${name}`,
+    icon: examplesIcon,
+    href: `/examples/${name}`,
   })),
   ...components.map(({ name }) => ({
     group: "Component",

@@ -10,17 +10,20 @@ import Example from "./Example";
 import NotFound from "./NotFound";
 
 // the app shell renders itself as it's imported, so only its source is loaded
-const rendered = import.meta.glob<Component>(["../../blocks/*.tsx", "!../../blocks/AppShell.tsx"], {
-    eager: true,
-    import: "default",
-  }),
-  sources = import.meta.glob<string>("../../blocks/*.tsx", {
+const rendered = import.meta.glob<Component>(
+    ["../../examples/*.tsx", "!../../examples/AppShell.tsx"],
+    {
+      eager: true,
+      import: "default",
+    },
+  ),
+  sources = import.meta.glob<string>("../../examples/*.tsx", {
     eager: true,
     import: "default",
     query: "?raw",
   });
 
-const blocks = [
+const pageExamples = [
   {
     name: "AppShell",
     title: "App shell",
@@ -51,24 +54,24 @@ const note: Component = () => (
   <Text tone="muted">You're looking at it: this site is built on this shell.</Text>
 );
 
-export default function Blocks() {
+export default function Examples() {
   return (
     <Stack gap="section" class="max-w-4xl">
       <div>
-        <Title title="Blocks" />
+        <Title title="Examples" />
         <Text tone="muted">
           Whole pages and flows, to copy into your app and change. They're built from sparks'
           components alone, with stand-ins where your data goes.
         </Text>
       </div>
       <List>
-        <For each={blocks}>
-          {(block) => (
-            <Row href={`/blocks/${block.name}`}>
+        <For each={pageExamples}>
+          {(example) => (
+            <Row href={`/examples/${example.name}`}>
               <Stack gap="related">
-                <span>{block.title}</span>
+                <span>{example.title}</span>
                 <Text tone="muted" size="small">
-                  {block.description}
+                  {example.description}
                 </Text>
               </Stack>
             </Row>
@@ -79,23 +82,23 @@ export default function Blocks() {
   );
 }
 
-function BlockPage() {
+function ExamplePage() {
   const params = useContext(Parameters),
-    block = () => blocks.find((block) => block.name === params?.()?.name);
+    found = () => pageExamples.find((example) => example.name === params?.()?.name);
   return (
-    <Show when={block()} fallback={<NotFound />}>
-      {(block) => {
-        const path = () => `../../blocks/${block().name}.tsx`;
+    <Show when={found()} fallback={<NotFound />}>
+      {(example) => {
+        const path = () => `../../examples/${example().name}.tsx`;
         return (
           <Stack gap="group" class="max-w-4xl">
             <div>
-              <Title title={block().title} parents={[{ label: "Blocks", href: "/blocks" }]} />
-              <Text tone="muted">{block().description}</Text>
+              <Title title={example().title} parents={[{ label: "Examples", href: "/examples" }]} />
+              <Text tone="muted">{example().description}</Text>
             </div>
             <Example
               example={{
-                name: block().name,
-                title: block().title,
+                name: example().name,
+                title: example().title,
                 render: rendered[path()] ?? note,
                 source: sources[path()],
               }}
@@ -107,4 +110,4 @@ function BlockPage() {
   );
 }
 
-export { BlockPage, blocks };
+export { ExamplePage, pageExamples };

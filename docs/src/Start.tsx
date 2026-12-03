@@ -65,8 +65,8 @@ export default function Start() {
           </Text>
           <Code lang="tsx" code={shell} />
           <Text>
-            The <Link href="/blocks">blocks</Link> are whole pages built this way, to copy into your
-            app.
+            The <Link href="/examples">examples</Link> are whole pages built this way, to copy into
+            your app.
           </Text>
         </Stack>
       </section>

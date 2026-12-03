@@ -27,9 +27,9 @@ const pages: { label: string; href: string; icon: () => JSX.Element }[] = [
     Navigation: () => <Compass />,
     Content: () => <Rows3 />,
   },
-  blocksIcon = () => <LayoutTemplate />;
+  examplesIcon = () => <LayoutTemplate />;
 
 // a group's heading on the components page
 const groupId = (group: string) => group.toLowerCase().replaceAll(" ", "-");
 
-export { blocksIcon, groupIcons, groupId, pages };
+export { examplesIcon, groupIcons, groupId, pages };
