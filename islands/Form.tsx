@@ -1,10 +1,13 @@
 import type { JSX } from "@solidjs/web";
 import { createSignal, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
+
 export default function Form(
   props: ParentProps<{
     actions?: JSX.Element;
     onSubmit?: (event: SubmitEvent) => unknown;
+    class?: Class;
   }>,
 ) {
   let $form: HTMLFormElement | undefined;
@@ -13,6 +16,7 @@ export default function Form(
     <form
       method="dialog"
       aria-busy={submitting() ? "true" : undefined}
+      class={props.class}
       ref={(el) => ($form = el)}
       onSubmit={async (event) => {
         setSubmitting(true);

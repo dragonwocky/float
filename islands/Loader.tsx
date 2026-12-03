@@ -1,8 +1,9 @@
 import { onSettled } from "solid-js";
 
 import { duration } from "../router";
+import type { Class } from "../types";
 
-export default function Loader() {
+export default function Loader(props: { class?: Class }) {
   let $loader: HTMLDivElement | undefined,
     width: Animation | null = null,
     opacity: Animation | null = null;
@@ -45,7 +46,7 @@ export default function Loader() {
     <div
       ref={(el) => ($loader = el)}
       aria-hidden="true"
-      class="fixed z-100 w-0 h-0.5 inset-0 bg-sp-accent"
+      class={["fixed z-100 w-0 h-0.5 inset-0 bg-sp-accent", props.class]}
     ></div>
   );
 }

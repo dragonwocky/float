@@ -3,14 +3,14 @@ import type { ParentProps } from "solid-js";
 import type { Class } from "../types";
 
 // related things sit closer than the groups around them; across, gaps read smaller than
-// the same space down, so Inline's are a step larger
-const stack = {
+// the same space down, so horizontal gaps are a step larger
+const vertical = {
     related: "gap-y-1.5",
     default: "gap-y-3",
     group: "gap-y-6",
     section: "gap-y-10",
   },
-  inline = {
+  horizontal = {
     related: "gap-x-2",
     default: "gap-x-4",
     group: "gap-x-8",
@@ -22,42 +22,47 @@ const stack = {
     end: "items-end",
     baseline: "items-baseline",
     stretch: "items-stretch",
+  },
+  // full class names, so tailwind generates them; by the width of the nearest container
+  below = {
+    sm: "@max-sm:flex-col @max-sm:items-stretch",
+    md: "@max-md:flex-col @max-md:items-stretch",
+    lg: "@max-lg:flex-col @max-lg:items-stretch",
   };
 
-type Gap = keyof typeof stack;
-type Layout = ParentProps<{
-  gap?: Gap;
-  align?: keyof typeof aligns;
-  // for size and position only
-  class?: Class;
-}>;
+type Gap = keyof typeof vertical;
 
-export default function Stack(props: Layout) {
-  return (
-    <div
-      class={[
-        "flex flex-col",
-        stack[props.gap ?? "default"],
-        props.align && aligns[props.align],
-        props.class,
-      ]}
-    >
-      {props.children}
-    </div>
-  );
-}
-
-// wraps onto more lines, spaced as a Stack of the same gap
-function Inline(props: Layout & { justify?: "between" | "end" }) {
+// lays out its children down, or across, spaced by how closely they're related
+export default function Stack(
+  props: ParentProps<{
+    direction?: "vertical" | "horizontal";
+    gap?: Gap;
+    // across the direction; horizontal stacks centre by default
+    align?: keyof typeof aligns;
+    // along a horizontal stack
+    justify?: "between" | "end";
+    // a horizontal stack runs down instead when its container is narrower than this
+    verticalBelow?: keyof typeof below;
+    // recommended for size and position only
+    class?: Class;
+  }>,
+) {
   const gap = () => props.gap ?? "default";
   return (
     <div
       class={[
-        "flex flex-wrap",
-        inline[gap()],
-        stack[gap()],
-        aligns[props.align ?? "center"],
-        props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
+        "flex",
+        vertical[gap()],
+        props.direction === "horizontal"
+          ? [
+              // wraps onto more lines, spaced down as a vertical stack of the same gap
+              "flex-wrap",
+              horizontal[gap()],
+              aligns[props.align ?? "center"],
+              props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
+              props.verticalBelow && below[props.verticalBelow],
+            ]
+          : ["flex-col", props.align && aligns[props.align]],
         props.class,
       ]}
     >
@@ -66,4 +71,4 @@ function Inline(props: Layout & { justify?: "between" | "end" }) {
   );
 }
 
-export { Inline, type Gap };
+export { type Gap };

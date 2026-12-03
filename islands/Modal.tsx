@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
 import { surfaceClass } from "./Surface";
 
 export default function Modal(
@@ -11,6 +12,8 @@ export default function Modal(
     // what screen readers announce it as
     label: string;
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
+    // on its panel
+    class?: Class;
   }>,
 ) {
   let $modal: HTMLDialogElement | undefined,
@@ -51,10 +54,7 @@ export default function Modal(
         ]}
       >
         <div
-          class={[
-            surfaceClass({ overlay: true }),
-            "@container h-full overflow-auto scrollbar-thin",
-          ]}
+          class={[surfaceClass({ overlay: true }), "@container h-full overflow-auto", props.class]}
         >
           {props.children}
         </div>

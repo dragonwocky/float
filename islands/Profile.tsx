@@ -1,10 +1,16 @@
 import { createUniqueId, Show } from "solid-js";
 
+import type { Class } from "../types";
 import { collapsed } from "./Sidebar";
 import Tooltip, { interestTrigger } from "./Tooltip";
 
 // who's signed in, for the sidebar's footer
-export default function Profile(props: { name: string; email?: string; picture?: string }) {
+export default function Profile(props: {
+  name: string;
+  email?: string;
+  picture?: string;
+  class?: Class;
+}) {
   const tip = createUniqueId();
   return (
     <>
@@ -13,7 +19,7 @@ export default function Profile(props: { name: string; email?: string; picture?:
         type="button"
         aria-label={props.name}
         interestfor={collapsed() ? tip : undefined}
-        class={["group block pl-4 text-left text-sm outline-none", interestTrigger]}
+        class={["group block pl-4 text-left text-sm outline-none", interestTrigger, props.class]}
       >
         <div class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sp-muted hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
           {/* centred on the links' icons */}

@@ -1,6 +1,7 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { createUniqueId, For, Show, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
 import { buttonClass } from "./Button";
 import Icon from "./Icon";
 import { surfaceClass } from "./Surface";
@@ -30,6 +31,8 @@ export default function Menu(
     // labels a trigger that's only an icon
     label?: string;
     accent?: boolean;
+    // on its button
+    class?: Class;
   }>,
 ) {
   const id = createUniqueId();
@@ -78,7 +81,7 @@ export default function Menu(
           if ($menu?.matches(":popover-open")) items()[0]?.focus();
           else $trigger?.click();
         }}
-        class={[buttonClass(props.accent), "aria-expanded:bg-sp-selected"]}
+        class={[buttonClass(props.accent), "aria-expanded:bg-sp-selected", props.class]}
       >
         {props.children}
       </button>

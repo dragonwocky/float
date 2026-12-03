@@ -78,6 +78,7 @@ export default function Canvas(
     // where items have been dragged to
     moved: Record<string, Point>;
     setMoved: (moved: Record<string, Point>) => void;
+    class?: Class;
   }>,
 ) {
   let $canvas: HTMLDivElement | undefined,
@@ -221,7 +222,7 @@ export default function Canvas(
     },
   );
   return (
-    <div class="relative grow min-h-0 flex">
+    <div class={["relative grow min-h-0 flex", props.class]}>
       <div
         ref={(el) => {
           $canvas = el;

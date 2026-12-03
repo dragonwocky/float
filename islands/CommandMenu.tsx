@@ -11,6 +11,7 @@ import {
 } from "solid-js";
 
 import { navigate } from "../router";
+import type { Class } from "../types";
 import Kbd from "./Kbd";
 import Modal from "./Modal";
 
@@ -30,6 +31,8 @@ export default function CommandMenu(props: {
   search: (query: string) => Command[];
   // e.g. to load what's searched, so new records show up
   onOpen?: () => void;
+  // on its panel
+  class?: Class;
 }) {
   const uid = createUniqueId(),
     [query, setQuery] = createSignal(""),
@@ -81,7 +84,7 @@ export default function CommandMenu(props: {
   });
 
   return (
-    <Modal palette open={open()} label="Command menu" onClose={close}>
+    <Modal palette open={open()} label="Command menu" onClose={close} class={props.class}>
       <input
         ref={(el) => ($input = el)}
         role="combobox"
