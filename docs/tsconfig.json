@@ -1,5 +1,6 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["vite/client"] },
-  "include": ["src", "examples", "../blocks"]
+  "include": ["src", "components", "examples", "../blocks"],
+  "exclude": ["node_modules"]
 }

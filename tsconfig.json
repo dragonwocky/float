@@ -9,5 +9,5 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web"
   },
-  "exclude": ["**/*.test.ts", "node_modules"]
+  "exclude": ["**/*.test.ts", "node_modules", "docs", "blocks"]
 }
