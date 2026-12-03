@@ -5,14 +5,15 @@ import Info from "@lucide/solid/icons/info";
 import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
-import type { Class } from "../types";
+import type { Class, Tone as Status } from "../types";
 import Icon from "./Icon";
 
-type Tone = "info" | "success" | "warning" | "danger";
+// not neutral: each tone has its own icon, and a neutral one would only differ from info by colour
+type Tone = Exclude<Status, "neutral">;
 
 const tones: Record<Tone, { class: string; icon: () => JSX.Element }> = {
   info: {
-    class: "border-sp-accent/30 bg-sp-accent/8 [&_svg]:text-sp-accent",
+    class: "border-sp-info/30 bg-sp-info/8 [&_svg]:text-sp-info",
     icon: () => <Info />,
   },
   success: {

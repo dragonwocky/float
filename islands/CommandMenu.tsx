@@ -54,8 +54,14 @@ export default function CommandMenu(props: {
     run = (command: Command | undefined) => {
       if (!command) return;
       close();
-      if (command.href) navigate(command.href);
-      else command.run?.();
+      if (!command.href) return command.run?.();
+      const href = command.href;
+      // closing gives focus back to what opened it, whose tooltip would show
+      // until the new page takes focus, so it's let go of once it's closed
+      requestAnimationFrame(() => {
+        (document.activeElement as HTMLElement | null)?.blur();
+        navigate(href);
+      });
     };
 
   const onKeyDown = (event: KeyboardEvent) => {

@@ -13,6 +13,7 @@ import {
 
 import { spread, type Box, type Point } from "../spread";
 import type { Class } from "../types";
+import Icon from "./Icon";
 import IconButton from "./IconButton";
 
 // between items
@@ -31,7 +32,9 @@ const Place = createContext<{
   zoom: () => number;
   selected: (id: string) => boolean;
   grab: (id: string) => void;
-  drop: () => void;
+  drop: (id: string) => void;
+  // its place in the stacking order
+  z: (id: string) => number;
   at: (id: string) => Point;
   limit: (id: string, by: Point) => Point;
   move: (id: string, by: Point) => void;
@@ -134,12 +137,19 @@ export default function Canvas(
       dragged = true;
       setGrabbed(id);
     },
-    drop = () => void setGrabbed(),
+    // the order layers were dropped in, last on top; one being dragged is above them all
+    [stack, setStack] = createSignal<Record<string, number>>({}),
+    top = () => Math.max(0, ...Object.values(stack())),
+    z = (id: string) => (id === grabbed() ? top() + 1 : (stack()[id] ?? 0)),
+    drop = (id: string) => {
+      setStack({ ...stack(), [id]: top() + 1 });
+      setGrabbed();
+    },
     onClick = (event: MouseEvent) => {
       // a drag's release also fires a click
       if (dragged) return;
-      const item = (event.target as Element).closest<HTMLElement>("[data-item]");
-      select(item?.dataset.item);
+      const layer = (event.target as Element).closest<HTMLElement>("[data-layer]");
+      select(layer?.dataset.layer);
     };
 
   const [zoom, setZoom] = createSignal(1),
@@ -258,7 +268,8 @@ export default function Canvas(
           <ul
             role="list"
             aria-label={props.label}
-            class="relative shrink-0 m-auto"
+            // its own stacking context, so layers stay under the zoom controls
+            class="relative isolate shrink-0 m-auto"
             style={{
               width: `${size().width}px`,
               height: `${size().height}px`,
@@ -266,7 +277,9 @@ export default function Canvas(
               zoom: `${zoom()}`,
             }}
           >
-            <Place value={{ zoom, selected, grab, drop, at, limit, move }}>{props.children}</Place>
+            <Place value={{ zoom, selected, grab, drop, z, at, limit, move }}>
+              {props.children}
+            </Place>
           </ul>
         </div>
       </div>
@@ -282,7 +295,9 @@ export default function Canvas(
             class="text-sp-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
           >
-            <Minus />
+            <Icon>
+              <Minus />
+            </Icon>
           </IconButton>
           <button
             type="button"
@@ -297,7 +312,9 @@ export default function Canvas(
             class="text-sp-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() * ZOOM_STEP)}
           >
-            <Plus />
+            <Icon>
+              <Plus />
+            </Icon>
           </IconButton>
         </div>
       </div>
@@ -306,8 +323,8 @@ export default function Canvas(
 }
 
 // dragged around the canvas by any part of it
-function CanvasItem(props: ParentProps<{ id: string; class?: Class }>) {
-  const { zoom, selected, grab, drop, at, limit, move } = useContext(Place),
+function Layer(props: ParentProps<{ id: string; class?: Class }>) {
+  const { zoom, selected, grab, drop, z, at, limit, move } = useContext(Place),
     place = () => at(props.id),
     [by, setBy] = createSignal<Point>(),
     handlers = drag({
@@ -317,18 +334,19 @@ function CanvasItem(props: ParentProps<{ id: string; class?: Class }>) {
       end: () => {
         const moved = by();
         setBy(undefined);
-        drop();
+        drop(props.id);
         if (moved) move(props.id, moved);
       },
     });
   return (
     <li
-      data-item={props.id}
+      data-layer={props.id}
       data-selected={selected(props.id) ? "" : undefined}
-      class={["absolute w-max", by() && "z-10 cursor-grabbing", props.class]}
+      class={["absolute w-max", by() && "cursor-grabbing", props.class]}
       style={{
         left: `${place().x}px`,
         top: `${place().y}px`,
+        "z-index": z(props.id),
         translate: by() ? `${by()!.x}px ${by()!.y}px` : "none",
       }}
       // links would drag as links
@@ -340,4 +358,4 @@ function CanvasItem(props: ParentProps<{ id: string; class?: Class }>) {
   );
 }
 
-export { CanvasItem };
+export { Layer };

@@ -14,10 +14,10 @@ import {
 
 import { route } from "../router";
 import { shortcuts } from "../shortcuts";
+import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import { dark, toggleScheme } from "../theme";
 import type { Class } from "../types";
-import { buttonProps, type ButtonProps } from "./Button";
-import Tooltip, { interestTrigger } from "./Tooltip";
+import Tooltip from "./Tooltip";
 
 const RAIL = 56,
   // released any narrower, it collapses
@@ -26,11 +26,14 @@ const RAIL = 56,
   STEP = 16,
   clamp = (width: number, max = Math.min(MAX, innerWidth / 2)) =>
     Math.max(RAIL, Math.min(width, max)),
-  // when it's any narrower, it opens over the page
+  // when it's any narrower, it's a bar above the page, and opens over it
   wide = matchMedia("(min-width: 48rem)"),
+  [narrow, setNarrow] = createSignal(!wide.matches),
   [collapsed, setCollapsed] = createSignal(
     !wide.matches || localStorage.getItem("sp-sidebar-collapsed") === "true",
   ),
+  // collapsed to a bar above the page, rather than a rail beside it
+  bar = () => narrow() && collapsed(),
   savedWidth = () => Number(localStorage.getItem("sp-sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
@@ -52,6 +55,8 @@ function SidebarLink(
     shortcut?: { keys: string[]; aria: string };
     // shown as current, e.g. for a group whose page is open
     current?: boolean;
+    // kept on the bar above the page on narrow windows, e.g. search
+    bar?: boolean;
   }>,
 ) {
   const Link = dynamic(() => ("href" in props ? "a" : "button")),
@@ -74,15 +79,17 @@ function SidebarLink(
         data-icon={props.children ? "" : undefined}
         interestfor={collapsed() || props.shortcut ? tip : undefined}
         class={[
-          "group relative block pl-4 cursor-pointer text-left outline-none",
+          "group relative block cursor-pointer text-left outline-none",
           interestTrigger,
-          !props.children && collapsed() && "hidden",
+          bar() ? "pl-0" : "pl-4",
+          ((!props.children && collapsed()) || (bar() && !props.bar)) && "hidden",
           props.class,
         ]}
       >
         <div
           class={[
-            "flex items-center gap-3 h-8 px-3 rounded-md text-sm",
+            "flex items-center gap-3 h-8 rounded-md text-sm",
+            bar() ? "px-2" : "px-3",
             // around the entry, rather than the link to the window's edge
             "group-focus-visible:outline-2 outline-sp-accent",
             active()
@@ -97,10 +104,15 @@ function SidebarLink(
             <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.children}</span>
           </Show>
           {/* squeezed out, rather than removed, as the sidebar narrows */}
-          <span class="truncate font-medium">{props.label}</span>
+          <span class={["truncate font-medium", bar() && "hidden"]}>{props.label}</span>
         </div>
       </Link>
-      <Tooltip id={tip} side="right" shortcut={props.shortcut?.keys} class={!collapsed() && "pl-1"}>
+      <Tooltip
+        id={tip}
+        side={bar() ? "bottom" : "right"}
+        shortcut={props.shortcut?.keys}
+        class={!collapsed() && "pl-1"}
+      >
         {/* already visible when expanded, leaving just the shortcut */}
         <Show when={collapsed()}>{props.label}</Show>
       </Tooltip>
@@ -114,6 +126,7 @@ function SidebarGroup(
     label: string;
     // what it shows as when collapsed; without them, only its links with icons show
     icon?: JSX.Element;
+    // an overview of its pages, which its heading links to, as its breadcrumb does
     href?: string;
     class?: Class;
   }>,
@@ -130,9 +143,10 @@ function SidebarGroup(
       role="group"
       aria-labelledby={id}
       class={[
-        "flex flex-col gap-1 pt-4",
-        // with neither, it'd be an empty gap on the rail
-        collapsed() && !props.icon && "not-has-data-icon:hidden",
+        "flex flex-col gap-1",
+        // space for its label, which the rail doesn't show, so its icons sit evenly with the rest
+        collapsed() ? !props.icon && "not-has-data-icon:hidden" : "pt-4",
+        bar() && "hidden",
         props.class,
       ]}
     >
@@ -147,7 +161,17 @@ function SidebarGroup(
               collapsed() && "sr-only",
             ]}
           >
-            <span class="truncate">{props.label}</span>
+            {/* plain text on the rail, where it's only read, so there's nothing hidden to tab to */}
+            <Show
+              when={!collapsed() && props.href}
+              fallback={<span class="truncate">{props.label}</span>}
+            >
+              {(href) => (
+                <a href={href()} class="truncate hover:text-sp-fg">
+                  {props.label}
+                </a>
+              )}
+            </Show>
           </p>
         }
       >
@@ -173,8 +197,7 @@ export default function Sidebar(
     class?: Class;
   }>,
 ) {
-  const [narrow, setNarrow] = createSignal(!wide.matches),
-    // open over the page, which it makes inert, as a dialog would
+  const // open over the page, which it makes inert, as a dialog would
     over = () => narrow() && !collapsed(),
     id = createUniqueId(),
     tip = createUniqueId(),
@@ -190,6 +213,13 @@ export default function Sidebar(
         event.preventDefault();
         toggleSidebar();
       }
+    },
+    // the page is inert while it's open over it, so a click there lands on what holds them both;
+    // dialogs and popovers opened over it are left open
+    onClick = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (over() && !$aside?.contains(target) && !target.closest("dialog, [popover]"))
+        collapse(true);
     },
     onResizeKeyDown = (event: KeyboardEvent) => {
       const left = collapsed() ? 0 : Math.max(MIN, width() - STEP),
@@ -246,114 +276,140 @@ export default function Sidebar(
   onSettled(() => {
     const onWide = () => setNarrow(!wide.matches);
     addEventListener("keydown", onKeydown);
+    addEventListener("click", onClick);
     wide.addEventListener("change", onWide);
     return () => {
       removeEventListener("keydown", onKeydown);
+      removeEventListener("click", onClick);
       wide.removeEventListener("change", onWide);
     };
   });
 
   return (
-    <aside
-      ref={(el) => ($aside = el)}
-      id={id}
-      class={[
-        "relative shrink-0 md:max-w-1/2 py-3 flex flex-col gap-1",
-        "max-md:z-2 max-md:mr-[calc(var(--rail)-var(--edge))] max-md:bg-sp-canvas",
-        !collapsed() && "max-md:shadow-lg max-md:ring ring-sp-border",
-        // a drag follows the pointer, so only what it settles to is animated
-        !dragging()
-          && "motion-safe:transition-[width,margin] motion-safe:duration-200 motion-safe:ease-out",
-        props.class,
-      ]}
-      style={{ width: edge(), "--edge": edge(), "--rail": `${RAIL}px` }}
-      role={over() ? "dialog" : undefined}
-      aria-modal={over() ? "true" : undefined}
-      aria-label={over() ? "Sidebar" : undefined}
-    >
-      <nav
-        aria-label={props.label ?? "Main"}
-        class="grow flex flex-col gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+    <>
+      {/* a modal's backdrop, over the page while it's inert */}
+      <div
+        aria-hidden="true"
+        class={[
+          "md:hidden fixed inset-0 z-1 bg-black/60 transition-opacity",
+          !over() && "opacity-0 pointer-events-none",
+        ]}
+      />
+      {/* holds the bar's place while it's open over the page, so the page doesn't move up */}
+      <div aria-hidden="true" class={over() ? "shrink-0 h-11" : "hidden"} />
+      <aside
+        ref={(el) => ($aside = el)}
+        id={id}
+        class={[
+          "shrink-0 md:max-w-1/2 flex gap-1",
+          bar() ? "items-center px-2 py-1.5" : "flex-col py-3",
+          // one or the other: in tailwind's order, relative would win
+          over()
+            ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-sp-canvas shadow-lg ring ring-sp-border"
+            : "relative",
+          // a drag follows the pointer, so only what it settles to is animated
+          !dragging()
+            && !narrow()
+            && "motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out",
+          props.class,
+        ]}
+        style={{ width: bar() ? undefined : edge(), "--edge": edge() }}
+        role={over() ? "dialog" : undefined}
+        aria-modal={over() ? "true" : undefined}
+        aria-label={over() ? "Sidebar" : undefined}
       >
-        {props.children}
-      </nav>
-      <SidebarLink
-        label={dark() ? "Light theme" : "Dark theme"}
-        shortcut={shortcuts.theme}
-        onClick={toggleScheme}
-        // as far from the links as their groups are from each other
-        class="mt-4"
-      >
-        <Show when={dark()} fallback={<Moon />}>
-          <Sun />
-        </Show>
-      </SidebarLink>
-      <SidebarLink
-        label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
-        shortcut={shortcuts.sidebar}
-        onClick={toggleSidebar}
-      >
-        <PanelLeft />
-      </SidebarLink>
-      {props.footer}
-      {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
-      <div class="contents" style={{ "--edge": edge() }}>
-        <button
-          type="button"
-          role="separator"
-          aria-label="Resize sidebar"
-          aria-orientation="vertical"
-          aria-controls={id}
-          interestfor={tip}
-          aria-valuenow={collapsed() ? 0 : Math.round(width())}
-          aria-valuemin={0}
-          aria-valuemax={MAX}
-          onPointerDown={(event) => {
-            // right and middle clicks aren't drags
-            if (event.button) return;
-            event.preventDefault();
-            event.currentTarget.setPointerCapture(event.pointerId);
-            pressed = event.clientX;
-            dragged = false;
-          }}
-          onPointerMove={onPointerMove}
-          onLostPointerCapture={onRelease}
-          onClick={() => {
-            if (!dragged) toggleSidebar();
-            dragged = false;
-          }}
-          onKeyDown={onResizeKeyDown}
+        <nav
+          aria-label={props.label ?? "Main"}
           class={[
-            // over the page, whose border it lights
-            "pointer-coarse:hidden absolute z-1 inset-y-3 left-full -ml-1 w-4 cursor-col-resize touch-none",
-            interestTrigger,
-            // lights the page's border, brightest by the pointer
-            "after:absolute after:inset-y-0 after:left-3 after:w-px after:mask-y-from-95%",
-            "after:[--from:calc(var(--y,50%)_-_--spacing(51))] after:[--to:calc(var(--y,50%)_+_--spacing(45))]",
-            "after:bg-linear-[transparent,var(--color-sp-subtle)_var(--from)_var(--to),transparent]",
-            "after:opacity-0 after:transition-opacity hover:after:opacity-100",
-            // focused, the whole border is accented in place of an outline
-            "outline-none focus-visible:after:opacity-100 focus-visible:after:bg-none focus-visible:after:bg-sp-accent",
-          ]}
-        />
-        <Tooltip
-          id={tip}
-          side="none"
-          // placed without an anchor, which is slow to follow while dragging
-          class={[
-            "-translate-y-1/2",
-            "m-0! left-[calc(var(--edge)_+_--spacing(5))]",
-            // half its height, and a margin, from the window's edges
-            "top-[clamp(--spacing(7.5),var(--y,50%),calc(100dvh_-_--spacing(7.5)))]",
+            "flex gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain",
+            // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
+            bar() ? "items-center order-last" : "grow flex-col",
           ]}
         >
-          <div>
-            <div>Drag to resize</div>
-            <div>Click to {collapsed() ? "expand" : "collapse"}</div>
-          </div>
-        </Tooltip>
-      </div>
-    </aside>
+          {props.children}
+        </nav>
+        <SidebarLink
+          label={dark() ? "Light theme" : "Dark theme"}
+          shortcut={shortcuts.theme}
+          onClick={toggleScheme}
+          bar
+          // as far from the links as their groups are from each other
+          class={bar() ? "ml-auto" : "mt-4"}
+        >
+          <Show when={dark()} fallback={<Moon />}>
+            <Sun />
+          </Show>
+        </SidebarLink>
+        <SidebarLink
+          label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
+          shortcut={shortcuts.sidebar}
+          onClick={toggleSidebar}
+          bar
+          class={bar() && "order-first"}
+        >
+          <PanelLeft />
+        </SidebarLink>
+        <Show when={!bar()}>{props.footer}</Show>
+        {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
+        <div class="contents" style={{ "--edge": edge() }}>
+          <button
+            type="button"
+            role="separator"
+            aria-label="Resize sidebar"
+            aria-orientation="vertical"
+            aria-controls={id}
+            interestfor={tip}
+            aria-valuenow={collapsed() ? 0 : Math.round(width())}
+            aria-valuemin={0}
+            aria-valuemax={MAX}
+            onPointerDown={(event) => {
+              // right and middle clicks aren't drags
+              if (event.button) return;
+              event.preventDefault();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              pressed = event.clientX;
+              dragged = false;
+            }}
+            onPointerMove={onPointerMove}
+            onLostPointerCapture={onRelease}
+            onClick={() => {
+              if (!dragged) toggleSidebar();
+              dragged = false;
+            }}
+            onKeyDown={onResizeKeyDown}
+            class={[
+              // over the page, whose border it lights
+              bar() && "hidden",
+              "pointer-coarse:hidden absolute z-1 inset-y-3 left-full -ml-1 w-4 cursor-col-resize touch-none",
+              interestTrigger,
+              // lights the page's border, brightest by the pointer
+              "after:absolute after:inset-y-0 after:left-3 after:w-px after:mask-y-from-95%",
+              "after:[--from:calc(var(--y,50%)_-_--spacing(51))] after:[--to:calc(var(--y,50%)_+_--spacing(45))]",
+              "after:bg-linear-[transparent,var(--color-sp-subtle)_var(--from)_var(--to),transparent]",
+              "after:opacity-0 after:transition-opacity hover:after:opacity-100",
+              // focused, the whole border is accented in place of an outline
+              "outline-none focus-visible:after:opacity-100 focus-visible:after:bg-none focus-visible:after:bg-sp-accent",
+            ]}
+          />
+          <Tooltip
+            id={tip}
+            side="none"
+            // placed without an anchor, which is slow to follow while dragging
+            class={[
+              "-translate-y-1/2",
+              "m-0! left-[calc(var(--edge)_+_--spacing(5))]",
+              // half its height, and a margin, from the window's edges
+              "top-[clamp(--spacing(7.5),var(--y,50%),calc(100dvh_-_--spacing(7.5)))]",
+            ]}
+          >
+            <div>
+              <div>Drag to resize</div>
+              <div>Click to {collapsed() ? "expand" : "collapse"}</div>
+            </div>
+          </Tooltip>
+        </div>
+      </aside>
+    </>
   );
 }
 

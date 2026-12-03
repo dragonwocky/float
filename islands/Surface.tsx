@@ -1,29 +1,7 @@
 import type { ParentProps } from "solid-js";
 
+import { pads, surfaceClass } from "../styles";
 import type { Class } from "../types";
-
-const pads = {
-  none: "[--sp-pad:0px]",
-  tight: "p-1 [--sp-pad:--spacing(1)]",
-  normal: "p-4 [--sp-pad:--spacing(4)]",
-  loose: "p-6 [--sp-pad:--spacing(6)]",
-};
-
-// a card on the page, or an overlay above it. children round their corners with
-// rounded-(--sp-inner), so they're concentric with it
-const surfaceClass = (props: { overlay?: boolean; pad?: keyof typeof pads }) => [
-  "surface rounded-lg bg-sp-raised [--sp-radius:var(--radius-lg)]",
-  "[--sp-inner:max(0px,calc(var(--sp-radius)-var(--sp-pad)-var(--sp-edge)))]",
-  pads[props.pad ?? "none"],
-  // a border on the page, or a ring with a shadow above it, never both
-  props.overlay
-    ? "ring ring-sp-border shadow-xs dark:shadow-md [--sp-edge:0px]"
-    : [
-        "border border-sp-border [--sp-edge:1px]",
-        // a card in a card is just its contents
-        "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
-      ],
-];
 
 export default function Surface(
   props: ParentProps<{
@@ -36,4 +14,19 @@ export default function Surface(
   return <div class={[surfaceClass(props), props.class]}>{props.children}</div>;
 }
 
-export { surfaceClass };
+// inside a surface, with corners concentric with its, e.g. an item of a menu
+function Inner(
+  props: ParentProps<{
+    // drawn as chosen, e.g. the option that's picked
+    selected?: boolean;
+    class?: Class;
+  }>,
+) {
+  return (
+    <div class={["rounded-(--sp-inner)", props.selected && "bg-sp-selected", props.class]}>
+      {props.children}
+    </div>
+  );
+}
+
+export { Inner };

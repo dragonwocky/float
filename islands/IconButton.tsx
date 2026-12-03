@@ -1,8 +1,9 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, type ParentProps } from "solid-js";
 
+import { interestTrigger } from "../styles";
 import type { Class } from "../types";
-import Tooltip, { interestTrigger } from "./Tooltip";
+import Tooltip from "./Tooltip";
 
 const tones = {
   neutral: "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
@@ -38,7 +39,8 @@ export default function IconButton(
         class={[
           "p-1.5 rounded-md cursor-pointer",
           tones[props.tone ?? "neutral"],
-          "[&>svg]:size-4",
+          // a line as tall as its Icon, so it's square
+          "text-sm/4",
           interestTrigger,
           props.class,
         ]}

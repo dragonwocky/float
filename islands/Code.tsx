@@ -5,6 +5,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 
 import { paint } from "../highlight";
 import type { Class } from "../types";
+import Icon from "./Icon";
 import IconButton from "./IconButton";
 
 // a block of code, highlighted, with a button to copy it
@@ -47,9 +48,11 @@ export default function Code(props: {
             setTimeout(() => setCopied(false), 2000);
           }}
         >
-          <Show when={copied()} fallback={<Copy />}>
-            <Check />
-          </Show>
+          <Icon>
+            <Show when={copied()} fallback={<Copy />}>
+              <Check />
+            </Show>
+          </Icon>
         </IconButton>
       </div>
       <span aria-live="polite" class="sr-only">

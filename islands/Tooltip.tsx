@@ -1,8 +1,8 @@
 import { For, Show, type ParentProps } from "solid-js";
 
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Kbd from "./Kbd";
-import { surfaceClass } from "./Surface";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -21,14 +21,6 @@ declare module "@solidjs/web" {
 if (!("interestForElement" in HTMLButtonElement.prototype))
   // @ts-expect-error -- untyped, and only imported for what it does
   void import("interestfor");
-
-// for the trigger: once one tooltip is open, moving to the next is instant; as variables,
-// which the polyfill reads, and :is(), so browsers without :interest-source keep the rule
-const interestTrigger = [
-  "[--interest-delay-start:0.4s] [--interest-delay-end:0.1s]",
-  "[interest-delay:var(--interest-delay-start)_var(--interest-delay-end)]",
-  "[:root:has(:is(:interest-source,.interest-source))_&]:[--interest-delay-start:0s]",
-];
 
 // opens on hover, focus or long-press of the <button> or <a> whose interestfor is this id
 export default function Tooltip(
@@ -72,5 +64,3 @@ export default function Tooltip(
     </div>
   );
 }
-
-export { interestTrigger };

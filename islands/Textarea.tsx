@@ -1,10 +1,11 @@
 import { createUniqueId, Show } from "solid-js";
 
+import { inputClass } from "../styles";
 import type { Class } from "../types";
-import { inputClass } from "./Input";
 import Label from "./Label";
 
-// prose that may run to several lines; it grows as it's typed into
+// prose that may run to several lines; it grows as it's typed into, as the Editor does,
+// rather than being dragged larger
 export default function Textarea(props: {
   label: string;
   hideLabel?: boolean;
@@ -34,7 +35,7 @@ export default function Textarea(props: {
         aria-describedby={props.error ? `${id}-error` : undefined}
         class={[
           inputClass(props.error),
-          "block px-3 py-2 text-sm/6 min-h-20 max-h-96 field-sizing-content resize-y",
+          "block w-full px-3 py-2 text-sm/6 min-h-20 max-h-96 field-sizing-content resize-none",
           props.class,
         ]}
       />

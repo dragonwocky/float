@@ -1,7 +1,7 @@
 import { createUniqueId, For, Show } from "solid-js";
 
+import { checkClass } from "../styles";
 import type { Class } from "../types";
-import { checkClass } from "./Checkbox";
 
 type Option = { value: string; label: string; description?: string; disabled?: boolean };
 

@@ -2,8 +2,8 @@ import type { ShjLanguages } from "rangi";
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 
 import { numbers, paint, type Mark } from "../highlight";
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
-import { surfaceClass } from "./Surface";
 
 // shown as dots: indentation, trailing spaces and runs, not single spaces between words
 const SPACES = /^ +| {2,}| +$/gm,
@@ -16,7 +16,7 @@ const SPACES = /^ +| {2,}| +$/gm,
 // a stretch of the value to underline and explain; detail marks code with backticks
 type Warning = { start: number; end: number; title: string; detail: string };
 
-export default function CodeEditor(props: {
+export default function Editor(props: {
   label: string;
   value: string;
   setValue: (value: string) => void;

@@ -1,10 +1,8 @@
-import type { Class } from "../types";
-
-type Tone = "neutral" | "accent" | "success" | "warning" | "danger";
+import type { Class, Tone } from "../types";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-sp-subtle",
-  accent: "bg-sp-accent",
+  info: "bg-sp-info",
   success: "bg-sp-success",
   warning: "bg-sp-warning",
   danger: "bg-sp-danger",

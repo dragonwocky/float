@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, type ParentProps } from "solid-js";
 
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
-import { surfaceClass } from "./Surface";
 
 export default function Modal(
   props: ParentProps<{
@@ -37,7 +37,8 @@ export default function Modal(
         pressedOutside && event.target === event.currentTarget && props.onClose(event)
       }
       class={[
-        "size-full max-w-none max-h-none bg-transparent text-inherit",
+        // never scrolls, even to bring a focused option into view: what's in it shrinks to fit
+        "size-full max-w-none max-h-none p-6 sm:p-12 overflow-clip bg-transparent text-inherit",
         "overscroll-contain backdrop:overflow-hidden backdrop:overscroll-contain",
         "open:flex items-center justify-center opacity-0 open:opacity-100 open:animate-pop",
         "transition-discrete transition-all backdrop:bg-black/60 backdrop:transition-opacity",
@@ -46,15 +47,19 @@ export default function Modal(
     >
       <div
         class={[
-          "grow relative max-h-192 m-6 sm:m-12",
+          "grow relative flex flex-col max-h-[min(--spacing(192),100%)]",
           props.palette
-            ? // moved up on short windows so its list (about 30rem) still fits
-              "max-w-2xl self-start md:mt-[max(--spacing(12),min(25dvh,100dvh_-_--spacing(120)))]"
+            ? [
+                "max-w-2xl self-start",
+                // moved up on short windows so its list (about 30rem) still fits
+                "[--mt:max(0px,min(25dvh,100dvh_-_--spacing(120))_-_--spacing(12))]",
+                "md:mt-(--mt) md:max-h-[calc(100%_-_var(--mt))]",
+              ]
             : "max-w-md",
         ]}
       >
         <div
-          class={[surfaceClass({ overlay: true }), "@container h-full overflow-auto", props.class]}
+          class={[surfaceClass({ overlay: true }), "@container min-h-0 overflow-auto", props.class]}
         >
           {props.children}
         </div>

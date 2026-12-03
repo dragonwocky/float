@@ -1,24 +1,33 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show } from "solid-js";
 
+import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Label from "./Label";
 
-const inputClass = (error?: string) => [
-  "w-full rounded-md text-current placeholder:text-sp-subtle",
-  // the outline covers the border, rather than going around it
-  "border focus-visible:-outline-offset-1",
-  "bg-sp-raised dark:bg-transparent border-sp-border",
-  error && "ring-1 ring-sp-danger outline-sp-danger",
-];
-
 type Native = Pick<
   JSX.InputHTMLAttributes<HTMLInputElement>,
-  "type" | "name" | "required" | "autocomplete" | "inputmode" | "spellcheck"
+  "name" | "required" | "autocomplete" | "inputmode" | "spellcheck"
 >;
+
+// the types it's drawn for: checkbox and radio are Checkbox and RadioGroup, and month and
+// week fall back to text in some browsers. search is for Search, which adds its landmark
+type Type =
+  | "text"
+  | "email"
+  | "password"
+  | "tel"
+  | "url"
+  | "search"
+  | "number"
+  | "date"
+  | "time"
+  | "datetime-local"
+  | "color";
 
 export default function Input(
   props: Native & {
+    type?: Type;
     label: string;
     // for a field whose purpose is clear from where it sits
     hideLabel?: boolean;
@@ -46,13 +55,21 @@ export default function Input(
         autocomplete={props.autocomplete}
         inputmode={props.inputmode}
         spellcheck={props.spellcheck}
-        value={props.value ?? ""}
+        // a colour's value can't be empty
+        value={props.value ?? (props.type === "color" ? "#000000" : "")}
         ref={props.ref}
         onInput={(e) => props.setValue?.(e.currentTarget.value)}
         placeholder={props.placeholder}
         aria-invalid={props.error ? "true" : undefined}
         aria-describedby={props.error ? `${id}-error` : undefined}
-        class={[inputClass(props.error), "px-3 py-1.25 text-sm/5", props.class]}
+        class={[
+          inputClass(props.error),
+          // a colour's swatch fills it, so it isn't padded, and every swatch is the same size
+          // as tall whatever the type, as some native pickers are a pixel taller
+          "h-8",
+          props.type === "color" ? "w-16 cursor-pointer" : "w-full px-3 py-1.25 text-sm/5",
+          props.class,
+        ]}
       />
       {/* always there, so an error that appears is announced */}
       <div aria-live="polite">
@@ -65,5 +82,3 @@ export default function Input(
     </div>
   );
 }
-
-export { inputClass };

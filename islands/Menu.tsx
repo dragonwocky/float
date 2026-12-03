@@ -1,10 +1,9 @@
 import { dynamic, type JSX } from "@solidjs/web";
-import { createUniqueId, For, Show, type ParentProps } from "solid-js";
+import { createUniqueId, For, type ParentProps } from "solid-js";
 
+import { buttonClass, surfaceClass } from "../styles";
 import type { Class } from "../types";
-import { buttonClass } from "./Button";
 import Icon from "./Icon";
-import { surfaceClass } from "./Surface";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -145,9 +144,8 @@ function MenuItem(props: { item: Exclude<Item, "separator">; onSelect: () => voi
         props.item.danger && "text-sp-danger",
       ]}
     >
-      <span class="inline-flex size-4 shrink-0">
-        <Show when={props.item.icon}>{(icon) => <Icon>{icon()()}</Icon>}</Show>
-      </span>
+      {/* as wide without an icon, so labels line up */}
+      <Icon class="w-[1.15em]">{props.item.icon?.()}</Icon>
       <span class="truncate">{props.item.label}</span>
     </El>
   );

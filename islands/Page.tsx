@@ -14,7 +14,8 @@ export default function Page(
   let $page: HTMLElement | undefined;
   onSettled(() => (props.restore && $page ? restoreScroll($page) : undefined));
   return (
-    <div class="h-full rounded-lg bg-sp-canvas">
+    // beside the Sidebar, or under its bar on narrow windows
+    <div class="grow min-w-0 min-h-0 m-2 max-md:mt-0 rounded-lg bg-sp-canvas">
       <main
         ref={(el) => ($page = el)}
         class={[

@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, For, Show } from "solid-js";
 
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
-import { surfaceClass } from "./Surface";
 
 type Column<T> = {
   label: string;
@@ -47,7 +47,7 @@ export default function Table<T>(props: {
                 // a border on the edge it sticks over, as it's the same colour as the rows
                 <th
                   scope="col"
-                  class="px-4 py-2.5 border-b border-sp-border text-xs font-medium text-sp-muted whitespace-nowrap"
+                  class="h-11 px-4 py-4 align-top border-b border-sp-border text-xs font-medium text-sp-muted whitespace-nowrap"
                 >
                   <span data-bone="text">{column.label}</span>
                 </th>
@@ -73,12 +73,15 @@ export default function Table<T>(props: {
                     <Show
                       when={column.header}
                       fallback={
-                        <td class={["px-4 py-2.5 align-top", column.class]}>
+                        <td class={["h-11 px-4 py-4 align-top", column.class]}>
                           <span data-bone="text">{column.cell(row)}</span>
                         </td>
                       }
                     >
-                      <th scope="row" class={["px-4 py-2.5 align-top font-medium", column.class]}>
+                      <th
+                        scope="row"
+                        class={["h-11 px-4 py-4 align-top font-medium", column.class]}
+                      >
                         <span data-bone="text">{column.cell(row)}</span>
                       </th>
                     </Show>

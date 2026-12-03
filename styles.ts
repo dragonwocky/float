@@ -1,0 +1,102 @@
+// classes and props shared between components; not in the package's exports, so apps
+// reach them only through the components
+import type { JSX } from "@solidjs/web";
+import type { ParentProps } from "solid-js";
+
+import type { Class } from "./types";
+
+// a link with an href, or a button
+type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
+  (
+    | { href: string }
+    | {
+        type?: JSX.ButtonHTMLAttributes<HTMLButtonElement>["type"];
+        onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
+        disabled?: boolean;
+      }
+  ) & {
+    class?: Class;
+  } & T
+>;
+
+const buttonProps = (props: ButtonProps) => ({
+  href: "href" in props ? props.href : undefined,
+  type: "type" in props ? props.type : undefined,
+  onClick: "onClick" in props ? props.onClick : undefined,
+  disabled: "disabled" in props ? props.disabled : undefined,
+});
+
+const buttonClass = (accent?: boolean) => [
+  "rounded-md px-3 py-1.5 cursor-pointer disabled:cursor-default disabled:opacity-50",
+  "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4 text-current",
+  accent
+    ? "ring ring-sp-accent/60 bg-sp-accent/20 not-disabled:hover:bg-sp-accent/30"
+    : "not-disabled:hover:bg-sp-hover",
+];
+
+const inputClass = (error?: string) => [
+  "rounded-md text-current placeholder:text-sp-subtle",
+  // the outline covers the border, rather than going around it
+  "border focus-visible:-outline-offset-1",
+  "bg-sp-raised dark:bg-transparent border-sp-border",
+  error && "ring-1 ring-sp-danger outline-sp-danger",
+  // a colour input's swatch fills it, to its rounded corners inside the border
+  "[&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:border-0",
+  "[&::-webkit-color-swatch]:rounded-[calc(var(--radius-md)-1px)] [&::-moz-color-swatch]:rounded-[calc(var(--radius-md)-1px)]",
+];
+
+// the browser's own control in the accent colour, which radios use
+const checkClass = "shrink-0 size-4 m-0 accent-sp-accent cursor-pointer";
+
+const pads = {
+  none: "[--sp-pad:0px]",
+  tight: "p-1 [--sp-pad:--spacing(1)]",
+  normal: "p-4 [--sp-pad:--spacing(4)]",
+  loose: "p-6 [--sp-pad:--spacing(6)]",
+};
+
+// a card on the page, or an overlay above it. its Inners, and components drawn in it, round
+// their corners with rounded-(--sp-inner), so they're concentric with it
+const surfaceClass = (props: { overlay?: boolean; pad?: keyof typeof pads }) => [
+  "surface rounded-lg bg-sp-raised [--sp-radius:var(--radius-lg)]",
+  "[--sp-inner:max(0px,calc(var(--sp-radius)-var(--sp-pad)-var(--sp-edge)))]",
+  pads[props.pad ?? "none"],
+  // a border on the page, or a ring with a shadow above it, never both
+  props.overlay
+    ? "ring ring-sp-border shadow-xs dark:shadow-md [--sp-edge:0px]"
+    : [
+        "border border-sp-border [--sp-edge:1px]",
+        // a card in a card is just its contents
+        "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
+      ],
+];
+
+// for a tooltip's trigger: once one tooltip is open, moving to the next is instant; as
+// variables, which the polyfill reads, and :is(), so browsers without :interest-source keep the rule
+const interestTrigger = [
+  "[--interest-delay-start:0.4s] [--interest-delay-end:0.1s]",
+  "[interest-delay:var(--interest-delay-start)_var(--interest-delay-end)]",
+  "[:root:has(:is(:interest-source,.interest-source))_&]:[--interest-delay-start:0s]",
+];
+
+// text colours, shared by Text and Icon
+const textTones = {
+  muted: "text-sp-muted",
+  subtle: "text-sp-subtle",
+  accent: "text-sp-accent",
+  success: "text-sp-success",
+  warning: "text-sp-warning",
+  danger: "text-sp-danger",
+};
+
+export {
+  buttonClass,
+  buttonProps,
+  checkClass,
+  inputClass,
+  interestTrigger,
+  pads,
+  surfaceClass,
+  textTones,
+  type ButtonProps,
+};

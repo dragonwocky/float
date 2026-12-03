@@ -1,7 +1,7 @@
 import type { ParentProps } from "solid-js";
 
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
-import { surfaceClass } from "./Surface";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
   return (

@@ -229,7 +229,7 @@ export default function Select(props: {
                   "rounded-[calc(var(--radius-lg)-var(--spacing))]",
                   "flex items-center gap-2 px-2 py-1.5 text-sm text-sp-fg cursor-pointer",
                   "disabled:text-sp-subtle disabled:cursor-default disabled:hover:bg-transparent",
-                  "hover:bg-sp-hover focus-visible:bg-sp-hover outline-none checked:font-medium",
+                  "hover:bg-sp-hover focus-visible:bg-sp-hover outline-none",
                   "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-sp-accent [&::checkmark]:appearance-none",
                   // what enter chooses from the filter
                   query() && first() === option() && "group-has-[input:focus]:bg-sp-hover",

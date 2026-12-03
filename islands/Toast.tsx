@@ -1,12 +1,12 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For } from "solid-js";
 
-import type { Class } from "../types";
+import { surfaceClass } from "../styles";
+import type { Class, Tone } from "../types";
+import Icon from "./Icon";
 import IconButton from "./IconButton";
 import StatusDot from "./StatusDot";
-import { surfaceClass } from "./Surface";
 
-type Tone = "neutral" | "success" | "warning" | "danger";
 type Toast = { message: string; tone: Tone; from: Element | null };
 
 const [toasts, setToasts] = createSignal<Toast[]>([]),
@@ -76,7 +76,9 @@ export default function Toasts(props: { class?: Class }) {
                 {/* centred on the message's first line */}
                 <span class="flex items-center box-content h-lh py-2.5">
                   <IconButton label="Close" onClick={() => close(toast, $toast!)}>
-                    <X />
+                    <Icon>
+                      <X />
+                    </Icon>
                   </IconButton>
                 </span>
               </div>

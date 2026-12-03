@@ -29,6 +29,8 @@ export default function Kbd(props: ParentProps<{ class?: Class }>) {
       <Show when={symbol()} fallback={props.children}>
         {(key) => (
           <>
+            {/* text, so it has a baseline to sit on as letter keys do, rather than its bottom edge */}
+            <span aria-hidden="true">{"​"}</span>
             {key().icon()}
             <span class="sr-only">{key().label}</span>
           </>

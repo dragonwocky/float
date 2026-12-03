@@ -1,7 +1,7 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { children, Show } from "solid-js";
 
-import { buttonProps, type ButtonProps } from "./Button";
+import { buttonProps, type ButtonProps } from "../styles";
 
 // a link, a button, or static when given neither href nor onClick
 export default function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
