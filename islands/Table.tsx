@@ -9,7 +9,7 @@ type Column<T> = {
   cell: (row: T) => JSX.Element;
   // names its row, e.g. the first column of names
   header?: boolean;
-  // e.g. a width, or font-mono
+  // on its cells, e.g. font-mono or tabular-nums
   class?: Class;
 };
 
@@ -51,10 +51,7 @@ export default function Table<T>(props: {
                 // a border on the edge it sticks over, as it's the same colour as the rows
                 <th
                   scope="col"
-                  class={[
-                    "px-4 py-2.5 border-b border-sp-border text-xs font-medium text-sp-muted whitespace-nowrap",
-                    column.class,
-                  ]}
+                  class="px-4 py-2.5 border-b border-sp-border text-xs font-medium text-sp-muted whitespace-nowrap"
                 >
                   <span data-bone="text">{column.label}</span>
                 </th>
