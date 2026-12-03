@@ -16,6 +16,11 @@ export default {
     },
     { name: "children", type: "JSX.Element", description: "The heading, in sentence case." },
     {
+      name: "id",
+      type: "string",
+      description: "To link to it with a `#hash`, from this page or another.",
+    },
+    {
       name: "class",
       type: "Class",
       description:
