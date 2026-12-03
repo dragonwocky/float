@@ -31,6 +31,7 @@ export default function IconButton(
       <button
         type={props.type ?? "button"}
         aria-label={props.label}
+        data-bone
         aria-pressed={props.pressed === undefined ? undefined : props.pressed ? "true" : "false"}
         interestfor={tip}
         onClick={props.onClick}

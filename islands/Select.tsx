@@ -154,6 +154,7 @@ export default function Select(props: {
       </Label>
       <select
         id={id}
+        data-bone
         // before it has options, as single selects start with the first chosen
         ref={(select) => {
           $select = select;

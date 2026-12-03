@@ -1,39 +1,26 @@
-import { For, Show } from "solid-js";
+import { children, Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
-import List from "./List";
 
-// stands in for content while it loads; sized by class
-export default function Skeleton(props: { class?: Class }) {
+// what's put in it is drawn as its own skeleton, so give it the components the content
+// will be in, with stand-in text as long as what's expected. empty, it's a block sized by class
+export default function Skeleton(props: ParentProps<{ class?: Class }>) {
+  const content = children(() => props.children);
   return (
-    <div
-      aria-hidden="true"
-      class={["max-w-full rounded-md bg-sp-selected motion-safe:animate-pulse", props.class]}
-    />
+    <Show
+      when={content()}
+      fallback={
+        <div data-skeleton aria-hidden="true" class="contents">
+          <div data-bone class={["max-w-full rounded-md", props.class]} />
+        </div>
+      }
+    >
+      <div class={props.class}>
+        <progress aria-label="Loading" class="sr-only" />
+        <div data-skeleton inert aria-hidden="true" class="contents">
+          {content()}
+        </div>
+      </div>
+    </Show>
   );
 }
-
-// a List of Rows, with or without icons
-function SkeletonList(props: { icon?: boolean; class?: Class }) {
-  return (
-    <div role="progressbar" aria-label="Loading">
-      <List class={props.class}>
-        <For each={["w-40", "w-56", "w-32"]}>
-          {(width) => (
-            <li>
-              <div class="flex items-center gap-3 min-h-11 px-4">
-                <Show when={props.icon}>
-                  <Skeleton class="size-4" />
-                </Show>
-                <Skeleton class={["h-4", width]} />
-                <Skeleton class="ml-auto h-4 w-16" />
-              </div>
-            </li>
-          )}
-        </For>
-      </List>
-    </div>
-  );
-}
-
-export { SkeletonList };

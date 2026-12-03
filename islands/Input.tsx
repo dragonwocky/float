@@ -29,6 +29,7 @@ export default function Input(props: {
       </Show>
       <input
         id={id}
+        data-bone
         value={props.value}
         ref={props.ref}
         onInput={(e) => props.setValue?.(e.currentTarget.value || "")}

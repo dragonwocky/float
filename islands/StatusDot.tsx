@@ -14,6 +14,7 @@ const tones: Record<Tone, string> = {
 export default function StatusDot(props: { tone: Tone; label?: string; class?: Class }) {
   return (
     <span
+      data-bone
       role={props.label ? "img" : undefined}
       aria-label={props.label}
       aria-hidden={props.label ? undefined : "true"}

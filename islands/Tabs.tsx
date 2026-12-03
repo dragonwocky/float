@@ -44,6 +44,7 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
             <button
               id={tabId(tab)}
               role="tab"
+              data-bone
               type="button"
               aria-selected={current() === tab ? "true" : "false"}
               aria-controls={panelId(tab)}
@@ -81,20 +82,3 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     </div>
   );
 }
-
-// while the page loads
-function TabsSkeleton(props: { labels: string[] }) {
-  return (
-    <div aria-hidden="true" class="flex flex-wrap gap-1 mb-6">
-      <For each={props.labels}>
-        {(label) => (
-          <span class="px-3 py-2.25 rounded-md bg-sp-selected text-sm font-medium text-transparent select-none motion-safe:animate-pulse">
-            {label}
-          </span>
-        )}
-      </For>
-    </div>
-  );
-}
-
-export { TabsSkeleton };

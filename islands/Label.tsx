@@ -11,7 +11,7 @@ export default function Label(
 ) {
   return (
     <label for={props.for} class={["block text-xs font-medium text-sp-muted mb-2.5", props.class]}>
-      {props.children}
+      <span data-bone="text">{props.children}</span>
     </label>
   );
 }

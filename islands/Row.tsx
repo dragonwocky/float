@@ -23,10 +23,14 @@ export default function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.
         ]}
       >
         <Show when={props.icon}>
-          <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.icon}</span>
+          <span data-bone class="shrink-0 text-sp-muted [&>svg]:size-4">
+            {props.icon}
+          </span>
         </Show>
         {/* the meta moves under it once there's no room for both */}
-        <span class="grow basis-32 min-w-0 truncate">{props.children}</span>
+        <span class="grow basis-32 min-w-0 truncate">
+          <span data-bone="text">{props.children}</span>
+        </span>
         <Show when={meta()}>
           <span class="max-w-full @xl:ml-auto flex flex-wrap @xl:justify-end items-center gap-2 text-xs text-sp-muted">
             {meta()}

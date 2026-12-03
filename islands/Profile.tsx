@@ -17,7 +17,10 @@ export default function Profile(props: { name: string; email?: string; picture?:
       >
         <div class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sp-muted transition hover:bg-sp-hover hover:text-sp-fg group-focus-visible:outline-2 outline-sp-accent">
           {/* centred on the links' icons */}
-          <div class="relative flex items-center justify-center shrink-0 size-5 rounded-full overflow-hidden bg-sp-selected text-xs text-sp-fg font-medium">
+          <div
+            data-bone
+            class="relative flex items-center justify-center shrink-0 size-5 rounded-full overflow-hidden bg-sp-selected text-xs text-sp-fg font-medium"
+          >
             {/* under the picture, so it shows if that's missing or fails to load */}
             <span aria-hidden="true">{props.name.charAt(0).toUpperCase()}</span>
             <Show when={props.picture}>
@@ -33,8 +36,12 @@ export default function Profile(props: { name: string; email?: string; picture?:
             </Show>
           </div>
           <div class="min-w-0">
-            <div class="truncate font-medium">{props.name}</div>
-            <div class="truncate text-xs text-sp-muted">{props.email}</div>
+            <div class="truncate font-medium">
+              <span data-bone="text">{props.name}</span>
+            </div>
+            <div class="truncate text-xs text-sp-muted">
+              <span data-bone="text">{props.email}</span>
+            </div>
           </div>
         </div>
       </button>

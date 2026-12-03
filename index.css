@@ -127,3 +127,46 @@
     font-size: var(--text-base);
   }
 }
+
+/* inside a Skeleton, the parts components mark as bones are drawn as pulsing shapes, and
+   everything else is hidden. unlayered, to win over the components' own colours */
+[data-skeleton] {
+  &,
+  & * {
+    color: transparent;
+  }
+  & ::placeholder {
+    color: transparent;
+  }
+  & [data-bone] {
+    border-color: transparent;
+    box-shadow: none;
+    background-color: var(--color-sp-selected);
+    animation: sp-pulse 2s ease-in-out infinite;
+  }
+  /* text, as bars as long as its lines */
+  & [data-bone="text"] {
+    border-radius: var(--radius-sm);
+    box-decoration-break: clone;
+  }
+  & [data-bone] * {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & [data-bone] {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    & [data-bone] {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+  }
+}
+
+@keyframes sp-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

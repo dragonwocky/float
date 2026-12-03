@@ -13,6 +13,7 @@ export default function Kbd(props: ParentProps<{}>) {
   const symbol = () => (typeof props.children === "string" ? icons[props.children] : undefined);
   return (
     <kbd
+      data-bone
       class={[
         "inline-flex items-center justify-center min-w-5 h-5 px-1 rounded",
         "bg-sp-hover font-sans text-xs text-sp-muted",

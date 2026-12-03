@@ -10,7 +10,7 @@ export default function Checkbox(props: {
   class?: Class;
 }) {
   return (
-    <span class={["relative inline-flex shrink-0 size-4", props.class]}>
+    <span data-bone class={["relative inline-flex shrink-0 size-4 rounded-sm", props.class]}>
       <input
         type="checkbox"
         aria-label={props.label}

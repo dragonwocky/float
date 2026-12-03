@@ -31,6 +31,7 @@ export default function Title(
             <nav aria-label="Breadcrumb" class="flex items-center gap-2">
               <a
                 href={parent().href}
+                data-bone="text"
                 class="font-display font-semibold text-2xl text-sp-muted hover:text-sp-fg"
               >
                 {parent().label}

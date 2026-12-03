@@ -25,7 +25,7 @@ export default function Text(
         props.tone && tones[props.tone],
       ]}
     >
-      {props.children}
+      <span data-bone="text">{props.children}</span>
     </p>
   );
 }

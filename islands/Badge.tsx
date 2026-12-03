@@ -6,6 +6,7 @@ import StatusDot, { type Tone } from "./StatusDot";
 export default function Badge(props: ParentProps<{ tone?: Tone; class?: Class }>) {
   return (
     <span
+      data-bone
       class={[
         "inline-flex items-center gap-1.5 h-5 px-2 rounded-full border border-sp-border",
         "text-xs font-medium text-sp-muted whitespace-nowrap",

@@ -16,7 +16,7 @@ export default function Heading(props: ParentProps<{ level: 1 | 2 | 3 }>) {
       tabindex={props.level === 1 ? -1 : undefined}
       class={["font-semibold text-balance wrap-anywhere outline-none", levels[props.level]]}
     >
-      {props.children}
+      <span data-bone="text">{props.children}</span>
     </H>
   );
 }
