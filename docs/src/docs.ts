@@ -1,0 +1,64 @@
+import type { Component } from "solid-js";
+
+type Prop = { name: string; type: string; default?: string; description: string };
+
+// a component's page, written by hand
+// shortcut: hand-written props, upgrade to TS extraction if they drift
+type Doc = {
+  group: "Layout and type" | "Actions" | "Forms" | "Status" | "Overlays" | "Navigation" | "Content";
+  description: string;
+  // when it isn't the file's default export
+  imports?: string;
+  enforces?: string[];
+  props: Prop[];
+  accessibility: string[];
+  dos?: string[];
+  donts?: string[];
+};
+
+type Example = { name: string; title: string; render: Component; source: string };
+
+const docs = import.meta.glob<Doc>("../components/*.tsx", { eager: true, import: "default" }),
+  rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
+  sources = import.meta.glob<string>("../examples/*/*.tsx", {
+    eager: true,
+    import: "default",
+    query: "?raw",
+  });
+
+const nameOf = (path: string) =>
+    path
+      .split("/")
+      .at(-1)!
+      .replace(/\.tsx$/, ""),
+  // examples are ordered by a number before their title, e.g. 1-accent.tsx
+  titleOf = (file: string) => {
+    const words = file.replace(/^\d+-/, "").replaceAll("-", " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  };
+
+const components = Object.entries(docs)
+    .map(([path, doc]) => ({ name: nameOf(path), ...doc }))
+    .sort((a, b) => a.name.localeCompare(b.name)),
+  examples = (dir: string): Example[] =>
+    Object.keys(rendered)
+      .filter((path) => path.split("/").at(-2) === dir)
+      .sort()
+      .map((path) => ({
+        name: nameOf(path),
+        title: titleOf(nameOf(path)),
+        render: rendered[path],
+        source: sources[path],
+      }));
+
+const groups: Doc["group"][] = [
+  "Layout and type",
+  "Actions",
+  "Forms",
+  "Status",
+  "Overlays",
+  "Navigation",
+  "Content",
+];
+
+export { components, examples, groups, type Doc, type Example, type Prop };

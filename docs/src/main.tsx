@@ -1,0 +1,58 @@
+import Command from "@lucide/solid/icons/command";
+import { render } from "@solidjs/web";
+import { For } from "solid-js";
+import CommandMenu, { setCommandMenu } from "sparks/CommandMenu";
+import Loader from "sparks/Loader";
+import Page from "sparks/Page";
+import Route from "sparks/Route";
+import { shortcuts } from "sparks/shortcuts";
+import Sidebar, { SidebarLink } from "sparks/Sidebar";
+
+import { search } from "./commands";
+import ComponentPage from "./ComponentPage";
+import Components from "./Components";
+import NotFound from "./NotFound";
+import { pages } from "./pages";
+import Start from "./Start";
+
+render(
+  () => (
+    <div class="flex w-full h-full bg-sp-canvas text-sp-fg">
+      <Loader />
+      <CommandMenu search={search} />
+      <Sidebar>
+        <SidebarLink
+          label="Search"
+          shortcut={shortcuts.commandMenu}
+          onClick={() => setCommandMenu(true)}
+        >
+          <Command />
+        </SidebarLink>
+        <For each={pages}>
+          {(page) => (
+            <SidebarLink label={page.label} href={page.href}>
+              {page.icon()}
+            </SidebarLink>
+          )}
+        </For>
+      </Sidebar>
+      <div class="w-full min-w-0 m-2">
+        <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
+          <Route pattern="*">
+            <NotFound />
+          </Route>
+          <Route pattern={{ pathname: "/" }}>
+            <Start />
+          </Route>
+          <Route pattern={{ pathname: "/components{/}?" }}>
+            <Components />
+          </Route>
+          <Route pattern={{ pathname: "/components/:name{/}?" }}>
+            <ComponentPage />
+          </Route>
+        </Page>
+      </div>
+    </div>
+  ),
+  document.querySelector("#root")!,
+);
