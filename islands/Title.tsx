@@ -47,7 +47,8 @@ export default function Title(
     >
       <div ref={(el) => ($title = el)} class="min-w-0">
         <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
-          <nav aria-label="Breadcrumbs">
+          {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
+          <nav aria-label="Breadcrumbs" data-untrimmed>
             {/* wraps whole steps onto more lines, rather than squeezing them */}
             <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
               <For each={props.parents}>

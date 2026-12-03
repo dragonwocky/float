@@ -130,14 +130,44 @@
 
   /* UI text sits on its cap height and baseline, so centring and padding are optical.
      text-box doesn't inherit, so it's set on each kind of text element; not in prose (p),
-     on layout containers (which would trim the lines inside them), in truncated text
-     (which clips what a trimmed line no longer holds) or the code editor (whose layers
-     share line boxes) */
-  :where(h1, h2, h3, h4, h5, h6, label, span, a, button, kbd, code, li, th, td, dt, dd):where(
-    :not(.truncate, .truncate *, p *, [data-untrimmed] *)
-  ) {
+     on layout containers (which would trim the lines inside them), or where text that
+     can wrap is aligned by its first line box ([data-untrimmed], e.g. a checkbox's label
+     and the code editor, whose layers share line boxes) */
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    legend,
+    caption,
+    figcaption,
+    summary,
+    span,
+    a,
+    button,
+    kbd,
+    code,
+    li,
+    th,
+    td,
+    dt,
+    dd,
+    option,
+    selectedcontent
+  ):where(:not(p *, [data-untrimmed] *)) {
     text-box: trim-both cap alphabetic;
   }
+}
+
+/* clipped across only, so a trimmed line's ascenders and descenders still show */
+@utility truncate {
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @theme {
