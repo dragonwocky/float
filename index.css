@@ -160,16 +160,12 @@
   ):where(:not(p *, [data-untrimmed] *)) {
     text-box: trim-both cap alphabetic;
   }
-}
-
-/* clipped across only, so a trimmed line's ascenders and descenders still show. clip,
-   unlike hidden, doesn't let a flex item shrink below its text, so min-width does */
-@utility truncate {
-  min-width: 0;
-  overflow-x: clip;
-  overflow-y: visible;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* trimmed to its cap height and baseline, truncated text would be clipped there, so its
+     clip is widened past them, without changing its size */
+  :where(.truncate) {
+    padding-block: 0.3em;
+    margin-block: -0.3em;
+  }
 }
 
 @theme {
