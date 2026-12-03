@@ -1,27 +1,41 @@
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import { createEffect, onSettled, Show, type ParentProps } from "solid-js";
+import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
-import { navigated } from "../router";
+import { navigated, route } from "../router";
 import type { Class } from "../types";
 import Heading from "./Heading";
 import Icon from "./Icon";
 import Stack from "./Stack";
 
-// the document's own title, which each page's is put before
-const site = document.title;
+type Crumb = { label: string; href: string };
 
-// the top of every page: where it is, as its heading, with its actions on the right
+// the document's own title, which each page's trail is put before
+const site = document.title,
+  crumbClass = "font-display font-semibold text-2xl";
+
+// the top of every page: its heading, under the pages it's in, with its actions on the right
 export default function Title(
-  props: ParentProps<{ title: string; parent?: { label: string; href: string }; class?: Class }>,
+  props: ParentProps<{
+    title: string;
+    // the pages it's under, outermost first
+    parents?: Crumb[];
+    class?: Class;
+  }>,
 ) {
   let $title: HTMLDivElement | undefined;
+  // the first on the page names it, so a Title further down, e.g. in an example, doesn't
+  const first = () => !!$title && document.querySelector("main h1") === $title.querySelector("h1");
   createEffect(
-    () => props.title,
-    (title) => void (document.title = site ? `${title} – ${site}` : title),
+    () => [props.title, ...(props.parents ?? []).map((crumb) => crumb.label).reverse()],
+    // once it's in the document, so it can tell if it's first
+    (trail) =>
+      void requestAnimationFrame(() => {
+        if (first()) document.title = [...trail, ...(site ? [site] : [])].join(" – ");
+      }),
   );
   // after following a link, so screen readers start from the new page
   onSettled(() => {
-    if (navigated()) $title?.querySelector("h1")?.focus({ preventScroll: true });
+    if (navigated() && first()) $title?.querySelector("h1")?.focus({ preventScroll: true });
   });
   return (
     // as tall with actions as without, so titles don't move between pages
@@ -31,30 +45,60 @@ export default function Title(
       justify="between"
       class={["min-h-9 mb-6", props.class]}
     >
-      <div ref={(el) => ($title = el)} class="flex flex-wrap items-center gap-x-2 gap-y-3 min-w-0">
-        <Show when={props.parent}>
-          {(parent) => (
-            <nav aria-label="Breadcrumb" class="flex items-center gap-2">
-              <a
-                href={parent().href}
-                data-bone="text"
-                class="font-display font-semibold text-2xl text-sp-muted hover:text-sp-fg"
-              >
-                {parent().label}
-              </a>
-              <span class="flex text-xl text-sp-subtle">
-                <Icon>
-                  <ChevronRight />
-                </Icon>
-              </span>
-            </nav>
-          )}
+      <div ref={(el) => ($title = el)} class="min-w-0">
+        <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
+          <nav aria-label="Breadcrumbs">
+            {/* wraps whole steps onto more lines, rather than squeezing them */}
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <For each={props.parents}>
+                {(crumb, i) => (
+                  <li class="flex items-start gap-2 min-w-0 max-w-full">
+                    <Show when={i() > 0}>
+                      <Chevron />
+                    </Show>
+                    <a
+                      href={crumb.href}
+                      data-bone="text"
+                      class={[
+                        crumbClass,
+                        // on one line, cut short only if wider than the whole trail
+                        "truncate",
+                        "text-sp-muted hover:text-sp-fg hover:underline underline-offset-4 decoration-2",
+                      ]}
+                    >
+                      {crumb.label}
+                    </a>
+                  </li>
+                )}
+              </For>
+              <li class="flex items-start gap-2 min-w-0">
+                <Chevron />
+                <Heading level={1}>
+                  <a href={route().pathname} aria-current="page">
+                    {props.title}
+                  </a>
+                </Heading>
+              </li>
+            </ol>
+          </nav>
         </Show>
-        <div class="min-w-0">
-          <Heading level={1}>{props.title}</Heading>
-        </div>
       </div>
       {props.children}
     </Stack>
   );
 }
+
+// a divider, which screen readers skip; centred on the first line of the step after it
+function Chevron() {
+  return (
+    <span class={["flex items-center h-lh text-sp-subtle", crumbClass]}>
+      <span class="flex text-xl">
+        <Icon>
+          <ChevronRight />
+        </Icon>
+      </span>
+    </span>
+  );
+}
+
+export { type Crumb };
