@@ -1,12 +1,12 @@
-import type { JSX } from "@solidjs/web";
 import { isShortcut } from "psyche";
 import { onSettled } from "solid-js";
 
+import type { Class } from "../types";
 import Input from "./Input";
 
 export default function Search(props: {
   placeholder: string;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
+  class?: Class;
   value?: string;
   setValue?: (value: string) => void;
 }) {

@@ -1,12 +1,13 @@
 import Check from "@lucide/solid/icons/check";
-import type { JSX } from "@solidjs/web";
+
+import type { Class } from "../types";
 
 // a native checkbox, restyled; the icon only draws the tick
 export default function Checkbox(props: {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
+  class?: Class;
 }) {
   return (
     <span class={["relative inline-flex shrink-0 size-4", props.class]}>

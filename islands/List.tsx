@@ -1,9 +1,8 @@
-import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
-export default function List(
-  props: ParentProps<{ class?: JSX.ElementAttributes<HTMLElement>["class"] }>,
-) {
+import type { Class } from "../types";
+
+export default function List(props: ParentProps<{ class?: Class }>) {
   return (
     <ul
       role="list"

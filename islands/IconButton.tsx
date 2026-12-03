@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
 import Tooltip, { interestTrigger } from "./Tooltip";
 
 const tones = {
@@ -21,7 +22,7 @@ export default function IconButton(
     onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
     pressed?: boolean;
     tone?: keyof typeof tones;
-    class?: JSX.ElementAttributes<HTMLElement>["class"];
+    class?: Class;
   }>,
 ) {
   const tip = createUniqueId();

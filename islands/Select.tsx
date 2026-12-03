@@ -1,6 +1,5 @@
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import Search from "@lucide/solid/icons/search";
-import type { JSX } from "@solidjs/web";
 import { match } from "psyche";
 import {
   createEffect,
@@ -12,6 +11,7 @@ import {
   untrack,
 } from "solid-js";
 
+import type { Class } from "../types";
 import Label from "./Label";
 
 declare module "@solidjs/web" {
@@ -41,7 +41,7 @@ export default function Select(props: {
   placeholder?: string;
   // for a select whose purpose is clear from where it sits, e.g. in a table row
   hideLabel?: boolean;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
+  class?: Class;
 }) {
   const id = createUniqueId(),
     [query, setQuery] = createSignal(""),

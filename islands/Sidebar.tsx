@@ -14,7 +14,7 @@ import {
 
 import { route } from "../router";
 import { shortcuts } from "../shortcuts";
-import { dark, getScheme, toggleScheme } from "../theme";
+import { dark, toggleScheme } from "../theme";
 import { buttonProps, type ButtonProps } from "./Button";
 import Tooltip, { interestTrigger } from "./Tooltip";
 
@@ -155,7 +155,6 @@ export default function Sidebar(props: ParentProps<{ footer?: JSX.Element }>) {
   });
 
   onSettled(() => {
-    getScheme();
     addEventListener("keydown", onKeydown);
     return () => removeEventListener("keydown", onKeydown);
   });

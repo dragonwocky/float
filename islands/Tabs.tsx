@@ -1,6 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
 
+import type { Class } from "../types";
+
 type Tab = {
   id: string;
   label: string;
@@ -9,11 +11,7 @@ type Tab = {
   skeleton?: () => JSX.Element;
 };
 
-export default function Tabs(props: {
-  label: string;
-  tabs: Tab[];
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
-}) {
+export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class }) {
   const uid = createUniqueId(),
     [selected, setSelected] = createSignal<string>(),
     // panels are kept once opened, so switching back is instant and keeps what was typed

@@ -1,6 +1,8 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
+import type { Class } from "../types";
+
 type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
   (
     | { href: string }
@@ -9,7 +11,7 @@ type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
         onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
       }
   ) & {
-    class?: JSX.ElementAttributes<HTMLElement>["class"];
+    class?: Class;
   } & T
 >;
 

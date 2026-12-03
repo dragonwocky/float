@@ -1,6 +1,5 @@
 import Minus from "@lucide/solid/icons/minus";
 import Plus from "@lucide/solid/icons/plus";
-import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createEffect,
@@ -13,6 +12,7 @@ import {
 } from "solid-js";
 
 import { spread, type Box, type Point } from "../spread";
+import type { Class } from "../types";
 import IconButton from "./IconButton";
 
 // between items
@@ -305,9 +305,7 @@ export default function Canvas(
 }
 
 // dragged around the canvas by any part of it
-function CanvasItem(
-  props: ParentProps<{ id: string; class?: JSX.ElementAttributes<HTMLElement>["class"] }>,
-) {
+function CanvasItem(props: ParentProps<{ id: string; class?: Class }>) {
   const { zoom, selected, grab, drop, at, limit, move } = useContext(Place),
     place = () => at(props.id),
     [by, setBy] = createSignal<Point>(),

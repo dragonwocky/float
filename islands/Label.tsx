@@ -1,10 +1,12 @@
 import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
+import type { Class } from "../types";
+
 export default function Label(
   props: ParentProps<{
     for: JSX.LabelHTMLAttributes<HTMLLabelElement>["for"];
-    class?: JSX.ElementAttributes<HTMLElement>["class"];
+    class?: Class;
   }>,
 ) {
   return (

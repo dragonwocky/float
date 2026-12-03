@@ -1,6 +1,7 @@
 import { type JSX } from "@solidjs/web";
 import { createUniqueId, Show } from "solid-js";
 
+import type { Class } from "../types";
 import Label from "./Label";
 
 const inputClass = (error?: string) => [
@@ -13,7 +14,7 @@ const inputClass = (error?: string) => [
 
 export default function Input(props: {
   placeholder: string;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
+  class?: Class;
   label?: string;
   error?: string;
   value?: string;

@@ -1,6 +1,6 @@
-import type { JSX } from "@solidjs/web";
 import { For, Show, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
 import Kbd from "./Kbd";
 
 declare module "@solidjs/web" {
@@ -27,7 +27,7 @@ export default function Tooltip(
     // none is placed by its class
     side?: "bottom" | "right" | "none";
     shortcut?: string[];
-    class?: JSX.ElementAttributes<HTMLElement>["class"];
+    class?: Class;
   }>,
 ) {
   return (

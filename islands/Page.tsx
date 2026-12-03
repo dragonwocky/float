@@ -1,13 +1,13 @@
-import { type JSX } from "@solidjs/web";
 import { onSettled, type ParentProps } from "solid-js";
 
 import { restoreScroll } from "../router";
+import type { Class } from "../types";
 
 export default function Page(
   props: ParentProps<{
     // goes back to where it was scrolled to, with the browser's history
     restore?: boolean;
-    class?: JSX.ElementAttributes<HTMLElement>["class"];
+    class?: Class;
   }>,
 ) {
   let $page: HTMLDivElement | undefined;

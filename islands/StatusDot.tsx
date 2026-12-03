@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+import type { Class } from "../types";
 
 type Tone = "neutral" | "accent" | "success" | "warning" | "danger";
 
@@ -11,11 +11,7 @@ const tones: Record<Tone, string> = {
 };
 
 // without a label it's decorative, so pair it with visible text
-export default function StatusDot(props: {
-  tone: Tone;
-  label?: string;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
-}) {
+export default function StatusDot(props: { tone: Tone; label?: string; class?: Class }) {
   return (
     <span
       role={props.label ? "img" : undefined}

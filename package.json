@@ -8,19 +8,20 @@
     "type": "git",
     "url": "git+https://github.com/dragonwocky/sparks"
   },
-  "type": "module",
   "files": [
     "index.css",
     "islands",
     "*.ts",
     "!*.test.ts"
   ],
+  "type": "module",
   "exports": {
     "./index.css": "./index.css",
     "./router": "./router.ts",
     "./shortcuts": "./shortcuts.ts",
     "./spread": "./spread.ts",
     "./theme": "./theme.ts",
+    "./types": "./types.ts",
     "./*": "./islands/*.tsx"
   },
   "scripts": {

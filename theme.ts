@@ -15,4 +15,7 @@ const [dark, setDark] = createSignal(false),
   },
   toggleScheme = () => setScheme(!getScheme());
 
+// on import, so pages without the sidebar get it too
+getScheme();
+
 export { dark, getScheme, toggleScheme };

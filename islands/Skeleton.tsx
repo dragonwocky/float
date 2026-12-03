@@ -1,10 +1,10 @@
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
+import type { Class } from "../types";
 import List from "./List";
 
 // stands in for content while it loads; sized by class
-export default function Skeleton(props: { class?: JSX.ElementAttributes<HTMLElement>["class"] }) {
+export default function Skeleton(props: { class?: Class }) {
   return (
     <div
       aria-hidden="true"
@@ -14,10 +14,7 @@ export default function Skeleton(props: { class?: JSX.ElementAttributes<HTMLElem
 }
 
 // a List of Rows, with or without icons
-function SkeletonList(props: {
-  icon?: boolean;
-  class?: JSX.ElementAttributes<HTMLElement>["class"];
-}) {
+function SkeletonList(props: { icon?: boolean; class?: Class }) {
   return (
     <div role="progressbar" aria-label="Loading">
       <List class={props.class}>

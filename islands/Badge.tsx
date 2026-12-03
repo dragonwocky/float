@@ -1,11 +1,9 @@
-import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
+import type { Class } from "../types";
 import StatusDot, { type Tone } from "./StatusDot";
 
-export default function Badge(
-  props: ParentProps<{ tone?: Tone; class?: JSX.ElementAttributes<HTMLElement>["class"] }>,
-) {
+export default function Badge(props: ParentProps<{ tone?: Tone; class?: Class }>) {
   return (
     <span
       class={[
