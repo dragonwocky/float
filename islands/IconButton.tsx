@@ -36,7 +36,7 @@ export default function IconButton(
         interestfor={tip}
         onClick={props.onClick}
         class={[
-          "p-1.5 rounded-md transition cursor-pointer",
+          "p-1.5 rounded-md cursor-pointer",
           tones[props.tone ?? "neutral"],
           "[&>svg]:size-4",
           interestTrigger,

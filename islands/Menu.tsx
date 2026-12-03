@@ -1,0 +1,153 @@
+import { dynamic, type JSX } from "@solidjs/web";
+import { createUniqueId, For, Show, type ParentProps } from "solid-js";
+
+import { buttonClass } from "./Button";
+import Icon from "./Icon";
+import { surfaceClass } from "./Surface";
+
+declare module "@solidjs/web" {
+  namespace JSX {
+    // oxlint-disable-next-line no-unused-vars -- merging needs the original type parameter
+    interface HTMLAttributes<T> {
+      focusgroup?: string;
+    }
+  }
+}
+
+type Item =
+  | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string }
+  | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void }
+  // between groups of items
+  | "separator";
+
+// browsers with focusgroup move between the items with arrow keys, and give them their roles
+const native = "focusGroup" in HTMLElement.prototype;
+
+// a button that opens a list of commands and links, moved through with arrow keys
+export default function Menu(
+  props: ParentProps<{
+    items: Item[];
+    // labels a trigger that's only an icon
+    label?: string;
+    accent?: boolean;
+  }>,
+) {
+  const id = createUniqueId();
+  let $trigger: HTMLButtonElement | undefined,
+    $menu: HTMLDivElement | undefined,
+    // only keyboard opens move focus into the menu
+    byPointer = false;
+  const items = () =>
+      [...($menu?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter(
+        (item) => !item.hasAttribute("disabled"),
+      ),
+    close = () => {
+      $menu?.hidePopover();
+      $trigger?.focus({ focusVisible: false } as FocusOptions);
+    },
+    onKeyDown = (event: KeyboardEvent) => {
+      const all = items(),
+        at = all.indexOf(document.activeElement as HTMLElement),
+        last = all.length - 1,
+        next = {
+          Home: 0,
+          End: last,
+          ...(native ? {} : { ArrowDown: at < last ? at + 1 : 0, ArrowUp: at > 0 ? at - 1 : last }),
+        }[event.key];
+      if (next === undefined || at < 0) return;
+      event.preventDefault();
+      all[next]?.focus();
+    };
+
+  return (
+    <>
+      <button
+        ref={(el) => ($trigger = el)}
+        id={`${id}-trigger`}
+        type="button"
+        aria-label={props.label}
+        aria-haspopup="menu"
+        aria-expanded="false"
+        commandfor={`${id}-menu`}
+        command="toggle-popover"
+        data-bone
+        onPointerDown={() => (byPointer = true)}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown") return;
+          event.preventDefault();
+          if ($menu?.matches(":popover-open")) items()[0]?.focus();
+          else $trigger?.click();
+        }}
+        class={[buttonClass(props.accent), "aria-expanded:bg-sp-selected"]}
+      >
+        {props.children}
+      </button>
+      {/* straight after its trigger, so it's read next */}
+      <div
+        ref={(el) => ($menu = el)}
+        id={`${id}-menu`}
+        popover="auto"
+        onToggle={(event) => {
+          const open = (event as ToggleEvent).newState === "open";
+          $trigger?.setAttribute("aria-expanded", `${open}`);
+          if (open && !byPointer) items()[0]?.focus();
+          byPointer = false;
+        }}
+        class={[
+          surfaceClass({ overlay: true, pad: "tight" }),
+          "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
+          "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+          "opacity-0 open:opacity-100 transition-discrete transition-[opacity,display,overlay] duration-100",
+          "starting:open:opacity-0 motion-reduce:transition-none",
+        ]}
+      >
+        <div
+          focusgroup="menu nomemory"
+          role={native ? undefined : "menu"}
+          aria-labelledby={`${id}-trigger`}
+          onKeyDown={onKeyDown}
+          class="flex flex-col"
+        >
+          <For each={props.items}>
+            {(item) =>
+              item === "separator" ? (
+                <hr class="my-1 -mx-1 border-sp-border" />
+              ) : (
+                <MenuItem item={item} onSelect={close} />
+              )
+            }
+          </For>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function MenuItem(props: { item: Exclude<Item, "separator">; onSelect: () => void }) {
+  const El = dynamic(() => ("href" in props.item ? "a" : "button"));
+  return (
+    <El
+      href={"href" in props.item ? props.item.href : undefined}
+      type={"href" in props.item ? undefined : "button"}
+      role={native ? undefined : "menuitem"}
+      // hover and focus are one item
+      onPointerMove={(event: PointerEvent) => (event.currentTarget as HTMLElement).focus()}
+      onClick={() => {
+        props.onSelect();
+        if ("onSelect" in props.item) props.item.onSelect();
+      }}
+      class={[
+        "flex items-center gap-2 px-2 py-1.5 rounded-(--sp-inner) text-sm text-left cursor-pointer",
+        "outline-none focus:bg-sp-selected",
+        props.item.danger && "text-sp-danger",
+      ]}
+    >
+      <span class="inline-flex size-4 shrink-0">
+        <Show when={props.item.icon}>{(icon) => <Icon>{icon()()}</Icon>}</Show>
+      </span>
+      <span class="truncate">{props.item.label}</span>
+    </El>
+  );
+}
+
+export { type Item };
