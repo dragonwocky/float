@@ -2,7 +2,7 @@ import { createSignal } from "solid-js";
 
 const [dark, setDark] = createSignal(false),
   getScheme = () => {
-    const user = localStorage.getItem("color-scheme"),
+    const user = localStorage.getItem("sp-color-scheme"),
       device = matchMedia("(prefers-color-scheme: dark)").matches,
       dark = user === "dark" || (user !== "light" && device);
     setDark(dark);
@@ -10,7 +10,7 @@ const [dark, setDark] = createSignal(false),
     return dark;
   },
   setScheme = (dark: boolean) => {
-    localStorage.setItem("color-scheme", dark ? "dark" : "light");
+    localStorage.setItem("sp-color-scheme", dark ? "dark" : "light");
     getScheme();
   },
   toggleScheme = () => setScheme(!getScheme());

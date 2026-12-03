@@ -28,18 +28,18 @@ const RAIL = 56,
   // when it's any narrower, it opens over the page
   wide = matchMedia("(min-width: 48rem)"),
   [collapsed, setCollapsed] = createSignal(
-    !wide.matches || localStorage.getItem("sidebar-collapsed") === "true",
+    !wide.matches || localStorage.getItem("sp-sidebar-collapsed") === "true",
   ),
-  savedWidth = () => Number(localStorage.getItem("sidebar-width")) || 224,
+  savedWidth = () => Number(localStorage.getItem("sp-sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
-    if (wide.matches) localStorage.setItem("sidebar-collapsed", `${to}`);
+    if (wide.matches) localStorage.setItem("sp-sidebar-collapsed", `${to}`);
     setCollapsed(to);
   },
   toggleSidebar = () => collapse(!collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
-    if (to >= MIN) localStorage.setItem("sidebar-width", `${clamp(to)}`);
+    if (to >= MIN) localStorage.setItem("sp-sidebar-width", `${clamp(to)}`);
     setWidth(savedWidth());
     collapse(to < MIN);
   };
