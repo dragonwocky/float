@@ -1,0 +1,40 @@
+import { createMemo, createSignal } from "solid-js";
+import CodeEditor from "sparks/CodeEditor";
+import type { Mark } from "sparks/highlight";
+
+// ${NAME} anywhere, inside strings too, coloured as a class name
+const variables = (code: string): Mark[] =>
+  [...code.matchAll(/\$\{\w+\}/g)].map((match) => ({
+    start: match.index,
+    end: match.index + match[0].length,
+    type: "class",
+  }));
+
+export default function WithProblems() {
+  const [config, setConfig] = createSignal(
+      ["name: web", "image: nginx:latest", "port: 8080", "host: ${HOST}", ""].join("\n"),
+    ),
+    problems = createMemo(() => {
+      const at = config().indexOf(":latest");
+      return at < 0
+        ? []
+        : [
+            {
+              start: at + 1,
+              end: at + 7,
+              title: "Unpinned image",
+              detail: "`latest` changes under you: pin a version, e.g. `nginx:1.27`.",
+            },
+          ];
+    });
+  return (
+    <CodeEditor
+      label="service.yaml"
+      lang="yaml"
+      value={config()}
+      setValue={setConfig}
+      marks={variables}
+      problems={problems()}
+    />
+  );
+}

@@ -1,7 +1,9 @@
 import { For, Show, useContext } from "solid-js";
+import Code from "sparks/Code";
 import Heading from "sparks/Heading";
 import { Parameters } from "sparks/Route";
 import Stack from "sparks/Stack";
+import Table from "sparks/Table";
 import Text from "sparks/Text";
 import Title from "sparks/Title";
 
@@ -37,9 +39,10 @@ export default function ComponentPage() {
               <Text tone="muted">
                 <Prose text={doc().description} />
               </Text>
-              <pre class="font-mono text-sm text-sp-muted">
-                {doc().imports ?? `import ${doc().name} from "sparks/${doc().name}";`}
-              </pre>
+              <Code
+                code={doc().imports ?? `import ${doc().name} from "sparks/${doc().name}";`}
+                lang="ts"
+              />
             </Stack>
           </div>
           <For each={examples(doc().name)}>
@@ -58,34 +61,26 @@ export default function ComponentPage() {
               </section>
             )}
           </Show>
-          <section>
-            <Heading level={2}>Props</Heading>
-            {/* shortcut: a plain table until Table exists */}
-            <table class="w-full text-sm text-left">
-              <thead class="text-xs text-sp-muted">
-                <tr>
-                  <th class="py-2 pr-4 font-medium">Prop</th>
-                  <th class="py-2 pr-4 font-medium">Type</th>
-                  <th class="py-2 pr-4 font-medium">Default</th>
-                  <th class="py-2 font-medium">Description</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-sp-border border-t border-sp-border align-top">
-                <For each={doc().props}>
-                  {(prop) => (
-                    <tr>
-                      <td class="py-2 pr-4 font-mono">{prop.name}</td>
-                      <td class="py-2 pr-4 font-mono text-sp-muted">{prop.type}</td>
-                      <td class="py-2 pr-4 font-mono text-sp-muted">{prop.default ?? "—"}</td>
-                      <td class="py-2">
-                        <Prose text={prop.description} />
-                      </td>
-                    </tr>
-                  )}
-                </For>
-              </tbody>
-            </table>
-          </section>
+          <Show when={doc().props.length}>
+            <section>
+              <Heading level={2}>Props</Heading>
+              <Table
+                caption="Props"
+                hideCaption
+                rows={doc().props}
+                columns={[
+                  { label: "Prop", header: true, class: "font-mono", cell: (prop) => prop.name },
+                  { label: "Type", class: "font-mono text-sp-muted", cell: (prop) => prop.type },
+                  {
+                    label: "Default",
+                    class: "font-mono text-sp-muted",
+                    cell: (prop) => prop.default ?? "—",
+                  },
+                  { label: "Description", cell: (prop) => <Prose text={prop.description} /> },
+                ]}
+              />
+            </section>
+          </Show>
           <section>
             <Heading level={2}>Accessibility</Heading>
             <Bullets items={doc().accessibility} />

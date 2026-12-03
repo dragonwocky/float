@@ -1,4 +1,5 @@
 import { dynamic } from "@solidjs/web";
+import Code from "sparks/Code";
 import Tabs from "sparks/Tabs";
 
 import type { Example as ExampleType } from "./docs";
@@ -22,12 +23,7 @@ export default function Example(props: { example: ExampleType }) {
         {
           id: "code",
           label: "Code",
-          // shortcut: plain until Code exists
-          content: () => (
-            <pre class="overflow-auto rounded-lg border border-sp-border bg-sp-raised p-4 font-mono text-sm">
-              {props.example.source}
-            </pre>
-          ),
+          content: () => <Code code={props.example.source} lang="tsx" />,
         },
       ]}
     />
