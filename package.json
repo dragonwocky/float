@@ -1,7 +1,20 @@
 {
   "name": "sparks",
-  "version": "0.0.0",
+  "version": "0.0.1",
+  "description": "A design system for Solid and Tailwind, built on the web platform",
+  "license": "MIT",
+  "author": "dragonwocky <thedragonring.bod@gmail.com> (https://dragonwocky.me/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dragonwocky/sparks"
+  },
   "type": "module",
+  "files": [
+    "index.css",
+    "islands",
+    "*.ts",
+    "!*.test.ts"
+  ],
   "exports": {
     "./index.css": "./index.css",
     "./router": "./router.ts",
@@ -12,7 +25,9 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "oxlint",
+    "fmt": "oxfmt"
   },
   "dependencies": {
     "@lucide/solid": "^1.83.0",
@@ -20,7 +35,10 @@
   },
   "devDependencies": {
     "@solidjs/web": "^2.0.4",
+    "oxfmt": "^0.75.0",
+    "oxlint": "^1.90.0",
     "solid-js": "^2.0.4",
+    "tailwindcss": "^4.3.4",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {

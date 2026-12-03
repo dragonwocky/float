@@ -1,0 +1,4 @@
+packages:
+  - docs
+minimumReleaseAgeExclude:
+  - "@lucide/solid@1.83.0"
