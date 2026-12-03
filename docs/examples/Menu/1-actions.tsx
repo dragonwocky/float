@@ -2,6 +2,7 @@ import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
+import Icon from "sparks/Icon";
 import Menu from "sparks/Menu";
 
 export default function Actions() {
@@ -15,7 +16,9 @@ export default function Actions() {
         { label: "Delete", icon: () => <Trash />, danger: true, onSelect: () => {} },
       ]}
     >
-      <Ellipsis />
+      <Icon>
+        <Ellipsis />
+      </Icon>
     </Menu>
   );
 }

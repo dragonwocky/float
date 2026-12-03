@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Content",
+  group: "Layout",
   description: "Rows of values under labelled columns.",
   imports: 'import Table, { type Column } from "sparks/Table";',
   enforces: [

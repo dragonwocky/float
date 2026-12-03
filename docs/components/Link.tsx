@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Typography",
   description: "A link in a sentence.",
   enforces: [
     "It's underlined, so it's told apart from text by more than its colour.",

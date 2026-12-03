@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Layout",
   description: "The page's main content, beside the Sidebar, which scrolls on its own.",
   props: [
     {

@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Content",
+  group: "Layout",
   description: "A row of a List: a link, a button, or neither.",
   props: [
     { name: "href", type: "string", description: "Makes it a link." },

@@ -3,7 +3,6 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "A field for a line of text, with its label and any error.",
-  imports: 'import Input, { inputClass } from "sparks/Input";',
   enforces: [
     "Every field has a label, above it and closer to it than to the field before.",
     "Its text is 14px, or 16px on touch screens, so phones don't zoom in.",
@@ -35,7 +34,14 @@ export default {
       description: "An example value. Not instructions, which vanish as you type.",
     },
     {
-      name: "type, name, required, autocomplete, inputmode, spellcheck",
+      name: "type",
+      type: '"text" | "email" | "password" | "tel" | "url" | "search" | "number" | "date" | "time" | "datetime-local" | "color"',
+      default: '"text"',
+      description:
+        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or RadioGroup; for a search, use Search, which names it as one.",
+    },
+    {
+      name: "name, required, autocomplete, inputmode, spellcheck",
       type: "",
       description: "As on `<input>`.",
     },

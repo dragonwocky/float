@@ -3,9 +3,8 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Turns one option on or off, or picks any number from a few.",
-  imports: 'import Checkbox, { checkClass } from "sparks/Checkbox";',
   enforces: [
-    "It's the browser's own checkbox, in the accent colour.",
+    "It's a native checkbox, drawn as a box that fills with the accent colour, with a tick, when checked.",
     "Its label is beside it and toggles it too, and it centres on the label's first line.",
   ],
   props: [

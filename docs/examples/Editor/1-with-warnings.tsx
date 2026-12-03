@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from "solid-js";
-import CodeEditor from "sparks/CodeEditor";
+import Editor from "sparks/Editor";
 import type { Mark } from "sparks/highlight";
 
 // ${NAME} anywhere, inside strings too, coloured as a class name
@@ -28,7 +28,7 @@ export default function WithWarnings() {
           ];
     });
   return (
-    <CodeEditor
+    <Editor
       label="service.yaml"
       lang="yaml"
       value={config()}

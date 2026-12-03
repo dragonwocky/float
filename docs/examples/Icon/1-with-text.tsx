@@ -13,8 +13,8 @@ export default function WithText() {
         </Icon>
         <span>Private</span>
       </div>
-      <div class="flex gap-2 text-sm text-sp-warning">
-        <Icon>
+      <div class="flex gap-2 text-sm">
+        <Icon tone="warning">
           <Info />
         </Icon>
         <Text tone="warning">

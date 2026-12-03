@@ -11,7 +11,7 @@ export default {
   props: [
     {
       name: "toast(message, tone?)",
-      type: '(string, "neutral" | "success" | "warning" | "danger") => void',
+      type: '(string, "neutral" | "info" | "success" | "warning" | "danger") => void',
       description: "Shows a toast. Render `<Toasts />` once, in the app's shell.",
     },
     { name: "class", type: "Class", description: "On `<Toasts />`, its region, e.g. to move it." },

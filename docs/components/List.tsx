@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Content",
+  group: "Layout",
   description: "A card of rows, divided by lines.",
   imports: 'import List, { Empty } from "sparks/List";\nimport Row from "sparks/Row";',
   enforces: [

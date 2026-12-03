@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Content",
+  group: "Typography",
   description: "A block of code, highlighted, with a button to copy it.",
   imports: 'import Code from "sparks/Code";',
   enforces: [

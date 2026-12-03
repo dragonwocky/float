@@ -1,11 +1,11 @@
-import { inputClass } from "sparks/Input";
 import Label from "sparks/Label";
 
+// for a control that doesn't include one; Input, Select and Textarea do
 export default function Field() {
   return (
     <div class="max-w-xs">
-      <Label for="colour">Favourite colour</Label>
-      <input id="colour" type="color" class={[inputClass(), "h-8 p-1"]} />
+      <Label for="volume">Volume</Label>
+      <input id="volume" type="range" class="w-full" />
     </div>
   );
 }

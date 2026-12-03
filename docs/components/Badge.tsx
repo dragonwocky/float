@@ -11,7 +11,7 @@ export default {
   props: [
     {
       name: "tone",
-      type: '"neutral" | "accent" | "success" | "warning" | "danger"',
+      type: '"neutral" | "info" | "success" | "warning" | "danger"',
       description: "Adds a dot in that colour.",
     },
     { name: "children", type: "JSX.Element", description: "A word or two." },

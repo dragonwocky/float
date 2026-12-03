@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Typography",
   description: "A paragraph of content, at the size all content is set in.",
   enforces: [
     'Content is 14px; 12px is only for metadata, with `size="small"`.',

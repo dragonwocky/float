@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import Canvas, { CanvasItem } from "sparks/Canvas";
+import Canvas, { Layer } from "sparks/Canvas";
 import Surface from "sparks/Surface";
 import Text from "sparks/Text";
 
@@ -12,11 +12,11 @@ export default function Items() {
       <Canvas label="Services" boxes={boxes} moved={moved()} setMoved={setMoved}>
         <For each={boxes}>
           {(box) => (
-            <CanvasItem id={box.id}>
+            <Layer id={box.id}>
               <Surface pad="normal" class="w-40 h-18">
                 <Text>{box.id}</Text>
               </Surface>
-            </CanvasItem>
+            </Layer>
           )}
         </For>
       </Canvas>

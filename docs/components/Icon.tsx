@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Typography",
   description: "Sizes an icon to its text, and centres it on the text's first line.",
   enforces: [
     "Icons are the size of the text beside them, so they scale with it.",
@@ -19,6 +19,12 @@ export default {
       name: "children",
       type: "JSX.Element",
       description: "An `<svg>` icon, e.g. from `@lucide/solid`.",
+    },
+    {
+      name: "tone",
+      type: '"muted" | "subtle" | "accent" | "success" | "warning" | "danger"',
+      description:
+        "Its colour, as Text's tones; without one, it's the colour of the text around it.",
     },
     { name: "class", type: "Class", description: "Recommended for position only." },
   ],

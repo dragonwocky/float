@@ -3,6 +3,7 @@ import Plus from "@lucide/solid/icons/plus";
 import { createMemo, createSignal, For, Loading } from "solid-js";
 import Badge from "sparks/Badge";
 import Button from "sparks/Button";
+import Icon from "sparks/Icon";
 import List, { Empty } from "sparks/List";
 import Row from "sparks/Row";
 import Search from "sparks/Search";
@@ -61,7 +62,9 @@ export default function ResourceList() {
     <div>
       <Title title="Projects">
         <Button accent>
-          <Plus />
+          <Icon>
+            <Plus />
+          </Icon>
           New project
         </Button>
       </Title>

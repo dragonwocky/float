@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Layout",
   description: "Lays things out down or across, spaced by how closely they're related.",
   enforces: [
     "Spacing comes from four steps, by relationship rather than size: `related`, `default`, `group` and `section`.",

@@ -5,7 +5,7 @@ type Prop = { name: string; type: string; default?: string; description: string 
 // a component's page, written by hand
 // shortcut: hand-written props, upgrade to TS extraction if they drift
 type Doc = {
-  group: "Layout and type" | "Actions" | "Forms" | "Status" | "Overlays" | "Navigation" | "Content";
+  group: "Layout" | "Typography" | "Navigation" | "Actions" | "Forms" | "Status" | "Overlays";
   description: string;
   // when it isn't the file's default export
   imports?: string;
@@ -16,7 +16,11 @@ type Doc = {
   donts?: string[];
 };
 
-type Example = { name: string; title: string; render: Component; source: string };
+// without render, its code is only shown: it's this site's shell, so a second would clash
+type Example = { name: string; title: string; render?: Component; source: string };
+
+// one of each is already on every page, e.g. a second Sidebar would make the page inert
+const shell = ["CommandMenu", "Loader", "Page", "Route", "Shell", "Sidebar"];
 
 const docs = import.meta.glob<Doc>("../components/*.tsx", { eager: true, import: "default" }),
   rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
@@ -47,18 +51,18 @@ const components = Object.entries(docs)
       .map((path) => ({
         name: nameOf(path),
         title: titleOf(nameOf(path)),
-        render: rendered[path],
+        render: shell.includes(dir) ? undefined : rendered[path],
         source: sources[path],
       }));
 
 const groups: Doc["group"][] = [
-  "Layout and type",
+  "Layout",
+  "Typography",
+  "Navigation",
   "Actions",
   "Forms",
   "Status",
   "Overlays",
-  "Navigation",
-  "Content",
 ];
 
 export { components, examples, groups, type Doc, type Example, type Prop };

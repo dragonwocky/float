@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Actions",
   description: "Finds a page or runs a command by typing, opened with ⌘K or Ctrl K.",
   imports: 'import CommandMenu, { setCommandMenu, type Command } from "sparks/CommandMenu";',
   enforces: ["Its results update as you type, grouped, with each command's shortcut."],

@@ -1,13 +1,13 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Layout",
   description: "A card on the page, or an overlay above it.",
-  imports: 'import Surface, { surfaceClass } from "sparks/Surface";',
+  imports: 'import Surface, { Inner } from "sparks/Surface";',
   enforces: [
     "A card has a border; an overlay has a ring and a shadow. Nothing has both, which would blur its edge.",
     "A card in a card drops its border and background, so surfaces never stack.",
-    "Children round their corners with `rounded-(--sp-inner)`, which is the surface's radius less its padding and border, so corners are concentric.",
+    "An `Inner`'s corners are the surface's radius less its padding and border, so they're concentric with it.",
   ],
   props: [
     {
@@ -23,9 +23,14 @@ export default {
       description: "Its padding, which the inner radius is worked out from.",
     },
     { name: "class", type: "Class", description: "For size and position only." },
+    {
+      name: "Inner",
+      type: "{ selected?, class? }",
+      description: "Content inside it with concentric corners; `selected` draws it as chosen.",
+    },
   ],
   accessibility: [
-    "It's a `<div>`. For another element, e.g. a `<ul>` or a popover, put `surfaceClass({ overlay, pad })` in its class.",
+    "It's a `<div>`: List, Table, Menu, Modal and Tooltip draw their own surfaces as the element each needs.",
     "Its border and ring are drawn in the border colour, so a card stays distinct in forced colours mode.",
   ],
   donts: ["Don't put a card in a card: group with spacing or a heading instead."],

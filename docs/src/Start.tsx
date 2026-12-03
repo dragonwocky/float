@@ -9,26 +9,25 @@ const css = `@import "sparks/index.css";`,
   shell = `import { render } from "@solidjs/web";
 import Page from "sparks/Page";
 import Route from "sparks/Route";
+import Shell from "sparks/Shell";
 import Sidebar, { SidebarLink } from "sparks/Sidebar";
 import Title from "sparks/Title";
 import House from "@lucide/solid/icons/house";
 
 render(
   () => (
-    <div class="flex w-full h-full bg-sp-canvas text-sp-fg">
+    <Shell>
       <Sidebar>
         <SidebarLink label="Home" href="/">
           <House />
         </SidebarLink>
       </Sidebar>
-      <div class="w-full min-w-0 m-2">
-        <Page class="px-4 py-6 sm:px-10 sm:py-8">
-          <Route pattern={{ pathname: "/" }}>
-            <Title title="Home" />
-          </Route>
-        </Page>
-      </div>
-    </div>
+      <Page class="px-4 py-6 sm:px-10 sm:py-8">
+        <Route pattern={{ pathname: "/" }}>
+          <Title title="Home" />
+        </Route>
+      </Page>
+    </Shell>
   ),
   document.querySelector("#root")!,
 );`;
@@ -60,7 +59,7 @@ export default function Start() {
         <Heading level={2}>Use it</Heading>
         <Stack gap="group">
           <Text>
-            Import each component from its own path. An app's shell is a Sidebar beside a Page of
+            Import each component from its own path. An app's Shell holds a Sidebar and a Page of
             Routes, each of which starts with a Title.
           </Text>
           <Code lang="tsx" code={shell} />

@@ -3,8 +3,7 @@ import Badge from "sparks/Badge";
 import Button from "sparks/Button";
 import Code from "sparks/Code";
 import Heading from "sparks/Heading";
-import { inputClass } from "sparks/Input";
-import Label from "sparks/Label";
+import Input from "sparks/Input";
 import Stack from "sparks/Stack";
 import Table from "sparks/Table";
 import Text from "sparks/Text";
@@ -27,6 +26,7 @@ const surfaces = {
     muted: "text-sp-muted",
     subtle: "text-sp-subtle",
     accent: "text-sp-accent",
+    info: "text-sp-info",
     success: "text-sp-success",
     warning: "text-sp-warning",
     danger: "text-sp-danger",
@@ -112,16 +112,12 @@ export default function Theming() {
           <Stack direction="horizontal" gap="group" align="end">
             <For each={["Base", "Accent"]}>
               {(label, i) => (
-                <div>
-                  <Label for={`theme-${label}`}>{label}</Label>
-                  <input
-                    id={`theme-${label}`}
-                    type="color"
-                    value={values()[i()]}
-                    onInput={(event) => pick(themed[i()], event.currentTarget.value)}
-                    class={[inputClass(), "w-16 h-8 p-1 cursor-pointer"]}
-                  />
-                </div>
+                <Input
+                  label={label}
+                  type="color"
+                  value={values()[i()]}
+                  setValue={(value) => pick(themed[i()], value)}
+                />
               )}
             </For>
             <Button

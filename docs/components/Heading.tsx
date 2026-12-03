@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout and type",
+  group: "Typography",
   description: "A heading at one of three levels, which is the element it renders.",
   enforces: [
     "Headings are at least 16px and semibold.",

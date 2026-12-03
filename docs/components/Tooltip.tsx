@@ -2,8 +2,8 @@ import type { Doc } from "../src/docs";
 
 export default {
   group: "Overlays",
-  description: "A short label for a button or link, shown on hover, focus or long-press.",
-  imports: 'import Tooltip, { interestTrigger } from "sparks/Tooltip";',
+  description:
+    "A short label for a button or link, shown on hover, focus or long-press. IconButton shows its label in one, and Button its `shortcut`.",
   enforces: [
     "It waits a moment before opening, then opens at once for the next trigger, while one is open.",
     "It sits beside its trigger, flipping to stay on screen, and never wraps.",
@@ -25,7 +25,7 @@ export default {
     { name: "class", type: "Class", description: 'For position, with `side="none"`.' },
   ],
   accessibility: [
-    'It\'s a `popover="hint"` opened by `interestfor` on a `<button>` or `<a>`; give the trigger `interestTrigger` for its delays.',
+    "It's a `popover=\"hint\"` opened by `interestfor` on a `<button>` or `<a>`, as Button, IconButton and the Sidebar's links set.",
     "Where the browser lacks `interestfor`, sparks loads a polyfill for it.",
     "It can be hovered without closing, and Escape closes it.",
     "Its text should match the trigger's name, which is read already; anything more belongs in the page.",

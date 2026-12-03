@@ -5,7 +5,7 @@ export default {
   description: "A field for text that may run to several lines.",
   enforces: [
     "It looks and labels like an Input.",
-    "It grows as it's typed into, up to a limit, and can be resized taller.",
+    "It grows as it's typed into, up to a limit, then scrolls, as the Editor does.",
   ],
   props: [
     { name: "label", type: "string", description: "What to write." },
@@ -22,6 +22,6 @@ export default {
   ],
   accessibility: [
     "As Input: labelled, with errors described and announced.",
-    "It keeps its resize handle, so people can make it larger.",
+    "It's as tall as what's in it, so nothing's hidden until it reaches its limit, and there's no handle to drag.",
   ],
 } satisfies Doc;

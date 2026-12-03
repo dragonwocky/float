@@ -3,11 +3,10 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Actions",
   description: "Does something, or goes somewhere when given an `href`.",
-  imports: 'import Button, { buttonClass } from "sparks/Button";',
   enforces: [
     "Its label is 14px and medium weight.",
     "Hover colours change at once, so the response never lags behind the pointer.",
-    "Icons in it are sized to its text and never shrink.",
+    "Icons in it are wrapped in an Icon, which sizes them to its text.",
   ],
   props: [
     {
@@ -29,6 +28,11 @@ export default {
     },
     { name: "onClick", type: "(event) => void", description: "What it does. Without an `href`." },
     { name: "disabled", type: "boolean", description: "Can't be pressed. Without an `href`." },
+    {
+      name: "shortcut",
+      type: "{ keys, aria }",
+      description: "Its keyboard shortcut, shown in a tooltip, e.g. from `sparks/shortcuts`.",
+    },
     { name: "class", type: "Class", description: "For size and position." },
   ],
   accessibility: [

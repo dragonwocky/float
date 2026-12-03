@@ -9,6 +9,7 @@ import Loader from "sparks/Loader";
 import Page from "sparks/Page";
 import Profile from "sparks/Profile";
 import Route from "sparks/Route";
+import Shell from "sparks/Shell";
 import { shortcuts } from "sparks/shortcuts";
 import Sidebar, { SidebarLink } from "sparks/Sidebar";
 import Text from "sparks/Text";
@@ -31,14 +32,15 @@ const search = (typed: string) =>
 
 render(
   () => (
-    <div class="flex w-full h-full bg-sp-canvas text-sp-fg">
+    <Shell>
       <Loader />
       <CommandMenu search={search} />
       <Toasts />
-      <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" />}>
+      <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="/settings" />}>
         <SidebarLink
           label="Search"
           shortcut={shortcuts.commandMenu}
+          bar
           onClick={() => setCommandMenu(true)}
         >
           <SearchIcon />
@@ -49,24 +51,22 @@ render(
           </SidebarLink>
         ))}
       </Sidebar>
-      <div class="w-full min-w-0 m-2">
-        <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
-          <Route pattern="*">
-            <Title title="Not found" />
-            <Text tone="muted">There's nothing here.</Text>
-          </Route>
-          <Route pattern={{ pathname: "/" }}>
-            <Title title="Home" />
-          </Route>
-          <Route pattern={{ pathname: "/projects{/}?" }}>
-            <Title title="Projects" />
-          </Route>
-          <Route pattern={{ pathname: "/settings{/}?" }}>
-            <Title title="Settings" />
-          </Route>
-        </Page>
-      </div>
-    </div>
+      <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
+        <Route pattern="*">
+          <Title title="Not found" />
+          <Text tone="muted">There's nothing here.</Text>
+        </Route>
+        <Route pattern={{ pathname: "/" }}>
+          <Title title="Home" />
+        </Route>
+        <Route pattern={{ pathname: "/projects{/}?" }}>
+          <Title title="Projects" />
+        </Route>
+        <Route pattern={{ pathname: "/settings{/}?" }}>
+          <Title title="Settings" />
+        </Route>
+      </Page>
+    </Shell>
   ),
   document.querySelector("#root")!,
 );

@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Typography",
   description: "The top of every page: its heading, under the pages it's in, and its actions.",
   enforces: [
     "It's the same height with actions as without, so titles don't move between pages.",

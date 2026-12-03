@@ -3,6 +3,7 @@ import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
 import Badge from "sparks/Badge";
+import Icon from "sparks/Icon";
 import List from "sparks/List";
 import Menu from "sparks/Menu";
 import Row from "sparks/Row";
@@ -33,7 +34,9 @@ export default function DetailPage() {
             { label: "Delete", icon: () => <Trash />, danger: true, onSelect: () => {} },
           ]}
         >
-          <Ellipsis />
+          <Icon>
+            <Ellipsis />
+          </Icon>
         </Menu>
       </Title>
       <Tabs
