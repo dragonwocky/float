@@ -36,7 +36,7 @@ export default function Title(
               >
                 {parent().label}
               </a>
-              <span class="text-xl text-sp-subtle">
+              <span class="flex text-xl text-sp-subtle">
                 <Icon>
                   <ChevronRight />
                 </Icon>

@@ -12,6 +12,7 @@ export default function Form(
   return (
     <form
       method="dialog"
+      aria-busy={submitting() ? "true" : undefined}
       ref={(el) => ($form = el)}
       onSubmit={async (event) => {
         setSubmitting(true);

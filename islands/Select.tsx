@@ -176,7 +176,7 @@ export default function Select(props: {
         class={[
           "[appearance:base-select] max-w-full py-1.25 pl-3 pr-2",
           "rounded-md border border-sp-border bg-sp-raised dark:bg-transparent text-sm/5 cursor-pointer",
-          "transition hover:bg-sp-hover focus-visible:-outline-offset-1",
+          "hover:bg-sp-hover focus-visible:-outline-offset-1",
           "disabled:cursor-default disabled:text-sp-subtle disabled:hover:bg-transparent",
           "has-[option[value='']:disabled:checked]:text-sp-subtle",
           // browsers write "2 selected" for several, and ignore the button: drawn over below
@@ -188,8 +188,9 @@ export default function Select(props: {
           // below unless it doesn't fit, rather than on whichever side has more room
           "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
           "open:[&::picker(select)]:[position-try-order:normal]",
-          "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border",
-          "[&::picker(select)]:border-sp-border [&::picker(select)]:bg-sp-raised",
+          // an overlay: a ring and a shadow, rather than a border
+          "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
+          "[&::picker(select)]:ring [&::picker(select)]:ring-sp-border [&::picker(select)]:bg-sp-raised",
           "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md open:[&::picker(select)]:min-w-[anchor-size(width)]",
         ]}
       >
@@ -224,8 +225,8 @@ export default function Select(props: {
                 hidden={!matches(option().label)}
                 disabled={option().disabled}
                 class={[
-                  // the dropdown's, less its border and padding
-                  "rounded-[calc(var(--radius-lg)-1px-var(--spacing))]",
+                  // the dropdown's, less its padding
+                  "rounded-[calc(var(--radius-lg)-var(--spacing))]",
                   "flex items-center gap-2 px-2 py-1.5 text-sm text-sp-fg cursor-pointer",
                   "disabled:text-sp-subtle disabled:cursor-default disabled:hover:bg-transparent",
                   "hover:bg-sp-hover focus-visible:bg-sp-hover outline-none checked:font-medium",
