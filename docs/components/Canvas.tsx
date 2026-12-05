@@ -25,10 +25,11 @@ export default {
   ],
   enforces: [
     "It fills a flex column, so give its parent `flex flex-col` and a height.",
-    "A dropped layer moves above the others.",
+    "A dropped or moved layer goes above the others.",
   ],
   accessibility: [
     "It scrolls with the keyboard, and zooms with its buttons.",
-    "Items are moved only with a pointer: where they sit is for looks, so put anything else they offer in their content.",
+    "An item, or anything in it, focused, the arrow keys move it a dot at a time, or four with Shift; it's raised above the rest and kept in view. An item with nothing to focus in it is reached with Tab itself.",
+    "Where items sit is for looks, so put anything else they offer in their content.",
   ],
 } satisfies Doc;

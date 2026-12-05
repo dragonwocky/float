@@ -333,10 +333,32 @@ export default function Canvas(
   );
 }
 
-// dragged around the canvas by any part of it
+const arrows: Record<string, Point> = {
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+};
+
+// dragged around the canvas by any part of it, or moved by the arrow keys while it, or anything
+// in it, is focused: a dot at a time, or four with shift
 function Layer(props: ParentProps<{ id: string; class?: Class }>) {
   const { zoom, selected, grab, drop, z, at, limit, move } = useContext(Place),
     place = () => at(props.id),
+    onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {
+      const arrow = arrows[event.key],
+        target = event.target as HTMLElement;
+      // a field's arrows move its caret, and other modifiers are the browser's
+      if (!arrow || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (target.matches("input, textarea, select, [contenteditable]")) return;
+      event.preventDefault();
+      const step = event.shiftKey ? DOTS * 4 : DOTS,
+        $layer = event.currentTarget;
+      move(props.id, limit(props.id, { x: arrow.x * step, y: arrow.y * step }));
+      // above the rest, as a dropped one is, and kept in view
+      drop(props.id);
+      requestAnimationFrame(() => $layer.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    },
     [by, setBy] = createSignal<Point>(),
     handlers = drag({
       start: () => grab(props.id),
@@ -362,6 +384,14 @@ function Layer(props: ParentProps<{ id: string; class?: Class }>) {
       }}
       // links would drag as links
       onDragStart={(event) => event.preventDefault()}
+      onKeyDown={onKeyDown}
+      // reached with tab, if nothing in it can be
+      ref={(el) =>
+        queueMicrotask(() => {
+          if (!el.querySelector("a[href], button, input, select, textarea, [tabindex]"))
+            el.tabIndex = 0;
+        })
+      }
       {...handlers}
     >
       {props.children}
