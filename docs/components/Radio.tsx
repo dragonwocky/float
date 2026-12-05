@@ -3,13 +3,18 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Picks one of a few options, all in view.",
-  imports: 'import RadioGroup, { type Option } from "sparks/RadioGroup";',
+  imports: 'import Radio, { type Option } from "sparks/Radio";',
   enforces: [
-    "Options are the browser's own radios, in the accent colour.",
+    "Options are drawn as Checkbox's are, but round and without the tick.",
     "An option's description sits closer to it than to the next option.",
   ],
   props: [
     { name: "label", type: "string", description: "What's being chosen." },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      description: "For screen readers only, when where it sits says what it is.",
+    },
     {
       name: "options",
       type: "Option[]",
@@ -25,6 +30,21 @@ export default {
       name: "name",
       type: "string",
       description: "The name submitted with a form. Unique unless given.",
+    },
+    {
+      name: "hint",
+      type: "string",
+      description: "How to fill it in, under it until there's an error.",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "What's wrong with it and how to fix it, in place of its hint.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "Disables every option, fading each to half.",
     },
     { name: "class", type: "Class", description: "On its `<fieldset>`." },
   ],

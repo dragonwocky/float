@@ -1,16 +1,28 @@
 import type { JSX } from "@solidjs/web";
-import { createUniqueId, Show } from "solid-js";
+import { Show } from "solid-js";
 
 import { inputClass } from "../styles";
 import type { Class } from "../types";
-import Label from "./Label";
+import Field, { validation } from "./Field";
 
 type Native = Pick<
   JSX.InputHTMLAttributes<HTMLInputElement>,
-  "name" | "required" | "autocomplete" | "inputmode" | "spellcheck"
+  | "name"
+  | "required"
+  | "disabled"
+  | "autocomplete"
+  | "inputmode"
+  | "spellcheck"
+  // checked by the browser, and shown as its error
+  | "pattern"
+  | "min"
+  | "max"
+  | "step"
+  | "minlength"
+  | "maxlength"
 >;
 
-// the types it's drawn for: checkbox and radio are Checkbox and RadioGroup, and month and
+// the types it's drawn for: checkbox and radio are Checkbox and Radio, and month and
 // week fall back to text in some browsers. search is for Search, which adds its landmark
 type Type =
   | "text"
@@ -33,52 +45,98 @@ export default function Input(
     hideLabel?: boolean;
     // an example of what to type, not instructions, which go in the label
     placeholder?: string;
+    // how to fill it in, under it until there's an error
+    hint?: string;
     error?: string;
+    // what's wrong with a value, checked with the browser's own checks, e.g. required or pattern
+    validate?: (value: string) => string | undefined;
+    // in the box, before and after what's typed, e.g. a currency or a unit
+    prefix?: JSX.Element;
+    suffix?: JSX.Element;
     value?: string;
     setValue?: (value: string) => void;
     ref?: JSX.Ref<HTMLInputElement>;
     class?: Class;
   },
 ) {
-  const id = createUniqueId();
+  const valid = validation(props, () => props.value),
+    boxed = () => !!(props.prefix || props.suffix);
   return (
-    <div>
-      <Label for={id} class={props.hideLabel && "sr-only"}>
-        {props.label}
-      </Label>
-      <input
-        id={id}
-        data-bone
-        type={props.type}
-        name={props.name}
-        required={props.required}
-        autocomplete={props.autocomplete}
-        inputmode={props.inputmode}
-        spellcheck={props.spellcheck}
-        // a colour's value can't be empty
-        value={props.value ?? (props.type === "color" ? "#000000" : "")}
-        ref={props.ref}
-        onInput={(e) => props.setValue?.(e.currentTarget.value)}
-        placeholder={props.placeholder}
-        aria-invalid={props.error ? "true" : undefined}
-        aria-describedby={props.error ? `${id}-error` : undefined}
-        class={[
-          inputClass(props.error),
-          // a colour's swatch fills it, so it isn't padded, and every swatch is the same size
-          // as tall whatever the type, as some native pickers are a pixel taller
-          "h-8",
-          props.type === "color" ? "w-16 cursor-pointer" : "w-full px-3 py-1.25 text-sm/5",
-          props.class,
-        ]}
-      />
-      {/* always there, so an error that appears is announced */}
-      <div aria-live="polite">
-        <Show when={props.error}>
-          <p id={`${id}-error`} class="mt-2 text-xs text-sp-danger">
-            {props.error}
-          </p>
-        </Show>
-      </div>
-    </div>
+    <Field label={props.label} hideLabel={props.hideLabel} hint={props.hint} error={valid.error()}>
+      {(control) => {
+        const input = (
+          <input
+            {...control}
+            data-bone={boxed() ? undefined : true}
+            type={props.type}
+            name={props.name}
+            required={props.required}
+            disabled={props.disabled}
+            autocomplete={props.autocomplete}
+            inputmode={props.inputmode}
+            spellcheck={props.spellcheck}
+            pattern={props.pattern}
+            min={props.min}
+            max={props.max}
+            step={props.step}
+            minlength={props.minlength}
+            maxlength={props.maxlength}
+            // a colour's value can't be empty
+            value={props.value ?? (props.type === "color" ? "#000000" : "")}
+            ref={(el) => {
+              valid.ref(el);
+              if (typeof props.ref === "function") props.ref(el);
+            }}
+            onInput={(event) => {
+              props.setValue?.(event.currentTarget.value);
+              valid.onInput(event);
+            }}
+            onChange={valid.onChange}
+            onInvalid={valid.onInvalid}
+            placeholder={props.placeholder}
+            class={
+              boxed()
+                ? "grow min-w-0 h-full bg-transparent outline-none"
+                : [
+                    inputClass(valid.error()),
+                    // a colour's swatch fills it, so it isn't padded, and every swatch is the same size
+                    // as tall whatever the type, as some native pickers are a pixel taller
+                    "h-8",
+                    props.type === "color"
+                      ? "w-16 cursor-pointer"
+                      : "w-full px-3 py-1.25 text-sm/5",
+                    props.class,
+                  ]
+            }
+          />
+        );
+        return (
+          <Show when={boxed()} fallback={input}>
+            {/* the box drawn around the input and what's beside it; a click anywhere types */}
+            <div
+              data-bone
+              onClick={(event) =>
+                event.target === event.currentTarget
+                && (event.currentTarget.querySelector("input") as HTMLInputElement).focus()
+              }
+              class={[
+                inputClass(valid.error()),
+                "flex items-center gap-2 h-8 w-full px-3 text-sm/5 cursor-text",
+                "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
+                props.class,
+              ]}
+            >
+              <Show when={props.prefix}>
+                <span class="shrink-0 text-sp-muted">{props.prefix}</span>
+              </Show>
+              {input}
+              <Show when={props.suffix}>
+                <span class="shrink-0 text-sp-muted">{props.suffix}</span>
+              </Show>
+            </div>
+          </Show>
+        );
+      }}
+    </Field>
   );
 }

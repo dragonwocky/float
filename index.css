@@ -6,6 +6,7 @@
    variables its styles use */
 @source "./islands";
 @source "./highlight.ts";
+@source "./styles.ts";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -21,6 +22,9 @@
   --color-sp-muted: var(--sp-muted);
   --color-sp-subtle: var(--sp-subtle);
   --color-sp-accent: var(--sp-accent-legible);
+  --color-sp-tint: var(--sp-tint);
+  --color-sp-tint-hover: var(--sp-tint-hover);
+  --color-sp-on-tint: var(--sp-on-tint);
   --color-sp-info: var(--sp-info);
   --color-sp-danger: var(--sp-danger);
   --color-sp-success: var(--sp-success);
@@ -45,6 +49,22 @@
   /* 3:1 on any surface, so how far it's scrolled can be seen */
   --sp-scrollbar: var(--sp-subtle);
   --sp-selected: color-mix(in oklab, var(--sp-fg) 8%, transparent);
+  /* the accent, tinted over the canvas, behind what's chosen or checked; solid, so what's on
+     it can be coloured to read on it */
+  --sp-tint: color-mix(in oklab, var(--sp-accent-legible) 20%, var(--sp-canvas));
+  --sp-tint-hover: color-mix(in oklab, var(--sp-accent-legible) 30%, var(--sp-canvas));
+  /* text and icons on the tint: black or white, whichever reads better. where contrast-color()
+     isn't supported, worked out from the tint's luminance, as WCAG does */
+  --sp-on-tint: color(
+    from var(--sp-tint) xyz-d65 calc(max(0, sign(0.17913 - y)) * 0.9505) max(0, sign(0.17913 - y))
+      calc(max(0, sign(0.17913 - y)) * 1.089)
+  );
+}
+
+@supports (color: contrast-color(red)) {
+  :root {
+    --sp-on-tint: contrast-color(var(--sp-tint));
+  }
 }
 
 :root {

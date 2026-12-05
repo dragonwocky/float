@@ -31,5 +31,5 @@ export default {
   dos: [
     "Use it for actions that would crowd a view if each had a button, e.g. a row's less common actions.",
   ],
-  donts: ["Don't use it to choose a value: that's a Select or RadioGroup."],
+  donts: ["Don't use it to choose a value: that's a Select or Radio."],
 } satisfies Doc;

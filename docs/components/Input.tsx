@@ -18,8 +18,7 @@ export default {
     {
       name: "hideLabel",
       type: "boolean",
-      description:
-        "Keeps the label for screen readers only, for a field whose purpose is clear from where it sits.",
+      description: "For screen readers only, when where it sits says what it is.",
     },
     { name: "value", type: "string", description: "What's in it." },
     {
@@ -27,7 +26,27 @@ export default {
       type: "(value: string) => void",
       description: "Called as it's typed into.",
     },
-    { name: "error", type: "string", description: "What's wrong with it and how to fix it." },
+    {
+      name: "hint",
+      type: "string",
+      description: "How to fill it in, under it until there's an error.",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "What's wrong with it and how to fix it, in place of its hint.",
+    },
+    {
+      name: "validate",
+      type: "(value: string) => string | undefined",
+      description:
+        "What's wrong with a value, or nothing. Checked with the browser's own checks, e.g. `required` or `pattern`, and shown once it's been left or its form submitted; `error` is shown over it.",
+    },
+    {
+      name: "prefix, suffix",
+      type: "JSX.Element",
+      description: "In the box, before and after what's typed, e.g. a currency or a unit.",
+    },
     {
       name: "placeholder",
       type: "string",
@@ -38,23 +57,28 @@ export default {
       type: '"text" | "email" | "password" | "tel" | "url" | "search" | "number" | "date" | "time" | "datetime-local" | "color"',
       default: '"text"',
       description:
-        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or RadioGroup; for a search, use Search, which names it as one.",
+        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or Radio; for a search, use Search, which names it as one.",
     },
     {
-      name: "name, required, autocomplete, inputmode, spellcheck",
+      name: "name, required, disabled, autocomplete, inputmode, spellcheck, pattern, min, max, step, minlength, maxlength",
       type: "",
       description: "As on `<input>`.",
     },
     { name: "ref", type: "Ref<HTMLInputElement>", description: "The `<input>`." },
-    { name: "class", type: "Class", description: "On the `<input>`." },
+    {
+      name: "class",
+      type: "Class",
+      description: "On the `<input>`, or the box around it with a prefix or suffix.",
+    },
   ],
   accessibility: [
     "Its `<label>` names it, so clicking the label focuses it.",
     "An error marks it `aria-invalid`, describes it with `aria-describedby`, and is announced as it appears.",
     "Set `autocomplete` on fields for personal details, so browsers can fill them.",
+    'A prefix or suffix is read with neither label nor value, so put the unit in the label too, e.g. "Price (AUD)", when it matters.',
   ],
   dos: [
-    "Show an error once someone has left the field or submitted, not while they're still typing.",
+    "Check values with `validate` or the browser's own checks, which wait until the field's been left or submitted, rather than computing `error` as it's typed.",
   ],
   donts: ["Don't rely on the placeholder as the label."],
 } satisfies Doc;

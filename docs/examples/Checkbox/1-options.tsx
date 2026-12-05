@@ -7,8 +7,8 @@ export default function Options() {
     [mentions, setMentions] = createSignal(false);
   return (
     <Stack>
-      <Checkbox label="Email me about comments" checked={comments()} onChange={setComments} />
-      <Checkbox label="Email me when I'm mentioned" checked={mentions()} onChange={setMentions} />
+      <Checkbox label="Email me about comments" checked={comments()} setChecked={setComments} />
+      <Checkbox label="Email me when I'm mentioned" checked={mentions()} setChecked={setMentions} />
     </Stack>
   );
 }

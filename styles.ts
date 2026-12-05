@@ -28,10 +28,10 @@ const buttonProps = (props: ButtonProps) => ({
 
 const buttonClass = (accent?: boolean) => [
   "rounded-md px-3 py-1.5 cursor-pointer disabled:cursor-default disabled:opacity-50",
-  "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4 text-current",
+  "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
   accent
-    ? "ring ring-sp-accent/60 bg-sp-accent/20 not-disabled:hover:bg-sp-accent/30"
-    : "not-disabled:hover:bg-sp-hover",
+    ? "ring ring-sp-accent/60 bg-sp-tint text-sp-on-tint not-disabled:hover:bg-sp-tint-hover"
+    : "text-current not-disabled:hover:bg-sp-hover",
 ];
 
 const inputClass = (error?: string) => [
@@ -40,13 +40,12 @@ const inputClass = (error?: string) => [
   "border focus-visible:-outline-offset-1",
   "bg-sp-raised dark:bg-transparent border-sp-border",
   error && "ring-1 ring-sp-danger outline-sp-danger",
+  // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
+  "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
   // a colour input's swatch fills it, to its rounded corners inside the border
   "[&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:border-0",
   "[&::-webkit-color-swatch]:rounded-[calc(var(--radius-md)-1px)] [&::-moz-color-swatch]:rounded-[calc(var(--radius-md)-1px)]",
 ];
-
-// the browser's own control in the accent colour, which radios use
-const checkClass = "shrink-0 size-4 m-0 accent-sp-accent cursor-pointer";
 
 const pads = {
   none: "[--sp-pad:0px]",
@@ -92,7 +91,6 @@ const textTones = {
 export {
   buttonClass,
   buttonProps,
-  checkClass,
   inputClass,
   interestTrigger,
   pads,
