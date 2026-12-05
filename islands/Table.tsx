@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, For, Show } from "solid-js";
 
-import { surfaceClass } from "../styles";
+import { surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
 type Column<T> = {
@@ -47,7 +47,11 @@ export default function Table<T>(props: {
                 // a border on the edge it sticks over, as it's the same colour as the rows
                 <th
                   scope="col"
-                  class="h-11 px-4 py-4 align-top border-b border-sp-border text-xs font-medium text-sp-muted whitespace-nowrap"
+                  class={[
+                    "h-11 py-4 align-top border-b border-sp-border",
+                    tableClass.inset,
+                    tableClass.heading,
+                  ]}
                 >
                   <span data-bone="text">{column.label}</span>
                 </th>
@@ -55,12 +59,13 @@ export default function Table<T>(props: {
             </For>
           </tr>
         </thead>
-        <tbody class="[&>tr:not(:last-child)>*]:border-b [&>tr>*]:border-sp-border">
+        {/* a row with a line under it is as much taller, as a List's or TableEditor's is */}
+        <tbody class="[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:h-[calc(--spacing(11)+1px)] [&>tr>*]:border-sp-border">
           <For
             each={props.rows}
             fallback={
               <tr>
-                <td colspan={props.columns.length} class="px-4 py-6 text-center text-sp-muted">
+                <td colspan={props.columns.length} class={tableClass.empty}>
                   {props.empty ?? "Nothing to show."}
                 </td>
               </tr>
@@ -73,14 +78,14 @@ export default function Table<T>(props: {
                     <Show
                       when={column.header}
                       fallback={
-                        <td class={["h-11 px-4 py-4 align-top", column.class]}>
+                        <td class={["h-11 py-4 align-top", tableClass.inset, column.class]}>
                           <span data-bone="text">{column.cell(row)}</span>
                         </td>
                       }
                     >
                       <th
                         scope="row"
-                        class={["h-11 px-4 py-4 align-top font-medium", column.class]}
+                        class={["h-11 py-4 align-top font-medium", tableClass.inset, column.class]}
                       >
                         <span data-bone="text">{column.cell(row)}</span>
                       </th>

@@ -1,14 +1,14 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { children, Show, type ParentProps } from "solid-js";
 
-import { buttonProps, type ButtonProps, surfaceClass } from "../styles";
+import { buttonProps, type ButtonProps, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
   // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
     <div class={[surfaceClass({}), "overflow-x-auto", props.class]}>
-      <ul role="list" class="w-fit min-w-full divide-y divide-sp-border">
+      <ul role="list" class={["w-fit min-w-full", tableClass.rows]}>
         {props.children}
       </ul>
     </div>
@@ -17,7 +17,7 @@ export default function List(props: ParentProps<{ class?: Class }>) {
 
 // stands in for its rows when there are none
 function Empty(props: ParentProps) {
-  return <li class="px-4 py-6 text-center text-sm text-sp-muted">{props.children}</li>;
+  return <li class={tableClass.empty}>{props.children}</li>;
 }
 
 // a row of it: a link, a button, or static when given neither href nor onClick
@@ -31,7 +31,9 @@ function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
       <El
         {...buttonProps(props)}
         class={[
-          "flex items-center gap-3 w-full whitespace-nowrap min-h-11 px-4 py-2 text-sm text-left",
+          "flex items-center gap-3 w-full whitespace-nowrap py-2 text-sm text-left",
+          tableClass.row,
+          tableClass.inset,
           // the list's corners, inside its border, so outlines follow them
           "in-[li:first-child]:rounded-t-(--sp-inner) in-[li:last-child]:rounded-b-(--sp-inner)",
           interactive() && "cursor-pointer hover:bg-sp-hover focus-visible:-outline-offset-2",

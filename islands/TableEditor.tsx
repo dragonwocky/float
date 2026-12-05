@@ -16,7 +16,7 @@ import {
   type Accessor,
 } from "solid-js";
 
-import { surfaceClass } from "../styles";
+import { surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Action from "./Action";
 import Checkbox from "./Checkbox";
@@ -304,7 +304,7 @@ export default function TableEditor<T>(props: {
                 "grid-template-columns": columns(),
               }}
               class={[
-                "grid divide-y divide-sp-border",
+                ["grid", tableClass.rows],
                 // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
                 "[&>:first-child]:rounded-t-(--sp-inner) [&>ul:first-child>li:first-child]:rounded-t-(--sp-inner) [&>:last-child]:rounded-b-(--sp-inner)",
                 // fields are bare, so typed text lines up with the headings; the row draws the rest
@@ -315,7 +315,11 @@ export default function TableEditor<T>(props: {
               <Show when={props.headings?.length || (props.bulk && props.rows.length)}>
                 {/* padded as a Table's headings are */}
                 <div
-                  class="grid grid-cols-subgrid col-span-full items-center gap-x-1 min-h-11 px-0.75 text-xs font-medium text-sp-muted whitespace-nowrap"
+                  class={[
+                    "grid grid-cols-subgrid col-span-full items-center gap-x-1 px-0.75",
+                    tableClass.row,
+                    tableClass.heading,
+                  ]}
                 >
                   <Show when={props.bulk}>
                     <span class="flex items-center justify-center w-9">
@@ -378,7 +382,7 @@ export default function TableEditor<T>(props: {
                 <ul
                   ref={(el) => ($rows = el)}
                   role="list"
-                  class="grid grid-cols-subgrid col-span-full divide-y divide-sp-border"
+                  class={["grid grid-cols-subgrid col-span-full", tableClass.rows]}
                 >
                   {/* by position, so a row being typed in is kept as its values change */}
                   <For each={order()} keyed={false}>

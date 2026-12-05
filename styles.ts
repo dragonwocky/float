@@ -88,6 +88,17 @@ const textTones = {
   danger: "text-sp-danger",
 };
 
+// what tables and table-like lists share, so they read as one: their headings, the lines between
+// rows, a row's least height, not counting its line, and its text's inset from the edge, and
+// what stands in for rows when there are none
+const tableClass = {
+  heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
+  rows: "divide-y divide-sp-border",
+  row: "min-h-11",
+  inset: "px-4",
+  empty: "px-4 py-6 text-center text-sm text-sp-muted",
+};
+
 export {
   buttonClass,
   buttonProps,
@@ -95,6 +106,7 @@ export {
   interestTrigger,
   pads,
   surfaceClass,
+  tableClass,
   textTones,
   type ButtonProps,
 };
