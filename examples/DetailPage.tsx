@@ -46,8 +46,6 @@ export default function DetailPage() {
             label: "Services",
             content: () => (
               <Table
-                caption="Services"
-                hideCaption
                 rows={services}
                 columns={[
                   { label: "Service", header: true, cell: (service) => service.name },

@@ -11,13 +11,22 @@ const regions = [
 export default function Regions() {
   return (
     <Table
-      caption="Regions"
       class="max-h-48"
       rows={regions}
       columns={[
-        { label: "Region", header: true, cell: (region) => region.name },
+        {
+          label: "Region",
+          header: true,
+          cell: (region) => region.name,
+          sort: (a, b) => a.name.localeCompare(b.name),
+        },
         { label: "Code", class: "font-mono", cell: (region) => region.code },
-        { label: "Latency", class: "tabular-nums", cell: (region) => `${region.latency} ms` },
+        {
+          label: "Latency",
+          class: "tabular-nums",
+          cell: (region) => `${region.latency} ms`,
+          sort: (a, b) => a.latency - b.latency,
+        },
         {
           label: "Status",
           cell: (region) => (

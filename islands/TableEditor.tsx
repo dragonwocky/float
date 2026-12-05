@@ -1,5 +1,3 @@
-import ArrowDown from "@lucide/solid/icons/arrow-down";
-import ArrowUp from "@lucide/solid/icons/arrow-up";
 import GripVertical from "@lucide/solid/icons/grip-vertical";
 import Plus from "@lucide/solid/icons/plus";
 import Save from "@lucide/solid/icons/save";
@@ -22,6 +20,7 @@ import Action from "./Action";
 import Checkbox from "./Checkbox";
 import Field from "./Field";
 import Icon from "./Icon";
+import { nextSort, SortButton, type Sort } from "./Table";
 
 // what a row's edits, error and selection are kept by
 type Key = string | number;
@@ -98,7 +97,7 @@ export default function TableEditor<T>(props: {
     [edits, setEdits] = createSignal(new Map<Key, T>()),
     [errors, setErrors] = createSignal(new Map<Key, string>()),
     [chosen, setChosen] = createSignal<Key[]>([]),
-    [sort, setSort] = createSignal<{ by: number; dir: 1 | -1 }>(),
+    [sort, setSort] = createSignal<Sort>(),
     // the row being dragged, and the gap it'd be dropped in, from 0, over the first row
     [dragging, setDragging] = createSignal<number>(),
     [gap, setGap] = createSignal<number>(),
@@ -306,7 +305,7 @@ export default function TableEditor<T>(props: {
               class={[
                 ["grid", tableClass.rows],
                 // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
-                "[&>:first-child]:rounded-t-(--sp-inner) [&>ul:first-child>li:first-child]:rounded-t-(--sp-inner) [&>:last-child]:rounded-b-(--sp-inner)",
+                "*:first:rounded-t-(--sp-inner) [&>ul:first-child>li:first-child]:rounded-t-(--sp-inner) *:last:rounded-b-(--sp-inner)",
                 // fields are bare, so typed text lines up with the headings; the row draws the rest
                 "[&_[data-bone]:not(select,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,[type=checkbox])]:bg-transparent",
                 "[&_[data-bone]:not(select,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,[type=checkbox])]:outline-none",
@@ -318,6 +317,7 @@ export default function TableEditor<T>(props: {
                   class={[
                     "grid grid-cols-subgrid col-span-full items-center gap-x-1 px-0.75",
                     tableClass.row,
+                    tableClass.header,
                     tableClass.heading,
                   ]}
                 >
@@ -350,16 +350,8 @@ export default function TableEditor<T>(props: {
                             <SortButton
                               label={heading().label}
                               dir={sort()?.by === at ? sort()?.dir : undefined}
-                              // ascending, then descending, then their own order
-                              onClick={() =>
-                                setSort((now) =>
-                                  now?.by !== at
-                                    ? { by: at, dir: 1 }
-                                    : now.dir === 1
-                                      ? { by: at, dir: -1 }
-                                      : undefined,
-                                )
-                              }
+                              onClick={() => setSort((now) => nextSort(now, at))}
+                              class="px-3.25"
                             />
                           </Show>
                         )}
@@ -409,7 +401,9 @@ export default function TableEditor<T>(props: {
                             "group",
                             row,
                             dragging() === at() && "opacity-60",
-                            props.bulk && selected().includes(at()) && "bg-sp-selected",
+                            props.bulk && selected().includes(at())
+                              ? "bg-sp-selected"
+                              : tableClass.hover,
                             errorOf(at()) && "ring-1 ring-sp-danger",
                             gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
                             gap() === props.rows.length
@@ -591,27 +585,6 @@ export default function TableEditor<T>(props: {
         </div>
       )}
     </Field>
-  );
-}
-
-// a column's heading: sorts by it, or flips the order, or puts them back in their own
-function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label={`Sort by ${props.label.toLowerCase()}${
-        props.dir === 1 ? ", ascending" : props.dir === -1 ? ", descending" : ""
-      }`}
-      onClick={props.onClick}
-      class="relative flex items-center gap-1 px-3.25 text-left font-medium hover:text-sp-fg cursor-pointer after:absolute after:-inset-2"
-    >
-      <span data-bone="text">{props.label}</span>
-      <Show when={props.dir}>
-        <Show when={props.dir === 1} fallback={<ArrowDown aria-hidden="true" class="size-3" />}>
-          <ArrowUp aria-hidden="true" class="size-3" />
-        </Show>
-      </Show>
-    </button>
   );
 }
 

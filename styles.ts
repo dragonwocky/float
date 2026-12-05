@@ -98,14 +98,17 @@ const popupMotion = [
   "motion-reduce:animate-none motion-reduce:transition-none",
 ];
 
-// what tables and table-like lists share, so they read as one: their headings, the lines between
-// rows, a row's least height, not counting its line, and its text's inset from the edge, and
-// what stands in for rows when there are none
+// what tables and table-like lists share, so they read as one: their header, set apart from the
+// rows by its colour, as Beszel's, and its headings; the lines between rows, a row's least
+// height, not counting its line, its text's inset from the edge, and its colour hovered; and what
+// stands in for rows when there are none
 const tableClass = {
+  header: "bg-sp-header border-b border-sp-border",
   heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
   rows: "divide-y divide-sp-border",
   row: "min-h-11",
   inset: "px-4",
+  hover: "hover:bg-sp-hover",
   empty: "px-4 py-6 text-center text-sm text-sp-muted",
 };
 

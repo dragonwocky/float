@@ -156,8 +156,6 @@ export default function Theming() {
             you're seeing. 14px text needs 4.5, which every colour meets with any base and accent.
           </Text>
           <Table
-            caption="Contrast of text on backgrounds"
-            hideCaption
             // the same rows throughout, so only their numbers change
             rows={Object.keys(texts) as (keyof typeof texts)[]}
             columns={[

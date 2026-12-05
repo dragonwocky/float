@@ -6,7 +6,7 @@ export default {
     "Rows of the same fields, edited in place as a table, with a last row to add another, e.g. an invoice's items.",
   enforces: [
     "Its fields are drawn bare, so typed text lines up under the headings; the row being edited has a ring, red if a field in it has an error.",
-    "Its headings are padded as a Table's are.",
+    "Its header is a Table's: padded as one, set apart by its colour; a row is highlighted while it's hovered, unless it's selected.",
     "Selects keep their box, and a Switch or Checkbox in a row is centred on the fields' line, under its heading.",
     "Each row's buttons show on hover or focus, and always on touch screens. With `drafts`, an edited row shows save and undo in their place.",
     "Enter in the add row, or its +, adds what's typed, once its fields are valid and it passes `check`, and leaves focus there for the next.",

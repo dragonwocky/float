@@ -60,8 +60,6 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
             <section>
               <Heading level={2}>Props</Heading>
               <Table
-                caption="Props"
-                hideCaption
                 rows={doc().props}
                 columns={[
                   { label: "Prop", header: true, class: "font-mono", cell: (prop) => prop.name },
