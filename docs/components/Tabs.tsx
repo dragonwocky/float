@@ -18,7 +18,7 @@ export default {
     { name: "class", type: "Class", description: "For size and position." },
   ],
   accessibility: [
-    "It's a `tablist`: Tab reaches the selected tab, and Arrow left and right, Home and End move between tabs, selecting as they go.",
+    "It's a `tablist`: Tab reaches each tab, and Arrow left and right, Home and End move between them, selecting as they go.",
     'Hidden panels are `hidden="until-found"`, so find in page searches them and opens their tab.',
     "In forced colours mode the selected tab is underlined, as its background is dropped.",
   ],

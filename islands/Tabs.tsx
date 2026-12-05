@@ -23,9 +23,12 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     },
     current = () => props.tabs.find((tab) => tab.id === selected()) ?? props.tabs[0],
     tabId = (tab: Tab) => `${uid}-tab-${tab.id}`,
+    // each tab's own, so a new selection changes which the background follows, rather than moving a
+    // name from one tab to the next, which only slid leftwards
+    anchor = (i: number) => `--tab-${uid}-${i}`,
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
 
-  // roving focus, per the aria tabs pattern
+  // arrow keys move between tabs, as in the aria tabs pattern, and each is reached with Tab too
   const onKeyDown = (event: KeyboardEvent, i: number) => {
     const last = props.tabs.length - 1,
       next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: last }[event.key];
@@ -42,7 +45,17 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
       <div
         role="tablist"
         aria-label={props.label}
-        class="flex gap-1 mb-5.5 -m-0.5 p-0.5 overflow-x-auto scrollbar-none"
+        style={{ "--tab": anchor(props.tabs.indexOf(current())) }}
+        class={[
+          "relative flex gap-1 mb-5.5 -m-0.5 p-0.5 overflow-x-auto scrollbar-none",
+          // the selected tab's background, which slides to the next one selected
+          "before:absolute before:[position-anchor:var(--tab)] before:rounded-md before:bg-sp-selected",
+          // the tab's place and size, so the background moves and resizes as one
+          "before:[top:anchor(top)] before:[left:anchor(left)]",
+          "before:[width:anchor-size(width)] before:[height:anchor-size(height)]",
+          "motion-safe:before:transition-[left,width] motion-safe:before:duration-200 motion-safe:before:ease-[ease]",
+          "not-supports-[position-anchor:--a]:before:hidden",
+        ]}
       >
         <For each={props.tabs}>
           {(tab, i) => (
@@ -52,16 +65,18 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
               data-bone
               type="button"
               aria-selected={current() === tab ? "true" : "false"}
-              tabindex={current() === tab ? 0 : -1}
               onClick={() => open(tab.id)}
               onKeyDown={(event) => onKeyDown(event, i())}
+              style={{ "anchor-name": anchor(i()) }}
               class={[
                 "relative shrink-0 px-3 py-2.25 rounded-md text-sm font-medium cursor-pointer",
+                // inside it, as the row scrolls, so clips what's outside its padding
+                "focus-visible:-outline-offset-1",
                 // forced colours drop backgrounds, so the selected tab is underlined too
                 "forced-colors:aria-selected:after:absolute forced-colors:aria-selected:after:inset-x-2",
                 "forced-colors:aria-selected:after:bottom-0 forced-colors:aria-selected:after:border-b-2",
                 current() === tab
-                  ? "bg-sp-selected text-sp-fg"
+                  ? "text-sp-fg not-supports-[position-anchor:--a]:bg-sp-selected"
                   : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
               ]}
             >
