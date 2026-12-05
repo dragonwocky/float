@@ -64,7 +64,10 @@ export default function Combobox(props: {
       setActive(-1);
     },
     remove = (value: string) => props.setValues(props.values.filter((one) => one !== value));
-  let $input: HTMLInputElement | undefined, $list: HTMLUListElement | undefined;
+  let $input: HTMLInputElement | undefined,
+    $list: HTMLUListElement | undefined,
+    // the next focus is the field's own doing, so it doesn't open the list
+    quiet = false;
 
   createEffect(shown, (shown) => {
     if (!$list || shown === $list.matches(":popover-open")) return;
@@ -130,9 +133,18 @@ export default function Combobox(props: {
                   type="button"
                   disabled={props.disabled}
                   aria-label={`Remove ${value}`}
-                  onClick={() => {
+                  // pressed, it leaves focus where it is, so the field keeps it and its list stays
+                  // as it was
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={(event) => {
+                    // tabbed to, it's about to go, so focus moves to the field, without opening
+                    // the list, as it's not been asked for
+                    const focused = document.activeElement === event.currentTarget;
                     remove(value);
-                    $input?.focus();
+                    if (focused) {
+                      quiet = true;
+                      $input?.focus();
+                    }
                   }}
                   class="p-0.5 rounded-xs text-sp-muted not-disabled:hover:text-sp-fg cursor-pointer disabled:cursor-default"
                 >
@@ -165,7 +177,7 @@ export default function Combobox(props: {
               // cleared here too, as the text it's bound to may already be empty, e.g. after a paste
               event.currentTarget.value = "";
             }}
-            onFocus={show}
+            onFocus={() => (quiet ? (quiet = false) : show())}
             onKeyDown={onKeyDown}
             onBlur={() => {
               setOpen(false);
