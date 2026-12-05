@@ -21,13 +21,19 @@ export default function Form(
       onSubmit={async (event) => {
         setSubmitting(true);
         event.preventDefault();
-        if (await props.onSubmit?.(event)) {
-          if ($form && document.contains($form)) $form?.submit();
-          setTimeout(() => {
-            $form?.reset();
-            setSubmitting(false);
-          }, 150);
-        } else setSubmitting(false);
+        let done = false;
+        try {
+          done = !!(await props.onSubmit?.(event));
+        } finally {
+          // a handler that throws leaves the form as it was, to try again
+          if (!done) setSubmitting(false);
+        }
+        if (!done) return;
+        if ($form && document.contains($form)) $form.submit();
+        setTimeout(() => {
+          $form?.reset();
+          setSubmitting(false);
+        }, 150);
       }}
     >
       <div class="p-6">{props.children}</div>
