@@ -206,9 +206,9 @@
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
   --animate-pop: pop 150ms ease;
-  /* a popup opening down from its trigger, stretched only along it: larger than a modal's
-     pop, so its direction can be seen */
-  --animate-pop-open: pop-open 100ms ease-out;
+  /* a menu or dropdown opening, as Beszel's do, but quicker: in from 95%, faded, 8px towards
+     its trigger */
+  --animate-menu-in: menu-in 100ms ease;
 
   --animate-fade-in: fade-in 100ms ease-out both;
 
@@ -217,12 +217,12 @@
       opacity: 0;
     }
   }
-  @keyframes pop-open {
-    0% {
-      scale: 1 0.9;
-    }
-    60% {
-      scale: 1 1.01;
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      scale: 0.95;
+      /* from above, or below when it's above its trigger */
+      translate: 0 var(--sp-slide, -0.5rem);
     }
   }
   @keyframes pop {

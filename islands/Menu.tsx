@@ -1,8 +1,8 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { createUniqueId, For, type ParentProps } from "solid-js";
 
-import { popFrom } from "../origin";
-import { buttonClass, surfaceClass } from "../styles";
+import { markSide } from "../origin";
+import { buttonClass, popupMotion, surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
 
@@ -89,7 +89,7 @@ export default function Menu(
       <div
         ref={(el) => {
           $menu = el;
-          popFrom(el, () => $trigger);
+          markSide(el, () => $trigger);
         }}
         id={`${id}-menu`}
         popover="auto"
@@ -103,7 +103,7 @@ export default function Menu(
           surfaceClass({ overlay: true, pad: "tight" }),
           "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
           "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-          "motion-safe:open:animate-pop-open",
+          popupMotion,
         ]}
       >
         <div

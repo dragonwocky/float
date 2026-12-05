@@ -2,8 +2,8 @@ import X from "@lucide/solid/icons/x";
 import { match } from "psyche";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
-import { popFrom } from "../origin";
-import { inputClass } from "../styles";
+import { markSide } from "../origin";
+import { inputClass, popupMotion } from "../styles";
 import type { Class } from "../types";
 import Field from "./Field";
 
@@ -177,7 +177,7 @@ export default function Combobox(props: {
             ref={(el) => {
               $list = el;
               // the field around the input and the chosen values, which it's anchored to
-              popFrom(el, () => el.parentElement ?? undefined);
+              markSide(el, () => el.parentElement ?? undefined);
             }}
             id={`${control.id}-list`}
             role="listbox"
@@ -189,7 +189,7 @@ export default function Combobox(props: {
               "inset-auto m-0 my-1 p-1 rounded-lg border-0 ring ring-sp-border bg-sp-raised text-sp-fg",
               "shadow-xs dark:shadow-md min-w-[anchor-size(width)] max-h-60 overflow-y-auto",
               "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]",
-              "motion-safe:open:animate-pop-open",
+              popupMotion,
             ]}
           >
             <For each={matches()}>

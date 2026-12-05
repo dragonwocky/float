@@ -218,7 +218,13 @@ export default function Select(props: {
           // the dropdown, in the top layer
           // below unless it doesn't fit, rather than on whichever side has more room
           "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
-          "open:[&::picker(select)]:[position-try-order:normal] motion-safe:open:[&::picker(select)]:animate-pop-open [&::picker(select)]:origin-top",
+          "open:[&::picker(select)]:[position-try-order:normal]",
+          // as a Menu's: in from 95%, faded and from above; out to 95%, faded
+          "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
+          "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
+          "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
+          "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
+          "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
           // an overlay: a ring and a shadow, rather than a border
           "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
           "[&::picker(select)]:ring [&::picker(select)]:ring-sp-border [&::picker(select)]:bg-sp-raised",

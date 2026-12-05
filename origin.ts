@@ -4,16 +4,17 @@ type Rect = { top: number; bottom: number };
 const edge = (popup: Rect, anchor: Rect) =>
   popup.top + popup.bottom >= anchor.top + anchor.bottom ? "top" : "bottom";
 
-// pops a popup down from its anchor, or up when it's flipped above it. a ResizeObserver runs
-// once it's laid out and before it's painted, unlike its toggle event
-const popFrom = (popup: HTMLElement, anchor: () => Element | undefined) =>
+// marks which side of its anchor a popup is on, data-side="bottom" or "top", so it slides in
+// from its anchor. a ResizeObserver runs once it's laid out and before it's painted, unlike
+// its toggle event
+const markSide = (popup: HTMLElement, anchor: () => Element | undefined) =>
   new ResizeObserver(() => {
     const $anchor = anchor();
     if ($anchor && popup.offsetWidth)
-      popup.style.transformOrigin = edge(
-        popup.getBoundingClientRect(),
-        $anchor.getBoundingClientRect(),
-      );
+      popup.dataset.side =
+        edge(popup.getBoundingClientRect(), $anchor.getBoundingClientRect()) === "top"
+          ? "bottom"
+          : "top";
   }).observe(popup);
 
-export { edge, popFrom };
+export { edge, markSide };

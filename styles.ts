@@ -88,6 +88,16 @@ const textTones = {
   danger: "text-sp-danger",
 };
 
+// a menu or dropdown's motion, as Beszel's: in from 95%, faded and 8px towards its trigger, which
+// side markSide says it's on; out to 95%, faded. a closed popover is kept drawn while it fades.
+// quicker than Beszel's, so one opened by typing, e.g. a Combobox's suggestions, keeps up
+const popupMotion = [
+  "open:animate-menu-in duration-100 data-[side=top]:[--sp-slide:0.5rem]",
+  "opacity-0 scale-95 open:opacity-100 open:scale-100",
+  "transition-[opacity,scale,display,overlay] transition-discrete ease-[ease]",
+  "motion-reduce:animate-none motion-reduce:transition-none",
+];
+
 // what tables and table-like lists share, so they read as one: their headings, the lines between
 // rows, a row's least height, not counting its line, and its text's inset from the edge, and
 // what stands in for rows when there are none
@@ -105,6 +115,7 @@ export {
   inputClass,
   interestTrigger,
   pads,
+  popupMotion,
   surfaceClass,
   tableClass,
   textTones,
