@@ -1,6 +1,7 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { createUniqueId, For, type ParentProps } from "solid-js";
 
+import { popFrom } from "../origin";
 import { buttonClass, surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
@@ -86,7 +87,10 @@ export default function Menu(
       </button>
       {/* straight after its trigger, so it's read next */}
       <div
-        ref={(el) => ($menu = el)}
+        ref={(el) => {
+          $menu = el;
+          popFrom(el, () => $trigger);
+        }}
         id={`${id}-menu`}
         popover="auto"
         onToggle={(event) => {
@@ -99,8 +103,7 @@ export default function Menu(
           surfaceClass({ overlay: true, pad: "tight" }),
           "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
           "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-          "opacity-0 open:opacity-100 transition-discrete transition-[opacity,display,overlay] duration-100",
-          "starting:open:opacity-0 motion-reduce:transition-none",
+          "motion-safe:open:animate-pop-open",
         ]}
       >
         <div
@@ -140,7 +143,7 @@ function MenuItem(props: { item: Exclude<Item, "separator">; onSelect: () => voi
       }}
       class={[
         "flex items-center gap-2 px-2 py-1.5 rounded-(--sp-inner) text-sm text-left cursor-pointer",
-        "outline-none focus:bg-sp-selected",
+        "outline-none focus:bg-sp-hover",
         props.item.danger && "text-sp-danger",
       ]}
     >

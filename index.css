@@ -8,7 +8,18 @@
 @source "./highlight.ts";
 @source "./styles.ts";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* the device's scheme, until one's chosen, which adds .light or .dark to the root: so it's
+   right before any script runs, and follows the device as it changes */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
 
 /* semantic colours, swapped by .dark so components don't need dark: pairs */
 @theme inline {
@@ -83,7 +94,6 @@
   --sp-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
   --sp-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
   --sp-warning: oklch(from var(--color-amber-500) min(l, 0.55) c h);
-}
 
 .dark {
   color-scheme: dark;
@@ -196,6 +206,9 @@
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
   --animate-pop: pop 150ms ease;
+  /* a popup opening down from its trigger, stretched only along it: larger than a modal's
+     pop, so its direction can be seen */
+  --animate-pop-open: pop-open 100ms ease-out;
 
   --animate-fade-in: fade-in 100ms ease-out both;
 
