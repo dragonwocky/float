@@ -7,6 +7,7 @@ export default {
   enforces: [
     "A card has a border; an overlay has a ring and a shadow. Nothing has both, which would blur its edge.",
     "A card in a card drops its border and background, so surfaces never stack.",
+    "Its text is 14px, as in the components drawn on surfaces.",
     "An `Inner`'s corners are the surface's radius less its padding and border, so they're concentric with it.",
   ],
   props: [
@@ -26,7 +27,8 @@ export default {
     {
       name: "Inner",
       type: "{ selected?, class? }",
-      description: "Content inside it with concentric corners; `selected` draws it as chosen.",
+      description:
+        "Content inside it, padded, with concentric corners; `selected` draws it as chosen.",
     },
   ],
   accessibility: [

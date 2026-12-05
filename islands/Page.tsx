@@ -8,6 +8,8 @@ export default function Page(
   props: ParentProps<{
     // goes back to where it was scrolled to, with the browser's history
     restore?: boolean;
+    // what's in it fills it to its edges, unpadded, e.g. a map; reactive, so a route can set it
+    fill?: boolean;
     class?: Class;
   }>,
 ) {
@@ -20,6 +22,7 @@ export default function Page(
         ref={(el) => ($page = el)}
         class={[
           "@container relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
+          !props.fill && "px-4 py-6 sm:px-10 sm:py-8",
           props.class,
         ]}
       >

@@ -11,7 +11,7 @@ export default function Surface(
     class?: Class;
   }>,
 ) {
-  return <div class={[surfaceClass(props), props.class]}>{props.children}</div>;
+  return <div class={[surfaceClass(props), "text-sm", props.class]}>{props.children}</div>;
 }
 
 // inside a surface, with corners concentric with its, e.g. an item of a menu
@@ -23,7 +23,9 @@ function Inner(
   }>,
 ) {
   return (
-    <div class={["rounded-(--sp-inner)", props.selected && "bg-sp-selected", props.class]}>
+    <div
+      class={["rounded-(--sp-inner) px-3 py-2", props.selected && "bg-sp-selected", props.class]}
+    >
       {props.children}
     </div>
   );
