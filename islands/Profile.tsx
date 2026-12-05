@@ -10,15 +10,23 @@ export default function Profile(
   props: ButtonProps<{ name: string; email?: string; picture?: string }>,
 ) {
   const tip = createUniqueId(),
-    // a button even when it does nothing, as only buttons and links can open a tooltip
-    Profile = dynamic(() => ("href" in props ? "a" : "button")),
-    interactive = () => "href" in props || "onClick" in props;
+    interactive = () => "href" in props || "onClick" in props,
+    // a button when it does nothing only while collapsed, as only buttons and links open a
+    // tooltip; otherwise nothing to press is read out or tabbed to
+    Profile = dynamic(() =>
+      "href" in props ? "a" : interactive() || collapsed() ? "button" : "div",
+    );
   return (
     <>
       <Profile
         {...buttonProps(props)}
-        type={"href" in props ? undefined : (buttonProps(props).type ?? "button")}
-        aria-label={props.name}
+        type={
+          "href" in props || !(interactive() || collapsed())
+            ? undefined
+            : (buttonProps(props).type ?? "button")
+        }
+        // a button is named by who it is; text is read as it is
+        aria-label={interactive() || collapsed() ? props.name : undefined}
         interestfor={collapsed() ? tip : undefined}
         class={[
           "group block pl-4 text-left text-sm outline-none",
