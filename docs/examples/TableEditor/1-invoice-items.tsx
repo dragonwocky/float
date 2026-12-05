@@ -1,0 +1,78 @@
+import Copy from "@lucide/solid/icons/copy";
+import { createSignal } from "solid-js";
+import Action from "sparks/Action";
+import Button from "sparks/Button";
+import Icon from "sparks/Icon";
+import Input from "sparks/Input";
+import TableEditor from "sparks/TableEditor";
+
+type Item = { description: string; quantity: string; price: string };
+
+export default function InvoiceItems() {
+  const [items, setItems] = createSignal<Item[]>([
+    { description: "Design review", quantity: "2", price: "150" },
+    { description: "Hosting", quantity: "1", price: "40" },
+  ]);
+  return (
+    <TableEditor
+      label="Items"
+      rows={items()}
+      setRows={setItems}
+      blank={() => ({ description: "", quantity: "1", price: "" })}
+      columns="minmax(0, 1fr) 5rem 7rem"
+      headings={["Description", "Qty", "Price"]}
+      add="Add item"
+      reorder
+      actions={(item, i) => (
+        <Action label={`Duplicate item ${i + 1}`} onClick={() => setItems([...items(), item()])}>
+          <Icon>
+            <Copy />
+          </Icon>
+        </Action>
+      )}
+      bulk={(selected, clear) => (
+        <Button
+          onClick={() => {
+            setItems(items().filter((_, i) => !selected.includes(i)));
+            clear();
+          }}
+        >
+          Remove
+        </Button>
+      )}
+      class="max-w-xl"
+    >
+      {(item, set, i) => (
+        <>
+          <Input
+            label={`Description of item ${i + 1}`}
+            hideLabel
+            required
+            placeholder="Add an item"
+            value={item().description}
+            setValue={(description) => set({ ...item(), description })}
+          />
+          <Input
+            label={`Quantity of item ${i + 1}`}
+            hideLabel
+            type="number"
+            min="1"
+            value={item().quantity}
+            setValue={(quantity) => set({ ...item(), quantity })}
+          />
+          <Input
+            label={`Price of item ${i + 1}`}
+            hideLabel
+            type="number"
+            min="0"
+            step="0.01"
+            prefix="$"
+            placeholder="0.00"
+            value={item().price}
+            setValue={(price) => set({ ...item(), price })}
+          />
+        </>
+      )}
+    </TableEditor>
+  );
+}
