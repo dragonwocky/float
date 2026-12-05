@@ -56,13 +56,13 @@
     from var(--sp-base) 0.552 calc(a * 0.08 / max(0.08, hypot(a, b)))
       calc(b * 0.08 / max(0.08, hypot(a, b)))
   );
-  --sp-hover: color-mix(in oklab, var(--sp-fg) 5%, transparent);
+  --sp-hover: color-mix(in oklab, var(--sp-fg) 2.5%, transparent);
   /* a table's header, set apart from its rows, as Beszel's: towards the text, so darker in the
      light scheme and lighter in the dark; solid, so rows scrolled under a sticky one are hidden */
   --sp-header: color-mix(in oklab, var(--sp-fg) 4%, var(--sp-raised));
   /* 3:1 on any surface, so how far it's scrolled can be seen */
   --sp-scrollbar: var(--sp-subtle);
-  --sp-selected: color-mix(in oklab, var(--sp-fg) 8%, transparent);
+  --sp-selected: color-mix(in oklab, var(--sp-fg) 5%, transparent);
   /* the accent, tinted over the canvas, behind what's chosen or checked; solid, so what's on
      it can be coloured to read on it */
   --sp-tint: color-mix(in oklab, var(--sp-accent-legible) 20%, var(--sp-canvas));
