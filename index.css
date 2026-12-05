@@ -21,7 +21,7 @@
   }
 }
 
-/* semantic colours, swapped by .dark so components don't need dark: pairs */
+/* semantic colours, swapped in the dark scheme so components don't need dark: pairs */
 @theme inline {
   --color-sp-canvas: var(--sp-canvas);
   --color-sp-surface: var(--sp-surface);
@@ -48,8 +48,7 @@
   --sp-accent: var(--color-rose-500);
 }
 
-:root,
-.dark {
+:root {
   /* only its tint is kept, so any base is as readable;
      in oklab, as chromium drops the hue of greys in oklch */
   --sp-neutral: oklab(
@@ -95,21 +94,22 @@
   --sp-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
   --sp-warning: oklch(from var(--color-amber-500) min(l, 0.55) c h);
 
-.dark {
-  color-scheme: dark;
-  --sp-canvas: color-mix(in oklab, var(--sp-neutral) 25%, black);
-  --sp-surface: color-mix(in oklab, var(--sp-neutral) 28%, black);
-  --sp-raised: color-mix(in oklab, var(--sp-neutral) 38%, black);
-  --sp-border: --alpha(color-mix(in oklab, var(--sp-neutral) 67%, black) / 40%);
-  --sp-fg: color-mix(in oklab, var(--sp-neutral) 3%, white);
-  --sp-muted: color-mix(in oklab, var(--sp-neutral) 60%, white);
-  --sp-subtle: color-mix(in oklab, var(--sp-neutral) 85%, white);
-  /* no darker than this, for the same reason */
-  --sp-accent-legible: oklch(from var(--sp-accent) max(l, 0.65) c h);
-  --sp-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
-  --sp-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
-  --sp-success: var(--color-emerald-500);
-  --sp-warning: var(--color-amber-500);
+  @variant dark {
+    color-scheme: dark;
+    --sp-canvas: color-mix(in oklab, var(--sp-neutral) 25%, black);
+    --sp-surface: color-mix(in oklab, var(--sp-neutral) 28%, black);
+    --sp-raised: color-mix(in oklab, var(--sp-neutral) 38%, black);
+    --sp-border: --alpha(color-mix(in oklab, var(--sp-neutral) 67%, black) / 40%);
+    --sp-fg: color-mix(in oklab, var(--sp-neutral) 3%, white);
+    --sp-muted: color-mix(in oklab, var(--sp-neutral) 60%, white);
+    --sp-subtle: color-mix(in oklab, var(--sp-neutral) 85%, white);
+    /* no darker than this, for the same reason */
+    --sp-accent-legible: oklch(from var(--sp-accent) max(l, 0.65) c h);
+    --sp-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
+    --sp-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
+    --sp-success: var(--color-emerald-500);
+    --sp-warning: var(--color-amber-500);
+  }
 }
 
 @media (prefers-contrast: more) {
@@ -215,6 +215,14 @@
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+  @keyframes pop-open {
+    0% {
+      scale: 1 0.9;
+    }
+    60% {
+      scale: 1 1.01;
     }
   }
   @keyframes pop {

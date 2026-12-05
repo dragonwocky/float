@@ -3,12 +3,11 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Navigation",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports:
-    'import Sidebar, { SidebarGroup, SidebarLink, collapsed, toggleSidebar } from "sparks/Sidebar";',
+  imports: 'import Sidebar, { Section, Item, collapsed, toggleSidebar } from "sparks/Sidebar";',
   enforces: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles; it opens over the page, with a ring, a shadow and a backdrop, and closes when a link is followed or the page is clicked.",
-    "It includes the theme and collapse toggles, with their shortcuts.",
+    "It includes the theme and collapse toggles, with their shortcuts; the theme's is the Shell's.",
     "Its links scroll on their own, with the current page's kept in view, while the toggles stay put.",
     "Groups are as far apart as the toggles are from the links. Collapsed, a group with an icon shows as it, current when one of its pages is; a link without an icon only shows expanded.",
   ],
@@ -17,10 +16,10 @@ export default {
       name: "children",
       type: "JSX.Element",
       description:
-        "`SidebarLink`s: `label`, an optional icon, an `href` or `onClick`, and `bar` to keep it on the bar on narrow windows; and `SidebarGroup`s of them.",
+        "`Item`s: `label`, an optional icon, an `href` or `onClick`, and `bar` to keep it on the bar on narrow windows; and `Section`s of them.",
     },
     {
-      name: "SidebarGroup",
+      name: "Section",
       type: "{ label, icon?, href? }",
       description:
         "Links under a label, like this site's. Its `href` is an overview of its pages, which its label links to; with an `icon`, the two stand in for it collapsed.",

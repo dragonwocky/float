@@ -7,7 +7,7 @@ import Input from "sparks/Input";
 import Stack from "sparks/Stack";
 import Table from "sparks/Table";
 import Text from "sparks/Text";
-import { dark } from "sparks/theme";
+import { scheme } from "sparks/theme";
 import Title from "sparks/Title";
 
 import { contrast, type Rgb } from "./contrast";
@@ -65,7 +65,7 @@ export default function Theming() {
     probes: Record<string, HTMLElement> = {},
     ratios = createMemo(() => {
       picked();
-      dark();
+      scheme();
       if (!probes.canvas) return {};
       const bgs = Object.keys(backgrounds).map((bg) =>
           toRgb(getComputedStyle(probes[bg]).backgroundColor),
@@ -191,12 +191,22 @@ export default function Theming() {
         <Heading level={2}>Dark mode</Heading>
         <Stack gap="group">
           <Text>
-            sparks follows the device's setting until it's toggled, with the Sidebar's button,{" "}
-            <code>⇧⌘L</code>, or <code>toggleScheme()</code>; the choice is kept in localStorage as{" "}
-            <code>sp-color-scheme</code>. It adds <code>.dark</code> to the root, so your own styles
-            can use Tailwind's <code>dark:</code> variant.
+            sparks follows the device's scheme, in the stylesheet alone, so it's right before any
+            script runs and as the device changes. Once one's chosen, with the Sidebar's button,{" "}
+            <code>⇧⌘L</code> in the Shell, or <code>setScheme("dark")</code>, it's kept in
+            localStorage as <code>sp-color-scheme</code> and <code>.light</code> or{" "}
+            <code>.dark</code> is added to the root. Your own styles can use Tailwind's{" "}
+            <code>dark:</code> variant, which follows both.
           </Text>
-          <Code lang="ts" code={`import { dark, toggleScheme } from "sparks/theme";`} />
+          <Code
+            lang="ts"
+            code={`import { scheme, setScheme, toggleScheme } from "sparks/theme";
+
+scheme(); // "light" | "dark": the one shown
+setScheme("dark"); // keeps it and applies it
+setScheme(); // applies the one kept, or the device's, as importing it does
+toggleScheme(); // the other one`}
+          />
         </Stack>
       </section>
     </Stack>

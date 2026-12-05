@@ -14,8 +14,9 @@ import {
 
 import { route } from "../router";
 import { shortcuts } from "../shortcuts";
+import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
-import { dark, toggleScheme } from "../theme";
+import { scheme, toggleScheme } from "../theme";
 import type { Class } from "../types";
 import Tooltip from "./Tooltip";
 
@@ -30,20 +31,20 @@ const RAIL = 56,
   wide = matchMedia("(min-width: 48rem)"),
   [narrow, setNarrow] = createSignal(!wide.matches),
   [collapsed, setCollapsed] = createSignal(
-    !wide.matches || localStorage.getItem("sp-sidebar-collapsed") === "true",
+    !wide.matches || stored.get("sp-sidebar-collapsed") === "true",
   ),
   // collapsed to a bar above the page, rather than a rail beside it
   bar = () => narrow() && collapsed(),
-  savedWidth = () => Number(localStorage.getItem("sp-sidebar-width")) || 224,
+  savedWidth = () => Number(stored.get("sp-sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
-    if (wide.matches) localStorage.setItem("sp-sidebar-collapsed", `${to}`);
+    if (wide.matches) stored.set("sp-sidebar-collapsed", `${to}`);
     setCollapsed(to);
   },
   toggleSidebar = () => collapse(!collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
-    if (to >= MIN) localStorage.setItem("sp-sidebar-width", `${clamp(to)}`);
+    if (to >= MIN) stored.set("sp-sidebar-width", `${clamp(to)}`);
     setWidth(savedWidth());
     collapse(to < MIN);
   };
@@ -204,10 +205,6 @@ export default function Sidebar(
     edge = () => `${collapsed() ? RAIL : width()}px`,
     [dragging, setDragging] = createSignal(false),
     onKeydown = (event: KeyboardEvent) => {
-      if (isShortcut(event, "l", { mod: true, shift: true })) {
-        event.preventDefault();
-        toggleScheme();
-      }
       if (event.key === "Escape" && over()) collapse(true);
       if (isShortcut(event, "[", { mod: true }) && event.ctrlKey) {
         event.preventDefault();
@@ -331,14 +328,14 @@ export default function Sidebar(
           {props.children}
         </nav>
         <Item
-          label={dark() ? "Light theme" : "Dark theme"}
+          label={scheme() === "dark" ? "Light theme" : "Dark theme"}
           shortcut={shortcuts.theme}
           onClick={toggleScheme}
           bar
           // as far from the links as their groups are from each other
           class={bar() ? "ml-auto" : "mt-4"}
         >
-          <Show when={dark()} fallback={<Moon />}>
+          <Show when={scheme() === "dark"} fallback={<Moon />}>
             <Sun />
           </Show>
         </Item>
