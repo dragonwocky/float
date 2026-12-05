@@ -12,11 +12,11 @@ import Toasts from "sparks/Toast";
 
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
-import Components from "./Components";
 import { components, groups } from "./docs";
 import Examples, { ExamplePage, pageExamples } from "./Examples";
+import Group from "./Group";
 import NotFound from "./NotFound";
-import { groupId, pages } from "./pages";
+import { groupSlug, pages } from "./pages";
 import Start from "./Start";
 import Theming from "./Theming";
 
@@ -27,12 +27,7 @@ render(
       <Commands search={search} />
       <Toasts />
       <Sidebar>
-        <Item
-          label="Search"
-          shortcut={shortcuts.commands}
-          bar
-          onClick={() => setCommands(true)}
-        >
+        <Item label="Search" shortcut={shortcuts.commands} bar onClick={() => setCommands(true)}>
           <SearchIcon />
         </Item>
         <For each={pages}>
@@ -44,9 +39,9 @@ render(
         </For>
         <For each={groups}>
           {(group) => (
-            <Section label={group} href={`/components#${groupId(group)}`}>
+            <Section label={group} href={`/${groupSlug(group)}`}>
               <For each={components.filter((doc) => doc.group === group)}>
-                {(doc) => <Item label={doc.name} href={`/components/${doc.name}`} />}
+                {(doc) => <Item label={doc.name} href={`/${groupSlug(group)}/${doc.name}`} />}
               </For>
             </Section>
           )}
@@ -57,7 +52,7 @@ render(
           </For>
         </Section>
       </Sidebar>
-      <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
+      <Page restore>
         <Route pattern="*">
           <NotFound />
         </Route>
@@ -73,12 +68,19 @@ render(
         <Route pattern={{ pathname: "/examples/:name{/}?" }}>
           <ExamplePage />
         </Route>
-        <Route pattern={{ pathname: "/components{/}?" }}>
-          <Components />
-        </Route>
-        <Route pattern={{ pathname: "/components/:name{/}?" }}>
-          <ComponentPage />
-        </Route>
+        {/* each group's own, rather than /:group, which would match the pages above too */}
+        <For each={groups}>
+          {(group) => (
+            <>
+              <Route pattern={{ pathname: `/${groupSlug(group)}{/}?` }}>
+                <Group group={group} />
+              </Route>
+              <Route pattern={{ pathname: `/${groupSlug(group)}/:name{/}?` }}>
+                <ComponentPage group={group} />
+              </Route>
+            </>
+          )}
+        </For>
       </Page>
     </Shell>
   ),

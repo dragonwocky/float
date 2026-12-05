@@ -10,7 +10,7 @@ const pages: { label: string; href: string; icon: () => JSX.Element }[] = [
   ],
   examplesIcon = () => <LayoutTemplate />;
 
-// a group's heading on the components page
-const groupId = (group: string) => group.toLowerCase().replaceAll(" ", "-");
+// a group's page, which its components are under, e.g. /forms/Input
+const groupSlug = (group: string) => group.toLowerCase().replaceAll(" ", "-");
 
-export { examplesIcon, groupId, pages };
+export { examplesIcon, groupSlug, pages };

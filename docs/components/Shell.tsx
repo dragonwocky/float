@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout",
+  group: "Shell",
   description: "The app's frame, around the Sidebar and the Page, in the page's colours.",
   enforces: [
     "The Sidebar sits beside the Page, or above it as a bar on narrow windows.",

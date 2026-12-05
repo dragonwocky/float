@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Shell",
   description: "Finds a page or runs a command by typing, opened with ⌘K or Ctrl K.",
   imports: 'import Commands, { setCommands, type Command } from "sparks/Commands";',
   enforces: ["Its results update as you type, grouped, with each command's shortcut."],

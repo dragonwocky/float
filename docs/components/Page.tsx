@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Layout",
+  group: "Shell",
   description: "The page's main content, beside the Sidebar, which scrolls on its own.",
   enforces: ["Its content is padded, more on wider windows, unless it's `fill`."],
   props: [

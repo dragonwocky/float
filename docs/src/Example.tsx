@@ -17,7 +17,14 @@ export default function Example(props: { example: ExampleType }) {
           id: "preview",
           label: "Preview",
           content: () => (
-            <div class="@container rounded-lg border border-sp-border bg-sp-canvas p-6 sm:p-10">
+            // stands for the page, not a Surface, so cards in examples keep their borders; a canvas
+            // fills it to its edges, as it would a page
+            <div
+              class={[
+                "@container overflow-hidden rounded-lg border border-sp-border bg-sp-canvas",
+                props.example.dir !== "Canvas" && "p-6 sm:p-10",
+              ]}
+            >
               <Show
                 when={props.example.render}
                 fallback={

@@ -5,7 +5,8 @@ type Prop = { name: string; type: string; default?: string; description: string 
 // a component's page, written by hand
 // shortcut: hand-written props, upgrade to TS extraction if they drift
 type Doc = {
-  group: "Layout" | "Typography" | "Navigation" | "Actions" | "Forms" | "Status" | "Overlays";
+  // Shell is the app's frame and its pages; Layout is what's laid out in a page
+  group: "Shell" | "Layout" | "Typography" | "Actions" | "Forms" | "Status" | "Overlays";
   description: string;
   // when it isn't the file's default export
   imports?: string;
@@ -17,10 +18,10 @@ type Doc = {
 };
 
 // without render, its code is only shown: it's this site's shell, so a second would clash
-type Example = { name: string; title: string; render?: Component; source: string };
+type Example = { dir: string; name: string; title: string; render?: Component; source: string };
 
 // one of each is already on every page, e.g. a second Sidebar would make the page inert
-const shell = ["CommandMenu", "Loader", "Page", "Route", "Shell", "Sidebar"];
+const shell = ["Commands", "Loader", "Page", "Route", "Shell", "Sidebar"];
 
 const docs = import.meta.glob<Doc>("../components/*.tsx", { eager: true, import: "default" }),
   rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
@@ -49,6 +50,7 @@ const components = Object.entries(docs)
       .filter((path) => path.split("/").at(-2) === dir)
       .sort()
       .map((path) => ({
+        dir,
         name: nameOf(path),
         title: titleOf(nameOf(path)),
         render: shell.includes(dir) ? undefined : rendered[path],
@@ -56,9 +58,9 @@ const components = Object.entries(docs)
       }));
 
 const groups: Doc["group"][] = [
+  "Shell",
   "Layout",
   "Typography",
-  "Navigation",
   "Actions",
   "Forms",
   "Status",

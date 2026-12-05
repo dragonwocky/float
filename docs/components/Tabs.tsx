@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Layout",
   description: "Views of one thing, one at a time, without leaving the page.",
   enforces: [
     "Tabs stay on one row, which scrolls when they don't fit.",

@@ -96,6 +96,7 @@ function ExamplePage() {
             </div>
             <Example
               example={{
+                dir: "examples",
                 name: example().name,
                 title: example().title,
                 render: rendered[path()] ?? note,

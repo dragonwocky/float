@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
   imports: 'import Sidebar, { Section, Item, collapsed, toggleSidebar } from "sparks/Sidebar";',
   enforces: [

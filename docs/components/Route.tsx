@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Navigation",
+  group: "Shell",
   description: "Shows its content when the URL matches its pattern.",
   imports:
     'import Route, { Parameters } from "sparks/Route";\nimport { navigate } from "sparks/router";',

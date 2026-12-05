@@ -1,4 +1,5 @@
 import { For, Show, useContext } from "solid-js";
+import Bullets from "sparks/Bullets";
 import Code from "sparks/Code";
 import Heading from "sparks/Heading";
 import { Parameters } from "sparks/Route";
@@ -7,29 +8,19 @@ import Table from "sparks/Table";
 import Text from "sparks/Text";
 import Title from "sparks/Title";
 
-import { components, examples } from "./docs";
+import { components, examples, type Doc } from "./docs";
 import Example from "./Example";
 import NotFound from "./NotFound";
-import { groupId } from "./pages";
+import { groupSlug } from "./pages";
 import Prose from "./Prose";
 
-function Bullets(props: { items: string[] }) {
-  return (
-    <ul class="max-w-prose list-disc pl-5 space-y-2 text-sm marker:text-sp-subtle">
-      <For each={props.items}>
-        {(item) => (
-          <li>
-            <Prose text={item} />
-          </li>
-        )}
-      </For>
-    </ul>
-  );
-}
+const bullets = (items: string[]) => items.map((item) => <Prose text={item} />);
 
-export default function ComponentPage() {
+// a component's page, under its group's
+export default function ComponentPage(props: { group: Doc["group"] }) {
   const params = useContext(Parameters),
-    doc = () => components.find((doc) => doc.name === params?.()?.name);
+    doc = () =>
+      components.find((doc) => doc.group === props.group && doc.name === params?.()?.name);
   return (
     <Show when={doc()} fallback={<NotFound />}>
       {(doc) => (
@@ -37,7 +28,7 @@ export default function ComponentPage() {
           <div>
             <Title
               title={doc().name}
-              parents={[{ label: doc().group, href: `/components#${groupId(doc().group)}` }]}
+              parents={[{ label: doc().group, href: `/${groupSlug(doc().group)}` }]}
             />
             <Stack>
               <Text tone="muted">
@@ -61,7 +52,7 @@ export default function ComponentPage() {
             {(rules) => (
               <section>
                 <Heading level={2}>What it enforces</Heading>
-                <Bullets items={rules()} />
+                <Bullets>{bullets(rules())}</Bullets>
               </section>
             )}
           </Show>
@@ -87,7 +78,7 @@ export default function ComponentPage() {
           </Show>
           <section>
             <Heading level={2}>Accessibility</Heading>
-            <Bullets items={doc().accessibility} />
+            <Bullets>{bullets(doc().accessibility)}</Bullets>
           </section>
           <Show when={doc().dos || doc().donts}>
             <section>
@@ -97,7 +88,7 @@ export default function ComponentPage() {
                   {(dos) => (
                     <div>
                       <Heading level={3}>Do</Heading>
-                      <Bullets items={dos()} />
+                      <Bullets>{bullets(dos())}</Bullets>
                     </div>
                   )}
                 </Show>
@@ -105,7 +96,7 @@ export default function ComponentPage() {
                   {(donts) => (
                     <div>
                       <Heading level={3}>Don't</Heading>
-                      <Bullets items={donts()} />
+                      <Bullets>{bullets(donts())}</Bullets>
                     </div>
                   )}
                 </Show>

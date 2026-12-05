@@ -1,7 +1,7 @@
 import type { Doc } from "../src/docs";
 
 export default {
-  group: "Status",
+  group: "Typography",
   description: "A key to press, one per key of a shortcut.",
   enforces: ["⌘, ⇧, ⌥ and ⌃ are drawn as icons, at the same size as letters."],
   props: [

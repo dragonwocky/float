@@ -8,18 +8,16 @@ const boxes = ["web", "api", "db", "cache"].map((id) => ({ id, width: 160, heigh
 export default function Items() {
   const [moved, setMoved] = createSignal({});
   return (
-    <div class="flex flex-col h-96">
-      <Canvas label="Services" boxes={boxes} moved={moved()} setMoved={setMoved}>
-        <For each={boxes}>
-          {(box) => (
-            <Layer id={box.id}>
-              <Surface pad="normal" class="w-40 h-18">
-                <Text>{box.id}</Text>
-              </Surface>
-            </Layer>
-          )}
-        </For>
-      </Canvas>
-    </div>
+    <Canvas label="Services" boxes={boxes} moved={moved()} setMoved={setMoved} class="h-96">
+      <For each={boxes}>
+        {(box) => (
+          <Layer id={box.id}>
+            <Surface pad="normal" class="w-40 h-18">
+              <Text>{box.id}</Text>
+            </Surface>
+          </Layer>
+        )}
+      </For>
+    </Canvas>
   );
 }

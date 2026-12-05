@@ -7,20 +7,20 @@ import Text from "sparks/Text";
 export default function WithText() {
   return (
     <Stack class="max-w-xs">
-      <div class="flex items-center gap-2 text-sm">
+      <Stack direction="horizontal" gap="related">
         <Icon>
           <Lock />
         </Icon>
-        <span>Private</span>
-      </div>
-      <div class="flex gap-2 text-sm">
+        <Text>Private</Text>
+      </Stack>
+      <Stack direction="horizontal" gap="related" align="start">
         <Icon tone="warning">
           <Info />
         </Icon>
         <Text tone="warning">
           This key expires in three days, after which requests made with it are refused.
         </Text>
-      </div>
+      </Stack>
     </Stack>
   );
 }
