@@ -4,9 +4,8 @@ import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
 import Badge from "sparks/Badge";
 import Icon from "sparks/Icon";
-import List from "sparks/List";
+import List, { Row } from "sparks/List";
 import Menu from "sparks/Menu";
-import Row from "sparks/Row";
 import Skeleton from "sparks/Skeleton";
 import Stack from "sparks/Stack";
 import Table from "sparks/Table";
@@ -23,7 +22,7 @@ const services = [
 
 export default function DetailPage() {
   return (
-    <div>
+    <>
       <Title title="Website" parents={[{ label: "Projects", href: "/projects" }]}>
         <Menu
           label="Project actions"
@@ -96,6 +95,6 @@ export default function DetailPage() {
           },
         ]}
       />
-    </div>
+    </>
   );
 }

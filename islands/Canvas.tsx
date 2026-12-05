@@ -13,8 +13,8 @@ import {
 
 import { spread, type Box, type Point } from "../spread";
 import type { Class } from "../types";
+import Action from "./Action";
 import Icon from "./Icon";
-import IconButton from "./IconButton";
 
 // between items
 const GAP = 64,
@@ -290,7 +290,7 @@ export default function Canvas(
       >
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
-          <IconButton
+          <Action
             label="Zoom out"
             class="text-sp-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
@@ -298,7 +298,7 @@ export default function Canvas(
             <Icon>
               <Minus />
             </Icon>
-          </IconButton>
+          </Action>
           <button
             type="button"
             aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
@@ -307,7 +307,7 @@ export default function Canvas(
           >
             {Math.round(zoom() * 100)}%
           </button>
-          <IconButton
+          <Action
             label="Zoom in"
             class="text-sp-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() * ZOOM_STEP)}
@@ -315,7 +315,7 @@ export default function Canvas(
             <Icon>
               <Plus />
             </Icon>
-          </IconButton>
+          </Action>
         </div>
       </div>
     </div>

@@ -5,8 +5,8 @@ import { createEffect, createSignal, Show } from "solid-js";
 
 import { paint } from "../highlight";
 import type { Class } from "../types";
+import Action from "./Action";
 import Icon from "./Icon";
-import IconButton from "./IconButton";
 
 // a block of code, highlighted, with a button to copy it
 export default function Code(props: {
@@ -18,7 +18,9 @@ export default function Code(props: {
   class?: Class;
 }) {
   let $code: HTMLElement | undefined;
-  const [copied, setCopied] = createSignal(false);
+  // what copying did, until it's shown long enough to read
+  const [copied, setCopied] = createSignal<"Copied" | "Couldn't copy">();
+  let resetting: ReturnType<typeof setTimeout> | undefined;
   createEffect(
     () => [props.code, props.lang, props.languages] as const,
     ([code, lang, languages]) => {
@@ -40,23 +42,28 @@ export default function Code(props: {
         <code ref={(el) => ($code = el)}>{props.code}</code>
       </pre>
       <div class="absolute top-2 right-2 rounded-md bg-sp-raised">
-        <IconButton
-          label={copied() ? "Copied" : "Copy"}
+        <Action
+          label={copied() ?? "Copy"}
           onClick={async () => {
-            await navigator.clipboard.writeText(props.code);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
+            // refused without permission, or outside https
+            const done = await navigator.clipboard.writeText(props.code).then(
+              () => true,
+              () => false,
+            );
+            setCopied(done ? "Copied" : "Couldn't copy");
+            clearTimeout(resetting);
+            resetting = setTimeout(() => setCopied(undefined), 2000);
           }}
         >
           <Icon>
-            <Show when={copied()} fallback={<Copy />}>
+            <Show when={copied() === "Copied"} fallback={<Copy />}>
               <Check />
             </Show>
           </Icon>
-        </IconButton>
+        </Action>
       </div>
       <span aria-live="polite" class="sr-only">
-        {copied() ? "Copied" : ""}
+        {copied() ?? ""}
       </span>
     </div>
   );

@@ -3,7 +3,7 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Status",
   description: "A coloured dot for a state, beside text that says it, or labelled.",
-  imports: 'import StatusDot, { type Tone } from "sparks/StatusDot";',
+  imports: 'import Dot, { type Tone } from "sparks/Dot";',
   props: [
     {
       name: "tone",

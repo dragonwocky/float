@@ -9,13 +9,13 @@ const tones = {
   neutral: "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
   danger: "text-sp-muted hover:bg-sp-hover hover:text-sp-danger",
   confirm:
-    "bg-sp-success/5 text-sp-success/70 ring-1 ring-inset ring-sp-success/15 hover:bg-sp-success/10 hover:text-sp-success",
+    "bg-sp-success/5 text-sp-success ring-1 ring-inset ring-sp-success/15 hover:bg-sp-success/10",
   discard:
-    "bg-sp-danger/5 text-sp-danger/70 ring-1 ring-inset ring-sp-danger/15 hover:bg-sp-danger/10 hover:text-sp-danger",
+    "bg-sp-danger/5 text-sp-danger ring-1 ring-inset ring-sp-danger/15 hover:bg-sp-danger/10",
 };
 
 // icon-only button: the tooltip shows its label, so the two always match
-export default function IconButton(
+export default function Action(
   props: ParentProps<{
     label: string;
     // given instead of onClick, in a form

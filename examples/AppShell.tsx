@@ -4,14 +4,14 @@ import SearchIcon from "@lucide/solid/icons/search";
 import Settings from "@lucide/solid/icons/settings";
 import { render } from "@solidjs/web";
 import { match, rank } from "psyche";
-import CommandMenu, { setCommandMenu, type Command } from "sparks/CommandMenu";
+import Commands, { setCommands, type Command } from "sparks/Commands";
 import Loader from "sparks/Loader";
 import Page from "sparks/Page";
 import Profile from "sparks/Profile";
 import Route from "sparks/Route";
 import Shell from "sparks/Shell";
 import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { SidebarLink } from "sparks/Sidebar";
+import Sidebar, { Item } from "sparks/Sidebar";
 import Text from "sparks/Text";
 import Title from "sparks/Title";
 import Toasts from "sparks/Toast";
@@ -34,24 +34,19 @@ render(
   () => (
     <Shell>
       <Loader />
-      <CommandMenu search={search} />
+      <Commands search={search} />
       <Toasts />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="/settings" />}>
-        <SidebarLink
-          label="Search"
-          shortcut={shortcuts.commandMenu}
-          bar
-          onClick={() => setCommandMenu(true)}
-        >
+        <Item label="Search" shortcut={shortcuts.commands} bar onClick={() => setCommands(true)}>
           <SearchIcon />
-        </SidebarLink>
+        </Item>
         {pages.map((page) => (
-          <SidebarLink label={page.label} href={page.href!}>
+          <Item label={page.label} href={page.href!}>
             {page.icon()}
-          </SidebarLink>
+          </Item>
         ))}
       </Sidebar>
-      <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
+      <Page restore>
         <Route pattern="*">
           <Title title="Not found" />
           <Text tone="muted">There's nothing here.</Text>

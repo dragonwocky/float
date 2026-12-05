@@ -1,7 +1,7 @@
 import { Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
-import StatusDot, { type Tone } from "./StatusDot";
+import Dot, { type Tone } from "./Dot";
 
 export default function Badge(props: ParentProps<{ tone?: Tone; class?: Class }>) {
   return (
@@ -13,7 +13,7 @@ export default function Badge(props: ParentProps<{ tone?: Tone; class?: Class }>
         props.class,
       ]}
     >
-      <Show when={props.tone}>{(tone) => <StatusDot tone={tone()} />}</Show>
+      <Show when={props.tone}>{(tone) => <Dot tone={tone()} />}</Show>
       {props.children}
     </span>
   );

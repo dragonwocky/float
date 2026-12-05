@@ -1,10 +1,10 @@
 import { createSignal, Show } from "solid-js";
-import Banner from "sparks/Banner";
 import Button from "sparks/Button";
 import Form from "sparks/Form";
 import Heading from "sparks/Heading";
 import Input from "sparks/Input";
 import Modal from "sparks/Modal";
+import Notice from "sparks/Notice";
 import Stack from "sparks/Stack";
 import Text from "sparks/Text";
 import { toast } from "sparks/Toast";
@@ -64,7 +64,7 @@ export default function ConfirmDelete(props: { name?: string }) {
                 Its services and their data are deleted too, and can't be brought back.
               </Text>
             </Stack>
-            <Show when={failed()}>{(message) => <Banner tone="danger">{message()}</Banner>}</Show>
+            <Show when={failed()}>{(message) => <Notice tone="danger">{message()}</Notice>}</Show>
             <Input
               label={`Type ${name()} to confirm`}
               value={typed()}

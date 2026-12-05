@@ -16,7 +16,7 @@ const SPACES = /^ +| {2,}| +$/gm,
 // a stretch of the value to underline and explain; detail marks code with backticks
 type Warning = { start: number; end: number; title: string; detail: string };
 
-export default function Editor(props: {
+export default function CodeEditor(props: {
   label: string;
   value: string;
   setValue: (value: string) => void;

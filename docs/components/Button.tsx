@@ -37,7 +37,7 @@ export default {
   ],
   accessibility: [
     "It's a `<button>`, or an `<a>` with an `href`, so it's reached with Tab and pressed with Enter, and Space for a button.",
-    "Its text is its name: one that's only an icon is an IconButton, which has a label.",
+    "Its text is its name: one that's only an icon is an Action, which has a label.",
     "A disabled button can't be focused, so say why an action isn't available nearby, rather than only in the button.",
   ],
   dos: [

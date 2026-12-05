@@ -1,13 +1,13 @@
 import SearchIcon from "@lucide/solid/icons/search";
 import { render } from "@solidjs/web";
 import { For } from "solid-js";
-import CommandMenu, { setCommandMenu } from "sparks/CommandMenu";
+import Commands, { setCommands } from "sparks/Commands";
 import Loader from "sparks/Loader";
 import Page from "sparks/Page";
 import Route from "sparks/Route";
 import Shell from "sparks/Shell";
 import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { SidebarGroup, SidebarLink } from "sparks/Sidebar";
+import Sidebar, { Section, Item } from "sparks/Sidebar";
 import Toasts from "sparks/Toast";
 
 import { search } from "./commands";
@@ -24,38 +24,38 @@ render(
   () => (
     <Shell>
       <Loader />
-      <CommandMenu search={search} />
+      <Commands search={search} />
       <Toasts />
       <Sidebar>
-        <SidebarLink
+        <Item
           label="Search"
-          shortcut={shortcuts.commandMenu}
+          shortcut={shortcuts.commands}
           bar
-          onClick={() => setCommandMenu(true)}
+          onClick={() => setCommands(true)}
         >
           <SearchIcon />
-        </SidebarLink>
+        </Item>
         <For each={pages}>
           {(page) => (
-            <SidebarLink label={page.label} href={page.href}>
+            <Item label={page.label} href={page.href}>
               {page.icon()}
-            </SidebarLink>
+            </Item>
           )}
         </For>
         <For each={groups}>
           {(group) => (
-            <SidebarGroup label={group} href={`/components#${groupId(group)}`}>
+            <Section label={group} href={`/components#${groupId(group)}`}>
               <For each={components.filter((doc) => doc.group === group)}>
-                {(doc) => <SidebarLink label={doc.name} href={`/components/${doc.name}`} />}
+                {(doc) => <Item label={doc.name} href={`/components/${doc.name}`} />}
               </For>
-            </SidebarGroup>
+            </Section>
           )}
         </For>
-        <SidebarGroup label="Examples" href="/examples">
+        <Section label="Examples" href="/examples">
           <For each={pageExamples}>
-            {(example) => <SidebarLink label={example.title} href={`/examples/${example.name}`} />}
+            {(example) => <Item label={example.title} href={`/examples/${example.name}`} />}
           </For>
-        </SidebarGroup>
+        </Section>
       </Sidebar>
       <Page restore class="px-4 py-6 sm:px-10 sm:py-8">
         <Route pattern="*">

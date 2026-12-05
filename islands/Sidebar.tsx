@@ -49,7 +49,7 @@ const RAIL = 56,
   };
 
 // an icon with its label, which moves to the tooltip when the sidebar is collapsed
-function SidebarLink(
+function Item(
   props: ButtonProps<{
     label: string;
     shortcut?: { keys: string[]; aria: string };
@@ -121,7 +121,7 @@ function SidebarLink(
 }
 
 // links under a label; collapsed, it shows only as its icon, linking to an overview of them
-function SidebarGroup(
+function Section(
   props: ParentProps<{
     label: string;
     // what it shows as when collapsed; without them, only its links with icons show
@@ -175,9 +175,9 @@ function SidebarGroup(
           </p>
         }
       >
-        <SidebarLink label={props.label} href={props.href!} current={inside()}>
+        <Item label={props.label} href={props.href!} current={inside()}>
           {props.icon}
-        </SidebarLink>
+        </Item>
         <span id={id} hidden>
           {props.label}
         </span>
@@ -323,12 +323,14 @@ export default function Sidebar(
           class={[
             "flex gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain",
             // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
-            bar() ? "items-center order-last" : "grow flex-col",
+            bar() ? "items-center order-last" : "grow flex-col pr-2",
+            // its scrollbar out into the page's margin, against the page's edge
+            !bar() && !over() && "-mr-2",
           ]}
         >
           {props.children}
         </nav>
-        <SidebarLink
+        <Item
           label={dark() ? "Light theme" : "Dark theme"}
           shortcut={shortcuts.theme}
           onClick={toggleScheme}
@@ -339,8 +341,8 @@ export default function Sidebar(
           <Show when={dark()} fallback={<Moon />}>
             <Sun />
           </Show>
-        </SidebarLink>
-        <SidebarLink
+        </Item>
+        <Item
           label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
           shortcut={shortcuts.sidebar}
           onClick={toggleSidebar}
@@ -348,7 +350,7 @@ export default function Sidebar(
           class={bar() && "order-first"}
         >
           <PanelLeft />
-        </SidebarLink>
+        </Item>
         <Show when={!bar()}>{props.footer}</Show>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
@@ -413,4 +415,4 @@ export default function Sidebar(
   );
 }
 
-export { collapsed, SidebarGroup, SidebarLink, toggleSidebar };
+export { collapsed, Section, Item, toggleSidebar };

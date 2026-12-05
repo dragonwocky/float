@@ -1,16 +1,17 @@
-import type { ParentProps } from "solid-js";
+import { dynamic, type JSX } from "@solidjs/web";
+import { children, Show, type ParentProps } from "solid-js";
 
-import { surfaceClass } from "../styles";
+import { buttonProps, type ButtonProps, surfaceClass } from "../styles";
 import type { Class } from "../types";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
+  // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
-    <ul
-      role="list"
-      class={[surfaceClass({}), "divide-y divide-sp-border overflow-hidden", props.class]}
-    >
-      {props.children}
-    </ul>
+    <div class={[surfaceClass({}), "overflow-x-auto", props.class]}>
+      <ul role="list" class="w-fit min-w-full divide-y divide-sp-border">
+        {props.children}
+      </ul>
+    </div>
   );
 }
 
@@ -19,4 +20,38 @@ function Empty(props: ParentProps) {
   return <li class="px-4 py-6 text-center text-sm text-sp-muted">{props.children}</li>;
 }
 
-export { Empty };
+// a row of it: a link, a button, or static when given neither href nor onClick
+function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
+  const El = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
+    // drawn once, though read twice
+    meta = children(() => props.meta),
+    interactive = () => "href" in props || "onClick" in props;
+  return (
+    <li>
+      <El
+        {...buttonProps(props)}
+        class={[
+          "flex items-center gap-3 w-full whitespace-nowrap min-h-11 px-4 py-2 text-sm text-left",
+          // the list's corners, inside its border, so outlines follow them
+          "in-[li:first-child]:rounded-t-(--sp-inner) in-[li:last-child]:rounded-b-(--sp-inner)",
+          interactive() && "cursor-pointer hover:bg-sp-hover focus-visible:-outline-offset-2",
+          props.class,
+        ]}
+      >
+        <Show when={props.icon}>
+          <span data-bone class="shrink-0 text-sp-muted [&>svg]:size-4">
+            {props.icon}
+          </span>
+        </Show>
+        <span class="grow">
+          <span data-bone="text">{props.children}</span>
+        </span>
+        <Show when={meta()}>
+          <span class="ml-auto flex items-center gap-2 text-xs text-sp-muted">{meta()}</span>
+        </Show>
+      </El>
+    </li>
+  );
+}
+
+export { Empty, Row };

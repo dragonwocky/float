@@ -4,7 +4,7 @@ export default {
   group: "Forms",
   description: "A field for code, highlighted as it's typed, which can point out warnings.",
   imports:
-    'import Editor, { type Warning } from "sparks/Editor";\nimport type { Mark } from "sparks/highlight";',
+    'import CodeEditor, { type Warning } from "sparks/CodeEditor";\nimport type { Mark } from "sparks/highlight";',
   enforces: [
     "Its colours follow the page's theme, and match Code's.",
     "Spaces that matter, indentation and runs of them, show as dots.",

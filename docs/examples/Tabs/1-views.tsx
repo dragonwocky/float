@@ -1,5 +1,4 @@
-import List from "sparks/List";
-import Row from "sparks/Row";
+import List, { Row } from "sparks/List";
 import Tabs from "sparks/Tabs";
 import Text from "sparks/Text";
 

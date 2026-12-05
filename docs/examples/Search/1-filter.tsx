@@ -1,6 +1,5 @@
 import { createSignal, For } from "solid-js";
-import List, { Empty } from "sparks/List";
-import Row from "sparks/Row";
+import List, { Empty, Row } from "sparks/List";
 import Search from "sparks/Search";
 import Stack from "sparks/Stack";
 

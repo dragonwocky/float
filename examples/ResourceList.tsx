@@ -4,8 +4,7 @@ import { createMemo, createSignal, For, Loading } from "solid-js";
 import Badge from "sparks/Badge";
 import Button from "sparks/Button";
 import Icon from "sparks/Icon";
-import List, { Empty } from "sparks/List";
-import Row from "sparks/Row";
+import List, { Empty, Row } from "sparks/List";
 import Search from "sparks/Search";
 import Skeleton from "sparks/Skeleton";
 import Stack from "sparks/Stack";
@@ -59,7 +58,7 @@ export default function ResourceList() {
       projects().filter((project) => project.name.toLowerCase().includes(query().toLowerCase())),
     );
   return (
-    <div>
+    <>
       <Title title="Projects">
         <Button accent>
           <Icon>
@@ -93,6 +92,6 @@ export default function ResourceList() {
           <Projects projects={shown()} />
         </Loading>
       </Stack>
-    </div>
+    </>
   );
 }

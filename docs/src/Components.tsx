@@ -1,7 +1,6 @@
 import { For } from "solid-js";
 import Heading from "sparks/Heading";
-import List from "sparks/List";
-import Row from "sparks/Row";
+import List, { Row } from "sparks/List";
 import Stack from "sparks/Stack";
 import Text from "sparks/Text";
 import Title from "sparks/Title";

@@ -3,9 +3,9 @@ import { createEffect, createSignal, For } from "solid-js";
 
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
+import Action from "./Action";
 import Icon from "./Icon";
-import IconButton from "./IconButton";
-import StatusDot from "./StatusDot";
+import { toneIcons } from "./Notice";
 
 type Toast = { message: string; tone: Tone; from: Element | null };
 
@@ -20,7 +20,11 @@ function toast(message: string, tone: Tone = "neutral") {
     (document as Document & { ariaNotify: (m: string, o: object) => void }).ariaNotify(message, {
       priority,
     });
-  else setSaid(message);
+  else {
+    // a live region only reads out a change, so the same message twice is cleared in between
+    setSaid("");
+    requestAnimationFrame(() => setSaid(message));
+  }
 }
 
 // where toasts appear: render once, in the app's shell
@@ -68,18 +72,16 @@ export default function Toasts(props: { class?: Class }) {
                 ]}
               >
                 <div class="flex flex-1 items-start gap-2.5 min-w-0 py-2.5 pl-3">
-                  <span class="flex items-center h-lh">
-                    <StatusDot tone={toast.tone} />
-                  </span>
+                  {toast.tone !== "neutral" && toneIcons[toast.tone]()}
                   <p class="min-w-0 wrap-break-word">{toast.message}</p>
                 </div>
                 {/* centred on the message's first line */}
                 <span class="flex items-center box-content h-lh py-2.5">
-                  <IconButton label="Close" onClick={() => close(toast, $toast!)}>
+                  <Action label="Close" onClick={() => close(toast, $toast!)}>
                     <Icon>
                       <X />
                     </Icon>
-                  </IconButton>
+                  </Action>
                 </span>
               </div>
             );

@@ -7,6 +7,7 @@ export default {
   enforces: [
     "Toasts stay until closed, so none vanish before they're read.",
     "They appear in one place, above the page, newest last.",
+    "Each tone but neutral has the icon a Notice of that tone has.",
   ],
   props: [
     {
@@ -23,6 +24,6 @@ export default {
   ],
   dos: ["Show what a toast says somewhere on the page too, e.g. the saved item in its list."],
   donts: [
-    "Don't raise one while a Modal is open, or for an error that must be fixed: use a Banner or the form's error.",
+    "Don't raise one while a Modal is open, or for an error that must be fixed: use a Notice or the form's error.",
   ],
 } satisfies Doc;

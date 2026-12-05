@@ -24,9 +24,9 @@ type Command = {
   shortcut?: string[];
 };
 
-const [open, setCommandMenu] = createSignal(false);
+const [open, setCommands] = createSignal(false);
 
-export default function CommandMenu(props: {
+export default function Commands(props: {
   // those to show for what's typed
   search: (query: string) => Command[];
   // e.g. to load what's searched, so new records show up
@@ -47,7 +47,7 @@ export default function CommandMenu(props: {
 
   const optionId = (i: number) => `${uid}-option-${i}`,
     close = () => {
-      setCommandMenu(false);
+      setCommands(false);
       setQuery("");
       setActive(0);
     },
@@ -83,7 +83,7 @@ export default function CommandMenu(props: {
       if (!isShortcut(event, "k", { mod: true })) return;
       event.preventDefault();
       if (open()) close();
-      else setCommandMenu(true);
+      else setCommands(true);
     };
     addEventListener("keydown", onGlobalKeydown);
     return () => removeEventListener("keydown", onGlobalKeydown);
@@ -94,6 +94,7 @@ export default function CommandMenu(props: {
       <input
         ref={(el) => ($input = el)}
         role="combobox"
+        aria-label="Search commands"
         aria-expanded="true"
         aria-controls={`${uid}-list`}
         aria-activedescendant={results().length ? optionId(active()) : undefined}
@@ -118,7 +119,6 @@ export default function CommandMenu(props: {
           each={results()}
           // loading makes new objects: keep the rows, whose icons are slow to draw
           keyed={(command) => `${command.group}\0${command.label}`}
-          fallback={<li class="px-3 py-6 text-center text-sm text-sp-muted">No results</li>}
         >
           {(command, i) => (
             <li
@@ -146,8 +146,13 @@ export default function CommandMenu(props: {
           )}
         </For>
       </ul>
+      <Show when={!results().length}>
+        <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-sp-muted">
+          No results
+        </p>
+      </Show>
     </Modal>
   );
 }
 
-export { setCommandMenu, type Command };
+export { setCommands, type Command };
