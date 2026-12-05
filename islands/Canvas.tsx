@@ -95,6 +95,8 @@ export default function Canvas(
       ),
     ),
     position = (id: string) => props.moved[id] ?? placed()[id],
+    // found by id on every move of a drag
+    boxes = createMemo(() => new Map(props.boxes.map((box) => [box.id, box]))),
     // 0,0 is the middle; it only grows to fit items, and never by dragging
     size = createMemo<{ width: number; height: number }>(
       (last = SIZE) => {
@@ -114,7 +116,7 @@ export default function Canvas(
     },
     // keeps it within the edges
     limit = (id: string, by: Point) => {
-      const box = props.boxes.find((box) => box.id === id)!,
+      const box = boxes().get(id)!,
         { x, y } = at(id),
         within = (by: number, from: number, length: number, total: number) =>
           Math.max(EDGE - from, Math.min(by, total - EDGE - length - from));
@@ -152,6 +154,8 @@ export default function Canvas(
       select(layer?.dataset.layer);
     };
 
+  // a frame's wheel movement, zoomed by at once
+  let wheel: { by: number; at: Point } | undefined;
   const [zoom, setZoom] = createSignal(1),
     // around a point in the window, or the middle of the canvas
     zoomTo = (to: number, at?: Point) => {
@@ -172,7 +176,14 @@ export default function Canvas(
       event.preventDefault();
       // a wheel moves much further at once than a pinch
       const by = Math.max(-25, Math.min(event.deltaY, 25));
-      zoomTo(zoom() * Math.exp(-by / 100), { x: event.clientX, y: event.clientY });
+      // added up and zoomed once a frame, as a pinch sends several in one, and each zoom lays out
+      if (!wheel)
+        requestAnimationFrame(() => {
+          const { by, at } = wheel!;
+          wheel = undefined;
+          zoomTo(zoom() * Math.exp(-by / 100), at);
+        });
+      wheel = { by: (wheel?.by ?? 0) + by, at: { x: event.clientX, y: event.clientY } };
     },
     onKeyDown = (event: KeyboardEvent) => {
       // leave the browser's own shortcuts
