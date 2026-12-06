@@ -3,11 +3,10 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Layout",
   description: "Lays things out down or across, spaced by how closely they're related.",
-  enforces: [
-    "Spacing comes from four steps, by relationship rather than size: `related`, `default`, `group` and `section`.",
-    "Related things sit closer together than the groups around them.",
-    "Space across reads as smaller than the same space down, so horizontal gaps are a step larger.",
-    "A horizontal stack wraps, with its rows spaced as a vertical stack of the same gap, so it never overflows.",
+  design: [
+    "Four gaps, by relationship rather than size: `related`, `default`, `group` and `section`.",
+    "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
+    "A horizontal stack wraps, its rows spaced as a vertical stack's.",
   ],
   props: [
     {
@@ -40,13 +39,11 @@ export default {
     },
     { name: "class", type: "Class", description: "Recommended for size and position only." },
   ],
-  accessibility: [
-    "It's a `<div>` with no role, so it adds nothing for screen readers. Use List for a list.",
-    "Visual order follows the order in the code, so keyboard focus moves the way it reads.",
-  ],
+  semantics: ["A `<div>` with no role: use List for a list."],
   dos: [
     "Pick the gap by how related things are, and let the step set the size.",
     "Let a horizontal stack wrap; use `verticalBelow` only when wrapped items would look uneven.",
+    'Give text that may run long beside an icon `class="flex-1"`, so it wraps beside it rather than dropping below.',
   ],
   donts: ["Don't add margins to what's in a Stack to tune the spacing."],
 } satisfies Doc;

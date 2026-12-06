@@ -1,7 +1,4 @@
-import Button from "sparks/Button";
-import Form from "sparks/Form";
-import Input from "sparks/Input";
-import Surface from "sparks/Surface";
+import { Button, Form, Input, Surface } from "sparks";
 
 export default function InACard() {
   return (

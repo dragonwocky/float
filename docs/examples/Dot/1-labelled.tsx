@@ -1,6 +1,4 @@
-import Dot from "sparks/Dot";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Dot, Stack, Text } from "sparks";
 
 export default function Labelled() {
   return (

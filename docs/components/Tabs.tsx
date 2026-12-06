@@ -3,10 +3,10 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Navigation",
   description: "Views of one thing, one at a time, without leaving the page.",
-  enforces: [
-    "Tabs stay on one row, which scrolls when they don't fit.",
-    "The selected tab doesn't change size, so the row never shifts.",
-    "A panel's skeleton shows while it's first drawn, and panels are kept once opened, so switching back is instant.",
+  design: [
+    "One row, which scrolls when the tabs don't fit.",
+    "Panels are kept once opened, so switching back is instant; a skeleton shows while one's first drawn.",
+    "In forced colours mode the selected tab is underlined.",
   ],
   props: [
     { name: "label", type: "string", description: "What the tabs are views of." },
@@ -17,10 +17,9 @@ export default {
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
-  accessibility: [
-    "It's a `tablist`: Tab reaches each tab, and Arrow left and right, Home and End move between them, selecting as they go.",
-    'Hidden panels are `hidden="until-found"`, so find in page searches them and opens their tab.',
-    "In forced colours mode the selected tab is underlined, as its background is dropped.",
+  semantics: [
+    "A `tablist`: arrow keys, Home and End move between tabs, selecting as they go.",
+    'Hidden panels are `hidden="until-found"`, so find in page opens their tab.',
   ],
   donts: ["Don't use tabs to move between pages: use links."],
 } satisfies Doc;

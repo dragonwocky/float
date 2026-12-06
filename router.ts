@@ -14,7 +14,7 @@ const entry = () => ({ entry: Math.random() }),
 const redirect = (href: string) => {
     const dest = new URL(href, location.href);
     if (dest.origin === location.origin) {
-      globalThis?.history.replaceState(entry(), "", dest);
+      history.replaceState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.replace(dest);
   },
@@ -22,7 +22,7 @@ const redirect = (href: string) => {
     const dest = new URL(href, location.href);
     if (dest.href === route().href) return location.reload();
     if (dest.origin === location.origin) {
-      globalThis?.history.pushState(entry(), "", dest);
+      history.pushState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.assign(dest);
   };
@@ -39,6 +39,12 @@ const restoreScroll = (el: HTMLElement) => {
       if (anchor) document.getElementById(anchor)?.scrollIntoView();
     },
     loading = new MutationObserver(settle),
+    // settles now, and again as what's in it loads
+    follow = () => {
+      loading.observe(el, { childList: true, subtree: true });
+      settle();
+    },
+    hashed = () => decodeURIComponent(location.hash.slice(1)),
     // once it's scrolled or used, it's left alone
     stop = () => {
       target = anchor = undefined;
@@ -55,20 +61,18 @@ const restoreScroll = (el: HTMLElement) => {
       path = location.pathname;
       target = scrolls.get(entry);
       if (target === undefined && moved) {
-        if (location.hash) anchor = decodeURIComponent(location.hash.slice(1));
+        if (location.hash) anchor = hashed();
         else target = 0;
       }
       // a #hash on this page, scrolled to by the browser
       if (target === undefined && !anchor) return stop();
-      loading.observe(el, { childList: true, subtree: true });
-      settle();
+      follow();
     },
     used = ["wheel", "touchstart", "pointerdown", "keydown"];
   // loaded with a #hash, before the page that has it was there
   if (location.hash) {
-    anchor = decodeURIComponent(location.hash.slice(1));
-    loading.observe(el, { childList: true, subtree: true });
-    settle();
+    anchor = hashed();
+    follow();
   }
   el.addEventListener("scroll", onScroll);
   addEventListener("popstate", onPopState);

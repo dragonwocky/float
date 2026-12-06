@@ -1,5 +1,4 @@
-import Profile from "sparks/Profile";
-import { toast } from "sparks/Toast";
+import { Profile, toast } from "sparks";
 
 export default function SignedIn() {
   return (

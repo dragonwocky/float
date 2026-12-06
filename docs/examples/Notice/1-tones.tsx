@@ -1,5 +1,4 @@
-import Notice from "sparks/Notice";
-import Stack from "sparks/Stack";
+import { Notice, Stack } from "sparks";
 
 export default function Tones() {
   return (

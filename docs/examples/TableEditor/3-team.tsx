@@ -1,8 +1,5 @@
 import { createSignal } from "solid-js";
-import Input from "sparks/Input";
-import Select from "sparks/Select";
-import Switch from "sparks/Switch";
-import TableEditor from "sparks/TableEditor";
+import { Input, Select, Switch, TableEditor } from "sparks";
 
 type Member = { email: string; role: string; starts: string; notify: boolean };
 

@@ -3,7 +3,7 @@ import Euro from "@lucide/solid/icons/euro";
 import JapaneseYen from "@lucide/solid/icons/japanese-yen";
 import PoundSterling from "@lucide/solid/icons/pound-sterling";
 import { createSignal } from "solid-js";
-import Select from "sparks/Select";
+import { Select } from "sparks";
 
 export default function WithIcons() {
   const [currency, setCurrency] = createSignal("aud");

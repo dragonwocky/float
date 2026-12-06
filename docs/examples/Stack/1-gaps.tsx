@@ -1,7 +1,4 @@
-import Button from "sparks/Button";
-import Heading from "sparks/Heading";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Button, Heading, Stack, Text } from "sparks";
 
 export default function Gaps() {
   return (

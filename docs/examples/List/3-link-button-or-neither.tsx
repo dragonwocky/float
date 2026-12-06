@@ -1,8 +1,7 @@
 import Bell from "@lucide/solid/icons/bell";
 import Settings from "@lucide/solid/icons/settings";
 import User from "@lucide/solid/icons/user";
-import Badge from "sparks/Badge";
-import List, { Row } from "sparks/List";
+import { Badge, List, Row } from "sparks";
 
 export default function LinkButtonOrNeither() {
   return (

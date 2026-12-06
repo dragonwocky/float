@@ -1,6 +1,5 @@
 import Lock from "@lucide/solid/icons/lock";
-import Icon from "sparks/Icon";
-import Text from "sparks/Text";
+import { Icon, Text } from "sparks";
 
 export default function Labelled() {
   return (

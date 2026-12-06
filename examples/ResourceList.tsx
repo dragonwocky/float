@@ -1,14 +1,7 @@
 import FolderKanban from "@lucide/solid/icons/folder-kanban";
 import Plus from "@lucide/solid/icons/plus";
 import { createMemo, createSignal, For, Loading } from "solid-js";
-import Badge from "sparks/Badge";
-import Button from "sparks/Button";
-import Icon from "sparks/Icon";
-import List, { Empty, Row } from "sparks/List";
-import Search from "sparks/Search";
-import Skeleton from "sparks/Skeleton";
-import Stack from "sparks/Stack";
-import Title from "sparks/Title";
+import { Badge, Button, Icon, List, Empty, Row, Search, Skeleton, Stack, Title } from "sparks";
 
 type Project = { slug: string; name: string; status: "Running" | "Stopped"; services: number };
 

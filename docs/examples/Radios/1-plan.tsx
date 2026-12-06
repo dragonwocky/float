@@ -1,10 +1,10 @@
 import { createSignal } from "solid-js";
-import Radio from "sparks/Radio";
+import { Radios } from "sparks";
 
 export default function Plan() {
   const [plan, setPlan] = createSignal("monthly");
   return (
-    <Radio
+    <Radios
       label="Billing"
       value={plan()}
       setValue={setPlan}

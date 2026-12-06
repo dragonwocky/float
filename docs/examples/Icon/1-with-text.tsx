@@ -1,8 +1,6 @@
 import Info from "@lucide/solid/icons/info";
 import Lock from "@lucide/solid/icons/lock";
-import Icon from "sparks/Icon";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Icon, Stack, Text } from "sparks";
 
 export default function WithText() {
   return (
@@ -17,7 +15,7 @@ export default function WithText() {
         <Icon tone="warning">
           <Info />
         </Icon>
-        <Text tone="warning">
+        <Text tone="warning" class="flex-1">
           This key expires in three days, after which requests made with it are refused.
         </Text>
       </Stack>

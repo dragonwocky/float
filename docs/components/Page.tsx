@@ -3,7 +3,7 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Shell",
   description: "The page's main content, beside the Sidebar, which scrolls on its own.",
-  enforces: ["Its content is padded, more on wider windows, unless it's `fill`."],
+  design: ["Its content is padded, more on wider windows, unless it's `fill`."],
   props: [
     {
       name: "restore",
@@ -19,5 +19,5 @@ export default {
     { name: "children", type: "JSX.Element", description: "Routes, each starting with a Title." },
     { name: "class", type: "Class", description: "For position only." },
   ],
-  accessibility: ["It's the page's `<main>` landmark, so render one, in the app's shell."],
+  semantics: ["The page's `<main>` landmark."],
 } satisfies Doc;

@@ -2,8 +2,7 @@ import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
-import Icon from "sparks/Icon";
-import Menu from "sparks/Menu";
+import { Icon, Menu } from "sparks";
 
 export default function Actions() {
   return (

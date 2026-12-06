@@ -1,13 +1,15 @@
 import { createSignal } from "solid-js";
-import Combobox from "sparks/Combobox";
-import FileDrop from "sparks/FileDrop";
-import Input from "sparks/Input";
-import Radio from "sparks/Radio";
-import Segmented from "sparks/Segmented";
-import Select from "sparks/Select";
-import Slider from "sparks/Slider";
-import Stack from "sparks/Stack";
-import Textarea from "sparks/Textarea";
+import {
+  Combobox,
+  FileDrop,
+  Input,
+  Radios,
+  Segmented,
+  Select,
+  Slider,
+  Stack,
+  Textarea,
+} from "sparks";
 
 // every field is drawn in a Field, so their labels, hints and errors line up
 export default function EveryField() {
@@ -72,7 +74,7 @@ export default function EveryField() {
           { value: "public", label: "Public" },
         ]}
       />
-      <Radio
+      <Radios
         label="Plan"
         value={plan()}
         setValue={setPlan}

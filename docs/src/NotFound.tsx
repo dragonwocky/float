@@ -1,5 +1,4 @@
-import Button from "sparks/Button";
-import Title from "sparks/Title";
+import { Button, Title } from "sparks";
 
 export default function NotFound() {
   return (

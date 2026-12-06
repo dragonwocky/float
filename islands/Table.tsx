@@ -1,6 +1,6 @@
 import ArrowDown from "@lucide/solid/icons/arrow-down";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
-import type { JSX } from "@solidjs/web";
+import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
 import { surfaceClass, tableClass } from "../styles";
@@ -20,6 +20,8 @@ type Column<T> = {
 // the column the rows are sorted by, and which way
 type Sort = { by: number; dir: 1 | -1 };
 
+const orders = { 1: "ascending", [-1]: "descending" } as const;
+
 // ascending, then descending, then back to their own order
 const nextSort = (now: Sort | undefined, by: number): Sort | undefined =>
   now?.by !== by ? { by, dir: 1 } : now.dir === 1 ? { by, dir: -1 } : undefined;
@@ -38,7 +40,9 @@ export default function Table<T>(props: {
       const by = sort(),
         compare = by && props.columns[by.by]?.sort;
       return compare ? props.rows.toSorted((a, b) => by.dir * compare(a, b)) : props.rows;
-    });
+    }),
+    // which way the rows are sorted by a column, if they are
+    dir = (at: number) => (sort()?.by === at ? sort()?.dir : undefined);
   return (
     // focusable, so it scrolls with the keyboard
     <div
@@ -52,9 +56,7 @@ export default function Table<T>(props: {
               {(column, at) => (
                 <th
                   scope="col"
-                  aria-sort={
-                    sort()?.by !== at() ? undefined : sort()?.dir === 1 ? "ascending" : "descending"
-                  }
+                  aria-sort={dir(at()) && orders[dir(at())!]}
                   class={[
                     "h-11 py-4 align-top",
                     tableClass.header,
@@ -65,7 +67,7 @@ export default function Table<T>(props: {
                   <Show when={column.sort} fallback={<span data-bone="text">{column.label}</span>}>
                     <SortButton
                       label={column.label}
-                      dir={sort()?.by === at() ? sort()?.dir : undefined}
+                      dir={dir(at())}
                       onClick={() => setSort((now) => nextSort(now, at()))}
                     />
                   </Show>
@@ -89,23 +91,22 @@ export default function Table<T>(props: {
             {(row) => (
               <tr class={tableClass.hover}>
                 <For each={props.columns}>
-                  {(column) => (
-                    <Show
-                      when={column.header}
-                      fallback={
-                        <td class={["h-11 py-4 align-top", tableClass.inset, column.class]}>
-                          <span data-bone="text">{column.cell(row)}</span>
-                        </td>
-                      }
-                    >
-                      <th
-                        scope="row"
-                        class={["h-11 py-4 align-top font-medium", tableClass.inset, column.class]}
+                  {(column) => {
+                    const Cell = dynamic(() => (column.header ? "th" : "td"));
+                    return (
+                      <Cell
+                        scope={column.header ? "row" : undefined}
+                        class={[
+                          "h-11 py-4 align-top",
+                          column.header && "font-medium",
+                          tableClass.inset,
+                          column.class,
+                        ]}
                       >
                         <span data-bone="text">{column.cell(row)}</span>
-                      </th>
-                    </Show>
-                  )}
+                      </Cell>
+                    );
+                  }}
                 </For>
               </tr>
             )}
@@ -121,9 +122,7 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
   return (
     <button
       type="button"
-      aria-label={`Sort by ${props.label.toLowerCase()}${
-        props.dir === 1 ? ", ascending" : props.dir === -1 ? ", descending" : ""
-      }`}
+      aria-label={`Sort by ${props.label.toLowerCase()}${props.dir ? `, ${orders[props.dir]}` : ""}`}
       onClick={props.onClick}
       class={[
         "relative flex items-center gap-1 text-left font-medium hover:text-sp-fg cursor-pointer",

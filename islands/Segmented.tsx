@@ -4,13 +4,13 @@ import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import Field from "./Field";
 
-type Option = { value: string; label: string; disabled?: boolean };
+type SegmentedOption = { value: string; label: string; disabled?: boolean };
 
 // one of two to four short options, as a row of buttons; native radios, so arrow keys move
-// between them, as in a Radio
+// between them, as in Radios
 export default function Segmented(props: {
   label: string;
-  options: Option[];
+  options: SegmentedOption[];
   value?: string;
   setValue?: (value: string) => void;
   // for a control whose purpose is clear from where it sits
@@ -87,4 +87,4 @@ export default function Segmented(props: {
   );
 }
 
-export { type Option };
+export { type SegmentedOption };

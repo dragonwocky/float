@@ -4,11 +4,10 @@ export default {
   group: "Forms",
   description:
     "A field for a value kept out of sight, e.g. an API key: dots until it's revealed with its button, or focused to edit it.",
-  enforces: [
-    "Hidden, it's always eight dots, so a value's length isn't given away, and the value isn't in the page to be read or copied.",
-    "Focusing it shows the value, to edit it, until it's left; its button keeps it shown.",
-    "An empty one shows its placeholder, as there's nothing to hide.",
-    "Its value is monospaced, so similar characters, e.g. 0 and O, can be told apart.",
+  design: [
+    "Hidden, it's eight dots whatever its length, and the value isn't in the page.",
+    "Focused, it shows the value until it's left; its button keeps it shown.",
+    "Its value is monospaced, so 0 and O are told apart.",
   ],
   props: [
     { name: "label", type: "string", description: 'What it is, e.g. "Stripe key".' },
@@ -46,16 +45,27 @@ export default {
       type: "string",
       description: "Submits the value with its form, even while it's hidden.",
     },
+    { name: "hint", type: "string", description: "As on Input." },
+    { name: "error", type: "string", description: "As on Input." },
     {
-      name: "hint, error, validate, placeholder, required, disabled, minlength, maxlength",
-      type: "",
+      name: "validate",
+      type: "(value: string) => string | undefined",
       description: "As on Input.",
     },
+    { name: "placeholder", type: "string", description: "As on Input, shown while it's empty." },
+    {
+      name: "required",
+      type: "boolean",
+      description: "Must be filled in; checked by the browser.",
+    },
+    { name: "disabled", type: "boolean", description: "Fades it to half." },
+    { name: "minlength", type: "number", description: "The fewest characters it takes." },
+    { name: "maxlength", type: "number", description: "The most characters it takes." },
     { name: "class", type: "Class", description: "On the box around the field and its button." },
   ],
-  accessibility: [
-    'Its button is named for the field, e.g. "Reveal stripe key", and is `aria-pressed` while it\'s revealed.',
-    "Hidden, the field is empty, so a screen reader reads no value; focusing it reads the value.",
+  semantics: [
+    'Its button is named for the field, e.g. "Reveal stripe key", and `aria-pressed` while revealed.',
+    "Hidden, the field is empty, so no value is read.",
   ],
   dos: [
     "Use it for values that grant access, e.g. keys, tokens and passwords stored for a service.",

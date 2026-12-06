@@ -1,5 +1,4 @@
-import Input from "sparks/Input";
-import Stack from "sparks/Stack";
+import { Input, Stack } from "sparks";
 
 export default function Types() {
   return (

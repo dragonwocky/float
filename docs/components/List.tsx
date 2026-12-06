@@ -3,10 +3,10 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Layout",
   description: "A card of rows, divided by lines.",
-  imports: 'import List, { Empty, Row } from "sparks/List";',
-  enforces: [
-    "Rows' corners are concentric with the list's.",
-    "A row's meta moves under its text when there isn't room for both.",
+  imports: 'import { List, Empty, Row } from "sparks";',
+  design: [
+    "Rows are 44px tall, with corners concentric with the list's.",
+    "Too narrow for its rows, it scrolls sideways rather than squashing them.",
   ],
   props: [
     {
@@ -27,9 +27,7 @@ export default {
       description: "Stands in for its rows when there are none.",
     },
   ],
-  accessibility: [
-    "It's a `<ul>` with `role=\"list\"`, so it's read as a list even without bullets.",
-    "Each `Row` is an `<li>` around an `<a>`, `<button>` or `<div>`, so a row's action is reached with Tab.",
-    "A `Row` is 44px tall, over the minimum target.",
+  semantics: [
+    'A `<ul role="list">`, read as a list without bullets; each Row is an `<li>` around an `<a>`, `<button>` or `<div>`.',
   ],
 } satisfies Doc;

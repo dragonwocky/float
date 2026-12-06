@@ -1,6 +1,5 @@
 import { useContext } from "solid-js";
-import Route, { Parameters } from "sparks/Route";
-import Title from "sparks/Title";
+import { Route, Parameters, Title } from "sparks";
 
 function Project() {
   const params = useContext(Parameters);

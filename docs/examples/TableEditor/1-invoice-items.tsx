@@ -1,10 +1,6 @@
 import Copy from "@lucide/solid/icons/copy";
 import { createSignal } from "solid-js";
-import Action from "sparks/Action";
-import Button from "sparks/Button";
-import Icon from "sparks/Icon";
-import Input from "sparks/Input";
-import TableEditor from "sparks/TableEditor";
+import { Action, Button, Icon, Input, TableEditor } from "sparks";
 
 type Item = { description: string; quantity: string; price: string };
 

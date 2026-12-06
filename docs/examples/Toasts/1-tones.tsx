@@ -1,6 +1,4 @@
-import Button from "sparks/Button";
-import Stack from "sparks/Stack";
-import { toast } from "sparks/Toast";
+import { Button, Stack, toast } from "sparks";
 
 export default function Tones() {
   return (

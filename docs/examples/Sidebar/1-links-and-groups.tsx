@@ -1,10 +1,7 @@
 import House from "@lucide/solid/icons/house";
 import Inbox from "@lucide/solid/icons/inbox";
 import SearchIcon from "@lucide/solid/icons/search";
-import { setCommands } from "sparks/Commands";
-import Profile from "sparks/Profile";
-import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { Group, Item } from "sparks/Sidebar";
+import { setCommands, Profile, shortcuts, Sidebar, Group, Item } from "sparks";
 
 export default function LinksAndGroups() {
   return (

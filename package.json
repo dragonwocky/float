@@ -15,7 +15,15 @@
     "!*.test.ts"
   ],
   "type": "module",
+  "sideEffects": [
+    "./index.css",
+    "./theme.ts",
+    "./router.ts",
+    "./highlight.ts",
+    "./islands/Tooltip.tsx"
+  ],
   "exports": {
+    ".": "./index.ts",
     "./index.css": "./index.css",
     "./highlight": "./highlight.ts",
     "./router": "./router.ts",

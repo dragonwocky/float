@@ -1,14 +1,14 @@
-import Bulleted from "sparks/Bulleted";
+import { Bullets } from "sparks";
 
 export default function Points() {
   return (
-    <Bulleted>
+    <Bullets>
       {[
         "Invoices are numbered in order, per year.",
         <>
           Amounts are in your <strong>default currency</strong> unless set on the invoice.
         </>,
       ]}
-    </Bulleted>
+    </Bullets>
   );
 }

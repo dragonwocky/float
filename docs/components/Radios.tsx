@@ -3,9 +3,9 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Picks one of a few options, all in view.",
-  imports: 'import Radio, { type Option } from "sparks/Radio";',
-  enforces: [
-    "Options are drawn as Checkbox's are, but round and without the tick.",
+  imports: 'import { Radios, type RadioOption } from "sparks";',
+  design: [
+    "Drawn as Checkboxes, but round and without a tick.",
     "An option's description sits closer to it than to the next option.",
   ],
   props: [
@@ -17,7 +17,7 @@ export default {
     },
     {
       name: "options",
-      type: "Option[]",
+      type: "RadioOption[]",
       description: "`{ value, label, description?, disabled? }`.",
     },
     { name: "value", type: "string", description: "The chosen option's value." },
@@ -48,9 +48,8 @@ export default {
     },
     { name: "class", type: "Class", description: "On its `<fieldset>`." },
   ],
-  accessibility: [
-    "It's a `<fieldset>` named by its `<legend>`, so each option is read with the question.",
-    "Tab reaches the chosen option, and arrow keys choose another.",
+  semantics: [
+    "A `<fieldset>` named by its `<legend>`; Tab reaches the chosen option, and arrow keys choose another.",
   ],
   dos: ["Use it for two to five options; use Select for more."],
 } satisfies Doc;

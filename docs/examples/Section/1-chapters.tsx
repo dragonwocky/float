@@ -1,5 +1,4 @@
-import Section from "sparks/Section";
-import Text from "sparks/Text";
+import { Section, Text } from "sparks";
 
 export default function Chapters() {
   return (

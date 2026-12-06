@@ -15,7 +15,7 @@ declare module "@solidjs/web" {
   }
 }
 
-type Item =
+type MenuItem =
   | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string }
   | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void }
   // between groups of items
@@ -27,7 +27,7 @@ const native = "focusGroup" in HTMLElement.prototype;
 // a button that opens a list of commands and links, moved through with arrow keys
 export default function Menu(
   props: ParentProps<{
-    items: Item[];
+    items: MenuItem[];
     // labels a trigger that's only an icon
     label?: string;
     accent?: boolean;
@@ -118,7 +118,7 @@ export default function Menu(
               item === "separator" ? (
                 <hr class="my-1 -mx-1 border-sp-border" />
               ) : (
-                <MenuItem item={item} onSelect={close} />
+                <Entry item={item} onSelect={close} />
               )
             }
           </For>
@@ -128,7 +128,7 @@ export default function Menu(
   );
 }
 
-function MenuItem(props: { item: Exclude<Item, "separator">; onSelect: () => void }) {
+function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => void }) {
   const El = dynamic(() => ("href" in props.item ? "a" : "button"));
   return (
     <El
@@ -154,4 +154,4 @@ function MenuItem(props: { item: Exclude<Item, "separator">; onSelect: () => voi
   );
 }
 
-export { type Item };
+export { type MenuItem };

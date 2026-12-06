@@ -1,6 +1,4 @@
-import Avatar from "sparks/Avatar";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Avatar, Stack, Text } from "sparks";
 
 export default function BesideAName() {
   return (

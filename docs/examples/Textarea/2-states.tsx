@@ -1,5 +1,4 @@
-import Stack from "sparks/Stack";
-import Textarea from "sparks/Textarea";
+import { Stack, Textarea } from "sparks";
 
 export default function States() {
   return (

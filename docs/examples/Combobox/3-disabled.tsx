@@ -1,4 +1,4 @@
-import Combobox from "sparks/Combobox";
+import { Combobox } from "sparks";
 
 export default function Disabled() {
   return (

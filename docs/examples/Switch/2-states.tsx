@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
-import Stack from "sparks/Stack";
-import Switch from "sparks/Switch";
+import { Stack, Switch } from "sparks";
 
 export default function States() {
   const [previews, setPreviews] = createSignal(true);

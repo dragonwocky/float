@@ -1,12 +1,11 @@
 import { createSignal } from "solid-js";
-import Radio from "sparks/Radio";
-import Stack from "sparks/Stack";
+import { Radios, Stack } from "sparks";
 
 export default function States() {
   const [region, setRegion] = createSignal<string>();
   return (
     <Stack gap="group">
-      <Radio
+      <Radios
         label="Region"
         hint="Where your data is stored. It can't be changed later."
         error={region() ? undefined : "Choose a region."}
@@ -17,7 +16,7 @@ export default function States() {
           { value: "eu", label: "Europe" },
         ]}
       />
-      <Radio
+      <Radios
         label="Backups"
         disabled
         value="daily"

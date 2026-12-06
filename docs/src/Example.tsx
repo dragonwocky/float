@@ -1,8 +1,6 @@
 import { dynamic } from "@solidjs/web";
 import { Show } from "solid-js";
-import Code from "sparks/Code";
-import Tabs from "sparks/Tabs";
-import Text from "sparks/Text";
+import { Code, Tabs, Text } from "sparks";
 
 import type { Example as ExampleType } from "./docs";
 

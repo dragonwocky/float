@@ -2,15 +2,7 @@ import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
-import Badge from "sparks/Badge";
-import Icon from "sparks/Icon";
-import List, { Row } from "sparks/List";
-import Menu from "sparks/Menu";
-import Skeleton from "sparks/Skeleton";
-import Table from "sparks/Table";
-import Tabs from "sparks/Tabs";
-import Text from "sparks/Text";
-import Title from "sparks/Title";
+import { Badge, Icon, List, Row, Menu, Skeleton, Table, Tabs, Text, Title } from "sparks";
 
 const services = [
     { name: "web", image: "nginx:1.27", status: "Running" },

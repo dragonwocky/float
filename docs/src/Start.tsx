@@ -1,17 +1,8 @@
-import Code from "sparks/Code";
-import Heading from "sparks/Heading";
-import Link from "sparks/Link";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
-import Title from "sparks/Title";
+import { Code, Heading, Link, Stack, Text, Title } from "sparks";
 
 const css = `@import "sparks/index.css";`,
   shell = `import { render } from "@solidjs/web";
-import Page from "sparks/Page";
-import Route from "sparks/Route";
-import Shell from "sparks/Shell";
-import Sidebar, { Item } from "sparks/Sidebar";
-import Title from "sparks/Title";
+import { Item, Page, Route, Shell, Sidebar, Title } from "sparks";
 import House from "@lucide/solid/icons/house";
 
 render(
@@ -81,8 +72,8 @@ export default function Start() {
               content, and each draws its own shape.
             </Text>
             <Text>
-              Each component's page says what it enforces, how it works with a keyboard and screen
-              reader, and what it falls back to in browsers without the features it's built on.
+              Each component's page says how it looks and behaves, how it's read and used from the
+              keyboard, and what it falls back to in browsers without the features it's built on.
             </Text>
           </Stack>
         </section>

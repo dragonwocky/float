@@ -1,9 +1,5 @@
 import { For, Show, useContext, type Component } from "solid-js";
-import List, { Row } from "sparks/List";
-import { Parameters } from "sparks/Route";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
-import Title from "sparks/Title";
+import { List, Row, Parameters, Stack, Text, Title } from "sparks";
 
 import Example from "./Example";
 import NotFound from "./NotFound";

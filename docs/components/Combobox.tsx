@@ -3,12 +3,11 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Short values, typed in or picked from suggestions, and shown as tags.",
-  enforces: [
+  design: [
     "Enter or a comma adds what's typed; a pasted list is split on its commas.",
-    "A value already there isn't added again, or suggested.",
-    "Suggestions match what's typed loosely, so typos and skipped letters still match.",
-    "Strict, Enter adds the best match, and anything else typed is dropped.",
-    "It looks like an Input, with its tags inside.",
+    "A value already there isn't added or suggested again.",
+    "Suggestions match loosely, so typos still match.",
+    "Strict, Enter adds the best match, and anything else is dropped.",
   ],
   props: [
     { name: "label", type: "string", description: "What to add." },
@@ -65,10 +64,9 @@ export default {
     },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  accessibility: [
-    "Backspace in the empty field removes the last tag.",
-    'With suggestions, it\'s an input with `role="combobox"` controlling a listbox, per the ARIA combobox pattern: arrow keys move through them while focus stays in the field, and Escape closes them.',
-    "Each tag's remove button is named after it.",
+  semantics: [
+    'With suggestions, a `role="combobox"` input controlling a listbox: arrow keys move through them while focus stays in the field, and Escape closes them.',
+    "Backspace in the empty field removes the last tag; each tag's remove button is named after it.",
   ],
   dos: ["Say how to add one in its hint, e.g. “Press Enter after each.”"],
 } satisfies Doc;

@@ -1,6 +1,5 @@
 import { platformModifier } from "psyche";
-import Kbd from "sparks/Kbd";
-import Text from "sparks/Text";
+import { Kbd, Text } from "sparks";
 
 export default function Shortcut() {
   return (

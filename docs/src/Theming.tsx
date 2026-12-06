@@ -1,14 +1,5 @@
 import { createMemo, createSignal, For, onSettled } from "solid-js";
-import Badge from "sparks/Badge";
-import Button from "sparks/Button";
-import Code from "sparks/Code";
-import Heading from "sparks/Heading";
-import Input from "sparks/Input";
-import Stack from "sparks/Stack";
-import Table from "sparks/Table";
-import Text from "sparks/Text";
-import { scheme } from "sparks/theme";
-import Title from "sparks/Title";
+import { Badge, Button, Code, Heading, Input, Stack, Table, Text, scheme, Title } from "sparks";
 
 import { contrast, type Rgb } from "./contrast";
 
@@ -196,7 +187,7 @@ export default function Theming() {
             </Text>
             <Code
               lang="ts"
-              code={`import { scheme, setScheme, toggleScheme } from "sparks/theme";
+              code={`import { scheme, setScheme, toggleScheme } from "sparks";
 
 scheme(); // "light" | "dark": the one shown
 setScheme("dark"); // keeps it and applies it

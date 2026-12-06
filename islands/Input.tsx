@@ -22,7 +22,7 @@ type Native = Pick<
   | "maxlength"
 >;
 
-// the types it's drawn for: checkbox and radio are Checkbox and Radio, and month and
+// the types it's drawn for: checkbox and radio are Checkbox and Radios, and month and
 // week fall back to text in some browsers. search is for Search, which adds its landmark
 type Type =
   | "text"
@@ -117,7 +117,7 @@ export default function Input(
               data-bone
               onClick={(event) =>
                 event.target === event.currentTarget
-                && (event.currentTarget.querySelector("input") as HTMLInputElement).focus()
+                && event.currentTarget.querySelector("input")?.focus()
               }
               class={[
                 inputClass(valid.error()),

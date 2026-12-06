@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
-import Checkbox from "sparks/Checkbox";
-import Stack from "sparks/Stack";
+import { Checkbox, Stack } from "sparks";
 
 export default function Options() {
   const [comments, setComments] = createSignal(true),

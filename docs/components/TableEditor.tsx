@@ -4,15 +4,13 @@ export default {
   group: "Forms",
   description:
     "Rows of the same fields, edited in place as a table, with a last row to add another, e.g. an invoice's items.",
-  enforces: [
-    "Its fields are drawn bare, so typed text lines up under the headings; the row being edited has a ring, red if a field in it has an error.",
-    "Its header is a Table's: padded as one, set apart by its colour; a row is highlighted while it's hovered, unless it's selected.",
-    "Selects keep their box, and a Switch or Checkbox in a row is centred on the fields' line, under its heading.",
-    "Each row's buttons show on hover or focus, and always on touch screens. With `drafts`, an edited row shows save and undo in their place.",
-    "Enter in the add row, or its +, adds what's typed, once its fields are valid and it passes `check`, and leaves focus there for the next.",
-    "A dragged row follows the pointer, as the browser drags it, but stays where it is until it's dropped, with a line on the border it'll be dropped on. Escape, or dropping it elsewhere, cancels it.",
-    "Its select-all checkbox is half-ticked while only some rows are selected.",
-    "Narrower than 36rem, it scrolls sideways rather than squashing its columns, and a selection's buttons stay in view.",
+  design: [
+    "Its fields are bare, so typed text lines up under the headings; the row being edited has a ring, red with an error.",
+    "Its header is a Table's.",
+    "Each row's buttons show on hover, focus or touch; with `drafts`, an edited row shows save and undo instead.",
+    "Enter in the add row adds it, once it's valid and passes `check`, and keeps focus there.",
+    "A dragged row shows a line where it'll be dropped; Escape cancels.",
+    "Narrower than 36rem, it scrolls sideways.",
   ],
   props: [
     { name: "label", type: "string", description: 'What the rows are, e.g. "Items".' },
@@ -105,14 +103,12 @@ export default {
     { name: "disabled", type: "boolean", description: "Every field in it, and its buttons." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  accessibility: [
-    "It's a `<fieldset>`, named by its label, and its rows are a list, so their count is read.",
-    'Each button and checkbox names its row: "Remove row 2", "Select row 2".',
-    'A sortable heading\'s name says how it sorts: "Sort by name, ascending".',
-    "A row's error, and how many are selected, are announced as they change.",
-    "Removing a row focuses the row that takes its place, or the add row.",
-    "A moved row keeps focus where it was, on its handle or the same field. Its handle's name, \"Move row 3\", says where it's gone.",
-    "The add row's fields are outside any form, so their blank required fields don't stop it being submitted.",
+  semantics: [
+    "A `<fieldset>` named by its label; its rows are a list.",
+    'Each button and checkbox names its row, e.g. "Remove row 2".',
+    "A row's error, and how many are selected, are announced.",
+    "Removing a row focuses the one in its place, or the add row; moving one keeps focus on its handle or field.",
+    "The add row's fields are outside any form, so they don't stop it being submitted.",
   ],
   dos: [
     "Name each field after its row, so it's clear which is which out of context.",

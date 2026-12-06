@@ -3,9 +3,9 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Turns one option on or off, or picks any number from a few.",
-  enforces: [
-    "It's a native checkbox, drawn as a box that fills with the accent colour, with a tick, when checked.",
-    "Its label is beside it and toggles it too, and it centres on the label's first line.",
+  design: [
+    "Fills with the accent colour and a tick when checked, or without the tick when `mixed`.",
+    "Centres on its label's first line.",
   ],
   props: [
     { name: "label", type: "string", description: "What checking it means." },
@@ -40,10 +40,7 @@ export default {
     { name: "disabled", type: "boolean", description: "Fades it to half, with its label." },
     { name: "class", type: "Class", description: "On its label." },
   ],
-  accessibility: [
-    "It's a native checkbox, toggled with Space, and announced with its state.",
-    "Its label wraps it, so the label's text is part of what can be clicked or tapped.",
-  ],
+  semantics: ["A native checkbox inside its `<label>`, so clicking the label toggles it."],
   dos: [
     "Use it for choices that are saved with a form; use Switch for a setting that applies at once.",
   ],

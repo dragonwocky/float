@@ -3,15 +3,20 @@ import House from "@lucide/solid/icons/house";
 import SearchIcon from "@lucide/solid/icons/search";
 import Settings from "@lucide/solid/icons/settings";
 import { match, rank } from "psyche";
-import Commands, { setCommands, type Command } from "sparks/Commands";
-import Page from "sparks/Page";
-import Profile from "sparks/Profile";
-import Route from "sparks/Route";
-import Shell from "sparks/Shell";
-import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { Item } from "sparks/Sidebar";
-import Title from "sparks/Title";
-import Toasts from "sparks/Toast";
+import {
+  Commands,
+  setCommands,
+  type Command,
+  Page,
+  Profile,
+  Route,
+  Shell,
+  shortcuts,
+  Sidebar,
+  Item,
+  Title,
+  Toasts,
+} from "sparks";
 
 const pages: Command[] = [
   { group: "Pages", label: "Home", href: "/", icon: () => <House /> },

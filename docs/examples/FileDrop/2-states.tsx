@@ -1,5 +1,4 @@
-import FileDrop from "sparks/FileDrop";
-import Stack from "sparks/Stack";
+import { FileDrop, Stack } from "sparks";
 
 export default function States() {
   return (

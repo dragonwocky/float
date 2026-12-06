@@ -9,7 +9,7 @@ import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Icon from "./Icon";
 
-// each tone's icon, in its colour; shared with Toast. none for neutral, as it'd only differ
+// each tone's icon, in its colour; shared with Toasts. none for neutral, as it'd only differ
 // from info by colour
 const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
   info: () => (

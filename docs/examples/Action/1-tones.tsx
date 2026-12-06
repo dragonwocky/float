@@ -2,9 +2,7 @@ import Check from "@lucide/solid/icons/check";
 import Copy from "@lucide/solid/icons/copy";
 import Trash from "@lucide/solid/icons/trash";
 import X from "@lucide/solid/icons/x";
-import Action from "sparks/Action";
-import Icon from "sparks/Icon";
-import Stack from "sparks/Stack";
+import { Action, Icon, Stack } from "sparks";
 
 export default function Tones() {
   return (

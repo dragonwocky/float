@@ -2,10 +2,7 @@ import PanelLeft from "@lucide/solid/icons/panel-left";
 import Shapes from "@lucide/solid/icons/shapes";
 import SunMoon from "@lucide/solid/icons/sun-moon";
 import { match, rank } from "psyche";
-import type { Command } from "sparks/Commands";
-import { shortcuts } from "sparks/shortcuts";
-import { toggleSidebar } from "sparks/Sidebar";
-import { toggleScheme } from "sparks/theme";
+import { type Command, shortcuts, toggleSidebar, toggleScheme } from "sparks";
 
 import { components, groups } from "./docs";
 import { pageExamples } from "./Examples";

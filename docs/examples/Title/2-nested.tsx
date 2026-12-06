@@ -1,4 +1,4 @@
-import Title from "sparks/Title";
+import { Title } from "sparks";
 
 export default function Nested() {
   return (

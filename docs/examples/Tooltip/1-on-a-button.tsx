@@ -1,5 +1,4 @@
-import Button from "sparks/Button";
-import { shortcuts } from "sparks/shortcuts";
+import { Button, shortcuts } from "sparks";
 
 export default function OnAButton() {
   return <Button shortcut={shortcuts.commands}>Search</Button>;

@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
-import Input from "sparks/Input";
-import Stack from "sparks/Stack";
+import { Input, Stack } from "sparks";
 
 export default function Field() {
   const [slug, setSlug] = createSignal("my project");

@@ -7,8 +7,8 @@ import type { Class } from "../types";
 
 // shown as dots: indentation, trailing spaces and runs, not single spaces between words
 const SPACES = /^ +| {2,}| +$/gm,
-  // the textarea would inherit the page's ligatures, which the copy has off
-  // the textarea's size, which is bigger on phones
+  // the textarea's and the copy's, alike: ligatures off, which the textarea would inherit, and
+  // a bigger size on phones
   mono =
     "font-mono text-sm pointer-coarse:text-base leading-6 whitespace-pre [font-feature-settings:normal]",
   layer = `m-0 py-4 pl-2 pr-4 ${mono}`;

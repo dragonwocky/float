@@ -1,13 +1,18 @@
 import SearchIcon from "@lucide/solid/icons/search";
 import { render } from "@solidjs/web";
 import { For } from "solid-js";
-import Commands, { setCommands } from "sparks/Commands";
-import Page from "sparks/Page";
-import Route from "sparks/Route";
-import Shell from "sparks/Shell";
-import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { Group, Item } from "sparks/Sidebar";
-import Toasts from "sparks/Toast";
+import {
+  Commands,
+  setCommands,
+  Page,
+  Route,
+  Shell,
+  shortcuts,
+  Sidebar,
+  Group,
+  Item,
+  Toasts,
+} from "sparks";
 
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";

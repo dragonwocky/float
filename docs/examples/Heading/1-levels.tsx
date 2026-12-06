@@ -1,6 +1,4 @@
-import Heading from "sparks/Heading";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Heading, Stack, Text } from "sparks";
 
 export default function Levels() {
   return (

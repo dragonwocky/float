@@ -1,15 +1,16 @@
 import { createUniqueId, For, Show } from "solid-js";
 
+import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
 import Field from "./Field";
 
-type Option = { value: string; label: string; description?: string; disabled?: boolean };
+type RadioOption = { value: string; label: string; description?: string; disabled?: boolean };
 
 // one of a few options, all in view
-export default function Radio(props: {
+export default function Radios(props: {
   label: string;
   hideLabel?: boolean;
-  options: Option[];
+  options: RadioOption[];
   value?: string;
   setValue?: (value: string) => void;
   hint?: string;
@@ -35,10 +36,7 @@ export default function Radio(props: {
         <div class="flex flex-col gap-y-3">
           <For each={props.options}>
             {(option) => (
-              <label
-                data-untrimmed
-                class="flex items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50"
-              >
+              <label data-untrimmed class={["flex", checkLabelClass]}>
                 <span class="flex items-center h-lh">
                   <input
                     {...control}
@@ -49,13 +47,7 @@ export default function Radio(props: {
                     checked={option.value === props.value}
                     disabled={option.disabled}
                     onChange={() => props.setValue?.(option.value)}
-                    class={[
-                      "appearance-none shrink-0 size-4 m-0 rounded-full border border-sp-border bg-sp-raised dark:not-checked:bg-transparent cursor-pointer",
-                      // fills at once, so the new state shows straight away
-                      "not-checked:not-disabled:hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-tint",
-                      "disabled:cursor-default",
-                      props.error && "ring-1 ring-sp-danger",
-                    ]}
+                    class={["size-4 rounded-full", checkClass(props.error)]}
                   />
                 </span>
                 <span class="flex flex-col gap-y-1.5">
@@ -73,4 +65,4 @@ export default function Radio(props: {
   );
 }
 
-export { type Option };
+export { type RadioOption };

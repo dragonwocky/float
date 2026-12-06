@@ -1,7 +1,5 @@
 import { createSignal, For } from "solid-js";
-import Canvas, { Layer } from "sparks/Canvas";
-import Surface from "sparks/Surface";
-import Text from "sparks/Text";
+import { Canvas, Layer, Surface, Text } from "sparks";
 
 const boxes = ["web", "api", "db", "cache"].map((id) => ({ id, width: 160, height: 72 }));
 

@@ -1,7 +1,5 @@
 import { createSignal } from "solid-js";
-import Button from "sparks/Button";
-import Secret from "sparks/Secret";
-import Stack from "sparks/Stack";
+import { Button, Secret, Stack } from "sparks";
 
 export default function Keys() {
   const [stripe, setStripe] = createSignal("sk_live_51Hc2e7Qx9"),

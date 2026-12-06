@@ -18,9 +18,11 @@ type Doc = {
   description: string;
   // when it isn't the file's default export
   imports?: string;
-  enforces?: string[];
+  // how it looks and behaves
+  design?: string[];
   props: Prop[];
-  accessibility: string[];
+  // its elements, roles and keys, as read by screen readers and used from the keyboard
+  semantics?: string[];
   dos?: string[];
   donts?: string[];
 };

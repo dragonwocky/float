@@ -3,9 +3,8 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "Picks a number from a range by dragging, with its value beside its label.",
-  enforces: [
-    "Its track fills in the accent colour up to the thumb.",
-    "Its value is shown beside its label, written as it's formatted.",
+  design: [
+    "Its track fills with the accent colour up to the thumb, and its value shows beside its label.",
   ],
   props: [
     { name: "label", type: "string", description: "What's being set." },
@@ -20,7 +19,8 @@ export default {
       type: "(value: number) => void",
       description: "Called as it's dragged.",
     },
-    { name: "min / max", type: "number", default: "0 / 100", description: "Its range." },
+    { name: "min", type: "number", default: "0", description: "Its lowest value." },
+    { name: "max", type: "number", default: "100", description: "Its highest value." },
     { name: "step", type: "number", default: "1", description: "What it moves by." },
     {
       name: "format",
@@ -37,14 +37,11 @@ export default {
       type: "string",
       description: "What's wrong with it and how to fix it, in place of its hint.",
     },
-    { name: "name, disabled", type: "", description: "As on `<input>`." },
+    { name: "name", type: "string", description: "Submitted with its form." },
+    { name: "disabled", type: "boolean", description: "Fades it to half." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  accessibility: [
-    "It's a native range input, so arrow keys, Page Up and Down, and Home and End move it.",
-    "A formatted value is read out as written, with `aria-valuetext`.",
-    "In forced colours mode it's drawn by the system, so it stays visible.",
-  ],
+  semantics: ["A native range input; a formatted value is read as written, with `aria-valuetext`."],
   dos: ["Use it where the value can be rough and seeing it change helps, e.g. volume."],
   donts: ["Don't use it for an exact number: use an Input of type number."],
 } satisfies Doc;

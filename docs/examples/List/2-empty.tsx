@@ -1,4 +1,4 @@
-import List, { Empty } from "sparks/List";
+import { List, Empty } from "sparks";
 
 export default function NoRows() {
   return (

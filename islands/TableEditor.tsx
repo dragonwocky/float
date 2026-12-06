@@ -26,7 +26,7 @@ import { nextSort, SortButton, type Sort } from "./Table";
 type Key = string | number;
 
 // a column's heading, which sorts the rows shown by it when given a comparison
-type Heading<T> = string | { label: string; sort?: (a: T, b: T) => number };
+type EditorHeading<T> = string | { label: string; sort?: (a: T, b: T) => number };
 
 const fieldsOf = (row: Element | null | undefined) => [
     ...(row?.querySelectorAll<HTMLInputElement>("input:not([data-own] *), select, textarea") ?? []),
@@ -36,18 +36,15 @@ const fieldsOf = (row: Element | null | undefined) => [
     requestAnimationFrame(() => fieldsOf(row())[0]?.focus()),
   same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b),
   // where an index goes as a row moves from one place to another, or is removed (to undefined)
-  shift = (from: number, to: number | undefined) => (at: number) =>
-    at === from
-      ? to
-      : to === undefined
-        ? at > from
-          ? at - 1
-          : at
-        : from < to && at > from && at <= to
-          ? at - 1
-          : from > to && at >= to && at < from
-            ? at + 1
-            : at;
+  shift = (from: number, to: number | undefined) => (at: number) => {
+    if (at === from) return to;
+    if (to === undefined) return at > from ? at - 1 : at;
+    if (from < to && at > from && at <= to) return at - 1;
+    if (from > to && at >= to && at < from) return at + 1;
+    return at;
+  },
+  // which way a row moves with an arrow key
+  steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
 // rows of the same fields, edited in place as a table, with a last row to add another, e.g.
 // an invoice's items or a list of variables; a group, named by its label
@@ -65,7 +62,7 @@ export default function TableEditor<T>(props: {
   // the columns' widths, as grid-template-columns, e.g. "1fr 5rem 7rem"; equal by default
   columns?: string;
   // over the columns, for sighted users; screen readers read each field's own label
-  headings?: Heading<T>[];
+  headings?: EditorHeading<T>[];
   // the add button's label
   add?: string;
   // why a row can't be added or saved, e.g. a name that's taken; shown under it
@@ -110,9 +107,8 @@ export default function TableEditor<T>(props: {
     // the rows' indices, in the order shown; re-sorted as they're saved, or added and removed
     // when typed into as they're set, so a row isn't moved out from under what's typed
     order = createMemo(() => {
-      const by = sort(),
-        length = props.drafts ? props.rows : props.rows.length;
-      void length;
+      const by = sort();
+      void (props.drafts ? props.rows : props.rows.length);
       return untrack(() => {
         const indices = props.rows.map((_, at) => at),
           compare = by && headings()[by.by]?.sort;
@@ -152,14 +148,12 @@ export default function TableEditor<T>(props: {
       setErrors(map);
       setChosen((all) => all.map(at).filter((key) => key !== undefined));
     },
-    forget = <V,>(set: (fn: (map: Map<Key, V>) => Map<Key, V>) => void, at: number) => {
-      const key = keyOf(at);
+    forget = <V,>(set: (fn: (map: Map<Key, V>) => Map<Key, V>) => void, key: Key) =>
       set((map) => {
         const next = new Map(map);
         next.delete(key);
         return next;
-      });
-    },
+      }),
     commit = async (rows: T[]) => (await props.setRows(rows)) !== false;
 
   // each field is checked as a form would, which shows its error and focuses the first
@@ -174,7 +168,7 @@ export default function TableEditor<T>(props: {
       focusFirst(() => $add);
     },
     set = (at: number, row: T) => {
-      forget(setErrors, at);
+      forget(setErrors, keyOf(at));
       if (props.drafts) setEdits((map) => new Map(map).set(keyOf(at), row));
       else void commit(props.rows.map((one, i) => (i === at ? row : one)));
     },
@@ -185,27 +179,22 @@ export default function TableEditor<T>(props: {
       const error = props.check?.(row, props.rows, at);
       if (error) return void setErrors((map) => new Map(map).set(key, error));
       if (edited(at) && !(await commit(props.rows.map((one, i) => (i === at ? row : one))))) return;
-      setEdits((map) => {
-        const next = new Map(map);
-        next.delete(key);
-        return next;
-      });
+      forget(setEdits, key);
     },
     undo = (at: number) => {
-      forget(setEdits, at);
-      forget(setErrors, at);
+      forget(setEdits, keyOf(at));
+      forget(setErrors, keyOf(at));
     },
     // focus moves to the row shown in its place, or the add row
     remove = async (at: number) => {
       const shown = order().indexOf(at),
-        left = props.rows.length - 1;
-      const key = keyOf(at);
+        left = props.rows.length - 1,
+        key = keyOf(at);
       if (!(await commit(props.rows.filter((_, i) => i !== at)))) return;
       // its key could come back, e.g. added again, without what was typed into it
-      const drop = <V,>(map: Map<Key, V>) => new Map([...map].filter(([one]) => one !== key));
       if (props.key) {
-        setEdits(drop);
-        setErrors(drop);
+        forget(setEdits, key);
+        forget(setErrors, key);
       }
       remap(shift(at, undefined));
       focusFirst(() => (shown < left ? $rows?.children[shown] : $add));
@@ -252,6 +241,11 @@ export default function TableEditor<T>(props: {
       "ring-inset ring-sp-accent has-[input:focus,textarea:focus]:ring-2",
       "has-aria-invalid:ring-1 has-aria-invalid:ring-sp-danger",
     ],
+    // its row is dragged only once its handle is pressed
+    grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
+      const $row = event.currentTarget.closest("li");
+      if ($row) $row.draggable = on;
+    },
     // the line between two rows that a dragged one would be dropped on
     line = "before:absolute before:inset-x-0 before:h-0.5 before:bg-sp-accent before:z-1",
     note = (error: string | undefined) => (
@@ -431,7 +425,7 @@ export default function TableEditor<T>(props: {
                               event.preventDefault();
                               undo(at());
                             } else if (movable() && event.altKey) {
-                              const by = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+                              const by = steps[event.key];
                               if (!by) return;
                               event.preventDefault();
                               move(at(), at() + by, ($row) => fieldsOf($row)[field]);
@@ -446,17 +440,11 @@ export default function TableEditor<T>(props: {
                               disabled={!movable()}
                               aria-label={`Move row ${shown + 1}`}
                               aria-keyshortcuts="ArrowUp ArrowDown"
-                              onPointerDown={(event) => {
-                                const $row = event.currentTarget.closest("li");
-                                if ($row) $row.draggable = true;
-                              }}
+                              onPointerDown={grip(true)}
                               // pressed and let go without dragging
-                              onPointerUp={(event) => {
-                                const $row = event.currentTarget.closest("li");
-                                if ($row) $row.draggable = false;
-                              }}
+                              onPointerUp={grip(false)}
                               onKeyDown={(event) => {
-                                const by = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+                                const by = steps[event.key];
                                 if (!by) return;
                                 event.preventDefault();
                                 move(at(), at() + by, ($row) =>
@@ -588,4 +576,4 @@ export default function TableEditor<T>(props: {
   );
 }
 
-export { type Heading };
+export { type EditorHeading };

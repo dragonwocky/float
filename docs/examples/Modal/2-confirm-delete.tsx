@@ -1,13 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import Button from "sparks/Button";
-import Form from "sparks/Form";
-import Heading from "sparks/Heading";
-import Input from "sparks/Input";
-import Modal from "sparks/Modal";
-import Notice from "sparks/Notice";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
-import { toast } from "sparks/Toast";
+import { Button, Form, Heading, Input, Modal, Notice, Stack, Text, toast } from "sparks";
 
 // stands in for your api; fails now and then, to show the error
 const remove = (name: string) =>

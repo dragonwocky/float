@@ -1,6 +1,7 @@
 import Check from "@lucide/solid/icons/check";
 import { createUniqueId } from "solid-js";
 
+import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
 import { Beside, described } from "./Field";
 
@@ -14,7 +15,7 @@ export default function Checkbox(props: {
   // half-ticked: filled without a tick, e.g. selecting all when only some are
   mixed?: boolean;
   setChecked?: (checked: boolean) => void;
-  // under its label, as a Radio option's description is
+  // under its label, as an option's description is in Radios
   hint?: string;
   error?: string;
   disabled?: boolean;
@@ -23,14 +24,7 @@ export default function Checkbox(props: {
 }) {
   const id = createUniqueId();
   return (
-    <label
-      data-untrimmed
-      class={[
-        "inline-flex items-start gap-2 text-sm cursor-pointer",
-        "has-disabled:cursor-default has-disabled:opacity-50",
-        props.class,
-      ]}
-    >
+    <label data-untrimmed class={["inline-flex", checkLabelClass, props.class]}>
       {/* a line tall, so it centres on the first line of its untrimmed label */}
       <span class="relative flex items-center h-lh">
         <input
@@ -45,11 +39,10 @@ export default function Checkbox(props: {
           aria-describedby={described(id, props)}
           onChange={(event) => props.setChecked?.(event.currentTarget.checked)}
           class={[
-            "peer appearance-none shrink-0 size-4 m-0 rounded-sm border border-sp-border bg-sp-raised dark:not-checked:bg-transparent cursor-pointer",
-            // fills at once, so the new state shows straight away; the tick brings the motion
-            "not-checked:not-disabled:hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-tint indeterminate:border-sp-accent/60 indeterminate:bg-sp-tint",
-            "disabled:cursor-default",
-            props.error && "ring-1 ring-sp-danger",
+            "peer size-4 rounded-sm",
+            checkClass(props.error),
+            // half-ticked, filled as a checked one is; the tick brings the motion
+            "indeterminate:border-sp-accent/60 indeterminate:bg-sp-tint",
           ]}
         />
         <Check

@@ -3,7 +3,6 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "A search field, focused by pressing /.",
-  enforces: ["It's an Input, so it follows Input's rules."],
   props: [
     {
       name: "label",
@@ -19,9 +18,8 @@ export default {
     { name: "placeholder", type: "string", description: "Shown when it's empty." },
     { name: "class", type: "Class", description: "On the `<input>`." },
   ],
-  accessibility: [
-    "It's in a `<search>` landmark, so screen reader users can jump to it.",
-    "Its label is hidden, but read. Its / shortcut is announced with `aria-keyshortcuts`.",
-    "/ doesn't take focus from another field being typed in.",
+  semantics: [
+    "In a `<search>` landmark, with a hidden label.",
+    "/ focuses it, announced with `aria-keyshortcuts`, unless another field is being typed in.",
   ],
 } satisfies Doc;

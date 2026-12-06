@@ -3,8 +3,7 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Navigation",
   description: "Shows its content when the URL matches its pattern.",
-  imports:
-    'import Route, { Parameters } from "sparks/Route";\nimport { navigate } from "sparks/router";',
+  imports: 'import { Route, Parameters, navigate } from "sparks";',
   props: [
     {
       name: "pattern",
@@ -17,7 +16,7 @@ export default {
       description: "The page. `useContext(Parameters)` reads the pattern's groups.",
     },
   ],
-  accessibility: [
-    "Links stay `<a href>`s: clicks on same-site links are routed without a reload, so they still open in new tabs.",
+  semantics: [
+    "Links stay `<a href>`s: same-site clicks are routed without a reload, and still open in new tabs.",
   ],
 } satisfies Doc;

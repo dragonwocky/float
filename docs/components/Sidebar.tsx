@@ -3,13 +3,12 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import Sidebar, { Group, Item, collapsed, toggleSidebar } from "sparks/Sidebar";',
-  enforces: [
+  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "sparks";',
+  design: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
-    "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles; it opens over the page, with a ring, a shadow and a backdrop, and closes when a link is followed or the page is clicked.",
-    "It includes the theme and collapse toggles, with their shortcuts; the theme's is the Shell's.",
-    "Its links scroll on their own, with the current page's kept in view, while the toggles stay put.",
-    "Groups are as far apart as the toggles are from the links. Collapsed, a group with an icon shows as it, current when one of its pages is; a link without an icon only shows expanded.",
+    "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles, and opens over the page.",
+    "Its links scroll, keeping the current page's in view, while the toggles stay put.",
+    "Collapsed, a group with an icon shows as it; a link without an icon shows only expanded.",
   ],
   props: [
     {
@@ -33,11 +32,11 @@ export default {
     { name: "footer", type: "JSX.Element", description: "Below the toggles, e.g. a Profile." },
     { name: "class", type: "Class", description: "For position." },
   ],
-  accessibility: [
-    'Its links are in a `<nav>`; the current page\'s link is `aria-current="page"`.',
-    "Each group is a `role=group`, named by its label, which stays for screen readers when collapsed.",
+  semantics: [
+    'Its links are in a `<nav>`; the current page\'s is `aria-current="page"`.',
+    'Each group is a `role="group"` named by its label.',
     "Opened over the page, it's a modal dialog: the page is inert, and Escape closes it.",
-    "Its edge is a separator that resizes with Arrow left and right, Home and End, and collapses with Enter.",
+    "Its edge is a separator: Arrow left and right, Home and End resize it, and Enter collapses it.",
     "⇧⌘L toggles the theme, and ⌃[ the sidebar.",
   ],
   dos: [

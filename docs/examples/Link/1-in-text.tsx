@@ -1,5 +1,4 @@
-import Link from "sparks/Link";
-import Text from "sparks/Text";
+import { Link, Text } from "sparks";
 
 export default function InText() {
   return (

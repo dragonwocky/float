@@ -3,10 +3,9 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Typography",
   description: "Sizes an icon to its text, and centres it on the text's first line.",
-  enforces: [
-    "Icons are the size of the text beside them, so they scale with it.",
-    "An icon is a line tall, so beside wrapped text it centres on the first line, and in a sentence it centres on the line it's in.",
-    "It never shrinks when its text is long.",
+  design: [
+    "The size of its text, and a line tall, so it centres on the first line beside it.",
+    "Drawn in its text's colour, so it keeps its contrast, and never shrinks.",
   ],
   props: [
     {
@@ -28,10 +27,8 @@ export default {
     },
     { name: "class", type: "Class", description: "Recommended for position only." },
   ],
-  accessibility: [
-    "Without a `label` it's hidden from screen readers, as the text beside it says what it means.",
-    "With one, it's announced as an image with that name.",
-    "Icons are drawn in the text's colour, so they keep its contrast in both colour schemes.",
+  semantics: [
+    "Hidden from screen readers, as the text beside it says what it means; with a `label`, it's an image named by it.",
   ],
   donts: ["Don't label an icon that sits beside text saying the same thing: it's read twice."],
 } satisfies Doc;

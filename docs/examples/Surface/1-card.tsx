@@ -1,6 +1,4 @@
-import Heading from "sparks/Heading";
-import Surface from "sparks/Surface";
-import Text from "sparks/Text";
+import { Heading, Surface, Text } from "sparks";
 
 export default function Card() {
   return (

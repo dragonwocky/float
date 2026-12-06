@@ -3,10 +3,10 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "A field for a line of text, with its label and any error.",
-  enforces: [
-    "Every field has a label, above it and closer to it than to the field before.",
+  design: [
+    "Its label is above it, closer to it than to the field before.",
     "Its text is 14px, or 16px on touch screens, so phones don't zoom in.",
-    "An error is shown under it in red, and marks it with a red ring as well, not only colour.",
+    "An error shows under it in red, with a red ring.",
   ],
   props: [
     {
@@ -43,9 +43,14 @@ export default {
         "What's wrong with a value, or nothing. Checked with the browser's own checks, e.g. `required` or `pattern`, and shown once it's been left or its form submitted; `error` is shown over it.",
     },
     {
-      name: "prefix, suffix",
+      name: "prefix",
       type: "JSX.Element",
-      description: "In the box, before and after what's typed, e.g. a currency or a unit.",
+      description: "In the box, before what's typed, e.g. a currency.",
+    },
+    {
+      name: "suffix",
+      type: "JSX.Element",
+      description: "In the box, after what's typed, e.g. a unit.",
     },
     {
       name: "placeholder",
@@ -57,13 +62,48 @@ export default {
       type: '"text" | "email" | "password" | "tel" | "url" | "search" | "number" | "date" | "time" | "datetime-local" | "color"',
       default: '"text"',
       description:
-        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or Radio; for a search, use Search, which names it as one.",
+        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or Radios; for a search, use Search, which names it as one.",
+    },
+    { name: "name", type: "string", description: "Submitted with its form." },
+    {
+      name: "required",
+      type: "boolean",
+      description: "Must be filled in; checked by the browser.",
+    },
+    { name: "disabled", type: "boolean", description: "Fades it to half." },
+    {
+      name: "autocomplete",
+      type: "string",
+      description: 'What browsers can fill it with, e.g. "email".',
     },
     {
-      name: "name, required, disabled, autocomplete, inputmode, spellcheck, pattern, min, max, step, minlength, maxlength",
-      type: "",
-      description: "As on `<input>`.",
+      name: "inputmode",
+      type: "string",
+      description: 'The keyboard on touch screens, e.g. "numeric".',
     },
+    {
+      name: "spellcheck",
+      type: "boolean",
+      description: "Whether the browser checks its spelling.",
+    },
+    { name: "pattern", type: "string", description: "A regular expression the value must match." },
+    {
+      name: "min",
+      type: "number | string",
+      description: "The lowest value, for number, date and time types.",
+    },
+    {
+      name: "max",
+      type: "number | string",
+      description: "The highest value, for number, date and time types.",
+    },
+    {
+      name: "step",
+      type: "number | string",
+      description: "What the value moves by, for number, date and time types.",
+    },
+    { name: "minlength", type: "number", description: "The fewest characters it takes." },
+    { name: "maxlength", type: "number", description: "The most characters it takes." },
     { name: "ref", type: "Ref<HTMLInputElement>", description: "The `<input>`." },
     {
       name: "class",
@@ -71,13 +111,12 @@ export default {
       description: "On the `<input>`, or the box around it with a prefix or suffix.",
     },
   ],
-  accessibility: [
-    "Its `<label>` names it, so clicking the label focuses it.",
-    "An error marks it `aria-invalid`, describes it with `aria-describedby`, and is announced as it appears.",
-    "Set `autocomplete` on fields for personal details, so browsers can fill them.",
-    'A prefix or suffix is read with neither label nor value, so put the unit in the label too, e.g. "Price (AUD)", when it matters.',
+  semantics: [
+    "Its `<label>` names it; an error marks it `aria-invalid`, describes it, and is announced as it appears.",
+    'A prefix or suffix isn\'t read: put a unit that matters in the label too, e.g. "Price (AUD)".',
   ],
   dos: [
+    "Set `autocomplete` on fields for personal details, so browsers can fill them.",
     "Check values with `validate` or the browser's own checks, which wait until the field's been left or submitted, rather than computing `error` as it's typed.",
   ],
   donts: ["Don't rely on the placeholder as the label."],

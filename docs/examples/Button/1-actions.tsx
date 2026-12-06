@@ -1,7 +1,5 @@
 import Plus from "@lucide/solid/icons/plus";
-import Button from "sparks/Button";
-import Icon from "sparks/Icon";
-import Stack from "sparks/Stack";
+import { Button, Icon, Stack } from "sparks";
 
 export default function Actions() {
   return (

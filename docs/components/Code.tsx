@@ -3,11 +3,8 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Typography",
   description: "A block of code, highlighted, with a button to copy it.",
-  imports: 'import Code from "sparks/Code";',
-  enforces: [
-    "Its colours follow the page's theme, light or dark.",
-    "Long lines scroll rather than wrap, so code keeps its shape.",
-  ],
+  imports: 'import { Code } from "sparks";',
+  design: ["Its colours follow the page's theme.", "Long lines scroll rather than wrap."],
   props: [
     { name: "code", type: "string", description: "The code." },
     {
@@ -23,10 +20,9 @@ export default {
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
-  accessibility: [
-    "It's a `<pre><code>`, so screen readers read the code as it is; colour adds nothing they miss.",
-    "It's focusable, so long lines scroll with the keyboard.",
-    "Copying is announced, and the button says Copied for a moment.",
-    "Colours use the CSS Custom Highlight API, which adds no elements; where it's missing, the code is plain.",
+  semantics: [
+    "A `<pre><code>`, read as it is: colours are CSS highlights, which add no elements, and the code is plain where they're missing.",
+    "Focusable, so long lines scroll with the keyboard.",
+    "Copying is announced.",
   ],
 } satisfies Doc;

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import Select from "sparks/Select";
+import { Select } from "sparks";
 
 export default function Single() {
   const [region, setRegion] = createSignal<string>();

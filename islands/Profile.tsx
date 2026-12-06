@@ -17,20 +17,15 @@ export default function Profile(
     interactive = () => "href" in props || "onClick" in props,
     // a button when it does nothing only while collapsed, as only buttons and links open a
     // tooltip; otherwise nothing to press is read out or tabbed to
-    Profile = dynamic(() =>
-      "href" in props ? "a" : interactive() || collapsed() ? "button" : "div",
-    );
+    pressable = () => interactive() || collapsed(),
+    Profile = dynamic(() => ("href" in props ? "a" : pressable() ? "button" : "div"));
   return (
     <>
       <Profile
         {...buttonProps(props)}
-        type={
-          "href" in props || !(interactive() || collapsed())
-            ? undefined
-            : (buttonProps(props).type ?? "button")
-        }
+        type={"href" in props || !pressable() ? undefined : (buttonProps(props).type ?? "button")}
         // a button is named by who it is; text is read as it is
-        aria-label={interactive() || collapsed() ? props.name : undefined}
+        aria-label={pressable() ? props.name : undefined}
         interestfor={collapsed() ? tip : undefined}
         class={[
           "group block text-left text-sm outline-none",

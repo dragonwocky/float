@@ -1,5 +1,6 @@
 import { createUniqueId } from "solid-js";
 
+import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
 import { Beside, described } from "./Field";
 
@@ -20,14 +21,7 @@ export default function Switch(props: {
 }) {
   const id = createUniqueId();
   return (
-    <label
-      data-untrimmed
-      class={[
-        "inline-flex items-start gap-2 text-sm cursor-pointer",
-        "has-disabled:cursor-default has-disabled:opacity-50",
-        props.class,
-      ]}
-    >
+    <label data-untrimmed class={["inline-flex", checkLabelClass, props.class]}>
       <span class="flex items-center h-lh">
         <input
           type="checkbox"
@@ -42,15 +36,12 @@ export default function Switch(props: {
           aria-describedby={described(id, props)}
           onChange={(event) => props.setChecked?.(event.currentTarget.checked)}
           class={[
-            "relative shrink-0 w-7 h-4 m-0 rounded-full appearance-none cursor-pointer forced-colors:appearance-auto",
+            "relative w-7 h-4 rounded-full forced-colors:appearance-auto",
             // drawn as a Checkbox is: off, an unchecked box; on, a checked one, its knob as the tick
-            "border border-sp-border bg-sp-raised dark:not-checked:bg-transparent",
-            "not-checked:not-disabled:hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-tint",
+            checkClass(props.error),
             "before:absolute before:top-px before:left-px before:size-3 before:rounded-full",
             "before:bg-sp-subtle checked:before:bg-sp-on-tint",
             "checked:before:translate-x-3 motion-safe:before:transition-[translate,background-color]",
-            "disabled:cursor-default",
-            props.error && "ring-1 ring-sp-danger",
           ]}
         />
       </span>

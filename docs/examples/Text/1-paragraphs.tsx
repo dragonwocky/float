@@ -1,5 +1,4 @@
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import { Stack, Text } from "sparks";
 
 export default function Paragraphs() {
   return (

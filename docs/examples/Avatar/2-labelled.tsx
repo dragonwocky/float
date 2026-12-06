@@ -1,5 +1,4 @@
-import Avatar from "sparks/Avatar";
-import Table from "sparks/Table";
+import { Avatar, Table } from "sparks";
 
 export default function Labelled() {
   return (

@@ -3,10 +3,9 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Actions",
   description: "Does something, or goes somewhere when given an `href`.",
-  enforces: [
-    "Its label is 14px and medium weight.",
-    "Hover colours change at once, so the response never lags behind the pointer.",
-    "Icons in it are wrapped in an Icon, which sizes them to its text.",
+  design: [
+    "Its label is 14px, medium weight.",
+    "Hover colours change at once, so they never lag the pointer.",
   ],
   props: [
     {
@@ -31,14 +30,13 @@ export default {
     {
       name: "shortcut",
       type: "{ keys, aria }",
-      description: "Its keyboard shortcut, shown in a tooltip, e.g. from `sparks/shortcuts`.",
+      description: "Its keyboard shortcut, shown in a tooltip, e.g. `shortcuts`.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
-  accessibility: [
-    "It's a `<button>`, or an `<a>` with an `href`, so it's reached with Tab and pressed with Enter, and Space for a button.",
-    "Its text is its name: one that's only an icon is an Action, which has a label.",
-    "A disabled button can't be focused, so say why an action isn't available nearby, rather than only in the button.",
+  semantics: [
+    "A `<button>`, or an `<a>` given an `href`.",
+    "Its text is its name; for an icon alone, use an Action, which has a label.",
   ],
   dos: [
     "Use one accent button per view, for what people most often do there.",

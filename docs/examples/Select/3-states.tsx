@@ -1,5 +1,4 @@
-import Select from "sparks/Select";
-import Stack from "sparks/Stack";
+import { Select, Stack } from "sparks";
 
 const plans = [
   { value: "hobby", label: "Hobby" },

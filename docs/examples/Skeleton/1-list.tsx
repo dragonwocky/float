@@ -1,8 +1,6 @@
 import Folder from "@lucide/solid/icons/folder";
 import { For } from "solid-js";
-import Badge from "sparks/Badge";
-import List, { Row } from "sparks/List";
-import Skeleton from "sparks/Skeleton";
+import { Badge, List, Row, Skeleton } from "sparks";
 
 export default function Loading() {
   return (

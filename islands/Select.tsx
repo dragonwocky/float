@@ -157,6 +157,14 @@ export default function Select(props: {
     />
   );
 
+  // for the browser's own list: chooses an option, or not, as a click in the styled one does
+  const toggle = ($option: HTMLOptionElement, selected: boolean) => {
+    const $select = $option.closest("select")!;
+    $option.selected = selected;
+    $select.focus();
+    onChange({ currentTarget: $select });
+  };
+
   const onChange = ({ currentTarget: select }: { currentTarget: HTMLSelectElement }) => {
     if (!props.values) {
       if (options().find((option) => option.value === select.value)?.disabled) return sync(value());
@@ -193,9 +201,12 @@ export default function Select(props: {
         onKeyDown={onKeyDown}
         // a multiple select opens on an option; from the filter, or between options, stay there
         onFocusIn={({ target, relatedTarget: from }) => {
-          if (target instanceof HTMLOptionElement && from !== $filter) {
-            if (!(from instanceof HTMLOptionElement)) $filter?.focus();
-          }
+          if (
+            target instanceof HTMLOptionElement
+            && from !== $filter
+            && !(from instanceof HTMLOptionElement)
+          )
+            $filter?.focus();
         }}
         onPointerDown={(event) => reset(event.currentTarget)}
         onChange={onChange}
@@ -269,11 +280,7 @@ export default function Select(props: {
                 onMouseDown={(event) => {
                   if (styled || !values() || option().disabled) return;
                   event.preventDefault();
-                  const $option = event.currentTarget,
-                    $select = $option.closest("select")!;
-                  $option.selected = !$option.selected;
-                  $select.focus();
-                  onChange({ currentTarget: $select });
+                  toggle(event.currentTarget, !event.currentTarget.selected);
                 }}
                 class={[
                   // the browser's own list has no ticks, so what's chosen is tinted
@@ -306,10 +313,7 @@ export default function Select(props: {
             onMouseDown={(event) => {
               if (styled) return;
               event.preventDefault();
-              const $select = event.currentTarget.closest("select")!;
-              event.currentTarget.selected = true;
-              $select.focus();
-              onChange({ currentTarget: $select });
+              toggle(event.currentTarget, true);
             }}
             class="sticky -bottom-1 -mx-1 -mb-1 mt-1 px-3 py-2 border-t border-sp-border bg-sp-raised text-sm text-sp-muted cursor-pointer outline-none hover:text-sp-fg focus-visible:text-sp-fg focus-visible:font-medium [&::checkmark]:hidden"
           >

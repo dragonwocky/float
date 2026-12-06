@@ -1,7 +1,4 @@
-import Button from "sparks/Button";
-import Input from "sparks/Input";
-import Skeleton from "sparks/Skeleton";
-import Stack from "sparks/Stack";
+import { Button, Input, Skeleton, Stack } from "sparks";
 
 export default function Form() {
   return (

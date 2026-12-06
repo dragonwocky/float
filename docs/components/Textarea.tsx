@@ -3,10 +3,7 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "A field for text that may run to several lines.",
-  enforces: [
-    "It looks and labels like an Input.",
-    "It grows as it's typed into, up to a limit, then scrolls, as the CodeEditor does.",
-  ],
+  design: ["Labelled as an Input.", "Grows as it's typed into, up to a limit, then scrolls."],
   props: [
     { name: "label", type: "string", description: "What to write." },
     {
@@ -37,15 +34,19 @@ export default {
         "What's wrong with a value, or nothing. Checked with the browser's own checks, e.g. `required` or `minlength`, and shown once it's been left or its form submitted; `error` is shown over it.",
     },
     {
-      name: "placeholder, name, required, minlength, maxlength",
-      type: "",
-      description: "As on `<textarea>`.",
+      name: "placeholder",
+      type: "string",
+      description: "An example value, shown while it's empty.",
     },
+    { name: "name", type: "string", description: "Submitted with its form." },
+    {
+      name: "required",
+      type: "boolean",
+      description: "Must be filled in; checked by the browser.",
+    },
+    { name: "minlength", type: "number", description: "The fewest characters it takes." },
+    { name: "maxlength", type: "number", description: "The most characters it takes." },
     { name: "disabled", type: "boolean", description: "Fades it to half." },
     { name: "class", type: "Class", description: "On the `<textarea>`." },
-  ],
-  accessibility: [
-    "As Input: labelled, with errors described and announced.",
-    "It's as tall as what's in it, so nothing's hidden until it reaches its limit, and there's no handle to drag.",
   ],
 } satisfies Doc;

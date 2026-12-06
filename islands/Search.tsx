@@ -15,16 +15,12 @@ export default function Search(props: {
   let $search: HTMLInputElement | undefined;
   const onKeydown = (event: KeyboardEvent) => {
     // don't steal a typed "/" from other fields
-    if (
+    const typing =
       event.target instanceof Element
-      && event.target.closest("input, textarea, select, [contenteditable]")
-    ) {
-      return;
-    }
-    if (isShortcut(event, "/")) {
-      event.preventDefault();
-      $search?.focus();
-    }
+      && event.target.closest("input, textarea, select, [contenteditable]");
+    if (typing || !isShortcut(event, "/")) return;
+    event.preventDefault();
+    $search?.focus();
   };
 
   onSettled(() => {

@@ -2,9 +2,7 @@ import House from "@lucide/solid/icons/house";
 import Inbox from "@lucide/solid/icons/inbox";
 import SunMoon from "@lucide/solid/icons/sun-moon";
 import { match, rank } from "psyche";
-import Commands, { type Command } from "sparks/Commands";
-import { shortcuts } from "sparks/shortcuts";
-import { toggleScheme } from "sparks/theme";
+import { Commands, type Command, shortcuts, toggleScheme } from "sparks";
 
 const commands: Command[] = [
   { group: "Go to", label: "Home", icon: () => <House />, href: "/" },

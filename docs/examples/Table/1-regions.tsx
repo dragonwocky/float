@@ -1,5 +1,4 @@
-import Badge from "sparks/Badge";
-import Table from "sparks/Table";
+import { Badge, Table } from "sparks";
 
 const regions = [
   { name: "Sydney", code: "syd", latency: 12, status: "Running" },

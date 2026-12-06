@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import Field from "sparks/Field";
+import { Field } from "sparks";
 
 // a control of your own, a price with its currency in the box: spreading control onto the
 // input ties it to the label, hint and error

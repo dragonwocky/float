@@ -3,12 +3,11 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Forms",
   description: "A field for code, highlighted as it's typed, which can point out warnings.",
-  imports:
-    'import CodeEditor, { type Warning } from "sparks/CodeEditor";\nimport type { Mark } from "sparks/highlight";',
-  enforces: [
-    "Its colours follow the page's theme, and match Code's.",
-    "Spaces that matter, indentation and runs of them, show as dots.",
-    "Warnings are underlined in red and listed under it, not shown by colour alone.",
+  imports: 'import { CodeEditor, type Warning, type Mark } from "sparks";',
+  design: [
+    "Its colours match Code's.",
+    "Indentation and runs of spaces show as dots.",
+    "Warnings are underlined in red and listed under it.",
   ],
   props: [
     { name: "label", type: "string", description: "What the code is, e.g. a file name." },
@@ -18,7 +17,16 @@ export default {
       type: "(value: string) => void",
       description: "Called as it's typed into.",
     },
-    { name: "lang / languages", type: "string / ShjLanguages", description: "As for Code." },
+    {
+      name: "lang",
+      type: "string",
+      description: 'Any language rangi knows, e.g. "yaml", as on Code.',
+    },
+    {
+      name: "languages",
+      type: "ShjLanguages",
+      description: "Grammars of your own, by name, as on Code.",
+    },
     {
       name: "marks",
       type: "(code: string) => Mark[]",
@@ -32,9 +40,9 @@ export default {
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
-  accessibility: [
-    "It's a `<textarea>` over a coloured copy, so typing, selecting, undo and screen readers work as in any field.",
-    "Tab indents. Escape, then Tab, moves on, so it's never a keyboard trap.",
-    "Warnings describe the field, and one under the caret or pointer opens with its detail.",
+  semantics: [
+    "A `<textarea>` over a coloured copy, so typing, selection, undo and screen readers work as in any field.",
+    "Tab indents; Escape, then Tab, moves on, so it's never a keyboard trap.",
+    "Warnings describe the field; one under the caret or pointer opens with its detail.",
   ],
 } satisfies Doc;

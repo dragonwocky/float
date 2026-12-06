@@ -1,8 +1,5 @@
 import { For } from "solid-js";
-import List, { Row } from "sparks/List";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
-import Title from "sparks/Title";
+import { List, Row, Stack, Text, Title } from "sparks";
 
 import { components, type Doc } from "./docs";
 import { groupSlug } from "./pages";

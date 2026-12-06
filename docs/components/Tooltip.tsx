@@ -4,9 +4,9 @@ export default {
   group: "Overlays",
   description:
     "A short label for a button or link, shown on hover, focus or long-press. Action shows its label in one, and Button its `shortcut`.",
-  enforces: [
-    "It waits a moment before opening, then opens at once for the next trigger, while one is open.",
-    "It sits beside its trigger, flipping to stay on screen, and never wraps.",
+  design: [
+    "Waits a moment before opening, then opens at once for the next trigger.",
+    "Sits beside its trigger, flipping to stay on screen, and never wraps.",
   ],
   props: [
     {
@@ -24,12 +24,11 @@ export default {
     { name: "children", type: "JSX.Element", description: "A few words." },
     { name: "class", type: "Class", description: 'For position, with `side="none"`.' },
   ],
-  accessibility: [
-    "It's a `popover=\"hint\"` opened by `interestfor` on a `<button>` or `<a>`, as Button, Action and the Sidebar's links set.",
-    "Where the browser lacks `interestfor`, sparks loads a polyfill for it.",
+  semantics: [
+    'A `popover="hint"` opened by `interestfor` on a `<button>` or `<a>`, polyfilled where it\'s missing.',
     "It can be hovered without closing, and Escape closes it.",
-    "Its text should match the trigger's name, which is read already; anything more belongs in the page.",
   ],
+  dos: ["Match its text to the trigger's name; put anything more in the page."],
   donts: [
     "Don't put anything someone needs in a tooltip: touch and screen reader users may never see it.",
   ],

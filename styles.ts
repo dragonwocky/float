@@ -99,7 +99,20 @@ const popupMotion = [
   "motion-reduce:animate-none motion-reduce:transition-none",
 ];
 
-// Bulleted's and Numbered's: set as Text is, with quieter markers
+// a checkbox's, radio's or switch's box, drawn alike; it fills at once, so the new state shows
+// straight away
+const checkClass = (error?: string) => [
+  "shrink-0 m-0 appearance-none cursor-pointer disabled:cursor-default",
+  "border border-sp-border bg-sp-raised dark:not-checked:bg-transparent",
+  "not-checked:not-disabled:hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-tint",
+  error && "ring-1 ring-sp-danger",
+];
+
+// the label beside one, which toggles it too
+const checkLabelClass =
+  "items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
+
+// Bullets' and Numbers': set as Text is, with quieter markers
 const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-sp-subtle";
 
 // what tables and table-like lists share, so they read as one
@@ -141,6 +154,8 @@ const slide = (row: HTMLElement | undefined, from: number | undefined, to: numbe
 export {
   buttonClass,
   buttonProps,
+  checkClass,
+  checkLabelClass,
   indicatorClass,
   inputClass,
   interestTrigger,

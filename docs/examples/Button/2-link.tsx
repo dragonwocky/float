@@ -1,6 +1,5 @@
 import ArrowRight from "@lucide/solid/icons/arrow-right";
-import Button from "sparks/Button";
-import Icon from "sparks/Icon";
+import { Button, Icon } from "sparks";
 
 export default function AsLink() {
   return (

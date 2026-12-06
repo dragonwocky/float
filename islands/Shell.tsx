@@ -33,31 +33,19 @@ function Loader() {
     width: Animation | null = null,
     opacity: Animation | null = null;
 
-  const unLoad = async () => {
+  const timing = (ms: number) =>
+      ({ duration: duration(ms), easing: "ease-in-out", fill: "forwards" }) as const,
+    unLoad = async () => {
       await width?.finished.then(() => width?.cancel()).catch(() => {});
       await opacity?.finished.then(() => opacity?.cancel()).catch(() => {});
     },
+    // across the window, then faded out
     onLoad = async () => {
       await unLoad();
-      width =
-        $loader?.animate([{ width: "0%" }, { width: "100%" }], {
-          duration: duration(200),
-          easing: "ease-in-out",
-          fill: "forwards",
-        }) ?? null;
-      width?.finished.then(async () => {
+      width = $loader?.animate({ width: ["0%", "100%"] }, timing(200)) ?? null;
+      width?.finished.then(() => {
         opacity =
-          $loader?.animate(
-            [
-              { opacity: 1, width: "100%" },
-              { opacity: 0, width: "100%" },
-            ],
-            {
-              duration: duration(250),
-              easing: "ease-in-out",
-              fill: "forwards",
-            },
-          ) ?? null;
+          $loader?.animate({ opacity: [1, 0], width: ["100%", "100%"] }, timing(250)) ?? null;
       });
     };
 

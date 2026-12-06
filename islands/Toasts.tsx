@@ -7,18 +7,20 @@ import Action from "./Action";
 import Icon from "./Icon";
 import { toneIcons } from "./Notice";
 
-type Toast = { message: string; tone: Tone; from: Element | null };
+type Toast = { message: string; tone: Tone; from: HTMLElement | null };
+// not yet in typescript's dom types
+type Notifying = Document & { ariaNotify: (message: string, options: object) => void };
 
 const [toasts, setToasts] = createSignal<Toast[]>([]),
   [said, setSaid] = createSignal("");
 
 // says what happened, until it's closed; it must also be shown elsewhere on the page
 function toast(message: string, tone: Tone = "neutral") {
-  setToasts((all) => [...all, { message, tone, from: document.activeElement }]);
-  const priority = tone === "danger" ? "high" : "normal";
+  const from = document.activeElement as HTMLElement | null;
+  setToasts((all) => [...all, { message, tone, from }]);
   if ("ariaNotify" in document)
-    (document as Document & { ariaNotify: (m: string, o: object) => void }).ariaNotify(message, {
-      priority,
+    (document as Notifying).ariaNotify(message, {
+      priority: tone === "danger" ? "high" : "normal",
     });
   else {
     // a live region only reads out a change, so the same message twice is cleared in between
@@ -40,7 +42,7 @@ export default function Toasts(props: { class?: Class }) {
     );
     // focus moves to the next toast, or back to where it was when the toast appeared
     if ($toast.contains(document.activeElement))
-      ($next ?? (toast.from?.isConnected ? (toast.from as HTMLElement) : null))?.focus();
+      ($next ?? (toast.from?.isConnected ? toast.from : null))?.focus();
     setToasts((all) => all.filter((one) => one !== toast));
   };
   return (

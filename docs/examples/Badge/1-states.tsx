@@ -1,5 +1,4 @@
-import Badge from "sparks/Badge";
-import Stack from "sparks/Stack";
+import { Badge, Stack } from "sparks";
 
 export default function States() {
   return (
