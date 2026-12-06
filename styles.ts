@@ -3,6 +3,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
+import { duration } from "./router";
 import type { Class } from "./types";
 
 // a link with an href, or a button
@@ -88,9 +89,9 @@ const textTones = {
   danger: "text-sp-danger",
 };
 
-// a menu or dropdown's motion, as Beszel's: in from 95%, faded and 8px towards its trigger, which
-// side markSide says it's on; out to 95%, faded. a closed popover is kept drawn while it fades.
-// quicker than Beszel's, so one opened by typing, e.g. a Combobox's suggestions, keeps up
+// a menu or dropdown's motion: in from 95%, faded and 8px towards its trigger, on the side
+// markSide says; out to 95%, faded, kept drawn while it fades. quick, so suggestions opened by
+// typing keep up
 const popupMotion = [
   "open:animate-menu-in duration-100 data-[side=top]:[--sp-slide:0.5rem]",
   "opacity-0 scale-95 open:opacity-100 open:scale-100",
@@ -98,10 +99,10 @@ const popupMotion = [
   "motion-reduce:animate-none motion-reduce:transition-none",
 ];
 
-// what tables and table-like lists share, so they read as one: their header, set apart from the
-// rows by its colour, as Beszel's, and its headings; the lines between rows, a row's least
-// height, not counting its line, its text's inset from the edge, and its colour hovered; and what
-// stands in for rows when there are none
+// Bulleted's and Numbered's: set as Text is, with quieter markers
+const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-sp-subtle";
+
+// what tables and table-like lists share, so they read as one
 const tableClass = {
   header: "bg-sp-header border-b border-sp-border",
   heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
@@ -112,13 +113,41 @@ const tableClass = {
   empty: "px-4 py-6 text-center text-sm text-sp-muted",
 };
 
+// the background behind a row's chosen item, e.g. a tab: put on the item named by --sp-indicator
+// with anchor positioning, which slide moves it from the one chosen before
+const indicatorClass = [
+  "before:absolute before:[position-anchor:var(--sp-indicator)] before:rounded-md before:bg-sp-selected",
+  "before:[top:anchor(top)] before:[left:anchor(left)] before:origin-left",
+  "before:[width:anchor-size(width)] before:[height:anchor-size(height)]",
+  "not-supports-[position-anchor:--a]:before:hidden",
+];
+
+// as a transform, so it's smooth while the main thread is busy, e.g. drawing a tab's panel
+const slide = (row: HTMLElement | undefined, from: number | undefined, to: number) => {
+  const ms = duration(200);
+  if (!row || from === undefined || from === to || !ms) return;
+  const a = row.children[from]?.getBoundingClientRect(),
+    b = row.children[to]?.getBoundingClientRect();
+  if (!a || !b) return;
+  row.animate(
+    {
+      translate: [`${a.left - b.left}px ${a.top - b.top}px`, "0 0"],
+      scale: [`${a.width / b.width} 1`, "1 1"],
+    },
+    { duration: ms, easing: "ease", pseudoElement: "::before" },
+  );
+};
+
 export {
   buttonClass,
   buttonProps,
+  indicatorClass,
   inputClass,
   interestTrigger,
   pads,
   popupMotion,
+  proseListClass,
+  slide,
   surfaceClass,
   tableClass,
   textTones,

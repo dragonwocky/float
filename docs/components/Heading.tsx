@@ -4,7 +4,7 @@ export default {
   group: "Typography",
   description: "A heading at one of three levels, which is the element it renders.",
   enforces: [
-    "Headings are at least 16px and semibold.",
+    "Levels 2 and 3 are 18px and 16px, medium, set apart from 14px text by size and colour rather than weight.",
     "Levels 2 and 3 sit closer to what they head than to what's before them.",
     "Lines are balanced, so a wrapped heading doesn't leave one word on its own.",
   ],

@@ -21,6 +21,7 @@ export default function Action(
     // given instead of onClick, in a form
     type?: "submit";
     onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
+    disabled?: boolean;
     pressed?: boolean;
     tone?: keyof typeof tones;
     class?: Class;
@@ -36,9 +37,10 @@ export default function Action(
         aria-pressed={props.pressed === undefined ? undefined : props.pressed ? "true" : "false"}
         interestfor={tip}
         onClick={props.onClick}
+        disabled={props.disabled}
         class={[
-          "p-1.5 rounded-md cursor-pointer",
-          tones[props.tone ?? "neutral"],
+          "p-1.5 rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
+          props.disabled ? "text-sp-muted" : tones[props.tone ?? "neutral"],
           // a line as tall as its Icon, so it's square
           "text-sm/4",
           interestTrigger,

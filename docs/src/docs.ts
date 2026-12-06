@@ -5,8 +5,16 @@ type Prop = { name: string; type: string; default?: string; description: string 
 // a component's page, written by hand
 // shortcut: hand-written props, upgrade to TS extraction if they drift
 type Doc = {
-  // Shell is the app's frame and its pages; Layout is what's laid out in a page
-  group: "Shell" | "Layout" | "Typography" | "Actions" | "Forms" | "Status" | "Overlays";
+  // Shell is the app's frame; Navigation picks what's shown in it; Layout is what's laid out in a page
+  group:
+    | "Shell"
+    | "Navigation"
+    | "Layout"
+    | "Typography"
+    | "Actions"
+    | "Forms"
+    | "Status"
+    | "Overlays";
   description: string;
   // when it isn't the file's default export
   imports?: string;
@@ -21,7 +29,7 @@ type Doc = {
 type Example = { dir: string; name: string; title: string; render?: Component; source: string };
 
 // one of each is already on every page, e.g. a second Sidebar would make the page inert
-const shell = ["Commands", "Loader", "Page", "Route", "Shell", "Sidebar"];
+const shell = ["Commands", "Page", "Route", "Shell", "Sidebar"];
 
 const docs = import.meta.glob<Doc>("../components/*.tsx", { eager: true, import: "default" }),
   rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
@@ -59,6 +67,7 @@ const components = Object.entries(docs)
 
 const groups: Doc["group"][] = [
   "Shell",
+  "Navigation",
   "Layout",
   "Typography",
   "Actions",

@@ -4,7 +4,7 @@ import SearchIcon from "@lucide/solid/icons/search";
 import { setCommands } from "sparks/Commands";
 import Profile from "sparks/Profile";
 import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { Section, Item } from "sparks/Sidebar";
+import Sidebar, { Group, Item } from "sparks/Sidebar";
 
 export default function LinksAndGroups() {
   return (
@@ -18,10 +18,10 @@ export default function LinksAndGroups() {
       <Item label="Inbox" href="/inbox">
         <Inbox />
       </Item>
-      <Section label="Projects">
+      <Group label="Projects">
         <Item label="Website" href="/projects/website" />
         <Item label="Mobile app" href="/projects/mobile-app" />
-      </Section>
+      </Group>
     </Sidebar>
   );
 }

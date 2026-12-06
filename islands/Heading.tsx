@@ -5,9 +5,10 @@ import type { Class } from "../types";
 
 // set closer to what they head than to what's before them; a page's h1 is placed by Title
 const levels = {
-  1: "font-display text-2xl",
-  2: "mb-4 text-base",
-  3: "mb-2.5 text-base text-sp-muted",
+  1: "font-display font-semibold text-2xl",
+  // apart from 14px body text by size and colour, so medium is weight enough
+  2: "mb-4 text-lg font-medium",
+  3: "mb-2.5 text-base font-medium text-sp-muted",
 };
 
 export default function Heading(
@@ -24,11 +25,7 @@ export default function Heading(
       id={props.id}
       // focused by Title after navigating, so screen readers start from it
       tabindex={props.level === 1 ? -1 : undefined}
-      class={[
-        "font-semibold text-balance wrap-anywhere outline-none",
-        levels[props.level],
-        props.class,
-      ]}
+      class={["text-balance wrap-anywhere outline-none", levels[props.level], props.class]}
     >
       <span data-bone="text">{props.children}</span>
     </H>

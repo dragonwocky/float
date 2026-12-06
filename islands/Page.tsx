@@ -21,8 +21,12 @@ export default function Page(
       <main
         ref={(el) => ($page = el)}
         class={[
-          "@container relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
-          !props.fill && "px-4 py-6 sm:px-10 sm:py-8",
+          "relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
+          // sized by the window, not what's in it, so a Section can be as tall as it with cqh
+          "[container-type:size]",
+          // snapped to a Section scrolled near, just inside the padding, where the first one sits
+          "snap-y snap-proximity",
+          !props.fill && "px-4 py-6 sm:px-10 sm:py-8 scroll-pt-6 sm:scroll-pt-8",
           props.class,
         ]}
       >

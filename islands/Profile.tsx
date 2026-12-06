@@ -1,15 +1,19 @@
 import { dynamic } from "@solidjs/web";
-import { createUniqueId, Show } from "solid-js";
+import { createUniqueId, Show, useContext } from "solid-js";
 
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
-import { collapsed } from "./Sidebar";
+import Avatar from "./Avatar";
+import { InSidebar } from "./Sidebar";
 import Tooltip from "./Tooltip";
 
-// who's signed in, for the sidebar's footer; pressed, it goes to its href or calls its onClick
+// who's signed in, e.g. in the Sidebar's footer; pressed, it goes to its href or calls its onClick
 export default function Profile(
   props: ButtonProps<{ name: string; email?: string; picture?: string }>,
 ) {
-  const tip = createUniqueId(),
+  const sidebar = useContext(InSidebar),
+    // in the Sidebar, collapsed to a rail, only its picture shows, and its name is in a tooltip
+    collapsed = () => !!sidebar?.(),
+    tip = createUniqueId(),
     interactive = () => "href" in props || "onClick" in props,
     // a button when it does nothing only while collapsed, as only buttons and links open a
     // tooltip; otherwise nothing to press is read out or tabbed to
@@ -29,7 +33,9 @@ export default function Profile(
         aria-label={interactive() || collapsed() ? props.name : undefined}
         interestfor={collapsed() ? tip : undefined}
         class={[
-          "group block pl-4 text-left text-sm outline-none",
+          "group block text-left text-sm outline-none",
+          // lined up with the Sidebar's links, and pressed from its edge as they are
+          sidebar && "pl-4",
           interactive() && "cursor-pointer",
           interestTrigger,
           props.class,
@@ -41,27 +47,7 @@ export default function Profile(
             interactive() && "hover:bg-sp-hover hover:text-sp-fg",
           ]}
         >
-          {/* a line tall, so it centres on the name's line, as an Icon does; and on the links' icons */}
-          <span class="flex items-center shrink-0 h-lh">
-            <div
-              data-bone
-              class="relative flex items-center justify-center shrink-0 size-5 rounded-full overflow-hidden bg-sp-selected text-xs text-sp-fg font-medium"
-            >
-              {/* under the picture, so it shows if that's missing or fails to load */}
-              <span aria-hidden="true">{props.name.charAt(0).toUpperCase()}</span>
-              <Show when={props.picture}>
-                {(src) => (
-                  <img
-                    src={src()}
-                    alt=""
-                    referrerpolicy="no-referrer"
-                    onError={(event) => (event.currentTarget.hidden = true)}
-                    class="absolute inset-0 size-full object-cover bg-sp-surface"
-                  />
-                )}
-              </Show>
-            </div>
-          </span>
+          <Avatar name={props.name} picture={props.picture} />
           <div class="min-w-0">
             <div class="truncate font-medium">
               <span data-bone="text">{props.name}</span>

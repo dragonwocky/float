@@ -1,4 +1,5 @@
 import ChevronRight from "@lucide/solid/icons/chevron-right";
+import type { JSX } from "@solidjs/web";
 import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
 import { navigated, route } from "../router";
@@ -6,6 +7,7 @@ import type { Class } from "../types";
 import Heading from "./Heading";
 import Icon from "./Icon";
 import Stack from "./Stack";
+import Text from "./Text";
 
 type Crumb = { label: string; href: string };
 
@@ -19,6 +21,8 @@ export default function Title(
     title: string;
     // the pages it's under, outermost first
     parents?: Crumb[];
+    // what the page is for, in a sentence or two, under its heading
+    description?: JSX.Element;
     class?: Class;
   }>,
 ) {
@@ -38,54 +42,57 @@ export default function Title(
     if (navigated() && first()) $title?.querySelector("h1")?.focus({ preventScroll: true });
   });
   return (
-    // as tall with actions as without, so titles don't move between pages
-    <Stack
-      direction="horizontal"
-      gap="group"
-      justify="between"
-      class={["min-h-9 mb-6", props.class]}
-    >
-      <div ref={(el) => ($title = el)} class="min-w-0">
-        <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
-          {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
-          <nav aria-label="Breadcrumbs" data-untrimmed>
-            {/* wraps whole steps onto more lines, rather than squeezing them */}
-            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <For each={props.parents}>
-                {(crumb, i) => (
-                  <li class="flex items-start gap-2 min-w-0 max-w-full">
-                    <Show when={i() > 0}>
-                      <Chevron />
-                    </Show>
-                    <a
-                      href={crumb.href}
-                      data-bone="text"
-                      class={[
-                        crumbClass,
-                        // on one line, cut short only if wider than the whole trail
-                        "truncate",
-                        "text-sp-muted hover:text-sp-fg hover:underline underline-offset-4 decoration-2",
-                      ]}
-                    >
-                      {crumb.label}
+    <div class={["mb-6", props.class]}>
+      {/* as tall with actions as without, so titles don't move between pages */}
+      <Stack direction="horizontal" gap="group" justify="between" class="min-h-9">
+        <div ref={(el) => ($title = el)} class="min-w-0">
+          <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
+            {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
+            <nav aria-label="Breadcrumbs" data-untrimmed>
+              {/* wraps whole steps onto more lines, rather than squeezing them */}
+              <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <For each={props.parents}>
+                  {(crumb, i) => (
+                    <li class="flex items-start gap-2 min-w-0 max-w-full">
+                      <Show when={i() > 0}>
+                        <Chevron />
+                      </Show>
+                      <a
+                        href={crumb.href}
+                        data-bone="text"
+                        class={[
+                          crumbClass,
+                          // on one line, cut short only if wider than the whole trail
+                          "truncate",
+                          "text-sp-muted hover:text-sp-fg hover:underline underline-offset-4 decoration-2",
+                        ]}
+                      >
+                        {crumb.label}
+                      </a>
+                    </li>
+                  )}
+                </For>
+                <li class="flex items-start gap-2 min-w-0">
+                  <Chevron />
+                  <Heading level={1}>
+                    <a href={route().pathname} aria-current="page">
+                      {props.title}
                     </a>
-                  </li>
-                )}
-              </For>
-              <li class="flex items-start gap-2 min-w-0">
-                <Chevron />
-                <Heading level={1}>
-                  <a href={route().pathname} aria-current="page">
-                    {props.title}
-                  </a>
-                </Heading>
-              </li>
-            </ol>
-          </nav>
-        </Show>
-      </div>
-      {props.children}
-    </Stack>
+                  </Heading>
+                </li>
+              </ol>
+            </nav>
+          </Show>
+        </div>
+        {props.children}
+      </Stack>
+      {/* a step larger than body text, so it reads first; muted, so it's apart from the body */}
+      <Show when={props.description}>
+        <Text tone="muted" size="large" class="mt-3">
+          {props.description}
+        </Text>
+      </Show>
+    </div>
   );
 }
 

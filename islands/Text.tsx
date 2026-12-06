@@ -7,8 +7,8 @@ import type { Class } from "../types";
 export default function Text(
   props: ParentProps<{
     tone?: keyof typeof textTones;
-    // for metadata, not content
-    size?: "small";
+    // small for metadata, not content; large for what a page is for, under its title
+    size?: "small" | "large";
     class?: Class;
   }>,
 ) {
@@ -16,7 +16,7 @@ export default function Text(
     <p
       class={[
         "max-w-prose text-pretty wrap-break-word",
-        props.size === "small" ? "text-xs" : "text-sm",
+        { small: "text-xs", large: "text-base" }[props.size!] ?? "text-sm",
         props.tone && textTones[props.tone],
         props.class,
       ]}

@@ -41,6 +41,7 @@
   --color-sp-danger: var(--sp-danger);
   --color-sp-success: var(--sp-success);
   --color-sp-warning: var(--sp-warning);
+  --color-sp-scrim: var(--sp-scrim);
 }
 
 :root {
@@ -57,12 +58,14 @@
       calc(b * 0.08 / max(0.08, hypot(a, b)))
   );
   --sp-hover: color-mix(in oklab, var(--sp-fg) 2.5%, transparent);
-  /* a table's header, set apart from its rows, as Beszel's: towards the text, so darker in the
-     light scheme and lighter in the dark; solid, so rows scrolled under a sticky one are hidden */
+  /* a table's header: towards the text, so darker in the light scheme and lighter in the dark;
+     solid, so rows scrolled under a sticky one are hidden */
   --sp-header: color-mix(in oklab, var(--sp-fg) 4%, var(--sp-raised));
   /* 3:1 on any surface, so how far it's scrolled can be seen */
   --sp-scrollbar: var(--sp-subtle);
   --sp-selected: color-mix(in oklab, var(--sp-fg) 5%, transparent);
+  /* behind a modal, dimming the page in either scheme */
+  --sp-scrim: oklch(0 0 0 / 60%);
   /* the accent, tinted over the canvas, behind what's chosen or checked; solid, so what's on
      it can be coloured to read on it */
   --sp-tint: color-mix(in oklab, var(--sp-accent-legible) 20%, var(--sp-canvas));
@@ -210,8 +213,6 @@
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
   --animate-pop: pop 150ms ease;
-  /* a menu or dropdown opening, as Beszel's do, but quicker: in from 95%, faded, 8px towards
-     its trigger */
   --animate-menu-in: menu-in 100ms ease;
 
   --animate-fade-in: fade-in 100ms ease-out both;

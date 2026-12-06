@@ -18,8 +18,10 @@ const remove = (name: string) =>
     ),
   );
 
-export default function ConfirmDelete(props: { name?: string }) {
-  const name = () => props.name ?? "website",
+// asks for the name of what's deleted first; a failure is shown in the dialog, and success in a
+// toast once it's closed
+export default function ConfirmDelete() {
+  const name = "website",
     [open, setOpen] = createSignal(false),
     [typed, setTyped] = createSignal(""),
     [error, setError] = createSignal<string>(),
@@ -34,7 +36,7 @@ export default function ConfirmDelete(props: { name?: string }) {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Delete project</Button>
-      <Modal open={open()} label={`Delete ${name()}`} onClose={close}>
+      <Modal open={open()} label={`Delete ${name}`} onClose={close}>
         <Form
           actions={
             <>
@@ -45,12 +47,12 @@ export default function ConfirmDelete(props: { name?: string }) {
             </>
           }
           onSubmit={async () => {
-            if (typed() !== name()) return void setError(`Type ${name()} to confirm.`);
+            if (typed() !== name) return void setError(`Type ${name} to confirm.`);
             try {
               setFailed(undefined);
-              await remove(name());
+              await remove(name);
               close();
-              toast(`Deleted ${name()}.`, "success");
+              toast(`Deleted ${name}.`, "success");
               return true;
             } catch (failure) {
               setFailed(`${(failure as Error).message} Try again in a moment.`);
@@ -59,14 +61,14 @@ export default function ConfirmDelete(props: { name?: string }) {
         >
           <Stack gap="group">
             <Stack gap="related">
-              <Heading level={2}>Delete {name()}?</Heading>
+              <Heading level={2}>Delete {name}?</Heading>
               <Text tone="muted">
                 Its services and their data are deleted too, and can't be brought back.
               </Text>
             </Stack>
             <Show when={failed()}>{(message) => <Notice tone="danger">{message()}</Notice>}</Show>
             <Input
-              label={`Type ${name()} to confirm`}
+              label={`Type ${name} to confirm`}
               value={typed()}
               setValue={(value) => {
                 setTyped(value);

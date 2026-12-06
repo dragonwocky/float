@@ -40,8 +40,8 @@ export default function Modal(
         // never scrolls, even to bring a focused option into view: what's in it shrinks to fit
         "size-full max-w-none max-h-none p-6 sm:p-12 overflow-clip bg-transparent text-inherit",
         "overscroll-contain backdrop:overflow-hidden backdrop:overscroll-contain",
-        "open:flex items-center justify-center opacity-0 open:opacity-100 open:animate-pop",
-        "transition-discrete transition-all backdrop:bg-black/60 backdrop:transition-opacity",
+        "open:flex items-center justify-center opacity-0 open:opacity-100 motion-safe:open:animate-pop",
+        "transition-[opacity,display,overlay] transition-discrete backdrop:bg-sp-scrim backdrop:transition-opacity",
         "backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
       ]}
     >

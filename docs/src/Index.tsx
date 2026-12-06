@@ -9,7 +9,7 @@ import { groupSlug } from "./pages";
 import Prose from "./Prose";
 
 // a group's components, each with what it's for
-export default function Group(props: { group: Doc["group"] }) {
+export default function Index(props: { group: Doc["group"] }) {
   return (
     <div class="max-w-4xl">
       <Title title={props.group} />

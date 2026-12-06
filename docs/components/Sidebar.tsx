@@ -3,7 +3,7 @@ import type { Doc } from "../src/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import Sidebar, { Section, Item, collapsed, toggleSidebar } from "sparks/Sidebar";',
+  imports: 'import Sidebar, { Group, Item, collapsed, toggleSidebar } from "sparks/Sidebar";',
   enforces: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles; it opens over the page, with a ring, a shadow and a backdrop, and closes when a link is followed or the page is clicked.",
@@ -16,10 +16,10 @@ export default {
       name: "children",
       type: "JSX.Element",
       description:
-        "`Item`s: `label`, an optional icon, an `href` or `onClick`, and `bar` to keep it on the bar on narrow windows; and `Section`s of them.",
+        "`Item`s: `label`, an optional icon, an `href` or `onClick`, and `bar` to keep it on the bar on narrow windows; and `Group`s of them.",
     },
     {
-      name: "Section",
+      name: "Group",
       type: "{ label, icon?, href? }",
       description:
         "Links under a label, like this site's. Its `href` is an overview of its pages, which its label links to; with an `icon`, the two stand in for it collapsed.",

@@ -1,6 +1,5 @@
 import { useContext } from "solid-js";
 import Route, { Parameters } from "sparks/Route";
-import Text from "sparks/Text";
 import Title from "sparks/Title";
 
 function Project() {
@@ -17,8 +16,7 @@ export default function PagesWithParameters() {
   return (
     <>
       <Route pattern="*">
-        <Title title="Not found" />
-        <Text tone="muted">There's nothing here.</Text>
+        <Title title="Not found" description="There's nothing here." />
       </Route>
       <Route pattern={{ pathname: "/projects{/}?" }}>
         <Title title="Projects" />

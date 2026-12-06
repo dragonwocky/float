@@ -27,6 +27,12 @@ export default {
       description: "Submits the form it's in, instead of `onClick`.",
     },
     { name: "onClick", type: "(event) => void", description: "What it does." },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Faded and not pressed, e.g. a Section's arrow with no section that way.",
+    },
     { name: "class", type: "Class", description: "For position." },
   ],
   accessibility: [

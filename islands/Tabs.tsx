@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
-import { createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
+import { createEffect, createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
 
+import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 
 type Tab = {
@@ -12,6 +13,7 @@ type Tab = {
 };
 
 export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class }) {
+  let $list: HTMLDivElement | undefined;
   const uid = createUniqueId(),
     [selected, setSelected] = createSignal<string>(),
     // panels are kept once opened, so switching back is instant and keeps what was typed
@@ -22,11 +24,14 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
       requestAnimationFrame(() => setTimeout(() => setOpened((prev) => new Set([...prev, id]))));
     },
     current = () => props.tabs.find((tab) => tab.id === selected()) ?? props.tabs[0],
+    index = () => props.tabs.indexOf(current()),
     tabId = (tab: Tab) => `${uid}-tab-${tab.id}`,
     // each tab's own, so a new selection changes which the background follows, rather than moving a
     // name from one tab to the next, which only slid leftwards
     anchor = (i: number) => `--tab-${uid}-${i}`,
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
+
+  createEffect(index, (i, prev) => slide($list, prev, i));
 
   // arrow keys move between tabs, as in the aria tabs pattern, and each is reached with Tab too
   const onKeyDown = (event: KeyboardEvent, i: number) => {
@@ -43,18 +48,13 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     <div class={props.class}>
       {/* one row, which scrolls when it doesn't fit; padded so outlines aren't clipped */}
       <div
+        ref={(el) => ($list = el)}
         role="tablist"
         aria-label={props.label}
-        style={{ "--tab": anchor(props.tabs.indexOf(current())) }}
+        style={{ "--sp-indicator": anchor(index()) }}
         class={[
           "relative flex gap-1 mb-5.5 -m-0.5 p-0.5 overflow-x-auto scrollbar-none",
-          // the selected tab's background, which slides to the next one selected
-          "before:absolute before:[position-anchor:var(--tab)] before:rounded-md before:bg-sp-selected",
-          // the tab's place and size, so the background moves and resizes as one
-          "before:[top:anchor(top)] before:[left:anchor(left)]",
-          "before:[width:anchor-size(width)] before:[height:anchor-size(height)]",
-          "motion-safe:before:transition-[left,width] motion-safe:before:duration-200 motion-safe:before:ease-[ease]",
-          "not-supports-[position-anchor:--a]:before:hidden",
+          indicatorClass,
         ]}
       >
         <For each={props.tabs}>

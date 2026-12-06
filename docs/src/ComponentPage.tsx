@@ -1,11 +1,10 @@
 import { For, Show, useContext } from "solid-js";
-import Bullets from "sparks/Bullets";
+import Bulleted from "sparks/Bulleted";
 import Code from "sparks/Code";
 import Heading from "sparks/Heading";
 import { Parameters } from "sparks/Route";
 import Stack from "sparks/Stack";
 import Table from "sparks/Table";
-import Text from "sparks/Text";
 import Title from "sparks/Title";
 
 import { components, examples, type Doc } from "./docs";
@@ -29,16 +28,12 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
             <Title
               title={doc().name}
               parents={[{ label: doc().group, href: `/${groupSlug(doc().group)}` }]}
+              description={<Prose text={doc().description} />}
             />
-            <Stack>
-              <Text tone="muted">
-                <Prose text={doc().description} />
-              </Text>
-              <Code
-                code={doc().imports ?? `import ${doc().name} from "sparks/${doc().name}";`}
-                lang="ts"
-              />
-            </Stack>
+            <Code
+              code={doc().imports ?? `import ${doc().name} from "sparks/${doc().name}";`}
+              lang="ts"
+            />
           </div>
           <For each={examples(doc().name)}>
             {(example) => (
@@ -52,7 +47,7 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
             {(rules) => (
               <section>
                 <Heading level={2}>What it enforces</Heading>
-                <Bullets>{bullets(rules())}</Bullets>
+                <Bulleted>{bullets(rules())}</Bulleted>
               </section>
             )}
           </Show>
@@ -76,29 +71,27 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
           </Show>
           <section>
             <Heading level={2}>Accessibility</Heading>
-            <Bullets>{bullets(doc().accessibility)}</Bullets>
+            <Bulleted>{bullets(doc().accessibility)}</Bulleted>
           </section>
           <Show when={doc().dos || doc().donts}>
             <section>
               <Heading level={2}>Usage</Heading>
-              <Stack gap="group">
-                <Show when={doc().dos}>
-                  {(dos) => (
-                    <div>
-                      <Heading level={3}>Do</Heading>
-                      <Bullets>{bullets(dos())}</Bullets>
-                    </div>
-                  )}
-                </Show>
-                <Show when={doc().donts}>
-                  {(donts) => (
-                    <div>
-                      <Heading level={3}>Don't</Heading>
-                      <Bullets>{bullets(donts())}</Bullets>
-                    </div>
-                  )}
-                </Show>
-              </Stack>
+              {/* Do and Don't only label two lists; one alone is just the section's */}
+              <Show
+                when={doc().dos && doc().donts}
+                fallback={<Bulleted>{bullets(doc().dos ?? doc().donts!)}</Bulleted>}
+              >
+                <Stack gap="group">
+                  <div>
+                    <Heading level={3}>Do</Heading>
+                    <Bulleted>{bullets(doc().dos!)}</Bulleted>
+                  </div>
+                  <div>
+                    <Heading level={3}>Don't</Heading>
+                    <Bulleted>{bullets(doc().donts!)}</Bulleted>
+                  </div>
+                </Stack>
+              </Show>
             </section>
           </Show>
         </Stack>

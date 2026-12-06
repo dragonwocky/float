@@ -89,124 +89,123 @@ export default function Theming() {
     setPicked((n) => n + 1);
   });
   return (
-    <Stack gap="section" class="max-w-4xl">
-      <div>
-        <Title title="Theming" />
-        <Text tone="muted">
-          Every colour is worked out from two: a base, which tints the neutrals, and an accent. Dark
-          mode is worked out from the same two.
-        </Text>
-      </div>
-      <section>
-        <Heading level={2}>Choose your colours</Heading>
-        <Stack gap="group">
-          <Text>
-            Set either in your CSS, after importing sparks. Any colour works: the base's lightness
-            is ignored, so the neutrals stay as readable.
-          </Text>
-          <Code
-            lang="css"
-            code={`:root {\n  --sp-base: var(--color-stone-500);\n  --sp-accent: var(--color-indigo-500);\n}`}
-          />
-          <Text>Or try some here, on every page, until you reload.</Text>
-          <Stack direction="horizontal" gap="group" align="end">
-            <For each={["Base", "Accent"]}>
-              {(label, i) => (
-                <Input
-                  label={label}
-                  type="color"
-                  value={values()[i()]}
-                  setValue={(value) => pick(themed[i()], value)}
-                />
+    <div class="max-w-4xl">
+      <Title
+        title="Theming"
+        description="Every colour is worked out from two: a base, which tints the neutrals, and an accent. Dark mode is worked out from the same two."
+      />
+      <Stack gap="section">
+        <section>
+          <Heading level={2}>Choose your colours</Heading>
+          <Stack gap="group">
+            <Text>
+              Set either in your CSS, after importing sparks. Any colour works: the base's lightness
+              is ignored, so the neutrals stay as readable.
+            </Text>
+            <Code
+              lang="css"
+              code={`:root {\n  --sp-base: var(--color-stone-500);\n  --sp-accent: var(--color-indigo-500);\n}`}
+            />
+            <Text>Or try some here, on every page, until you reload.</Text>
+            <Stack direction="horizontal" gap="group" align="end">
+              <For each={["Base", "Accent"]}>
+                {(label, i) => (
+                  <Input
+                    label={label}
+                    type="color"
+                    value={values()[i()]}
+                    setValue={(value) => pick(themed[i()], value)}
+                  />
+                )}
+              </For>
+              <Button
+                onClick={() => {
+                  cancelAnimationFrame(frame);
+                  themed.forEach((name) => style.removeProperty(name));
+                  readValues();
+                  setPicked((n) => n + 1);
+                }}
+              >
+                Reset
+              </Button>
+            </Stack>
+          </Stack>
+        </section>
+        <section>
+          <Heading level={2}>Surfaces</Heading>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-6">
+            <For each={Object.entries(surfaces)}>
+              {([name, bg]) => (
+                <Stack gap="related">
+                  <div class={["h-12 rounded-md border border-sp-border", bg]} />
+                  <Text size="small" tone="muted">
+                    <code>sp-{name}</code>
+                  </Text>
+                </Stack>
               )}
             </For>
-            <Button
-              onClick={() => {
-                cancelAnimationFrame(frame);
-                themed.forEach((name) => style.removeProperty(name));
-                readValues();
-                setPicked((n) => n + 1);
-              }}
-            >
-              Reset
-            </Button>
-          </Stack>
-        </Stack>
-      </section>
-      <section>
-        <Heading level={2}>Surfaces</Heading>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-6">
-          <For each={Object.entries(surfaces)}>
-            {([name, bg]) => (
-              <Stack gap="related">
-                <div class={["h-12 rounded-md border border-sp-border", bg]} />
-                <Text size="small" tone="muted">
-                  <code>sp-{name}</code>
-                </Text>
-              </Stack>
-            )}
-          </For>
-        </div>
-      </section>
-      <section>
-        <Heading level={2}>Contrast</Heading>
-        <Stack gap="group">
-          <Text>
-            Each text colour on each background, as WCAG measures it, for the colours and theme
-            you're seeing. 14px text needs 4.5, which every colour meets with any base and accent.
-          </Text>
-          <Table
-            // the same rows throughout, so only their numbers change
-            rows={Object.keys(texts) as (keyof typeof texts)[]}
-            columns={[
-              {
-                label: "Text",
-                header: true,
-                cell: (text) => <span class={texts[text]}>sp-{text}</span>,
-              },
-              ...Object.keys(backgrounds).map((bg, i) => ({
-                label: `On sp-${bg}`,
-                cell: (text: keyof typeof texts) => {
-                  const ratio = () => ratios()[text]?.[i] ?? 0;
-                  return (
-                    <Stack direction="horizontal" gap="related">
-                      <span class="tabular-nums">{ratio().toFixed(1)}</span>
-                      <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
-                    </Stack>
-                  );
-                },
-              })),
-            ]}
-          />
-          <div aria-hidden="true" class="hidden">
-            <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
-              {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
-            </For>
           </div>
-        </Stack>
-      </section>
-      <section>
-        <Heading level={2}>Dark mode</Heading>
-        <Stack gap="group">
-          <Text>
-            sparks follows the device's scheme, in the stylesheet alone, so it's right before any
-            script runs and as the device changes. Once one's chosen, with the Sidebar's button,{" "}
-            <code>⇧⌘L</code> in the Shell, or <code>setScheme("dark")</code>, it's kept in
-            localStorage as <code>sp-color-scheme</code> and <code>.light</code> or{" "}
-            <code>.dark</code> is added to the root. Your own styles can use Tailwind's{" "}
-            <code>dark:</code> variant, which follows both.
-          </Text>
-          <Code
-            lang="ts"
-            code={`import { scheme, setScheme, toggleScheme } from "sparks/theme";
+        </section>
+        <section>
+          <Heading level={2}>Contrast</Heading>
+          <Stack gap="group">
+            <Text>
+              Each text colour on each background, as WCAG measures it, for the colours and theme
+              you're seeing. 14px text needs 4.5, which every colour meets with any base and accent.
+            </Text>
+            <Table
+              // the same rows throughout, so only their numbers change
+              rows={Object.keys(texts) as (keyof typeof texts)[]}
+              columns={[
+                {
+                  label: "Text",
+                  header: true,
+                  cell: (text) => <span class={texts[text]}>sp-{text}</span>,
+                },
+                ...Object.keys(backgrounds).map((bg, i) => ({
+                  label: `On sp-${bg}`,
+                  cell: (text: keyof typeof texts) => {
+                    const ratio = () => ratios()[text]?.[i] ?? 0;
+                    return (
+                      <Stack direction="horizontal" gap="related">
+                        <span class="tabular-nums">{ratio().toFixed(1)}</span>
+                        <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
+                      </Stack>
+                    );
+                  },
+                })),
+              ]}
+            />
+            <div aria-hidden="true" class="hidden">
+              <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
+                {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
+              </For>
+            </div>
+          </Stack>
+        </section>
+        <section>
+          <Heading level={2}>Dark mode</Heading>
+          <Stack gap="group">
+            <Text>
+              sparks follows the device's scheme, in the stylesheet alone, so it's right before any
+              script runs and as the device changes. Once one's chosen, with the Sidebar's button,{" "}
+              <code>⇧⌘L</code> in the Shell, or <code>setScheme("dark")</code>, it's kept in
+              localStorage as <code>sp-color-scheme</code> and <code>.light</code> or{" "}
+              <code>.dark</code> is added to the root. Your own styles can use Tailwind's{" "}
+              <code>dark:</code> variant, which follows both.
+            </Text>
+            <Code
+              lang="ts"
+              code={`import { scheme, setScheme, toggleScheme } from "sparks/theme";
 
 scheme(); // "light" | "dark": the one shown
 setScheme("dark"); // keeps it and applies it
 setScheme(); // applies the one kept, or the device's, as importing it does
 toggleScheme(); // the other one`}
-          />
-        </Stack>
-      </section>
-    </Stack>
+            />
+          </Stack>
+        </section>
+      </Stack>
+    </div>
   );
 }

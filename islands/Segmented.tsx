@@ -1,5 +1,6 @@
-import { createUniqueId, For } from "solid-js";
+import { createEffect, createUniqueId, For } from "solid-js";
 
+import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import Field from "./Field";
 
@@ -22,10 +23,12 @@ export default function Segmented(props: {
   name?: string;
   class?: Class;
 }) {
+  let $row: HTMLDivElement | undefined;
   const id = createUniqueId(),
     // as Tabs': each option's own, which the background follows
     anchor = (i: number) => `--segment-${id}-${i}`,
     chosen = () => props.options.findIndex((option) => option.value === props.value);
+  createEffect(chosen, (i, prev) => slide($row, prev, i));
   return (
     <Field
       group
@@ -38,15 +41,12 @@ export default function Segmented(props: {
     >
       {(control) => (
         <div
-          style={{ "--segment": anchor(chosen()) }}
+          ref={(el) => ($row = el)}
+          style={{ "--sp-indicator": anchor(chosen()) }}
           class={[
             "relative inline-flex gap-1 p-0.5 rounded-lg border border-sp-border",
-            // the chosen option's background, which slides to the next one chosen, as Tabs' does
-            "before:absolute before:[position-anchor:var(--segment)] before:rounded-md before:bg-sp-selected",
-            "before:[top:anchor(top)] before:[left:anchor(left)]",
-            "before:[width:anchor-size(width)] before:[height:anchor-size(height)]",
-            "motion-safe:before:transition-[left,width] motion-safe:before:duration-200 motion-safe:before:ease-[ease]",
-            (chosen() < 0 && "before:hidden") || "not-supports-[position-anchor:--a]:before:hidden",
+            indicatorClass,
+            chosen() < 0 && "before:hidden",
             props.error && "ring-1 ring-sp-danger",
           ]}
         >

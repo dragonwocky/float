@@ -2,7 +2,11 @@ import type { Doc } from "../src/docs";
 
 export default {
   group: "Actions",
-  description: "Who's signed in, for the Sidebar's footer.",
+  description:
+    "Who's signed in, as their Avatar, name and email, e.g. in the Sidebar's footer, or as a Menu's trigger.",
+  enforces: [
+    "In the Sidebar's footer, it lines up with its links, and collapsed to a rail, only its Avatar shows, with their name in a tooltip.",
+  ],
   props: [
     { name: "name", type: "string", description: "Their name." },
     { name: "email", type: "string", description: "Under it." },
@@ -19,7 +23,7 @@ export default {
     { name: "class", type: "Class", description: "For position." },
   ],
   accessibility: [
-    "It's a link with an `href`, or a button, so it can show a tooltip with their name when the Sidebar is collapsed; without an `href` or `onClick` it does nothing when pressed.",
+    "It's a link with an `href`, or a button with an `onClick`, named by their name. Without either it's text, except on a collapsed Sidebar's rail, where it's a button so it can show its tooltip.",
     "Its picture is decorative, as their name is beside it.",
   ],
 } satisfies Doc;

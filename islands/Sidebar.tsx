@@ -4,6 +4,7 @@ import Sun from "@lucide/solid/icons/sun";
 import { dynamic, type JSX } from "@solidjs/web";
 import { isShortcut } from "psyche";
 import {
+  createContext,
   createEffect,
   createSignal,
   createUniqueId,
@@ -48,6 +49,9 @@ const RAIL = 56,
     setWidth(savedWidth());
     collapse(to < MIN);
   };
+
+// whether it's collapsed, for what's in its footer, e.g. a Profile; null outside it
+const InSidebar = createContext<(() => boolean) | null>(null);
 
 // an icon with its label, which moves to the tooltip when the sidebar is collapsed
 function Item(
@@ -122,7 +126,7 @@ function Item(
 }
 
 // links under a label; collapsed, it shows only as its icon, linking to an overview of them
-function Section(
+function Group(
   props: ParentProps<{
     label: string;
     // what it shows as when collapsed; without them, only its links with icons show
@@ -203,7 +207,6 @@ export default function Sidebar(
     id = createUniqueId(),
     tip = createUniqueId(),
     edge = () => `${collapsed() ? RAIL : width()}px`,
-    [dragging, setDragging] = createSignal(false),
     onKeydown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && over()) collapse(true);
       if (isShortcut(event, "[", { mod: true }) && event.ctrlKey) {
@@ -245,7 +248,6 @@ export default function Sidebar(
         grab = $aside.offsetWidth - clientX;
         max = Math.min(MAX, innerWidth / 2);
         dragged = true;
-        setDragging(true);
         setCollapsed(false);
       }
       setWidth(clamp(clientX + grab, max));
@@ -253,7 +255,6 @@ export default function Sidebar(
     onRelease = () => {
       if (grab !== undefined) settle(width());
       pressed = grab = undefined;
-      setDragging(false);
     };
 
   // closes over the page it's opened, and keeps the link to it in view
@@ -288,7 +289,7 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-black/60 transition-opacity",
+          "md:hidden fixed inset-0 z-1 bg-sp-scrim transition-opacity",
           !over() && "opacity-0 pointer-events-none",
         ]}
       />
@@ -304,10 +305,6 @@ export default function Sidebar(
           over()
             ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-sp-canvas shadow-lg ring ring-sp-border"
             : "relative",
-          // a drag follows the pointer, so only what it settles to is animated
-          !dragging()
-            && !narrow()
-            && "motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out",
           props.class,
         ]}
         style={{ width: bar() ? undefined : edge(), "--edge": edge() }}
@@ -348,7 +345,9 @@ export default function Sidebar(
         >
           <PanelLeft />
         </Item>
-        <Show when={!bar()}>{props.footer}</Show>
+        <Show when={!bar()}>
+          <InSidebar value={collapsed}>{props.footer}</InSidebar>
+        </Show>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
           <button
@@ -412,4 +411,4 @@ export default function Sidebar(
   );
 }
 
-export { collapsed, Section, Item, toggleSidebar };
+export { collapsed, Group, InSidebar, Item, toggleSidebar };

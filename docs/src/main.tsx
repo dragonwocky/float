@@ -2,19 +2,18 @@ import SearchIcon from "@lucide/solid/icons/search";
 import { render } from "@solidjs/web";
 import { For } from "solid-js";
 import Commands, { setCommands } from "sparks/Commands";
-import Loader from "sparks/Loader";
 import Page from "sparks/Page";
 import Route from "sparks/Route";
 import Shell from "sparks/Shell";
 import { shortcuts } from "sparks/shortcuts";
-import Sidebar, { Section, Item } from "sparks/Sidebar";
+import Sidebar, { Group, Item } from "sparks/Sidebar";
 import Toasts from "sparks/Toast";
 
 import { search } from "./commands";
 import ComponentPage from "./ComponentPage";
 import { components, groups } from "./docs";
 import Examples, { ExamplePage, pageExamples } from "./Examples";
-import Group from "./Group";
+import Index from "./Index";
 import NotFound from "./NotFound";
 import { groupSlug, pages } from "./pages";
 import Start from "./Start";
@@ -23,7 +22,6 @@ import Theming from "./Theming";
 render(
   () => (
     <Shell>
-      <Loader />
       <Commands search={search} />
       <Toasts />
       <Sidebar>
@@ -39,18 +37,18 @@ render(
         </For>
         <For each={groups}>
           {(group) => (
-            <Section label={group} href={`/${groupSlug(group)}`}>
+            <Group label={group} href={`/${groupSlug(group)}`}>
               <For each={components.filter((doc) => doc.group === group)}>
                 {(doc) => <Item label={doc.name} href={`/${groupSlug(group)}/${doc.name}`} />}
               </For>
-            </Section>
+            </Group>
           )}
         </For>
-        <Section label="Examples" href="/examples">
+        <Group label="Examples" href="/examples">
           <For each={pageExamples}>
             {(example) => <Item label={example.title} href={`/examples/${example.name}`} />}
           </For>
-        </Section>
+        </Group>
       </Sidebar>
       <Page restore>
         <Route pattern="*">
@@ -73,7 +71,7 @@ render(
           {(group) => (
             <>
               <Route pattern={{ pathname: `/${groupSlug(group)}{/}?` }}>
-                <Group group={group} />
+                <Index group={group} />
               </Route>
               <Route pattern={{ pathname: `/${groupSlug(group)}/:name{/}?` }}>
                 <ComponentPage group={group} />
