@@ -9,15 +9,15 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@lucide/solid": "^1.83.0",
+    "@lucide/solid": "^1.88.0",
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.4",
-    "@tailwindcss/vite": "^4.3.4",
+    "@tailwindcss/vite": "^4.3.5",
     "psyche": "github:dragonwocky/psyche#semver:^1.1.1",
     "solid-js": "^2.0.4",
     "sparks": "workspace:*",
-    "tailwindcss": "^4.3.4",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.1"
   }
 }

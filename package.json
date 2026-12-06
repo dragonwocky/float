@@ -40,17 +40,17 @@
     "fmt": "oxfmt"
   },
   "dependencies": {
-    "@lucide/solid": "^1.83.0",
+    "@lucide/solid": "^1.88.0",
     "interestfor": "^1.0.14",
     "psyche": "github:dragonwocky/psyche#semver:^1.1.1",
     "rangi": "^2.2.0"
   },
   "devDependencies": {
     "@solidjs/web": "^2.0.4",
-    "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "solid-js": "^2.0.4",
-    "tailwindcss": "^4.3.4",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
