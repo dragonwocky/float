@@ -33,6 +33,9 @@ export default function Table<T>(props: {
   rows: T[];
   // shown in place of rows, when there are none
   empty?: string;
+  // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
+  // cell (or its first), which covers the row, so its other cells can't hold controls
+  href?: (row: T) => string;
   class?: Class;
 }) {
   const [sort, setSort] = createSignal<Sort>(),
@@ -41,6 +44,12 @@ export default function Table<T>(props: {
         compare = by && props.columns[by.by]?.sort;
       return compare ? props.rows.toSorted((a, b) => by.dir * compare(a, b)) : props.rows;
     }),
+    // the column whose cell links its row
+    linkAt = () =>
+      Math.max(
+        0,
+        props.columns.findIndex((column) => column.header),
+      ),
     // which way the rows are sorted by a column, if they are
     dir = (at: number) => (sort()?.by === at ? sort()?.dir : undefined);
   return (
@@ -89,9 +98,17 @@ export default function Table<T>(props: {
             }
           >
             {(row) => (
-              <tr class={tableClass.hover}>
+              <tr
+                class={[
+                  tableClass.hover,
+                  props.href && [
+                    "relative cursor-pointer",
+                    "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-sp-accent has-[a:focus-visible]:-outline-offset-2",
+                  ],
+                ]}
+              >
                 <For each={props.columns}>
-                  {(column) => {
+                  {(column, at) => {
                     const Cell = dynamic(() => (column.header ? "th" : "td"));
                     return (
                       <Cell
@@ -103,7 +120,18 @@ export default function Table<T>(props: {
                           column.class,
                         ]}
                       >
-                        <span data-bone="text">{column.cell(row)}</span>
+                        <Show
+                          when={props.href && at() === linkAt()}
+                          fallback={<span data-bone="text">{column.cell(row)}</span>}
+                        >
+                          <a
+                            href={props.href!(row)}
+                            data-bone="text"
+                            class="after:absolute after:inset-0 focus-visible:outline-none"
+                          >
+                            {column.cell(row)}
+                          </a>
+                        </Show>
                       </Cell>
                     );
                   }}
