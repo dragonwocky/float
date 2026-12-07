@@ -1,7 +1,7 @@
 {
   "name": "@dragonwocky/sparks",
   "version": "0.1.0",
-  "description": "A design system for Solid and Tailwind, built on the web platform",
+  "description": "Calm, consistent web app interfaces from components that take meaning, not styles, built on the browser's own elements",
   "license": "MIT",
   "author": "dragonwocky <thedragonring.bod@gmail.com> (https://dragonwocky.me/)",
   "repository": {
@@ -9,36 +9,32 @@
     "url": "git+https://github.com/dragonwocky/sparks"
   },
   "files": [
-    "index.css",
-    "islands",
-    "*.ts",
-    "!*.test.ts"
+    "./src/"
   ],
   "type": "module",
   "sideEffects": [
-    "./index.css",
-    "./theme.ts",
-    "./router.ts",
-    "./highlight.ts",
-    "./islands/Tooltip.tsx"
+    "./src/index.css",
+    "./src/scheme.ts",
+    "./src/router.ts",
+    "./src/highlight.ts",
+    "./src/islands/Tooltip.tsx"
   ],
   "exports": {
-    ".": "./index.ts",
-    "./index.css": "./index.css",
-    "./highlight": "./highlight.ts",
-    "./router": "./router.ts",
-    "./shortcuts": "./shortcuts.ts",
-    "./spread": "./spread.ts",
-    "./theme": "./theme.ts",
-    "./types": "./types.ts",
-    "./*": "./islands/*.tsx"
+    ".": "./src/index.ts",
+    "./index.css": "./src/index.css",
+    "./highlight": "./src/highlight.ts",
+    "./router": "./src/router.ts",
+    "./shortcuts": "./src/shortcuts.ts",
+    "./spread": "./src/spread.ts",
+    "./scheme": "./src/scheme.ts",
+    "./types": "./src/types.ts",
+    "./*": "./src/islands/*.tsx"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test",
     "lint": "oxlint",
     "fmt": "oxfmt"
   },

@@ -6,7 +6,7 @@ import { Badge, List, Row } from "sparks";
 export default function LinkButtonOrNeither() {
   return (
     <List class="max-w-xl">
-      <Row href="/components/Row" icon={<User />} meta="ada@example.com">
+      <Row href="#" icon={<User />} meta="ada@example.com">
         Account
       </Row>
       <Row onClick={() => {}} icon={<Bell />} meta={<Badge>3 new</Badge>}>

@@ -1,0 +1,53 @@
+import type { Doc } from "../client/docs";
+
+export default {
+  group: "Forms",
+  description: "A field for code, highlighted as it's typed, which can point out warnings.",
+  imports: 'import { CodeEditor, type Warning, type Mark } from "sparks";',
+  design: [
+    "Its colours match Code's.",
+    "Indentation and runs of spaces show as dots.",
+    "Warnings are underlined in red and listed under it.",
+  ],
+  props: [
+    { name: "label", type: "string", description: "What the code is, e.g. a file name." },
+    { name: "value", type: "string", description: "The code." },
+    {
+      name: "setValue",
+      type: "(value: string) => void",
+      description: "Called as it's typed into.",
+    },
+    {
+      name: "lang",
+      type: "string",
+      description: 'Any language rangi knows, e.g. "yaml", as on Code.',
+    },
+    {
+      name: "languages",
+      type: "ShjLanguages",
+      description: "Grammars of your own, by name, as on Code.",
+    },
+    {
+      name: "marks",
+      type: "(code: string) => Mark[]",
+      description:
+        "Stretches to colour as a token type over the language's, e.g. variables: `{ start, end, type, priority? }`.",
+    },
+    {
+      name: "warnings",
+      type: "Warning[]",
+      description: "`{ start, end, title, detail }`, where detail marks code with backticks.",
+    },
+    {
+      name: "filename",
+      type: "string",
+      description: "Shown above the code, inside its border, e.g. `compose.yaml`.",
+    },
+    { name: "class", type: "Class", description: "For size and position." },
+  ],
+  semantics: [
+    "A `<textarea>` over a coloured copy, so typing, selection, undo and screen readers work as in any field.",
+    "Tab indents; Escape, then Tab, moves on, so it's never a keyboard trap.",
+    "Warnings describe the field; one under the caret or pointer opens with its detail.",
+  ],
+} satisfies Doc;

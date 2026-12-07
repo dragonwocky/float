@@ -5,9 +5,9 @@ export default function Nested() {
     <Title
       title="Quarterly report"
       parents={[
-        { label: "Documents", href: "/components/Title" },
-        { label: "Finance", href: "/components/Title" },
-        { label: "2026", href: "/components/Title" },
+        { label: "Documents", href: "#" },
+        { label: "Finance", href: "#" },
+        { label: "2026", href: "#" },
       ]}
     />
   );

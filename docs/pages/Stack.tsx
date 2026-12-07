@@ -1,0 +1,49 @@
+import type { Doc } from "../client/docs";
+
+export default {
+  group: "Layout",
+  description: "Lays things out down or across, spaced by how closely they're related.",
+  design: [
+    "Four gaps, by relationship rather than size: `related`, `default`, `group` and `section`.",
+    "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
+    "Components have no margins of their own, apart from a heading's under it, which a Stack replaces with its gap.",
+    "A horizontal stack wraps, its rows spaced as a vertical stack's. Text in it fills the rest of its row, so it wraps beside an icon rather than dropping below.",
+  ],
+  props: [
+    {
+      name: "direction",
+      type: '"vertical" | "horizontal"',
+      default: '"vertical"',
+      description: "Down or across.",
+    },
+    {
+      name: "gap",
+      type: '"related" | "default" | "group" | "section"',
+      default: '"default"',
+      description: "How closely what's in it is related.",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end" | "baseline" | "stretch"',
+      description: "Alignment across it. A horizontal stack's is `center` unless set.",
+    },
+    {
+      name: "justify",
+      type: '"between" | "end"',
+      description: "Horizontal only: pushes things apart, or to the end.",
+    },
+    {
+      name: "breakpoint",
+      type: '"sm" | "md" | "lg"',
+      description:
+        "Horizontal only: runs down instead, its children stretched, when its container is narrower than this; side by side, its children share the row. For side-by-side fields or cards that shouldn't sit side by side when squeezed. Containers are Page, Modal and anything with `@container`.",
+    },
+    { name: "class", type: "Class", description: "Recommended for size and position only." },
+  ],
+  semantics: ["A `<div>` with no role: use List for a list."],
+  dos: [
+    "Pick the gap by how related things are, and let the step set the size.",
+    "Let a horizontal stack wrap; use `breakpoint` only when wrapped items would look uneven.",
+  ],
+  donts: ["Don't add margins to what's in a Stack to tune the spacing."],
+} satisfies Doc;
