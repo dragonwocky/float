@@ -20,7 +20,11 @@ export default {
       type: "JSX.Element",
       description: "What the page is for, in a sentence or two, under its heading.",
     },
-    { name: "children", type: "JSX.Element", description: "The page's actions, side by side on the right." },
+    {
+      name: "children",
+      type: "JSX.Element",
+      description: "The page's actions, side by side on the right.",
+    },
     { name: "class", type: "Class", description: "For position." },
   ],
   semantics: [
