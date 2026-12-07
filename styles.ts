@@ -123,7 +123,9 @@ const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:te
 
 // what tables and table-like lists share, so they read as one
 const tableClass = {
-  header: "bg-sp-header border-b border-sp-border",
+  // in a modal, the same step up from the surface its rows are on there
+  header:
+    "bg-sp-header in-[dialog]:bg-[color-mix(in_oklab,var(--sp-fg)_4%,var(--sp-surface))] border-b border-sp-border",
   heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
   rows: "divide-y divide-sp-border",
   row: "min-h-11",
