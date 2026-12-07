@@ -42,7 +42,7 @@ export default function Stack(
     // along a horizontal stack
     justify?: "between" | "end";
     // a horizontal stack runs down instead when its container is narrower than this
-    verticalBelow?: keyof typeof below;
+    breakpoint?: keyof typeof below;
     // recommended for size and position only
     class?: Class;
   }>,
@@ -58,9 +58,12 @@ export default function Stack(
               // wraps onto more lines, spaced down as a vertical stack of the same gap
               "flex-wrap",
               horizontal[gap()],
+              // Text fills what's left of its row, so it wraps beside an icon rather than below it
+              "[&>p]:flex-1",
               aligns[props.align ?? "center"],
               props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
-              props.verticalBelow && below[props.verticalBelow],
+              // side by side, its children share the row; stretched down when it runs down
+              props.breakpoint && ["*:grow", below[props.breakpoint]],
             ]
           : ["flex-col", props.align && aligns[props.align]],
         props.class,

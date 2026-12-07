@@ -15,7 +15,7 @@ export default function WithText() {
         <Icon tone="warning">
           <Info />
         </Icon>
-        <Text tone="warning" class="flex-1">
+        <Text tone="warning">
           This key expires in three days, after which requests made with it are refused.
         </Text>
       </Stack>

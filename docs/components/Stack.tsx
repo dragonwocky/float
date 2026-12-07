@@ -6,7 +6,7 @@ export default {
   design: [
     "Four gaps, by relationship rather than size: `related`, `default`, `group` and `section`.",
     "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
-    "A horizontal stack wraps, its rows spaced as a vertical stack's.",
+    "A horizontal stack wraps, its rows spaced as a vertical stack's. Text in it fills the rest of its row, so it wraps beside an icon rather than dropping below.",
   ],
   props: [
     {
@@ -32,18 +32,17 @@ export default {
       description: "Horizontal only: pushes things apart, or to the end.",
     },
     {
-      name: "verticalBelow",
+      name: "breakpoint",
       type: '"sm" | "md" | "lg"',
       description:
-        "Horizontal only: runs down instead, its children stretched, when its container is narrower than this. For side-by-side fields or cards that shouldn't sit side by side when squeezed. Containers are Page, Modal and anything with `@container`.",
+        "Horizontal only: runs down instead, its children stretched, when its container is narrower than this; side by side, its children share the row. For side-by-side fields or cards that shouldn't sit side by side when squeezed. Containers are Page, Modal and anything with `@container`.",
     },
     { name: "class", type: "Class", description: "Recommended for size and position only." },
   ],
   semantics: ["A `<div>` with no role: use List for a list."],
   dos: [
     "Pick the gap by how related things are, and let the step set the size.",
-    "Let a horizontal stack wrap; use `verticalBelow` only when wrapped items would look uneven.",
-    'Give text that may run long beside an icon `class="flex-1"`, so it wraps beside it rather than dropping below.',
+    "Let a horizontal stack wrap; use `breakpoint` only when wrapped items would look uneven.",
   ],
   donts: ["Don't add margins to what's in a Stack to tune the spacing."],
 } satisfies Doc;
