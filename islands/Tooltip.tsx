@@ -28,7 +28,7 @@ export default function Tooltip(
   props: ParentProps<{
     id: string;
     // none is placed by its class
-    side?: "bottom" | "right" | "none";
+    side?: "top" | "bottom" | "right" | "none";
     shortcut?: string[];
     class?: Class;
   }>,
@@ -43,6 +43,7 @@ export default function Tooltip(
         // open: only, so closed popovers keep the browser's display: none, and aren't
         // positioned again each time the page's layout changes
         {
+          top: "mb-1.5 open:[position-area:block-start] open:[position-try-fallbacks:flip-block]",
           bottom: "mt-1.5 open:[position-area:block-end] open:[position-try-fallbacks:flip-block]",
           right: "ml-5 open:[position-area:inline-end] open:[position-try-fallbacks:flip-inline]",
           none: "",

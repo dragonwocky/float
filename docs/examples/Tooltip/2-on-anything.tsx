@@ -9,7 +9,9 @@ export default function OnAnything() {
       <span role="img" aria-label="Synced an hour ago" {...hint(tip)} class="flex w-fit">
         <Info aria-hidden="true" class="size-4 text-sp-muted" />
       </span>
-      <Tooltip id={tip}>Synced an hour ago</Tooltip>
+      <Tooltip id={tip} side="top">
+        Synced an hour ago
+      </Tooltip>
     </>
   );
 }

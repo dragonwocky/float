@@ -25,7 +25,9 @@ export default function Dot(props: { tone: Tone; label?: string; class?: Class }
         class={["inline-block shrink-0 size-2 rounded-full", tones[props.tone], props.class]}
       />
       <Show when={props.label}>
-        <Tooltip id={tip}>{props.label}</Tooltip>
+        <Tooltip id={tip} side="top">
+          {props.label}
+        </Tooltip>
       </Show>
     </>
   );
