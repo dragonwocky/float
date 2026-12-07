@@ -196,6 +196,8 @@ function Group(
 
 export default function Sidebar(
   props: ParentProps<{
+    // the app's mark: atop the sidebar, or centred on the bar
+    logo?: JSX.Element;
     footer?: JSX.Element;
     // names its links' landmark
     label?: string;
@@ -312,6 +314,18 @@ export default function Sidebar(
         aria-modal={over() ? "true" : undefined}
         aria-label={over() ? "Sidebar" : undefined}
       >
+        <Show when={props.logo}>
+          {/* in line with the links' icons, as an Item is padded */}
+          <div
+            class={
+              bar()
+                ? "absolute left-1/2 -translate-x-1/2 flex items-center h-8"
+                : "flex items-center h-8 pl-4 mb-3"
+            }
+          >
+            <div class={["flex", !bar() && "px-3"]}>{props.logo}</div>
+          </div>
+        </Show>
         <nav
           aria-label={props.label ?? "Main"}
           class={[
