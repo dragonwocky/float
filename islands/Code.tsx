@@ -15,6 +15,8 @@ export default function Code(props: {
   lang?: string;
   // grammars of your own, by name
   languages?: ShjLanguages;
+  // shown above the code, inside its border, as CodeEditor's is
+  filename?: string;
   class?: Class;
 }) {
   let $code: HTMLElement | undefined;
@@ -29,40 +31,53 @@ export default function Code(props: {
       return node instanceof Text ? paint(node, code, { lang, languages }).clear : undefined;
     },
   );
+  const copy = () => (
+    <Action
+      label={copied() ?? "Copy"}
+      onClick={async () => {
+        // refused without permission, or outside https
+        const done = await navigator.clipboard.writeText(props.code).then(
+          () => true,
+          () => false,
+        );
+        setCopied(done ? "Copied" : "Couldn't copy");
+        clearTimeout(resetting);
+        resetting = setTimeout(() => setCopied(undefined), 2000);
+      }}
+    >
+      <Icon>
+        <Show when={copied() === "Copied"} fallback={<Copy />}>
+          <Check />
+        </Show>
+      </Icon>
+    </Action>
+  );
   return (
     // the code's lines share line boxes with its background, so none is trimmed
     <div
       data-untrimmed
       class={["relative rounded-lg border border-sp-border bg-sp-raised", props.class]}
     >
+      {/* the copy button: in the filename's row, or over the code's corner without one */}
+      <Show
+        when={props.filename}
+        fallback={<div class="absolute top-2 right-2 rounded-md bg-sp-raised">{copy()}</div>}
+      >
+        <div class="flex items-center justify-between gap-2 py-1 pl-4 pr-2 border-b border-sp-border">
+          <p class="truncate font-mono text-xs text-sp-muted">{props.filename}</p>
+          {copy()}
+        </div>
+      </Show>
       {/* focusable, so it scrolls with the keyboard */}
       <pre
         tabindex="0"
-        class="overflow-x-auto rounded-[inherit] py-3 pl-4 pr-12 font-mono text-sm/6 focus-visible:-outline-offset-2 [font-feature-settings:normal]"
+        class={[
+          "overflow-x-auto rounded-[inherit] py-3 pl-4 font-mono text-sm/6 focus-visible:-outline-offset-2 [font-feature-settings:normal]",
+          props.filename ? "pr-4" : "pr-12",
+        ]}
       >
         <code ref={(el) => ($code = el)}>{props.code}</code>
       </pre>
-      <div class="absolute top-2 right-2 rounded-md bg-sp-raised">
-        <Action
-          label={copied() ?? "Copy"}
-          onClick={async () => {
-            // refused without permission, or outside https
-            const done = await navigator.clipboard.writeText(props.code).then(
-              () => true,
-              () => false,
-            );
-            setCopied(done ? "Copied" : "Couldn't copy");
-            clearTimeout(resetting);
-            resetting = setTimeout(() => setCopied(undefined), 2000);
-          }}
-        >
-          <Icon>
-            <Show when={copied() === "Copied"} fallback={<Copy />}>
-              <Check />
-            </Show>
-          </Icon>
-        </Action>
-      </div>
       <span aria-live="polite" class="sr-only">
         {copied() ?? ""}
       </span>
