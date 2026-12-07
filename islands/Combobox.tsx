@@ -172,7 +172,10 @@ export default function Combobox(props: {
             onInput={(event) => {
               const typed = event.currentTarget.value;
               show();
-              if (!typed.includes(",")) return setText(typed);
+              if (!typed.includes(",")) {
+                setText(typed);
+                return;
+              }
               add(typed);
               // cleared here too, as the text it's bound to may already be empty, e.g. after a paste
               event.currentTarget.value = "";
