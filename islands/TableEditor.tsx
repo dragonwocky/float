@@ -14,7 +14,7 @@ import {
   type Accessor,
 } from "solid-js";
 
-import { surfaceClass, tableClass } from "../styles";
+import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Action from "./Action";
 import Checkbox from "./Checkbox";
@@ -275,7 +275,7 @@ export default function TableEditor<T>(props: {
       {() => (
         // too narrow for its columns, it scrolls sideways rather than squashing them; with room
         // to its left for the handles, which sit outside it
-        <div class={["@container overflow-x-auto", props.reorder && "-ml-10 pl-10"]}>
+        <div class={["@container overflow-x-auto", bleedClass, props.reorder && "-ml-10 pl-10"]}>
           <div
             // the browser's own drag and drop, so the row follows the pointer; escape, or dropping
             // it elsewhere, cancels it. all of it takes the drop, entering any part of it too, so

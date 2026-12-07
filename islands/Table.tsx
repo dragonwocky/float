@@ -3,7 +3,7 @@ import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
-import { surfaceClass, tableClass } from "../styles";
+import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
 type Column<T> = {
@@ -58,6 +58,7 @@ export default function Table<T>(props: {
       tabindex="0"
       class={[
         surfaceClass({ table: true }),
+        bleedClass,
         "overflow-auto focus-visible:-outline-offset-2",
         props.class,
       ]}

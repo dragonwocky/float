@@ -66,12 +66,12 @@ const surfaceClass = (props: { overlay?: boolean; table?: boolean; pad?: keyof t
     ? "ring ring-sp-border shadow-xs dark:shadow-md [--sp-edge:0px]"
     : [
         "border border-sp-border [--sp-edge:1px]",
-        // a card in a card is just its contents; a table in a modal keeps its border, on the
-        // page's surface so it stands apart from the modal's
+        // a card in a card is just its contents; a table in a modal keeps its lines, and in a
+        // modal's form runs edge to edge, so has none at its sides
         props.table
           ? [
               "in-[.surface]:not-in-[dialog]:border-transparent in-[.surface]:not-in-[dialog]:bg-transparent",
-              "in-[dialog]:bg-sp-surface",
+              "in-[[data-bleed]]:rounded-none in-[[data-bleed]]:border-x-0",
             ]
           : "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
       ],
@@ -121,11 +121,13 @@ const checkLabelClass =
 // Bullets' and Numbers': set as Text is, with quieter markers
 const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-sp-subtle";
 
+// on what scrolls a table sideways: in a modal's form, it takes the form's padding at its sides,
+// and at its end when it's last there; "bleed" marks it for the form
+const bleedClass = "bleed in-[[data-bleed]]:-mx-(--sp-bleed)";
+
 // what tables and table-like lists share, so they read as one
 const tableClass = {
-  // in a modal, the same step up from the surface its rows are on there
-  header:
-    "bg-sp-header in-[dialog]:bg-[color-mix(in_oklab,var(--sp-fg)_4%,var(--sp-surface))] border-b border-sp-border",
+  header: "bg-sp-header border-b border-sp-border",
   heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
   rows: "divide-y divide-sp-border",
   row: "min-h-11",
@@ -171,6 +173,7 @@ export {
   popupMotion,
   proseListClass,
   slide,
+  bleedClass,
   surfaceClass,
   tableClass,
   textTones,

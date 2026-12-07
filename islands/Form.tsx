@@ -16,8 +16,10 @@ export default function Form(
   return (
     <form
       method="dialog"
+      // what a table in it runs edge to edge across
+      data-bleed
       aria-busy={submitting() ? "true" : undefined}
-      class={props.class}
+      class={["[--sp-bleed:--spacing(6)]", props.class]}
       ref={(el) => ($form = el)}
       onSubmit={async (event) => {
         setSubmitting(true);
@@ -38,7 +40,15 @@ export default function Form(
       }}
     >
       {/* its fields and text are groups of their own */}
-      <Stack gap="group" class="p-6">
+      {/* a table last in it meets its actions, whose line it shares */}
+      <Stack
+        gap="group"
+        class={[
+          "p-(--sp-bleed)",
+          "[&>:last-child:has(.bleed)]:-mb-(--sp-bleed)",
+          "[&>:last-child_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+        ]}
+      >
         {props.children}
       </Stack>
       {props.actions && (
