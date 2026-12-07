@@ -34,8 +34,10 @@ export default function Table<T>(props: {
   // shown in place of rows, when there are none
   empty?: string;
   // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
-  // cell (or its first), which covers the row, so its other cells can't hold controls
+  // cell (or its first), which covers the row; buttons and links in its other cells sit above it
   href?: (row: T) => string;
+  // instead, what clicking a row does, by a button in the same place
+  onClick?: (row: T) => void;
   class?: Class;
 }) {
   const [sort, setSort] = createSignal<Sort>(),
@@ -44,6 +46,7 @@ export default function Table<T>(props: {
         compare = by && props.columns[by.by]?.sort;
       return compare ? props.rows.toSorted((a, b) => by.dir * compare(a, b)) : props.rows;
     }),
+    clickable = () => !!(props.href || props.onClick),
     // the column whose cell links its row
     linkAt = () =>
       Math.max(
@@ -106,9 +109,9 @@ export default function Table<T>(props: {
               <tr
                 class={[
                   tableClass.hover,
-                  props.href && [
+                  clickable() && [
                     "relative cursor-pointer",
-                    "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-sp-accent has-[a:focus-visible]:-outline-offset-2",
+                    "has-[[data-row-link]:focus-visible]:outline-2 has-[[data-row-link]:focus-visible]:outline-sp-accent has-[[data-row-link]:focus-visible]:-outline-offset-2",
                   ],
                 ]}
               >
@@ -119,23 +122,43 @@ export default function Table<T>(props: {
                       <Cell
                         scope={column.header ? "row" : undefined}
                         class={[
-                          "h-11 py-4 align-top",
+                          // centred, so badges and buttons share the text's midline
+                          "h-11 py-4 align-middle",
                           column.header && "font-medium",
                           tableClass.inset,
+                          clickable() && at() !== linkAt() && "[&_:is(a,button)]:relative",
                           column.class,
                         ]}
                       >
                         <Show
-                          when={props.href && at() === linkAt()}
+                          when={clickable() && at() === linkAt()}
                           fallback={<span data-bone="text">{column.cell(row)}</span>}
                         >
-                          <a
-                            href={props.href!(row)}
-                            data-bone="text"
-                            class="after:absolute after:inset-0 focus-visible:outline-none"
+                          <Show
+                            when={props.href}
+                            fallback={
+                              <button
+                                type="button"
+                                data-row-link
+                                data-bone="text"
+                                onClick={() => props.onClick?.(row)}
+                                class="text-left font-[inherit] cursor-pointer after:absolute after:inset-0 focus-visible:outline-none"
+                              >
+                                {column.cell(row)}
+                              </button>
+                            }
                           >
-                            {column.cell(row)}
-                          </a>
+                            {(href) => (
+                              <a
+                                href={href()(row)}
+                                data-row-link
+                                data-bone="text"
+                                class="after:absolute after:inset-0 focus-visible:outline-none"
+                              >
+                                {column.cell(row)}
+                              </a>
+                            )}
+                          </Show>
                         </Show>
                       </Cell>
                     );
