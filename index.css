@@ -243,8 +243,10 @@
   }
 }
 
-/* phones zoom in on fields with smaller text; unlayered, to win over classes */
-@media (pointer: coarse) {
+/* iOS Safari zooms in on fields with smaller text, and only it has -webkit-touch-callout;
+   elsewhere, touch screens included, fields keep the size of the text around them.
+   unlayered, to win over classes */
+@supports (-webkit-touch-callout: none) {
   input,
   select,
   textarea {
