@@ -142,7 +142,8 @@ export default function CodeEditor(props: {
       <div
         class={[
           "rounded-lg border border-sp-border bg-sp-raised text-sp-fg",
-          "focus-within:outline-2 -outline-offset-1 outline-sp-accent",
+          // the code's, not the file tabs', which have their own
+          "has-[textarea:focus]:outline-2 -outline-offset-1 outline-sp-accent",
         ]}
       >
         <Show
