@@ -38,6 +38,11 @@ export default {
       type: "Warning[]",
       description: "`{ start, end, title, detail }`, where detail marks code with backticks.",
     },
+    {
+      name: "filename",
+      type: "string",
+      description: "Shown above the code, inside its border, e.g. `compose.yaml`.",
+    },
     { name: "class", type: "Class", description: "For size and position." },
   ],
   semantics: [

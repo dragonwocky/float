@@ -29,6 +29,7 @@ export default function WithWarnings() {
   return (
     <CodeEditor
       label="service.yaml"
+      filename="service.yaml"
       lang="yaml"
       value={config()}
       setValue={setConfig}

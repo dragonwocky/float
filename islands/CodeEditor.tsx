@@ -28,6 +28,8 @@ export default function CodeEditor(props: {
   marks?: (code: string) => Mark[];
   // found by the caller, which knows what the code is for
   warnings?: Warning[];
+  // shown above the code, inside its border
+  filename?: string;
   class?: Class;
 }) {
   let $pre: HTMLPreElement | undefined,
@@ -136,68 +138,75 @@ export default function CodeEditor(props: {
     <div data-untrimmed class={props.class}>
       <div
         class={[
-          "flex rounded-lg border border-sp-border bg-sp-raised text-sp-fg",
+          "rounded-lg border border-sp-border bg-sp-raised text-sp-fg",
           "focus-within:outline-2 -outline-offset-1 outline-sp-accent",
         ]}
       >
-        {/* sized in ch of its own font; the absolute inner adds no height */}
-        <div
-          aria-hidden="true"
-          class={["relative shrink-0 select-none", mono]}
-          style={{ width: `calc(${String(lines()).length}ch + var(--spacing) * 6)` }}
-        >
+        <Show when={props.filename}>
+          <p class="px-3 py-2.5 border-b border-sp-border font-mono text-xs text-sp-muted">
+            {props.filename}
+          </p>
+        </Show>
+        <div class="flex">
+          {/* sized in ch of its own font; the absolute inner adds no height */}
           <div
-            ref={(el) => ($gutter = el)}
-            class="absolute inset-0 overflow-hidden pt-4 pb-10 pl-3 pr-2 text-right"
-            style={{ color: numbers }}
-          >
-            {Array.from({ length: lines() }, (_, i) => i + 1).join("\n")}
-          </div>
-        </div>
-        <div class="relative grow min-w-0">
-          {/* the coloured copy the transparent textarea is typed over */}
-          <pre
-            ref={(el) => ($pre = el)}
             aria-hidden="true"
-            class={[
-              layer,
-              // room to scroll as far as the textarea, whose scrollbars take space
-              "absolute inset-0 pr-10 pb-10 overflow-hidden pointer-events-none",
-            ]}
+            class={["relative shrink-0 select-none", mono]}
+            style={{ width: `calc(${String(lines()).length}ch + var(--spacing) * 6)` }}
           >
-            {/* a trailing newline only shows as a line with something after it */}
-            {`${props.value.replace(SPACES, (run) => "·".repeat(run.length))}\n`}
-          </pre>
-          <textarea
-            aria-label={props.label}
-            aria-describedby={warnings().length ? hint : undefined}
-            spellcheck="false"
-            autocapitalize="off"
-            autocomplete="off"
-            wrap="off"
-            value={props.value}
-            onInput={(event) => props.setValue(event.currentTarget.value)}
-            onKeyDown={onKeyDown}
-            onKeyUp={(event) => event.key !== "Escape" && sync(event.currentTarget)}
-            onClick={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
-            onPointerMove={(event) =>
-              sync(event.currentTarget, { x: event.clientX, y: event.clientY })
-            }
-            onPointerLeave={hideSoon}
-            onBlur={hideSoon}
-            onScroll={(event) => {
-              hide();
-              if (!$pre) return;
-              $pre.scrollTop = event.currentTarget.scrollTop;
-              $pre.scrollLeft = event.currentTarget.scrollLeft;
-              if ($gutter) $gutter.scrollTop = event.currentTarget.scrollTop;
-            }}
-            class={[
-              layer,
-              "relative block w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
-              "text-transparent caret-sp-fg selection:bg-sp-accent/25 selection:text-transparent",
-            ]}
-          />
+            <div
+              ref={(el) => ($gutter = el)}
+              class="absolute inset-0 overflow-hidden pt-4 pb-10 pl-3 pr-2 text-right"
+              style={{ color: numbers }}
+            >
+              {Array.from({ length: lines() }, (_, i) => i + 1).join("\n")}
+            </div>
+          </div>
+          <div class="relative grow min-w-0">
+            {/* the coloured copy the transparent textarea is typed over */}
+            <pre
+              ref={(el) => ($pre = el)}
+              aria-hidden="true"
+              class={[
+                layer,
+                // room to scroll as far as the textarea, whose scrollbars take space
+                "absolute inset-0 pr-10 pb-10 overflow-hidden pointer-events-none",
+              ]}
+            >
+              {/* a trailing newline only shows as a line with something after it */}
+              {`${props.value.replace(SPACES, (run) => "·".repeat(run.length))}\n`}
+            </pre>
+            <textarea
+              aria-label={props.label}
+              aria-describedby={warnings().length ? hint : undefined}
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              wrap="off"
+              value={props.value}
+              onInput={(event) => props.setValue(event.currentTarget.value)}
+              onKeyDown={onKeyDown}
+              onKeyUp={(event) => event.key !== "Escape" && sync(event.currentTarget)}
+              onClick={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
+              onPointerMove={(event) =>
+                sync(event.currentTarget, { x: event.clientX, y: event.clientY })
+              }
+              onPointerLeave={hideSoon}
+              onBlur={hideSoon}
+              onScroll={(event) => {
+                hide();
+                if (!$pre) return;
+                $pre.scrollTop = event.currentTarget.scrollTop;
+                $pre.scrollLeft = event.currentTarget.scrollLeft;
+                if ($gutter) $gutter.scrollTop = event.currentTarget.scrollTop;
+              }}
+              class={[
+                layer,
+                "relative block w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
+                "text-transparent caret-sp-fg selection:bg-sp-accent/25 selection:text-transparent",
+              ]}
+            />
+          </div>
         </div>
       </div>
       <div
