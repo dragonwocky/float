@@ -531,15 +531,20 @@ export default function TableEditor<T>(props: {
                   <div
                     ref={(el) => {
                       $add = el;
-                      // once its fields are drawn
-                      queueMicrotask(() => {
+                      // as its fields are drawn, which in async content can be after it is
+                      const detach = () => {
                         for (const field of fieldsOf(el)) field.setAttribute("form", detached);
-                      });
+                      };
+                      queueMicrotask(detach);
+                      new MutationObserver(detach).observe(el, { childList: true, subtree: true });
                     }}
                     onKeyDown={(event) => {
                       if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement))
                         return;
                       event.preventDefault();
+                      // left blank, it submits the form it's in, as enter in its other fields does
+                      if (same(draft(), props.blank()))
+                        return void event.currentTarget.closest("form")?.requestSubmit();
                       void add();
                     }}
                     class={[row, addError() && "ring-1 ring-sp-danger"]}
