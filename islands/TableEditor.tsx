@@ -292,7 +292,7 @@ export default function TableEditor<T>(props: {
               event.preventDefault();
               if (to !== undefined) move(from, to > from ? to - 1 : to);
             }}
-            class={[surfaceClass({}), "min-w-xl text-sm"]}
+            class={[surfaceClass({ table: true }), "min-w-xl text-sm"]}
           >
             <div
               style={{

@@ -56,7 +56,11 @@ export default function Table<T>(props: {
     // focusable, so it scrolls with the keyboard
     <div
       tabindex="0"
-      class={[surfaceClass({}), "overflow-auto focus-visible:-outline-offset-2", props.class]}
+      class={[
+        surfaceClass({ table: true }),
+        "overflow-auto focus-visible:-outline-offset-2",
+        props.class,
+      ]}
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">
         <thead class="sticky top-0 z-1">

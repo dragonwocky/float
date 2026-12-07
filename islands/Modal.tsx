@@ -9,6 +9,8 @@ export default function Modal(
     open: boolean;
     // for the command menu: wide, at the top on mobile and a quarter down on desktop
     palette?: boolean;
+    // for what's too wide for a form's width, e.g. a table
+    wide?: boolean;
     // what screen readers announce it as
     label: string;
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
@@ -55,7 +57,9 @@ export default function Modal(
                 "[--mt:max(0px,min(25dvh,100dvh_-_--spacing(120))_-_--spacing(12))]",
                 "md:mt-(--mt) md:max-h-[calc(100%_-_var(--mt))]",
               ]
-            : "max-w-md",
+            : props.wide
+              ? "max-w-2xl"
+              : "max-w-md",
         ]}
       >
         <div

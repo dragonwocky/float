@@ -57,7 +57,7 @@ const pads = {
 
 // a card on the page, or an overlay above it. its Inners, and components drawn in it, round
 // their corners with rounded-(--sp-inner), so they're concentric with it
-const surfaceClass = (props: { overlay?: boolean; pad?: keyof typeof pads }) => [
+const surfaceClass = (props: { overlay?: boolean; table?: boolean; pad?: keyof typeof pads }) => [
   "surface rounded-lg bg-sp-raised [--sp-radius:var(--radius-lg)]",
   "[--sp-inner:max(0px,calc(var(--sp-radius)-var(--sp-pad)-var(--sp-edge)))]",
   pads[props.pad ?? "none"],
@@ -66,8 +66,14 @@ const surfaceClass = (props: { overlay?: boolean; pad?: keyof typeof pads }) => 
     ? "ring ring-sp-border shadow-xs dark:shadow-md [--sp-edge:0px]"
     : [
         "border border-sp-border [--sp-edge:1px]",
-        // a card in a card is just its contents
-        "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
+        // a card in a card is just its contents; a table in a modal keeps its border, on the
+        // page's surface so it stands apart from the modal's
+        props.table
+          ? [
+              "in-[.surface]:not-in-[dialog]:border-transparent in-[.surface]:not-in-[dialog]:bg-transparent",
+              "in-[dialog]:bg-sp-surface",
+            ]
+          : "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
       ],
 ];
 

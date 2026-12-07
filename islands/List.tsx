@@ -7,7 +7,7 @@ import type { Class } from "../types";
 export default function List(props: ParentProps<{ class?: Class }>) {
   // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
-    <div class={[surfaceClass({}), "overflow-x-auto", props.class]}>
+    <div class={[surfaceClass({ table: true }), "overflow-x-auto", props.class]}>
       <ul role="list" class={["w-fit min-w-full", tableClass.rows]}>
         {props.children}
       </ul>
