@@ -16,8 +16,8 @@ declare module "@solidjs/web" {
 }
 
 type MenuItem =
-  // newTab for a link elsewhere, e.g. another app
-  | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string; newTab?: boolean }
+  // a target of "_blank" opens a link elsewhere, e.g. another app, in a new tab
+  | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string; target?: string }
   | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void }
   // between groups of items
   | "separator";
@@ -134,8 +134,8 @@ function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => vo
   return (
     <El
       href={"href" in props.item ? props.item.href : undefined}
-      target={"href" in props.item && props.item.newTab ? "_blank" : undefined}
-      rel={"href" in props.item && props.item.newTab ? "noopener" : undefined}
+      target={"href" in props.item ? props.item.target : undefined}
+      rel={"href" in props.item && props.item.target === "_blank" ? "noopener" : undefined}
       type={"href" in props.item ? undefined : "button"}
       role={native ? undefined : "menuitem"}
       // hover and focus are one item

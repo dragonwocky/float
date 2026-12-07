@@ -13,7 +13,7 @@ export default {
       name: "items",
       type: "MenuItem[]",
       description:
-        '`{ label, icon?, danger?, href, newTab? }` for a link, opened in a new tab with `newTab`, `{ label, icon?, danger?, onSelect }` for a command, or `"separator"` between groups.',
+        '`{ label, icon?, danger?, href, target? }` for a link, opened in a new tab with `target: "_blank"`, `{ label, icon?, danger?, onSelect }` for a command, or `"separator"` between groups.',
     },
     { name: "children", type: "JSX.Element", description: "The button's content." },
     { name: "label", type: "string", description: "Names a button that's only an icon." },
