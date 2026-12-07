@@ -84,7 +84,10 @@ export default function Title(
             </nav>
           </Show>
         </div>
-        {props.children}
+        {/* together on the right, however many there are */}
+        <Stack direction="horizontal" gap="related">
+          {props.children}
+        </Stack>
       </Stack>
       {/* a step larger than body text, so it reads first; muted, so it's apart from the body */}
       <Show when={props.description}>
