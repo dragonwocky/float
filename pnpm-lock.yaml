@@ -14,9 +14,6 @@ importers:
       interestfor:
         specifier: ^1.0.14
         version: 1.0.14
-      psyche:
-        specifier: github:dragonwocky/psyche#semver:^1.1.1
-        version: https://codeload.github.com/dragonwocky/psyche/tar.gz/f361210f8ccef365600b31f60659795874ccc381
       rangi:
         specifier: ^2.2.0
         version: 2.2.0

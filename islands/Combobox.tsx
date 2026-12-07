@@ -1,5 +1,4 @@
 import X from "@lucide/solid/icons/x";
-import { match } from "psyche";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
 import { markSide } from "../origin";
@@ -35,7 +34,8 @@ export default function Combobox(props: {
     matches = createMemo(() =>
       (props.suggestions ?? []).filter(
         (suggestion) =>
-          !props.values.includes(suggestion) && (!text() || match(text(), suggestion).score > 0),
+          !props.values.includes(suggestion)
+          && suggestion.toLowerCase().includes(text().toLowerCase()),
       ),
     ),
     shown = () => open() && matches().length > 0,

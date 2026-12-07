@@ -6,7 +6,7 @@ export default {
   design: [
     "Enter or a comma adds what's typed; a pasted list is split on its commas.",
     "A value already there isn't added or suggested again.",
-    "Suggestions match loosely, so typos still match.",
+    "Suggestions are those containing what's typed, ignoring case.",
     "Strict, Enter adds the best match, and anything else is dropped.",
   ],
   props: [

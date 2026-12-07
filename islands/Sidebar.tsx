@@ -2,7 +2,6 @@ import Moon from "@lucide/solid/icons/moon";
 import PanelLeft from "@lucide/solid/icons/panel-left";
 import Sun from "@lucide/solid/icons/sun";
 import { dynamic, type JSX } from "@solidjs/web";
-import { isShortcut } from "psyche";
 import {
   createContext,
   createEffect,
@@ -14,7 +13,7 @@ import {
 } from "solid-js";
 
 import { route } from "../router";
-import { shortcuts } from "../shortcuts";
+import { isShortcut, shortcuts } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import { scheme, toggleScheme } from "../theme";

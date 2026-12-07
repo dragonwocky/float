@@ -1,6 +1,6 @@
-import { isShortcut } from "psyche";
 import { onSettled } from "solid-js";
 
+import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";
 import Input from "./Input";
 

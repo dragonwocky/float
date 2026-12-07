@@ -1,5 +1,4 @@
 import type { JSX } from "@solidjs/web";
-import { isShortcut } from "psyche";
 import {
   createEffect,
   createMemo,
@@ -11,6 +10,7 @@ import {
 } from "solid-js";
 
 import { navigate } from "../router";
+import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";
 import Kbd from "./Kbd";
 import Modal from "./Modal";

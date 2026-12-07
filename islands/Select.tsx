@@ -1,7 +1,6 @@
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import Search from "@lucide/solid/icons/search";
 import type { JSX } from "@solidjs/web";
-import { match } from "psyche";
 import {
   createEffect,
   createMemo,
@@ -64,7 +63,9 @@ export default function Select(props: {
       () =>
         new Set(
           query()
-            ? options().filter((option) => match(query(), option.label).score > 0)
+            ? options().filter((option) =>
+                option.label.toLowerCase().includes(query().toLowerCase()),
+              )
             : options(),
         ),
     ),

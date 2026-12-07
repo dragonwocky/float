@@ -1,7 +1,7 @@
-import { isShortcut } from "psyche";
 import { onSettled, type ParentProps } from "solid-js";
 
 import { duration } from "../router";
+import { isShortcut } from "../shortcuts";
 import { toggleScheme } from "../theme";
 import type { Class } from "../types";
 

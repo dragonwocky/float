@@ -1,6 +1,9 @@
-import { platformModifier } from "psyche";
-
-const mod = platformModifier(),
+// userAgentData is chromium only, so others fall back to the deprecated platform
+const platform = (
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform
+    || navigator.platform
+  ).toLowerCase(),
+  mod = /mac|darwin|iphone|ipad/.test(platform) ? "⌘" : "Ctrl",
   aria = mod === "⌘" ? "Meta" : "Control",
   shortcuts = {
     commands: { keys: [mod, "K"], aria: `${aria}+K` },
@@ -9,4 +12,15 @@ const mod = platformModifier(),
     sidebar: { keys: [mod === "⌘" ? "⌃" : "Ctrl", "["], aria: "Control+[" },
   };
 
-export { shortcuts };
+// with exactly these modifiers, where mod is ctrl or cmd
+const isShortcut = (
+  event: KeyboardEvent,
+  key: string,
+  modifiers: { mod?: boolean; shift?: boolean; alt?: boolean } = {},
+) =>
+  event.key.toLowerCase() === key.toLowerCase()
+  && (event.metaKey || event.ctrlKey) === !!modifiers.mod
+  && event.shiftKey === !!modifiers.shift
+  && event.altKey === !!modifiers.alt;
+
+export { isShortcut, shortcuts };
