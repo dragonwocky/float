@@ -98,14 +98,14 @@ function Notes(props: { id: string; hint?: string; error?: string }) {
   return (
     <>
       <Show when={props.hint && !props.error}>
-        <p id={`${props.id}-hint`} class="mt-1.5 text-xs text-sp-muted">
+        <p id={`${props.id}-hint`} data-note class="mt-1.5 text-xs text-sp-muted">
           {props.hint}
         </p>
       </Show>
       {/* always there, so an error that appears is announced */}
       <div aria-live="polite">
         <Show when={props.error}>
-          <p id={`${props.id}-error`} class="mt-1.5 text-xs text-sp-danger">
+          <p id={`${props.id}-error`} data-note class="mt-1.5 text-xs text-sp-danger">
             {props.error}
           </p>
         </Show>

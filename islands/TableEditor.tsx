@@ -240,6 +240,8 @@ export default function TableEditor<T>(props: {
       // the row's ring is its fields' focus and error, as they're drawn bare
       "ring-inset ring-sp-accent has-[input:focus,textarea:focus]:ring-2",
       "has-aria-invalid:ring-1 has-aria-invalid:ring-sp-danger",
+      // its fields' notes and its own, in line with the fields' text
+      "[&_[data-note]]:px-3.25",
     ],
     // its row is dragged only once its handle is pressed
     grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
@@ -254,7 +256,7 @@ export default function TableEditor<T>(props: {
         data-note
         aria-live="polite"
         style={{ "grid-column": `${lead() + 1} / -1` }}
-        class="px-3 empty:hidden text-xs text-sp-danger"
+        class="empty:hidden text-xs text-sp-danger"
       >
         {error}
       </p>
