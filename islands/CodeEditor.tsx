@@ -30,6 +30,9 @@ export default function CodeEditor(props: {
   warnings?: Warning[];
   // shown above the code, inside its border
   filename?: string;
+  // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile
+  files?: string[];
+  setFilename?: (filename: string) => void;
   class?: Class;
 }) {
   let $pre: HTMLPreElement | undefined,
@@ -142,10 +145,38 @@ export default function CodeEditor(props: {
           "focus-within:outline-2 -outline-offset-1 outline-sp-accent",
         ]}
       >
-        <Show when={props.filename}>
-          <p class="px-3 py-2.5 border-b border-sp-border font-mono text-xs text-sp-muted">
-            {props.filename}
-          </p>
+        <Show
+          when={props.files}
+          fallback={
+            <Show when={props.filename}>
+              <p class="px-3 py-2.5 border-b border-sp-border font-mono text-xs text-sp-muted">
+                {props.filename}
+              </p>
+            </Show>
+          }
+        >
+          {(files) => (
+            // as tall as the filename alone, its text in the same place
+            <div class="flex gap-1 px-1.5 py-1 border-b border-sp-border">
+              <For each={files()}>
+                {(file) => (
+                  <button
+                    type="button"
+                    aria-pressed={file === props.filename ? "true" : "false"}
+                    onClick={() => props.setFilename?.(file)}
+                    class={[
+                      "px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
+                      file === props.filename
+                        ? "text-sp-fg bg-sp-selected"
+                        : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
+                    ]}
+                  >
+                    {file}
+                  </button>
+                )}
+              </For>
+            </div>
+          )}
         </Show>
         <div class="flex">
           {/* sized in ch of its own font; the absolute inner adds no height */}
