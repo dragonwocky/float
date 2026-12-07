@@ -22,6 +22,8 @@ export default function Page(
         ref={(el) => ($page = el)}
         class={[
           "relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
+          // its own stacking, so nothing in it rises over the sidebar opened over it
+          "isolate",
           // sized by the window, not what's in it, so a Section can be as tall as it with cqh
           "@container-size",
           // snapped to a Section scrolled near, just inside the padding, where the first one sits
