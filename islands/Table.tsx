@@ -160,10 +160,12 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
       ]}
     >
       <span data-bone="text">{props.label}</span>
-      <Show when={props.dir}>
-        <Show when={props.dir === 1} fallback={<ArrowDown aria-hidden="true" class="size-3" />}>
-          <ArrowUp aria-hidden="true" class="size-3" />
-        </Show>
+      {/* kept while unsorted, but hidden, so sorting doesn't shift the heading */}
+      <Show
+        when={props.dir === -1}
+        fallback={<ArrowUp aria-hidden="true" class={props.dir ? "size-3" : "size-3 invisible"} />}
+      >
+        <ArrowDown aria-hidden="true" class="size-3" />
       </Show>
     </button>
   );
