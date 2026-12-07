@@ -2,6 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { createSignal, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
+import Stack from "./Stack";
 
 export default function Form(
   props: ParentProps<{
@@ -36,7 +37,10 @@ export default function Form(
         }, 150);
       }}
     >
-      <div class="p-6">{props.children}</div>
+      {/* its fields and text are groups of their own */}
+      <Stack gap="group" class="p-6">
+        {props.children}
+      </Stack>
       {props.actions && (
         <div
           inert={submitting()}

@@ -53,7 +53,7 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
         aria-label={props.label}
         style={{ "--sp-indicator": anchor(index()) }}
         class={[
-          "relative flex gap-1 mb-5.5 -m-0.5 p-0.5 overflow-x-auto scrollbar-none",
+          "relative flex gap-1 mb-6 -m-0.5 p-0.5 overflow-x-auto scrollbar-none",
           indicatorClass,
         ]}
       >

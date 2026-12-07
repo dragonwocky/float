@@ -4,6 +4,7 @@ export default {
   group: "Forms",
   description: "Fields with a row of actions, which waits for what's submitted to be saved.",
   design: [
+    "What's in it is spaced by Stack's `group` gap; a heading and its description go together in a Stack of `related`.",
     "Its actions sit in a bordered footer.",
     "While submitting, its actions pulse and can't be pressed.",
   ],

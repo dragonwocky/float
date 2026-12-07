@@ -244,7 +244,7 @@ export default function CodeEditor(props: {
         </Show>
       </div>
       <Show when={titles().length}>
-        <ul id={hint} class="mt-2 text-xs text-sp-danger">
+        <ul id={hint} class="mt-1.5 text-xs text-sp-danger">
           <For each={titles()}>{(title) => <li>{title}</li>}</For>
         </ul>
       </Show>

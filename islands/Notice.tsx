@@ -40,7 +40,7 @@ export default function Notice(props: ParentProps<{ tone?: Tone; title?: string;
     <div
       // a danger notice shown later interrupts; any other is read when it's reached
       role={props.tone === "danger" ? "alert" : "status"}
-      class={[surfaceClass({}), "flex items-start gap-2.5 px-4 py-3 text-sm", props.class]}
+      class={[surfaceClass({}), "flex items-start gap-2 px-4 py-3 text-sm", props.class]}
     >
       {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
       <div class="flex flex-col gap-y-1.5 min-w-0">

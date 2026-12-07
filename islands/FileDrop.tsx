@@ -132,7 +132,7 @@ export default function FileDrop(props: {
             />
           </label>
           <Show when={props.files.length}>
-            <ul class="mt-2.5 flex flex-col gap-2">
+            <ul class="mt-3 flex flex-col gap-1.5">
               <For each={props.files}>
                 {(file) => (
                   <li class="flex items-center gap-3 min-h-11 pl-1.5 pr-2 py-1.5 rounded-md border border-sp-border text-sm">

@@ -5,7 +5,7 @@ export default {
   description: "A heading at one of three levels, which is the element it renders.",
   design: [
     "Levels 2 and 3 are 18px and 16px, medium weight, set apart from text by size and colour.",
-    "It sits closer to what it heads than to what's before it.",
+    "It sits closer to what it heads than to what's before it: a level 2 heading by Stack's `default` gap, a level 3 by `related`. In a Stack, the Stack's gap is used instead.",
     "Lines are balanced, so a wrapped heading doesn't leave a word on its own.",
   ],
   props: [

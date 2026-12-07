@@ -73,7 +73,7 @@ export default function Toasts(props: { class?: Class }) {
                   "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-150",
                 ]}
               >
-                <div class="flex flex-1 items-start gap-2.5 min-w-0 py-2.5 pl-3">
+                <div class="flex flex-1 items-start gap-2 min-w-0 py-2.5 pl-3">
                   {toast.tone !== "neutral" && toneIcons[toast.tone]()}
                   <p class="min-w-0 wrap-break-word">{toast.message}</p>
                 </div>

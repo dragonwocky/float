@@ -330,7 +330,7 @@ export default function Sidebar(
           onClick={toggleScheme}
           bar
           // as far from the links as their groups are from each other
-          class={bar() ? "ml-auto" : "mt-4"}
+          class={bar() ? "ml-auto" : "mt-3"}
         >
           <Show when={scheme() === "dark"} fallback={<Moon />}>
             <Sun />

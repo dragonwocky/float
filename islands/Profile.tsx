@@ -38,7 +38,7 @@ export default function Profile(
       >
         <div
           class={[
-            "flex items-start gap-2.5 rounded-md px-2.5 py-2 text-sp-muted group-focus-visible:outline-2 outline-sp-accent",
+            "flex items-start gap-2 rounded-md px-2.5 py-2 text-sp-muted group-focus-visible:outline-2 outline-sp-accent",
             interactive() && "hover:bg-sp-hover hover:text-sp-fg",
           ]}
         >

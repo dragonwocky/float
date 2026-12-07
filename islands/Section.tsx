@@ -57,9 +57,9 @@ export default function Section(
       // the Page's height, inside its padding, which it scrolls to just inside of
       class={["min-h-[100cqh] snap-start outline-none", props.class]}
     >
-      <Stack direction="horizontal" gap="group" justify="between" class="mb-4">
+      <Stack direction="horizontal" gap="group" justify="between" class="mb-3">
         {/* spaced by its row, so the arrows centre on it */}
-        <Heading level={2} id={heading} class="mb-0!">
+        <Heading level={2} id={heading}>
           {props.title}
         </Heading>
         <Stack direction="horizontal" gap="related">

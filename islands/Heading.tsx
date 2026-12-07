@@ -7,8 +7,10 @@ import type { Class } from "../types";
 const levels = {
   1: "font-display font-semibold text-2xl",
   // apart from 14px body text by size and colour, so medium is weight enough
-  2: "mb-4 text-lg font-medium",
-  3: "mb-2.5 text-base font-medium text-sp-muted",
+  // spaced from what they introduce on Stack's scale: default under a section's, related under a
+  // group's; a Stack's own gap replaces it
+  2: "mb-3 text-lg font-medium",
+  3: "mb-1.5 text-base font-medium text-sp-muted",
 };
 
 export default function Heading(

@@ -57,7 +57,7 @@ export default function Field(props: {
     >
       <fieldset aria-describedby={describedBy()} disabled={props.disabled} class={props.class}>
         {/* as a Label; the fieldset's first child, so it names the group */}
-        <legend class={["mb-3.5 text-xs font-medium text-sp-fg", props.hideLabel && "sr-only"]}>
+        <legend class={["mb-3 text-xs font-medium text-sp-fg", props.hideLabel && "sr-only"]}>
           <span data-bone="text">{props.label}</span>
         </legend>
         {props.children(control)}
@@ -98,14 +98,14 @@ function Notes(props: { id: string; hint?: string; error?: string }) {
   return (
     <>
       <Show when={props.hint && !props.error}>
-        <p id={`${props.id}-hint`} class="mt-2 text-xs text-sp-muted">
+        <p id={`${props.id}-hint`} class="mt-1.5 text-xs text-sp-muted">
           {props.hint}
         </p>
       </Show>
       {/* always there, so an error that appears is announced */}
       <div aria-live="polite">
         <Show when={props.error}>
-          <p id={`${props.id}-error`} class="mt-2 text-xs text-sp-danger">
+          <p id={`${props.id}-error`} class="mt-1.5 text-xs text-sp-danger">
             {props.error}
           </p>
         </Show>
@@ -122,7 +122,7 @@ function Label(
   }>,
 ) {
   return (
-    <label for={props.for} class={["block text-xs font-medium text-sp-fg mb-3.5", props.class]}>
+    <label for={props.for} class={["block text-xs font-medium text-sp-fg mb-3", props.class]}>
       <span data-bone="text">{props.children}</span>
     </label>
   );
