@@ -243,17 +243,6 @@
   }
 }
 
-/* iOS Safari zooms in on fields with smaller text, and only it has -webkit-touch-callout;
-   elsewhere, touch screens included, fields keep the size of the text around them.
-   unlayered, to win over classes */
-@supports (-webkit-touch-callout: none) {
-  input,
-  select,
-  textarea {
-    font-size: var(--text-base);
-  }
-}
-
 /* inside a Skeleton, the parts components mark as bones are drawn as pulsing shapes, and
    everything else is hidden. unlayered, to win over the components' own colours */
 [data-skeleton] {
