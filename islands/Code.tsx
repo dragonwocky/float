@@ -25,7 +25,8 @@ export default function Code(props: {
     () => [props.code, props.lang, props.languages] as const,
     ([code, lang, languages]) => {
       const node = $code?.firstChild;
-      if (node instanceof Text) return paint(node, code, { lang, languages }).clear;
+      // clears the highlight before painting again
+      return node instanceof Text ? paint(node, code, { lang, languages }).clear : undefined;
     },
   );
   return (
