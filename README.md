@@ -4,10 +4,17 @@ A design system of Solid and Tailwind components for web apps. Each component is
 
 ## Install
 
-sparks ships its source, so your app compiles it, with Solid 2, Tailwind 4 and Vite.
+sparks ships its source, so your app compiles it, with Solid 2, Tailwind 4 and Vite. It's published as
+`@dragonwocky/sparks`; install it as `sparks`, the name its imports use:
 
 ```sh
-pnpm add github:dragonwocky/sparks#semver:^1.0.0
+pnpm add sparks@npm:@dragonwocky/sparks
+```
+
+Or from git, by tag:
+
+```sh
+pnpm add sparks@github:dragonwocky/sparks#semver:^0.1.0
 ```
 
 Import its styles in your CSS, in place of Tailwind's own import:

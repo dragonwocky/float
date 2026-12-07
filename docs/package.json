@@ -15,7 +15,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "psyche": "github:dragonwocky/psyche#semver:^1.1.1",
     "solid-js": "^2.0.4",
-    "sparks": "workspace:*",
+    "sparks": "workspace:@dragonwocky/sparks@*",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"

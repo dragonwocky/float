@@ -1,6 +1,6 @@
 {
-  "name": "sparks",
-  "version": "0.0.1",
+  "name": "@dragonwocky/sparks",
+  "version": "0.1.0",
   "description": "A design system for Solid and Tailwind, built on the web platform",
   "license": "MIT",
   "author": "dragonwocky <thedragonring.bod@gmail.com> (https://dragonwocky.me/)",
@@ -32,6 +32,9 @@
     "./theme": "./theme.ts",
     "./types": "./types.ts",
     "./*": "./islands/*.tsx"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "check": "tsc --noEmit",

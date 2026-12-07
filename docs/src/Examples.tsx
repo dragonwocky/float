@@ -4,11 +4,11 @@ import { List, Row, Parameters, Stack, Text, Title } from "sparks";
 import Example from "./Example";
 import NotFound from "./NotFound";
 
-const rendered = import.meta.glob<Component>("../../examples/*.tsx", {
+const rendered = import.meta.glob<Component>("../pages/*.tsx", {
     eager: true,
     import: "default",
   }),
-  sources = import.meta.glob<string>("../../examples/*.tsx", {
+  sources = import.meta.glob<string>("../pages/*.tsx", {
     eager: true,
     import: "default",
     query: "?raw",
