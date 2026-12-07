@@ -22,7 +22,8 @@ if (!("interestForElement" in HTMLButtonElement.prototype))
   // @ts-expect-error -- untyped, and only imported for what it does
   void import("interestfor");
 
-// opens on hover, focus or long-press of the <button> or <a> whose interestfor is this id
+// opens on hover, focus or long-press of the <button> or <a> whose interestfor is this id, or on
+// hover of anything spread with hint(id)
 export default function Tooltip(
   props: ParentProps<{
     id: string;
@@ -63,3 +64,25 @@ export default function Tooltip(
     </div>
   );
 }
+
+// interestfor is only for buttons and links: for anything else, e.g. an icon inside a link, it opens
+// on hover after the same delays. its label is its accessible name, as it can't take focus
+const hint = (id: string) => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const after = (ms: number, then: (tip: HTMLElement) => void) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const tip = document.getElementById(id);
+      if (tip) then(tip);
+    }, ms);
+  };
+  return {
+    onPointerEnter: (event: PointerEvent) => {
+      const source = event.currentTarget as HTMLElement;
+      after(400, (tip) => !tip.matches(":popover-open") && tip.showPopover({ source }));
+    },
+    onPointerLeave: () => after(100, (tip) => tip.hidePopover()),
+  };
+};
+
+export { hint };
