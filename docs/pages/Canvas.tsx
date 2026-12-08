@@ -30,6 +30,7 @@ export default {
   ],
   semantics: [
     'A focusable `role="group"`, which scrolls with the keyboard, zooms with + and −, and resets with 0.',
+    "Its controls include a reset-to-100% button and zoom buttons.",
     "Arrow keys move a focused item a dot at a time, or four with Shift; an item with nothing focusable in it is reached with Tab.",
   ],
 } satisfies Doc;

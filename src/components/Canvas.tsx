@@ -1,3 +1,4 @@
+import Maximize from "@lucide/solid/icons/maximize";
 import Minus from "@lucide/solid/icons/minus";
 import Plus from "@lucide/solid/icons/plus";
 import {
@@ -319,6 +320,20 @@ export default function Canvas(
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
           <Action
+            label="Reset zoom"
+            class="text-fl-subtle! rounded-[inherit]!"
+            onClick={() => zoomTo(1)}
+          >
+            <Icon>
+              <Maximize />
+            </Icon>
+          </Action>
+          <span
+            role="separator"
+            aria-orientation="vertical"
+            class="mx-1 h-4 border-l border-fl-border"
+          />
+          <Action
             label="Zoom out"
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
@@ -327,14 +342,6 @@ export default function Canvas(
               <Minus />
             </Icon>
           </Action>
-          <button
-            type="button"
-            aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
-            onClick={() => zoomTo(1)}
-            class="w-13 self-stretch rounded-[inherit] tabular-nums cursor-pointer hover:bg-fl-hover text-fl-muted"
-          >
-            {Math.round(zoom() * 100)}%
-          </button>
           <Action
             label="Zoom in"
             class="text-fl-subtle! rounded-[inherit]!"
