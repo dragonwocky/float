@@ -14,7 +14,7 @@ export default {
       name: "children",
       type: "JSX.Element",
       description:
-        "The Sidebar, then the Page, with anything rendered once, e.g. Toasts and a Commands.",
+        "The Sidebar, then the Page, with anything rendered once, e.g. Toasts and a Palette.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

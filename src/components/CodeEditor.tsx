@@ -18,7 +18,7 @@ export default function CodeEditor(
     value: string;
     setValue: (value: string) => void;
     // indentation and runs of spaces shown as dots, on unless false
-    spaces?: boolean;
+    renderSpaces?: boolean;
   },
 ) {
   let $pre: HTMLPreElement | undefined,
@@ -30,7 +30,7 @@ export default function CodeEditor(
       () => props.warnings,
     ),
     lines = createMemo(() => props.value.split("\n").length),
-    dotted = () => props.spaces ?? true;
+    dotted = () => props.renderSpaces ?? true;
 
   createEffect(
     () =>

@@ -24,9 +24,10 @@ type Command = {
   shortcut?: string[];
 };
 
-const [open, setCommands] = createSignal(false);
+// opens or closes it from elsewhere, e.g. a Search item in the Sidebar, as mod K does
+const [open, setPalette] = createSignal(false);
 
-export default function Commands(props: {
+export default function Palette(props: {
   // those to show for what's typed
   search: (query: string) => Command[];
   // e.g. to load what's searched, so new records show up
@@ -47,7 +48,7 @@ export default function Commands(props: {
 
   const optionId = (i: number) => `${uid}-option-${i}`,
     close = () => {
-      setCommands(false);
+      setPalette(false);
       setQuery("");
       setActive(0);
     },
@@ -83,7 +84,7 @@ export default function Commands(props: {
       if (!isShortcut(event, "k", { mod: true })) return;
       event.preventDefault();
       if (open()) close();
-      else setCommands(true);
+      else setPalette(true);
     };
     addEventListener("keydown", onGlobalKeydown);
     return () => removeEventListener("keydown", onGlobalKeydown);
@@ -112,7 +113,7 @@ export default function Commands(props: {
       <ul
         id={`${uid}-list`}
         role="listbox"
-        aria-label="Commands"
+        aria-label="Command palette"
         class="max-h-96 overflow-auto p-1.5 [--sp-pad:--spacing(1.5)]"
       >
         <For
@@ -155,4 +156,4 @@ export default function Commands(props: {
   );
 }
 
-export { setCommands, type Command };
+export { setPalette, type Command };

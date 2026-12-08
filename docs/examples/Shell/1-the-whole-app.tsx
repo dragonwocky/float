@@ -1,7 +1,7 @@
 import { match, rank } from "@dragonwocky/psyche";
 import {
-  Commands,
-  setCommands,
+  Palette,
+  setPalette,
   type Command,
   Page,
   Profile,
@@ -36,10 +36,10 @@ const search = (typed: string) =>
 export default function TheWholeApp() {
   return (
     <Shell>
-      <Commands search={search} />
+      <Palette search={search} />
       <Toasts />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="/settings" />}>
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommands(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
           <SearchIcon />
         </Item>
         {pages.map((page) => (

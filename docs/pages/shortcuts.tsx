@@ -22,6 +22,6 @@ export default {
     "Leave keys typed into fields alone, as Search does with /.",
   ],
   donts: [
-    "Take a key the browser or sparks already uses: mod [ goes back, and Commands, Shell and the Sidebar take mod K, mod ⇧ L and ⌃ [.",
+    "Take a key the browser or sparks already uses: mod [ goes back, and Palette, Shell and the Sidebar take mod K, mod ⇧ L and ⌃ [.",
   ],
 } satisfies Doc;

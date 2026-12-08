@@ -34,7 +34,7 @@ type Doc = {
 type Example = { dir: string; name: string; title: string; render?: Component; source: string };
 
 // one of each is already on every page, e.g. a second Sidebar would make the page inert
-const shell = ["Commands", "Page", "Route", "Shell", "Sidebar"],
+const shell = ["Palette", "Page", "Route", "Shell", "Sidebar"],
   pages = import.meta.glob<Doc>("../pages/*.tsx", { eager: true, import: "default" }),
   rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
   sources = import.meta.glob<string>("../examples/*/*.tsx", {

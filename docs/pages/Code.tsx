@@ -56,7 +56,7 @@ export default {
       description: "A gutter of line numbers beside the code, which stays put as it scrolls.",
     },
     {
-      name: "spaces",
+      name: "renderSpaces",
       type: "boolean",
       default: "false",
       description: "Indentation, trailing spaces and runs of them shown as dots.",

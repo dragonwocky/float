@@ -25,7 +25,7 @@ export default function Code(
   props: CodeProps & {
     code: string;
     // indentation and runs of spaces shown as dots, off unless true
-    spaces?: boolean;
+    renderSpaces?: boolean;
   },
 ) {
   let $code: HTMLElement | undefined;
@@ -71,7 +71,7 @@ export default function Code(
       >
         {/* the dots and the code in one grid cell, so they line up as long lines scroll */}
         <span class="grid">
-          <Show when={props.spaces}>
+          <Show when={props.renderSpaces}>
             <span
               aria-hidden="true"
               class="[grid-area:1/1] select-none pointer-events-none"
