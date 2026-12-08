@@ -290,6 +290,7 @@ export default function Sidebar(
 
   let $aside: HTMLElement | undefined,
     $nav: HTMLElement | undefined,
+    $foot: HTMLDivElement | undefined,
     $bar: HTMLDivElement | undefined,
     // where the accent bar is, in the nav's scrolled coordinates
     at: { x: number; y: number; height: number } | undefined,
@@ -372,6 +373,16 @@ export default function Sidebar(
     };
   });
 
+  // links scrolled to, e.g. by focus, stop above the actions rather than under them
+  onSettled(() => {
+    if (!$foot) return;
+    const resized = new ResizeObserver(() =>
+      $foot!.parentElement!.style.setProperty("scroll-padding-bottom", `${$foot!.offsetHeight}px`),
+    );
+    resized.observe($foot);
+    return () => resized.disconnect();
+  });
+
   createEffect(over, (over) => {
     for (const $el of $aside?.parentElement?.children ?? [])
       // not dialogs and popovers, which open over it
@@ -407,7 +418,7 @@ export default function Sidebar(
         id={id}
         class={[
           "shrink-0 md:max-w-1/2 flex gap-1",
-          bar() ? "items-center px-2 py-1.5" : "flex-col py-3",
+          bar() ? "items-center px-2 py-1.5" : "flex-col",
           // one or the other: in tailwind's order, relative would win
           over()
             ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-fl-canvas shadow-lg ring ring-fl-border"
@@ -419,67 +430,90 @@ export default function Sidebar(
         aria-modal={over() ? "true" : undefined}
         aria-label={over() ? "Sidebar" : undefined}
       >
-        <Show when={props.brand}>
-          {/* in line with the links' icons, as an Item is padded */}
+        {/* all of it scrolls, so the scrollbar runs its full height; on the bar, only links do */}
+        <div
+          class={
+            bar()
+              ? "contents"
+              : [
+                  // on desktop, as tall as the Page beside it, which has a margin of 2
+                  "grow min-h-0 flex flex-col gap-1 pt-3 md:my-2 md:pt-1 overflow-y-auto overflow-x-hidden overscroll-contain",
+                  // its scrollbar out into the page's margin, against the page's edge
+                  !over() && "-mr-2",
+                ]
+          }
+        >
+          <Show when={props.brand}>
+            {/* in line with the links' icons, as an Item is padded */}
+            <div
+              class={
+                bar()
+                  ? "absolute left-1/2 -translate-x-1/2 flex items-center h-8"
+                  : // not squeezed by the links when they overflow, which would move them as it collapses
+                    "shrink-0 flex items-center h-8 pl-4 mb-3"
+              }
+            >
+              <div class={["flex", !bar() && "px-3"]}>{props.brand}</div>
+            </div>
+          </Show>
+          <nav
+            ref={(el) => ($nav = el)}
+            // before the router's, on the document, opens the page; those it leaves to the browser,
+            // e.g. a new tab, don't move it
+            onClick={(event) => {
+              const link = (event.target as Element).closest("a[href]");
+              if (
+                link
+                && !event.button
+                && !event.metaKey
+                && !event.ctrlKey
+                && !event.shiftKey
+                && !event.altKey
+              )
+                placeBar(true, link);
+            }}
+            aria-label={props.label ?? "Main"}
+            class={[
+              "relative flex gap-1",
+              // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
+              bar()
+                ? "items-center order-last min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+                : "grow shrink-0 flex-col pr-2",
+            ]}
+          >
+            {props.children}
+            {/* last, so it's drawn over the links, which are positioned */}
+            <div
+              ref={(el) => ($bar = el)}
+              aria-hidden="true"
+              hidden
+              class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
+            />
+          </nav>
+          {/* over the links as they scroll; as far from them as their groups are from each other */}
           <div
+            ref={(el) => ($foot = el)}
             class={
               bar()
-                ? "absolute left-1/2 -translate-x-1/2 flex items-center h-8"
-                : // not squeezed by the links when they overflow, which would move them as it collapses
-                  "shrink-0 flex items-center h-8 pl-4 mb-3"
+                ? "contents"
+                : "sticky bottom-0 z-1 shrink-0 flex flex-col gap-1 pt-3 pb-3 md:pb-1 pr-2 bg-fl-canvas"
             }
           >
-            <div class={["flex", !bar() && "px-3"]}>{props.brand}</div>
+            <Theme class={bar() && "ml-auto"} />
+            <Item
+              label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
+              shortcut={[ctrl, "["]}
+              onClick={toggleSidebar}
+              bar
+              class={bar() && "order-first"}
+            >
+              <PanelLeft />
+            </Item>
+            <Show when={!bar()}>
+              <InSidebar value={collapsed}>{props.footer}</InSidebar>
+            </Show>
           </div>
-        </Show>
-        <nav
-          ref={(el) => ($nav = el)}
-          // before the router's, on the document, opens the page; those it leaves to the browser,
-          // e.g. a new tab, don't move it
-          onClick={(event) => {
-            const link = (event.target as Element).closest("a[href]");
-            if (
-              link
-              && !event.button
-              && !event.metaKey
-              && !event.ctrlKey
-              && !event.shiftKey
-              && !event.altKey
-            )
-              placeBar(true, link);
-          }}
-          aria-label={props.label ?? "Main"}
-          class={[
-            "relative flex gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain",
-            // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
-            bar() ? "items-center order-last" : "grow flex-col pr-2",
-            // its scrollbar out into the page's margin, against the page's edge
-            !bar() && !over() && "-mr-2",
-          ]}
-        >
-          {props.children}
-          {/* last, so it's drawn over the links, which are positioned */}
-          <div
-            ref={(el) => ($bar = el)}
-            aria-hidden="true"
-            hidden
-            class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
-          />
-        </nav>
-        {/* as far from the links as their groups are from each other */}
-        <Theme class={bar() ? "ml-auto" : "mt-3"} />
-        <Item
-          label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
-          shortcut={[ctrl, "["]}
-          onClick={toggleSidebar}
-          bar
-          class={bar() && "order-first"}
-        >
-          <PanelLeft />
-        </Item>
-        <Show when={!bar()}>
-          <InSidebar value={collapsed}>{props.footer}</InSidebar>
-        </Show>
+        </div>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
           <button
