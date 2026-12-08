@@ -4,10 +4,11 @@ import {
   Code,
   Heading,
   Input,
+  Link,
   Stack,
   Table,
   Text,
-  scheme,
+  getScheme,
   Title,
 } from "@dragonwocky/float";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
@@ -80,7 +81,7 @@ export default function Theming() {
     probes: Record<string, HTMLElement> = {},
     ratios = createMemo(() => {
       picked();
-      scheme();
+      getScheme();
       if (!probes.canvas) return {};
       const bgs = Object.keys(backgrounds).map((bg) =>
           toRgb(getComputedStyle(probes[bg]).backgroundColor),
@@ -200,28 +201,12 @@ export default function Theming() {
         </section>
         <section>
           <Heading level={2}>Dark mode</Heading>
-          <Stack gap="group">
-            <Text>
-              float follows the device's scheme, in the stylesheet alone, so it's right before any
-              script runs and as the device changes. Once light or dark is chosen, with the
-              Sidebar's theme select, <code>⇧⌘L</code> in the Shell, or{" "}
-              <code>setScheme("dark")</code>, it's kept in localStorage as{" "}
-              <code>fl-color-scheme</code> and <code>.light</code> or <code>.dark</code> is added to
-              the root. Your own styles can use Tailwind's <code>dark:</code> variant, which follows
-              both. Choosing system removes the class, and the device's is followed again.
-            </Text>
-            <Code
-              lang="ts"
-              code={`import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/float";
-
-scheme(); // "light" | "dark": the one shown
-schemeChoice(); // "light" | "dark" | "system": the one chosen
-setScheme("dark"); // keeps it and applies it
-setScheme("system"); // follows the device's
-setScheme(); // applies the one kept, as importing it does
-toggleScheme(); // the other of light and dark, from the one shown`}
-            />
-          </Stack>
+          <Text>
+            float follows the device's scheme in the stylesheet alone, so it's right before any
+            script runs. Your own styles can use Tailwind's <code>dark:</code> variant, which
+            follows a chosen scheme too. To read or choose one from code, see{" "}
+            <Link href="/utilities/scheme">scheme</Link>.
+          </Text>
         </section>
       </Stack>
     </div>

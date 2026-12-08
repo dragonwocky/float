@@ -1,6 +1,6 @@
 import { onSettled, type ParentProps } from "solid-js";
 
-import { duration } from "../router";
+import { duration } from "../motion";
 import { toggleScheme } from "../scheme";
 import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";

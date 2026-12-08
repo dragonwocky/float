@@ -14,11 +14,18 @@ import {
   type ParentProps,
 } from "solid-js";
 
-import { duration, route } from "../router";
-import { schemeChoice, setScheme, type SchemeChoice } from "../scheme";
+import { duration } from "../motion";
+import { route } from "../router";
+import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
-import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
+import {
+  buttonProps,
+  type ButtonProps,
+  interestTrigger,
+  pickerClass,
+  styledSelect,
+} from "../styles";
 import type { Class } from "../types";
 import Tooltip from "./Tooltip";
 
@@ -199,54 +206,74 @@ const themes: { value: SchemeChoice; label: string; icon: () => JSX.Element }[] 
   { value: "system", label: "System theme", icon: () => <SunMoon /> },
 ];
 
-// a select drawn as an Item: the chosen theme's icon, and its label unless collapsed
+// a select drawn as an Item: the chosen theme's icon, and its label unless collapsed. where the
+// browser can't draw it, e.g. Firefox, its own select is laid unseen over the same
 function Theme(props: { class?: Class }) {
+  const chosen = () => themes.find((theme) => theme.value === scheme())!;
   return (
     <div class={["block", bar() ? "pl-0" : "pl-4", props.class]}>
-      <select
-        aria-label="Theme"
-        aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
-        value={schemeChoice()}
-        onChange={(event) => setScheme(event.currentTarget.value as SchemeChoice)}
-        class={[
-          "[appearance:base-select] flex items-center w-full h-8 rounded-md text-sm font-medium cursor-pointer",
-          bar() ? "px-2" : "px-3",
-          "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent",
-          "[&::picker-icon]:hidden",
-          // as a Select's dropdown, at least as wide as the expanded sidebar's links
-          "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1 [&::picker(select)]:p-1",
-          "[&::picker(select)]:rounded-lg [&::picker(select)]:border-0 [&::picker(select)]:ring [&::picker(select)]:ring-fl-border",
-          "[&::picker(select)]:bg-fl-raised [&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
-          "open:[&::picker(select)]:min-w-[max(anchor-size(width),--spacing(32))]",
-          "open:[&::picker(select)]:animate-menu-in motion-reduce:[&::picker(select)]:animate-none",
-        ]}
-      >
-        <button type="button" class="flex items-center w-full min-w-0">
-          <selectedcontent
-            class={[
-              "flex items-center gap-3 min-w-0 [&>svg]:size-4 [&>svg]:shrink-0",
-              // squeezed out, as an Item's label is
-              (collapsed() || bar()) && "[&>span]:hidden",
-            ]}
-          />
-        </button>
-        <For each={themes}>
-          {(theme) => (
-            <option
-              value={theme.value}
+      <div class="relative">
+        <select
+          aria-label="Theme"
+          aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
+          value={scheme()}
+          onChange={(event) => setScheme(event.currentTarget.value as SchemeChoice)}
+          class={
+            styledSelect
+              ? [
+                  "[appearance:base-select] flex items-center w-full h-8 rounded-md text-sm font-medium cursor-pointer",
+                  bar() ? "px-2" : "px-3",
+                  "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent",
+                  "[&::picker-icon]:hidden",
+                  pickerClass,
+                  // as a Menu's width; it opens upwards, except from the bar, so slides from below
+                  "open:[&::picker(select)]:min-w-48",
+                  !bar() && "[&::picker(select)]:[--fl-slide:0.5rem]",
+                ]
+              : "peer absolute inset-0 w-full opacity-0 cursor-pointer"
+          }
+        >
+          <button type="button" class="flex items-center w-full min-w-0">
+            <selectedcontent
               class={[
-                "flex items-center gap-2 px-2 py-1.5 rounded-[calc(var(--radius-lg)-var(--spacing))]",
-                "text-sm font-normal text-fl-fg cursor-pointer outline-none",
-                "hover:bg-fl-hover focus-visible:bg-fl-hover [&>svg]:size-4 [&>svg]:text-fl-muted",
-                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent",
+                "flex items-center gap-3 min-w-0 [&>svg]:size-4 [&>svg]:shrink-0",
+                // squeezed out, as an Item's label is
+                (collapsed() || bar()) && "[&>span]:hidden",
               ]}
-            >
-              {theme.icon()}
-              <span class="truncate">{theme.label}</span>
-            </option>
-          )}
-        </For>
-      </select>
+            />
+          </button>
+          <For each={themes}>
+            {(theme) => (
+              <option
+                value={theme.value}
+                class={[
+                  "flex items-center gap-2 px-2 py-1.5 rounded-[calc(var(--radius-lg)-var(--spacing))]",
+                  "text-sm font-normal text-fl-fg cursor-pointer outline-none",
+                  "hover:bg-fl-hover focus-visible:bg-fl-hover [&>svg]:size-[1.15em]",
+                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent",
+                ]}
+              >
+                {theme.icon()}
+                <span class="truncate">{theme.label}</span>
+              </option>
+            )}
+          </For>
+        </select>
+        <Show when={!styledSelect}>
+          <div
+            aria-hidden="true"
+            class={[
+              "pointer-events-none flex items-center gap-3 h-8 rounded-md text-sm font-medium",
+              bar() ? "px-2" : "px-3",
+              "text-fl-muted peer-hover:bg-fl-hover peer-hover:text-fl-fg",
+              "peer-focus-visible:outline-2 outline-fl-accent [&>svg]:size-4 [&>svg]:shrink-0",
+            ]}
+          >
+            {chosen().icon()}
+            <span class={["truncate", (collapsed() || bar()) && "hidden"]}>{chosen().label}</span>
+          </div>
+        </Show>
+      </div>
     </div>
   );
 }
@@ -360,27 +387,22 @@ export default function Sidebar(
       );
   };
   onSettled(() => {
-    if (!$nav) return;
+    if (!$nav || !$foot) return;
     const current = new MutationObserver(() => placeBar(true)),
-      resized = new ResizeObserver(() => placeBar(false));
+      resized = new ResizeObserver(() => {
+        // links scrolled to, e.g. by focus, stop above the actions rather than under them
+        $foot!.parentElement!.style.scrollPaddingBottom = `${$foot!.offsetHeight}px`;
+        placeBar(false);
+      });
     // class too, as links are hidden and shown as it collapses
     current.observe($nav, { subtree: true, attributeFilter: ["aria-current", "class"] });
     resized.observe($nav);
+    resized.observe($foot);
     placeBar(false);
     return () => {
       current.disconnect();
       resized.disconnect();
     };
-  });
-
-  // links scrolled to, e.g. by focus, stop above the actions rather than under them
-  onSettled(() => {
-    if (!$foot) return;
-    const resized = new ResizeObserver(() =>
-      $foot!.parentElement!.style.setProperty("scroll-padding-bottom", `${$foot!.offsetHeight}px`),
-    );
-    resized.observe($foot);
-    return () => resized.disconnect();
   });
 
   createEffect(over, (over) => {

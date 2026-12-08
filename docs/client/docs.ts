@@ -20,6 +20,8 @@ type Doc = {
   description: string;
   // when it isn't the file's default export
   imports?: string;
+  // keys that work without being set up
+  shortcuts?: { keys: string[]; does: string }[];
   // how it looks and behaves
   design?: string[];
   // a utility's are its exports

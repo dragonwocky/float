@@ -58,8 +58,9 @@ export default function Stack(
               // wraps onto more lines, spaced down as a vertical stack of the same gap
               "flex-wrap",
               horizontal[gap()],
-              // Text fills what's left of its row, so it wraps beside an icon rather than below it
-              "[&>p]:flex-1",
+              // Text at the end fills what's left of its row, so it wraps beside an icon rather than
+              // below it; elsewhere it's as wide as its words, so what follows stays beside them
+              "[&>p:last-child]:flex-1",
               aligns[props.align ?? "center"],
               props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
               // side by side, its children share the row; stretched down when it runs down

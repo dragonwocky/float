@@ -1,5 +1,5 @@
-import { match, rank } from "@dragonwocky/psyche";
 import { Palette, type Command, mod, setScheme, toggleScheme } from "@dragonwocky/float";
+import { match, rank } from "@dragonwocky/psyche";
 import Contrast from "@lucide/solid/icons/contrast";
 import Folder from "@lucide/solid/icons/folder";
 import House from "@lucide/solid/icons/house";

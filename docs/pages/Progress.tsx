@@ -4,7 +4,7 @@ export default {
   group: "Status",
   description: "Shows how far along something is, e.g. an upload, with its value beside its label.",
   design: [
-    "Drawn as a Slider's track, filled with the accent colour, and as tall, so the two line up.",
+    "Drawn as a Slider's track, filled with the accent colour unless given a tone, and as tall, so the two line up.",
     "Its value shows beside its label, as a percentage unless it's formatted.",
     "It glides up to each new value, unless reduced motion is preferred, and snaps back down, e.g. on a reset.",
     "In forced colours mode its fill is drawn in the system's highlight colour.",
@@ -22,6 +22,12 @@ export default {
       name: "format",
       type: "(value: number) => string",
       description: 'How its value is written, e.g. "3 of 8".',
+    },
+    {
+      name: "tone",
+      type: '"accent" | "neutral" | "info" | "success" | "warning" | "danger"',
+      default: '"accent"',
+      description: "Its fill's colour. Say what a status means in its label, hint or value too.",
     },
     { name: "hint", type: "string", description: "More about it, under it." },
     { name: "class", type: "Class", description: "On its wrapper." },

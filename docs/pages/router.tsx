@@ -15,7 +15,7 @@ export default {
       name: "navigate",
       type: "(href: string) => void",
       description:
-        "Goes to a URL, adding to history; the current one reloads, and another site loads as a link would.",
+        "Goes to a URL, adding to history; the current one does nothing, and another site loads as a link would.",
     },
     {
       name: "redirect",
@@ -26,17 +26,6 @@ export default {
       name: "navigated",
       type: "() => boolean",
       description: "Whether the page has been navigated since it loaded, e.g. to move focus.",
-    },
-    {
-      name: "restoreScroll",
-      type: "(el: HTMLElement) => () => void",
-      description:
-        "Keeps an element's scroll for each history entry, going back to it once what's in it loads. Returns a function to stop. Page does this with `restore`.",
-    },
-    {
-      name: "duration",
-      type: "(ms: number) => number",
-      description: "An animation's length, or 0 when reduced motion is asked for.",
     },
   ],
   semantics: [

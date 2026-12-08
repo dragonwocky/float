@@ -38,11 +38,16 @@ export default function Profile(
       >
         <div
           class={[
-            "flex items-start gap-2 rounded-md px-2.5 py-2 text-fl-muted group-focus-visible:outline-2 outline-fl-accent",
+            "flex items-start gap-3 rounded-md px-3 py-2 text-fl-muted group-focus-visible:outline-2 outline-fl-accent",
             interactive() && "hover:bg-fl-hover hover:text-fl-fg",
           ]}
         >
-          <Avatar name={props.name} picture={props.picture} />
+          {/* sized and spaced as a link's icon is, so it lines up with the Sidebar's */}
+          <Avatar
+            name={props.name}
+            picture={props.picture}
+            class="[&>span]:size-4 [&>span]:text-[0.625rem]"
+          />
           <div class="min-w-0">
             <div class="truncate font-medium">
               <span data-bone="text">{props.name}</span>

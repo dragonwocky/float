@@ -7,7 +7,7 @@ export default {
     "Four gaps, by relationship rather than size: `related`, `default`, `group` and `section`.",
     "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
     "Components have no margins of their own, apart from a heading's under it, which a Stack replaces with its gap.",
-    "A horizontal stack wraps, its rows spaced as a vertical stack's. Text in it fills the rest of its row, so it wraps beside an icon rather than dropping below.",
+    "A horizontal stack wraps, its rows spaced as a vertical stack's. Text at its end fills the rest of its row, so it wraps beside an icon rather than dropping below.",
   ],
   props: [
     {

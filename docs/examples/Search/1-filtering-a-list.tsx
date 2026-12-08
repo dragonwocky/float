@@ -1,11 +1,18 @@
 import { List, Empty, Row, Search, Stack } from "@dragonwocky/float";
+import { match, rank } from "@dragonwocky/psyche";
 import { createSignal, For } from "solid-js";
 
 const fruit = ["Apple", "Apricot", "Banana", "Cherry", "Grape"];
 
 export default function FilteringAList() {
   const [query, setQuery] = createSignal(""),
-    shown = () => fruit.filter((name) => name.toLowerCase().includes(query().toLowerCase()));
+    // psyche's fuzzy match, best first: "aprct" still finds Apricot
+    shown = () =>
+      query()
+        ? rank(fruit.map((name) => ({ name, score: match(query(), name).score }))).map(
+            ({ name }) => name,
+          )
+        : fruit;
   return (
     <Stack class="max-w-sm">
       <Search

@@ -2,7 +2,7 @@ import ArrowDown from "@lucide/solid/icons/arrow-down";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { createSignal, createUniqueId, onSettled, type ParentProps } from "solid-js";
 
-import { duration } from "../router";
+import { duration } from "../motion";
 import type { Class } from "../types";
 import Action from "./Action";
 import Heading from "./Heading";
@@ -54,8 +54,12 @@ export default function Section(
       data-fl-section
       aria-labelledby={heading}
       tabindex={-1}
-      // the Page's height, inside its padding, which it scrolls to just inside of
-      class={["min-h-[100cqh] snap-start outline-none", props.class]}
+      class={[
+        "snap-start outline-none min-h-[100cqh]",
+        // before another, the Page's bottom padding too, so the next starts out of sight
+        "[&:has(~[data-fl-section])]:min-h-[calc(100cqh+var(--fl-page-pad,0px))]",
+        props.class,
+      ]}
     >
       <Stack direction="horizontal" gap="group" justify="between" class="mb-3">
         {/* spaced by its row, so the arrows centre on it */}

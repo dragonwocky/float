@@ -14,8 +14,9 @@ const KEY = "fl-color-scheme",
   },
   shown = (choice: SchemeChoice): Scheme =>
     choice === "system" ? (device.matches ? "dark" : "light") : choice,
-  [choice, setChoice] = createSignal<SchemeChoice>(kept()),
-  [scheme, setShown] = createSignal<Scheme>(shown(kept()));
+  // the one chosen, and the one shown
+  [scheme, setChoice] = createSignal<SchemeChoice>(kept()),
+  [getScheme, setShown] = createSignal<Scheme>(shown(kept()));
 
 // keeps the choice given, then applies the one kept. system is followed by the stylesheet, with no
 // class, so it's right before this runs and as the device changes
@@ -29,11 +30,11 @@ const setScheme = (to?: SchemeChoice) => {
     setShown(shown(chosen));
   },
   // the other of light and dark, from the one shown, e.g. the device's on system
-  toggleScheme = () => setScheme(scheme() === "dark" ? "light" : "dark");
+  toggleScheme = () => setScheme(getScheme() === "dark" ? "light" : "dark");
 
 // applied once loaded, outside any component, as writes in one aren't allowed; then the
-// device's changes, which the stylesheet follows without a choice, for scheme() to follow
+// device's changes, which the stylesheet follows without a choice, for getScheme() to follow
 setScheme();
 device.addEventListener("change", () => setScheme());
 
-export { choice as schemeChoice, scheme, setScheme, toggleScheme, type Scheme, type SchemeChoice };
+export { getScheme, scheme, setScheme, toggleScheme, type Scheme, type SchemeChoice };

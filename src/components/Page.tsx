@@ -1,7 +1,69 @@
 import { onSettled, type ParentProps } from "solid-js";
 
-import { restoreScroll } from "../router";
+// for its history entries, which restoring the scroll goes by
+import "../router";
 import type { Class } from "../types";
+
+// where each history entry was scrolled to, until the page is reloaded
+const scrolls = new Map<number, number>();
+
+// keeps an element's scroll for each history entry, going back to it once what's in it loads
+const restoreScroll = (el: HTMLElement) => {
+  let current: number = history.state?.entry,
+    path = location.pathname,
+    target: number | undefined,
+    // a #hash on another page, whose element isn't there until the page is
+    anchor: string | undefined;
+  const settle = () => {
+      if (target !== undefined) el.scrollTop = target;
+      if (anchor) document.getElementById(anchor)?.scrollIntoView();
+    },
+    loading = new MutationObserver(settle),
+    // settles now, and again as what's in it loads
+    follow = () => {
+      loading.observe(el, { childList: true, subtree: true });
+      settle();
+    },
+    hashed = () => decodeURIComponent(location.hash.slice(1)),
+    // once it's scrolled or used, it's left alone
+    stop = () => {
+      target = anchor = undefined;
+      loading.disconnect();
+    },
+    onScroll = () => {
+      if (target === undefined) scrolls.set(current, el.scrollTop);
+    },
+    onPopState = () => {
+      const { entry } = history.state ?? {};
+      if (entry === undefined || entry === current) return;
+      const moved = path !== location.pathname;
+      current = entry;
+      path = location.pathname;
+      target = scrolls.get(entry);
+      if (target === undefined && moved) {
+        if (location.hash) anchor = hashed();
+        else target = 0;
+      }
+      // a #hash on this page, scrolled to by the browser
+      if (target === undefined && !anchor) return stop();
+      follow();
+    },
+    used = ["wheel", "touchstart", "pointerdown", "keydown"];
+  // loaded with a #hash, before the page that has it was there
+  if (location.hash) {
+    anchor = hashed();
+    follow();
+  }
+  el.addEventListener("scroll", onScroll);
+  addEventListener("popstate", onPopState);
+  for (const event of used) addEventListener(event, stop, { capture: true, passive: true });
+  return () => {
+    stop();
+    el.removeEventListener("scroll", onScroll);
+    removeEventListener("popstate", onPopState);
+    for (const event of used) removeEventListener(event, stop, { capture: true });
+  };
+};
 
 // the page's main content, which scrolls on its own
 export default function Page(
@@ -28,7 +90,11 @@ export default function Page(
           "@container-size",
           // snapped to a Section scrolled near, just inside the padding, where the first one sits
           "snap-y snap-proximity",
-          !props.fill && "px-4 py-6 sm:px-10 sm:py-8 scroll-pt-6 sm:scroll-pt-8",
+          !props.fill && [
+            "px-4 py-6 sm:px-10 sm:py-8 scroll-pt-6 sm:scroll-pt-8",
+            // for a Section to reach past it, to the window's edge
+            "[--fl-page-pad:--spacing(6)] sm:[--fl-page-pad:--spacing(8)]",
+          ],
           props.class,
         ]}
       >

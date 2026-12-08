@@ -1,6 +1,6 @@
-import { Button, route, Title, Icon } from "@dragonwocky/float";
-import Refresh from "@lucide/solid/icons/refresh-cw";
+import { Button, setPalette, Title, Icon } from "@dragonwocky/float";
 import Rocket from "@lucide/solid/icons/rocket";
+import Search from "@lucide/solid/icons/search";
 
 export default function NotFound() {
   return (
@@ -13,11 +13,11 @@ export default function NotFound() {
           </Icon>
           Getting started
         </Button>
-        <Button href={route().href}>
+        <Button onClick={() => setPalette(true)}>
           <Icon>
-            <Refresh />
+            <Search />
           </Icon>
-          Reload
+          Search
         </Button>
       </div>
     </>

@@ -16,10 +16,11 @@ export default function Example(props: { example: ExampleType }) {
           label: "Preview",
           content: () => (
             // stands for the page, not a Surface, so cards in examples keep their borders; a canvas
-            // fills it to its edges, as it would a page
+            // fills it to its edges, as it would a page. clipped, not hidden, which would take the snapping
+            // of Sections in it away from the page
             <div
               class={[
-                "@container overflow-hidden rounded-lg border border-fl-border bg-fl-canvas",
+                "@container overflow-clip rounded-lg border border-fl-border bg-fl-canvas",
                 props.example.dir !== "Canvas" && "p-6 sm:p-10",
               ]}
             >

@@ -5,7 +5,7 @@ export default {
   description: "The app's frame, around the Sidebar and the Page, in the page's colours.",
   design: [
     "The Sidebar sits beside the Page, or above it on narrow windows.",
-    "It applies the colour scheme chosen, or the device's; ⇧⌘L toggles it.",
+    "It applies the colour scheme chosen, or the device's.",
     "A bar runs across the top each time the page changes, hidden from screen readers.",
     "It fills its parent, so give the root element the window's height.",
   ],

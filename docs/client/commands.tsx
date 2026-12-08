@@ -1,5 +1,12 @@
+import {
+  type Command,
+  ctrl,
+  mod,
+  toggleSidebar,
+  toggleScheme,
+  setScheme,
+} from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import { type Command, mod, toggleSidebar, toggleScheme, setScheme } from "@dragonwocky/float";
 import Contrast from "@lucide/solid/icons/contrast";
 import Moon from "@lucide/solid/icons/moon";
 import PaletteIcon from "@lucide/solid/icons/palette";
@@ -58,7 +65,7 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
       label: "Toggle sidebar",
       icon: () => <PanelLeft />,
       run: toggleSidebar,
-      shortcut: [mod === "⌘" ? "⌃" : "Ctrl", "["],
+      shortcut: [ctrl, "["],
     },
   ];
 

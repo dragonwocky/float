@@ -1,4 +1,13 @@
-import { Bullets, Code, Heading, Parameters, Stack, Table, Title } from "@dragonwocky/float";
+import {
+  Bullets,
+  Code,
+  Shortcut,
+  Heading,
+  Parameters,
+  Stack,
+  Table,
+  Title,
+} from "@dragonwocky/float";
 import { For, Show, useContext } from "solid-js";
 
 import { slug } from "./commands";
@@ -38,6 +47,24 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
               </section>
             )}
           </For>
+          <Show when={doc().shortcuts}>
+            {(shortcuts) => (
+              <section>
+                <Heading level={2}>Default shortcuts</Heading>
+                <Table
+                  rows={shortcuts()}
+                  columns={[
+                    {
+                      label: "Keys",
+                      header: true,
+                      cell: (shortcut) => <Shortcut keys={shortcut.keys} />,
+                    },
+                    { label: "Does", cell: (shortcut) => shortcut.does },
+                  ]}
+                />
+              </section>
+            )}
+          </Show>
           <Show when={doc().props.length}>
             <section>
               <Heading level={2}>{utility() ? "Exports" : "Props"}</Heading>
@@ -63,7 +90,9 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
           </Show>
           <Show when={doc().dos || doc().donts}>
             <section>
-              <Heading level={2}>Usage</Heading>
+              <Heading level={2} class="mb-4">
+                Usage
+              </Heading>
               {/* Do and Don't only label two lists; one alone is just the section's */}
               <Show
                 when={doc().dos && doc().donts}

@@ -11,6 +11,7 @@ import {
   untrack,
 } from "solid-js";
 
+import { pickerClass, styledSelect as styled } from "../styles";
 import type { Class } from "../types";
 import { described, Label, Notes } from "./Field";
 
@@ -24,9 +25,6 @@ declare module "@solidjs/web" {
 
 // the value of the last option of a multiple select, which chooses all or none
 const TOGGLE_ALL = "",
-  // without it, e.g. in Firefox, a select is the browser's own: unfiltered, and a multiple one
-  // is a list a few rows tall, as one row tall it can't open
-  styled = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select"),
   // an option's icon or image, a line tall so it centres on its label, and copied into the button
   optionIcon =
     "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
@@ -231,20 +229,9 @@ export default function Select(props: {
             : "min-w-32",
           // replaced by the chevron in the button
           "group [&::picker-icon]:hidden",
-          // the dropdown, in the top layer
+          pickerClass,
           // below unless it doesn't fit, rather than on whichever side has more room
-          "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
-          "open:[&::picker(select)]:[position-try-order:normal]",
-          // as a Menu's: in from 95%, faded and from above; out to 95%, faded
-          "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
-          "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
-          "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
-          "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
-          "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
-          // an overlay: a ring and a shadow, rather than a border
-          "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
-          "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
-          "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md open:[&::picker(select)]:min-w-[anchor-size(width)]",
+          "open:[&::picker(select)]:[position-try-order:normal] open:[&::picker(select)]:min-w-[anchor-size(width)]",
         ]}
       >
         <button type="button" class="flex items-center gap-2 w-full min-w-0">

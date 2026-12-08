@@ -2,7 +2,7 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Shell",
-  description: "Finds a page or runs a command by typing, opened with ⌘K or Ctrl K.",
+  description: "Finds a page or runs a command by typing.",
   imports: 'import { Palette, setPalette, type Command } from "@dragonwocky/float";',
   design: ["Results update as you type, grouped, with each command's shortcut."],
   props: [
@@ -22,7 +22,7 @@ export default {
       name: "setPalette",
       type: "(open: boolean) => void",
       description:
-        "Opens it from your own code with `setPalette(true)`, as ⌘K does from the keyboard, e.g. from a Search item in the Sidebar; closes it with `setPalette(false)`, e.g. once something run from it has finished. A function rather than a prop, as an app has one.",
+        "Opens it from your own code with `setPalette(true)`, e.g. from a Search item in the Sidebar; closes it with `setPalette(false)`, e.g. once something run from it has finished. A function rather than a prop, as an app has one.",
     },
   ],
   semantics: [

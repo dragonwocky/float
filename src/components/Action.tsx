@@ -41,6 +41,8 @@ export default function Action(
         class={[
           "p-1.5 rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
           props.disabled ? "text-fl-muted" : tones[props.tone ?? "neutral"],
+          // a toggle that's on, as the current of a set is
+          "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg",
           // a line as tall as its Icon, so it's square
           "text-sm/4",
           interestTrigger,

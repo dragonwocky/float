@@ -8,14 +8,34 @@ const platform = (
   // not mod, as ⌘[ goes back
   ctrl = mod === "⌘" ? "⌃" : "Ctrl";
 
-// keys as Kbd shows them, e.g. [mod, "⇧", "L"], as aria-keyshortcuts reads them
-const ariaKeys = (keys: string[]) =>
-  keys
-    .map(
-      (key) =>
-        ({ "⌘": "Meta", Ctrl: "Control", "⌃": "Control", "⇧": "Shift", "⌥": "Alt" })[key] ?? key,
-    )
-    .join("+");
+const names: Record<string, string> = {
+    "⌘": "Meta",
+    Ctrl: "Control",
+    "⌃": "Control",
+    "⇧": "Shift",
+    "⌥": "Alt",
+    Esc: "Escape",
+  },
+  // keys as Kbd shows them, e.g. [mod, "⇧", "L"], as aria-keyshortcuts reads them
+  ariaKeys = (keys: string[]) => keys.map((key) => names[key] ?? key).join("+");
+
+// as if the keys were pressed, for the page's listeners; the browser's own shortcuts don't run
+const press = (keys: string[]) => {
+  const pressed = keys.map((key) => names[key] ?? key),
+    key = pressed.at(-1)!,
+    shiftKey = pressed.includes("Shift");
+  document.body.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      key: key.length === 1 && !shiftKey ? key.toLowerCase() : key,
+      metaKey: pressed.includes("Meta"),
+      ctrlKey: pressed.includes("Control"),
+      altKey: pressed.includes("Alt"),
+      shiftKey,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+};
 
 // with exactly these modifiers, where mod is ctrl or cmd
 const isShortcut = (
@@ -28,4 +48,4 @@ const isShortcut = (
   && event.shiftKey === !!modifiers.shift
   && event.altKey === !!modifiers.alt;
 
-export { ariaKeys, ctrl, isShortcut, mod };
+export { ariaKeys, ctrl, isShortcut, mod, press };

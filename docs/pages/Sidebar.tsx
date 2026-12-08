@@ -42,9 +42,9 @@ export default {
   semantics: [
     'Its links are in a `<nav>`; the current page\'s is `aria-current="page"`.',
     'Each group is a `role="group"` named by its label.',
-    "Opened over the page, it's a modal dialog: the page is inert, and Escape closes it.",
+    "Opened over the page, it's a modal dialog: and the page is inert.",
     "Its edge is a separator: Arrow left and right, Home and End resize it, and Enter collapses it.",
-    "Its theme is a select of light, dark and system; ⇧⌘L toggles light and dark, and ⌃[ the sidebar.",
+    "Its theme is a select of light, dark and system.",
   ],
   dos: [
     "Put the app's top-level sections first, with icons; group the rest under labels.",

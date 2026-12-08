@@ -1,14 +1,25 @@
 import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 
-import { proseListClass } from "../styles";
+import { proseItemClass, proseListClass } from "../styles";
 import type { Class } from "../types";
 
 // steps in prose, to be done in order, set as Bullets is
 export default function Numbers(props: { children: JSX.Element[]; class?: Class }) {
   return (
-    <ol class={[proseListClass, "list-decimal marker:tabular-nums", props.class]}>
-      <For each={props.children}>{(item) => <li class="pl-1">{item}</li>}</For>
+    <ol role="list" class={[proseListClass, props.class]}>
+      <For each={props.children}>
+        {(item) => (
+          <li
+            class={[
+              proseItemClass,
+              "pl-6 -indent-6 tabular-nums before:w-6 before:content-[counter(list-item)_'.']",
+            ]}
+          >
+            {item}
+          </li>
+        )}
+      </For>
     </ol>
   );
 }

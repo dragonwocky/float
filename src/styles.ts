@@ -3,7 +3,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
-import { duration } from "./router";
+import { duration } from "./motion";
 import type { Class } from "./types";
 
 // a link with an href, or a button
@@ -106,6 +106,25 @@ const popupMotion = [
   "motion-reduce:animate-none motion-reduce:transition-none",
 ];
 
+// without it, e.g. in Firefox, a select is the browser's own: unfiltered, text alone, and a
+// multiple one is a list a few rows tall, as one row tall it can't open
+const styledSelect = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
+
+// a select's dropdown, in the top layer: drawn and animated as a Menu is
+const pickerClass = [
+  "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
+  // from 95%, faded and from above; out to 95%, faded
+  "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
+  "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
+  "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
+  "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
+  "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
+  // an overlay: a ring and a shadow, rather than a border
+  "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
+  "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
+  "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
+];
+
 // a checkbox's, radio's or switch's box, drawn alike; it fills at once, so the new state shows
 // straight away
 const checkClass = (error?: string) => [
@@ -119,8 +138,13 @@ const checkClass = (error?: string) => [
 const checkLabelClass =
   "items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
 
-// Bullets' and Numbers': set as Text is, with quieter markers
-const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-fl-subtle";
+// Bullets' and Numbers': set as Text is, looser, and apart from a heading above
+const proseListClass =
+  "max-w-prose list-none space-y-4 text-sm/relaxed text-pretty [:is(h2,h3)+&]:mt-4";
+
+// their items: markers drawn in the line, so they start at the left edge, as the text above does,
+// with the lines after hung beside them
+const proseItemClass = "before:inline-block before:indent-0 before:text-fl-subtle *:indent-0";
 
 // on what scrolls a table sideways: in a modal's form, it takes the form's padding at its sides,
 // and at its end when it's last there; "bleed" marks it for the form
@@ -172,9 +196,12 @@ export {
   interestTrigger,
   pads,
   popupMotion,
+  proseItemClass,
   proseListClass,
   slide,
   bleedClass,
+  pickerClass,
+  styledSelect,
   surfaceClass,
   tableClass,
   textTones,

@@ -2,7 +2,7 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Forms",
-  description: "A search field, focused by pressing /.",
+  description: "A search field, with a shortcut to focus it.",
   props: [
     {
       name: "label",
@@ -20,6 +20,6 @@ export default {
   ],
   semantics: [
     "In a `<search>` landmark, with a hidden label.",
-    "/ focuses it, announced with `aria-keyshortcuts`, unless another field is being typed in.",
+    "Its shortcut is announced with `aria-keyshortcuts`.",
   ],
 } satisfies Doc;

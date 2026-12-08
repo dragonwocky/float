@@ -1,7 +1,16 @@
 import { createMemo } from "solid-js";
 
-import type { Class } from "../types";
+import type { Class, Tone } from "../types";
 import Field from "./Field";
+
+const tones: Record<Tone | "accent", string> = {
+  accent: "bg-fl-accent",
+  neutral: "bg-fl-muted",
+  info: "bg-fl-info",
+  success: "bg-fl-success",
+  warning: "bg-fl-warning",
+  danger: "bg-fl-danger",
+};
 
 // how far along something is, e.g. an upload, drawn as a Slider's track, with its value
 // beside its label
@@ -13,6 +22,8 @@ export default function Progress(props: {
   // how its value is written; a percentage otherwise
   format?: (value: number) => string;
   hint?: string;
+  // its fill: a status's colour, or the accent otherwise
+  tone?: keyof typeof tones;
   class?: Class;
 }) {
   const max = () => props.max ?? 100,
@@ -54,7 +65,8 @@ export default function Progress(props: {
             aria-hidden="true"
             style={{ width: `${Math.min(100, Math.max(0, (props.value / max()) * 100))}%` }}
             class={[
-              "h-full rounded-full bg-fl-accent",
+              "h-full rounded-full",
+              tones[props.tone ?? "accent"],
               rising().up
                 && "transition-[width] duration-300 ease-out motion-reduce:transition-none",
               "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",

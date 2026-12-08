@@ -6,6 +6,7 @@ export default {
   design: [
     "Its label is also its tooltip, so the two always match.",
     "It's 28px square, over the 24px minimum target.",
+    "Pressed, it's filled.",
   ],
   props: [
     { name: "label", type: "string", description: 'What it does, e.g. "Delete".' },
