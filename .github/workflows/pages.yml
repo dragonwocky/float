@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency: pages
 
@@ -18,15 +20,17 @@ jobs:
       - uses: pnpm/setup@v3
       - run: pnpm install --frozen-lockfile
       - run: pnpm --dir docs build --base="/${GITHUB_REPOSITORY#*/}/"
-      - working-directory: docs/dist
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          cp index.html 404.html
-          touch .nojekyll
-          git init -q -b pages
-          git add -A
-          git -c user.name="github-actions[bot]" \
-            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "docs: $GITHUB_SHA"
-          git push -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" pages
+      - run: cp docs/dist/index.html docs/dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
