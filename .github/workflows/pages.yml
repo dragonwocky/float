@@ -14,11 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 12
-          runtime: node@26
-          cache: true
+      - uses: pnpm/setup@v3
       - run: pnpm install --frozen-lockfile
       - run: pnpm --dir docs build --base="/${GITHUB_REPOSITORY#*/}/"
       - working-directory: docs/dist
