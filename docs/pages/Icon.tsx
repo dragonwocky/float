@@ -21,9 +21,9 @@ export default {
     },
     {
       name: "tone",
-      type: '"muted" | "subtle" | "accent" | "success" | "warning" | "danger"',
+      type: '"muted" | "subtle" | "accent" | "info" | "success" | "warning" | "danger"',
       description:
-        "Its colour, as Text's tones; without one, it's the colour of the text around it.",
+        "Its colour, as Text's tones, info, success and warning; without one, it's the colour of the text around it.",
     },
     { name: "class", type: "Class", description: "Recommended for position only." },
   ],

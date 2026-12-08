@@ -13,7 +13,7 @@ import Icon from "./Icon";
 // from info by colour
 const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
   info: () => (
-    <Icon class="text-sp-info">
+    <Icon tone="info">
       <Info />
     </Icon>
   ),

@@ -6,7 +6,8 @@ import type { Class } from "../types";
 // a paragraph: inline runs use <strong>, <code>, <small> and Link
 export default function Text(
   props: ParentProps<{
-    tone?: keyof typeof textTones;
+    // info, success and warning are for icons only
+    tone?: Exclude<keyof typeof textTones, "info" | "success" | "warning">;
     // small for metadata, not content; large for what a page is for, under its title
     size?: "small" | "large";
     class?: Class;

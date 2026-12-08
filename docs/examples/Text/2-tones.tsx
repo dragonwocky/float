@@ -7,8 +7,6 @@ export default function Tones() {
       <Text tone="muted">Muted</Text>
       <Text tone="subtle">Subtle</Text>
       <Text tone="accent">Accent</Text>
-      <Text tone="success">Success</Text>
-      <Text tone="warning">Warning</Text>
       <Text tone="danger">Danger</Text>
     </Stack>
   );

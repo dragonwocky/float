@@ -90,6 +90,7 @@ const textTones = {
   muted: "text-sp-muted",
   subtle: "text-sp-subtle",
   accent: "text-sp-accent",
+  info: "text-sp-info",
   success: "text-sp-success",
   warning: "text-sp-warning",
   danger: "text-sp-danger",
