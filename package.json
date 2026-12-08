@@ -1,7 +1,7 @@
 {
   "name": "@dragonwocky/float",
   "version": "0.1.0",
-  "description": "Calm, consistent web app interfaces from components that take meaning, not styles, built on the browser's own elements",
+  "description": "Float is a layered design system for apps and docs.",
   "license": "MIT",
   "author": "dragonwocky <thedragonring.bod@gmail.com> (https://dragonwocky.me/)",
   "repository": {
@@ -20,7 +20,10 @@
     "./src/components/Tooltip.tsx"
   ],
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "solid": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
     "./index.css": "./src/index.css",
     "./motion": "./src/motion.ts",
     "./router": "./src/router.ts",

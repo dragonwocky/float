@@ -1,44 +1,102 @@
 # float
 
-float is for building web apps that feel considered without a designer in the room. Its components take content and meaning, not styles: you say which fields belong together, which button is the main action, which notice is a warning, and float decides the spacing, type, colour and motion, the same way every time. Pages come out calm and consistent, from the first screen to the fiftieth.
-
-It leans on the browser rather than working around it. Each component is the platform's own element (`<dialog>`, popovers, `<select>`, `<table>`), so the keyboard, screen readers and the back button work as people expect, and newer features fall back to the browser's defaults where they're missing.
-
-It's written for Solid and Tailwind, and ships its source, so your app compiles only what it uses.
+Float is a layered design system for apps and docs.
 
 ## Install
 
-float ships its source, so your app compiles it, with Solid 2, Tailwind 4 and Vite. It's published as
-`@dragonwocky/float`; install it as `float`, the name its imports use:
+Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for icons.
 
 ```sh
-pnpm add float@npm:@dragonwocky/float
+pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @lucide/solid
+pnpm add -D vite @solidjs/vite-plugin @tailwindcss/vite typescript
 ```
 
-Or from git, by tag:
+## Set up
 
-```sh
-pnpm add @dragonwocky/float
+Add these files, and `"type": "module"` to `package.json`. Its styles replace Tailwind's own import.
+Then run `pnpm vite`.
+
+`vite.config.ts`
+
+```ts
+import solid from "@solidjs/vite-plugin";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [tailwindcss(), solid()] });
 ```
 
-Import its styles in your CSS, in place of Tailwind's own import:
+`tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
+```
+
+`src/index.css`
 
 ```css
 @import "@dragonwocky/float/index.css";
 ```
 
-Then import each component from its own path:
+`index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="h-dvh">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
+```
+
+`src/index.tsx`
 
 ```tsx
-import Button from "float/Button";
-import Stack from "float/Stack";
-import Text from "float/Text";
+import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/float";
+import House from "@lucide/solid/icons/house";
+import { render } from "@solidjs/web";
 
-<Stack>
-  <Text>Ready to publish?</Text>
-  <Button accent>Publish</Button>
-</Stack>;
+render(
+  () => (
+    <Shell>
+      <Sidebar>
+        <Item label="Home" href="/">
+          <House />
+        </Item>
+      </Sidebar>
+      <Page>
+        <Route pattern={{ pathname: "/" }}>
+          <Title title="Home" />
+        </Route>
+      </Page>
+    </Shell>
+  ),
+  document.querySelector("#root")!,
+);
 ```
+
+## Build with it
+
+Space with Stack, set type with Text and Heading, and group with Surface. Keep `class` to size and
+position. Wrap anything in a Skeleton to show it loading.
 
 ## Theming
 

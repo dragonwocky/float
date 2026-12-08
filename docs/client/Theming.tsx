@@ -202,7 +202,7 @@ export default function Theming() {
         <section>
           <Heading level={2}>Dark mode</Heading>
           <Text>
-            float follows the device's scheme in the stylesheet alone, so it's right before any
+            Dark mode follows the device's scheme in the stylesheet alone, so it's right before any
             script runs. Your own styles can use Tailwind's <code>dark:</code> variant, which
             follows a chosen scheme too. To read or choose one from code, see{" "}
             <Link href="/utilities/scheme">scheme</Link>.

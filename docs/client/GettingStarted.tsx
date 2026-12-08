@@ -1,9 +1,58 @@
 import { Code, Heading, Stack, Text, Title } from "@dragonwocky/float";
+import { createSignal } from "solid-js";
 
-const css = `@import "@dragonwocky/float/index.css";`,
-  shell = `import { render } from "@solidjs/web";
-import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/float";
+const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @lucide/solid
+pnpm add -D vite @solidjs/vite-plugin @tailwindcss/vite typescript`;
+
+const files: Record<string, { lang: string; code: string }> = {
+  "vite.config.ts": {
+    lang: "ts",
+    code: `import solid from "@solidjs/vite-plugin";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [tailwindcss(), solid()] });`,
+  },
+  "tsconfig.json": {
+    lang: "json",
+    code: `{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}`,
+  },
+  "src/index.css": {
+    lang: "css",
+    code: `@import "@dragonwocky/float/index.css";`,
+  },
+  "index.html": {
+    lang: "html",
+    code: `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="h-dvh">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>`,
+  },
+  "src/index.tsx": {
+    lang: "tsx",
+    code: `import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
+import { render } from "@solidjs/web";
 
 render(
   () => (
@@ -21,59 +70,51 @@ render(
     </Shell>
   ),
   document.querySelector("#root")!,
-);`;
+);`,
+  },
+};
 
 export default function GettingStarted() {
+  const [filename, setFilename] = createSignal("vite.config.ts");
   return (
     <div class="max-w-4xl">
       <Title
         title="Getting started"
-        description="Components that take content and meaning, not styles, and decide the spacing, type, colour and motion the same way every time, on the browser's own elements."
+        description="Float is a layered design system for apps and docs."
       />
       <Stack gap="section">
         <section>
           <Heading level={2}>Install</Heading>
           <Stack gap="group">
             <Text>
-              float is installed from GitHub, and ships its source: your app compiles it, with
-              Solid 2, Tailwind 4 and Vite.
+              Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
+              icons.
             </Text>
-            <Code lang="sh" code="pnpm add @dragonwocky/float" lineNumbers={false} />
-            <Text>Then import its styles in your CSS, in place of Tailwind's own import.</Text>
-            <Code lang="css" code={css} lineNumbers={false} />
+            <Code lang="sh" code={install} lineNumbers={false} />
           </Stack>
         </section>
         <section>
-          <Heading level={2}>Use it</Heading>
+          <Heading level={2}>Set up</Heading>
           <Stack gap="group">
             <Text>
-              Import components from float. An app's Shell holds a Sidebar and a Page of Routes,
-              each of which starts with a Title.
+              Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
+              styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
             </Text>
-            <Code lang="tsx" code={shell} />
+            <Code
+              files={Object.keys(files)}
+              filename={filename()}
+              setFilename={setFilename}
+              lang={files[filename()].lang}
+              code={files[filename()].code}
+            />
           </Stack>
         </section>
         <section>
-          <Heading level={2}>How it works</Heading>
-          <Stack gap="group">
-            <Text>
-              Components take content and meaning, not styles. Spacing comes from Stack, which
-              spaces things by how closely they're related; type from Text and Heading; and cards
-              from Surface, whose corners nest. Every component takes a <code>class</code> too, as a
-              string, array or object, but it's best kept to size and position: styles beyond those
-              are what the components keep consistent.
-            </Text>
-            <Text>
-              Any of them can be drawn as a loading skeleton: wrap them in a Skeleton, with stand-in
-              content, and each draws its own shape.
-            </Text>
-            <Text>
-              Each component's page says how it looks and behaves, how it's read and used from the
-              keyboard, and what it falls back to in browsers without the features it's built on.
-              The utilities they're built on, e.g. the router and the colour scheme, are yours to
-              use too.
-            </Text>
-          </Stack>
+          <Heading level={2}>Build with it</Heading>
+          <Text>
+            Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
+            <code>class</code> to size and position. Wrap anything in a Skeleton to show it loading.
+          </Text>
         </section>
       </Stack>
     </div>

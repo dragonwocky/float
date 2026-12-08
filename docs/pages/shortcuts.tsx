@@ -4,7 +4,7 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Utilities",
-  description: "float's default shortcuts, the platform's modifiers, and a check for your own.",
+  description: "The default shortcuts, the platform's modifiers, and a check for your own.",
   imports: 'import { ctrl, isShortcut, mod } from "@dragonwocky/float";',
   props: [
     {
