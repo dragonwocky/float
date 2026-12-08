@@ -25,6 +25,12 @@ export default {
         "Links under a label, like this site's. Its `href` is an overview of its pages, which its label links to; with an `icon`, the two stand in for it collapsed.",
     },
     {
+      name: "brand",
+      type: "JSX.Element",
+      description:
+        "The app's mark, e.g. an `<img>` 16px square: atop the sidebar, or centred on the bar on narrow windows.",
+    },
+    {
       name: "label",
       type: "string",
       default: '"Main"',
@@ -38,7 +44,7 @@ export default {
     'Each group is a `role="group"` named by its label.',
     "Opened over the page, it's a modal dialog: the page is inert, and Escape closes it.",
     "Its edge is a separator: Arrow left and right, Home and End resize it, and Enter collapses it.",
-    "⇧⌘L toggles the theme, and ⌃[ the sidebar.",
+    "Its theme is a select of light, dark and system; ⇧⌘L toggles light and dark, and ⌃[ the sidebar.",
   ],
   dos: [
     "Put the app's top-level sections first, with icons; group the rest under labels.",

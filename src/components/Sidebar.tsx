@@ -1,19 +1,21 @@
 import Moon from "@lucide/solid/icons/moon";
 import PanelLeft from "@lucide/solid/icons/panel-left";
 import Sun from "@lucide/solid/icons/sun";
+import SunMoon from "@lucide/solid/icons/sun-moon";
 import { dynamic, type JSX } from "@solidjs/web";
 import {
   createContext,
   createEffect,
   createSignal,
   createUniqueId,
+  For,
   onSettled,
   Show,
   type ParentProps,
 } from "solid-js";
 
 import { duration, route } from "../router";
-import { scheme, toggleScheme } from "../scheme";
+import { schemeChoice, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
@@ -191,10 +193,68 @@ function Group(
   );
 }
 
+const themes: { value: SchemeChoice; label: string; icon: () => JSX.Element }[] = [
+  { value: "light", label: "Light theme", icon: () => <Sun /> },
+  { value: "dark", label: "Dark theme", icon: () => <Moon /> },
+  { value: "system", label: "System theme", icon: () => <SunMoon /> },
+];
+
+// a select drawn as an Item: the chosen theme's icon, and its label unless collapsed
+function Theme(props: { class?: Class }) {
+  return (
+    <div class={["block", bar() ? "pl-0" : "pl-4", props.class]}>
+      <select
+        aria-label="Theme"
+        aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
+        value={schemeChoice()}
+        onChange={(event) => setScheme(event.currentTarget.value as SchemeChoice)}
+        class={[
+          "[appearance:base-select] flex items-center w-full h-8 rounded-md text-sm font-medium cursor-pointer",
+          bar() ? "px-2" : "px-3",
+          "text-sp-muted hover:bg-sp-hover hover:text-sp-fg focus-visible:outline-2 outline-sp-accent",
+          "[&::picker-icon]:hidden",
+          // as a Select's dropdown, at least as wide as the expanded sidebar's links
+          "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1 [&::picker(select)]:p-1",
+          "[&::picker(select)]:rounded-lg [&::picker(select)]:border-0 [&::picker(select)]:ring [&::picker(select)]:ring-sp-border",
+          "[&::picker(select)]:bg-sp-raised [&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
+          "open:[&::picker(select)]:min-w-[max(anchor-size(width),--spacing(32))]",
+          "open:[&::picker(select)]:animate-menu-in motion-reduce:[&::picker(select)]:animate-none",
+        ]}
+      >
+        <button type="button" class="flex items-center w-full min-w-0">
+          <selectedcontent
+            class={[
+              "flex items-center gap-3 min-w-0 [&>svg]:size-4 [&>svg]:shrink-0",
+              // squeezed out, as an Item's label is
+              (collapsed() || bar()) && "[&>span]:hidden",
+            ]}
+          />
+        </button>
+        <For each={themes}>
+          {(theme) => (
+            <option
+              value={theme.value}
+              class={[
+                "flex items-center gap-2 px-2 py-1.5 rounded-[calc(var(--radius-lg)-var(--spacing))]",
+                "text-sm font-normal text-sp-fg cursor-pointer outline-none",
+                "hover:bg-sp-hover focus-visible:bg-sp-hover [&>svg]:size-4 [&>svg]:text-sp-muted",
+                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-sp-accent",
+              ]}
+            >
+              {theme.icon()}
+              <span class="truncate">{theme.label}</span>
+            </option>
+          )}
+        </For>
+      </select>
+    </div>
+  );
+}
+
 export default function Sidebar(
   props: ParentProps<{
     // the app's mark: atop the sidebar, or centred on the bar
-    logo?: JSX.Element;
+    brand?: JSX.Element;
     footer?: JSX.Element;
     // names its links' landmark
     label?: string;
@@ -359,16 +419,17 @@ export default function Sidebar(
         aria-modal={over() ? "true" : undefined}
         aria-label={over() ? "Sidebar" : undefined}
       >
-        <Show when={props.logo}>
+        <Show when={props.brand}>
           {/* in line with the links' icons, as an Item is padded */}
           <div
             class={
               bar()
                 ? "absolute left-1/2 -translate-x-1/2 flex items-center h-8"
-                : "flex items-center h-8 pl-4 mb-3"
+                : // not squeezed by the links when they overflow, which would move them as it collapses
+                  "shrink-0 flex items-center h-8 pl-4 mb-3"
             }
           >
-            <div class={["flex", !bar() && "px-3"]}>{props.logo}</div>
+            <div class={["flex", !bar() && "px-3"]}>{props.brand}</div>
           </div>
         </Show>
         <nav
@@ -405,18 +466,8 @@ export default function Sidebar(
             class="absolute top-0 left-0 w-1 rounded-lg bg-sp-accent pointer-events-none"
           />
         </nav>
-        <Item
-          label={scheme() === "dark" ? "Light theme" : "Dark theme"}
-          shortcut={[mod, "⇧", "L"]}
-          onClick={toggleScheme}
-          bar
-          // as far from the links as their groups are from each other
-          class={bar() ? "ml-auto" : "mt-3"}
-        >
-          <Show when={scheme() === "dark"} fallback={<Moon />}>
-            <Sun />
-          </Show>
-        </Item>
+        {/* as far from the links as their groups are from each other */}
+        <Theme class={bar() ? "ml-auto" : "mt-3"} />
         <Item
           label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
           shortcut={[ctrl, "["]}

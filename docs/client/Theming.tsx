@@ -203,20 +203,23 @@ export default function Theming() {
           <Stack gap="group">
             <Text>
               sparks follows the device's scheme, in the stylesheet alone, so it's right before any
-              script runs and as the device changes. Once one's chosen, with the Sidebar's button,{" "}
-              <code>⇧⌘L</code> in the Shell, or <code>setScheme("dark")</code>, it's kept in
-              localStorage as <code>sp-color-scheme</code> and <code>.light</code> or{" "}
-              <code>.dark</code> is added to the root. Your own styles can use Tailwind's{" "}
-              <code>dark:</code> variant, which follows both.
+              script runs and as the device changes. Once light or dark is chosen, with the
+              Sidebar's theme select, <code>⇧⌘L</code> in the Shell, or{" "}
+              <code>setScheme("dark")</code>, it's kept in localStorage as{" "}
+              <code>sp-color-scheme</code> and <code>.light</code> or <code>.dark</code> is added to
+              the root. Your own styles can use Tailwind's <code>dark:</code> variant, which follows
+              both. Choosing system removes the class, and the device's is followed again.
             </Text>
             <Code
               lang="ts"
-              code={`import { scheme, setScheme, toggleScheme } from "@dragonwocky/sparks";
+              code={`import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/sparks";
 
 scheme(); // "light" | "dark": the one shown
+schemeChoice(); // "light" | "dark" | "system": the one chosen
 setScheme("dark"); // keeps it and applies it
-setScheme(); // applies the one kept, or the device's, as importing it does
-toggleScheme(); // the other one`}
+setScheme("system"); // follows the device's
+setScheme(); // applies the one kept, as importing it does
+toggleScheme(); // the other of light and dark, from the one shown`}
             />
           </Stack>
         </section>

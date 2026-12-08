@@ -3,26 +3,32 @@ import { createSignal } from "solid-js";
 import { stored } from "./storage";
 
 type Scheme = "light" | "dark";
+// system follows the device's
+type SchemeChoice = Scheme | "system";
 
 const KEY = "sp-color-scheme",
   device = matchMedia("(prefers-color-scheme: dark)"),
-  deviceScheme = (): Scheme => (device.matches ? "dark" : "light"),
-  kept = (): Scheme | undefined => {
-    const scheme = stored.get(KEY);
-    return scheme === "light" || scheme === "dark" ? scheme : undefined;
+  kept = (): SchemeChoice => {
+    const choice = stored.get(KEY);
+    return choice === "light" || choice === "dark" ? choice : "system";
   },
-  [scheme, setShown] = createSignal<Scheme>(kept() ?? deviceScheme());
+  shown = (choice: SchemeChoice): Scheme =>
+    choice === "system" ? (device.matches ? "dark" : "light") : choice,
+  [choice, setChoice] = createSignal<SchemeChoice>(kept()),
+  [scheme, setShown] = createSignal<Scheme>(shown(kept()));
 
-// keeps the scheme given, then applies the one kept, or the device's. the device's is followed
-// by the stylesheet, with no class, so it's right before this runs and as the device changes
-const setScheme = (to?: Scheme) => {
+// keeps the choice given, then applies the one kept. system is followed by the stylesheet, with no
+// class, so it's right before this runs and as the device changes
+const setScheme = (to?: SchemeChoice) => {
     if (to) stored.set(KEY, to);
     const chosen = kept(),
       root = document.documentElement.classList;
     root.toggle("light", chosen === "light");
     root.toggle("dark", chosen === "dark");
-    setShown(chosen ?? deviceScheme());
+    setChoice(chosen);
+    setShown(shown(chosen));
   },
+  // the other of light and dark, from the one shown, e.g. the device's on system
   toggleScheme = () => setScheme(scheme() === "dark" ? "light" : "dark");
 
 // applied once loaded, outside any component, as writes in one aren't allowed; then the
@@ -30,4 +36,4 @@ const setScheme = (to?: Scheme) => {
 setScheme();
 device.addEventListener("change", () => setScheme());
 
-export { scheme, setScheme, toggleScheme, type Scheme };
+export { choice as schemeChoice, scheme, setScheme, toggleScheme, type Scheme, type SchemeChoice };
