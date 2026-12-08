@@ -62,7 +62,7 @@ export default function ConfirmDelete() {
           }}
         >
           <Stack gap="group">
-            <Stack gap="related">
+            <Stack>
               <Heading level={2}>Delete {name}?</Heading>
               <Text tone="muted">
                 Its services and their data are deleted too, and can't be brought back.

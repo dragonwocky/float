@@ -27,7 +27,7 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
     <Show when={doc()} fallback={<NotFound />}>
       {(doc) => (
         <Stack gap="section" class="max-w-4xl">
-          <div>
+          <Stack gap="group">
             <Title
               title={doc().name}
               parents={[{ label: doc().group, href: `/${slug(doc().group)}` }]}
@@ -38,67 +38,76 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
               lang="ts"
               lineNumbers={false}
             />
-          </div>
+          </Stack>
           <For each={examples(doc().name)}>
             {(example) => (
               <section>
-                <Heading level={2}>{example.title}</Heading>
-                <Example example={example} />
+                <Stack>
+                  <Heading level={2}>{example.title}</Heading>
+                  <Example example={example} />
+                </Stack>
               </section>
             )}
           </For>
           <Show when={doc().shortcuts}>
             {(shortcuts) => (
               <section>
-                <Heading level={2}>Default shortcuts</Heading>
-                <Table
-                  rows={shortcuts()}
-                  columns={[
-                    {
-                      label: "Keys",
-                      header: true,
-                      cell: (shortcut) => <Shortcut keys={shortcut.keys} />,
-                    },
-                    { label: "Does", cell: (shortcut) => shortcut.does },
-                  ]}
-                />
+                <Stack>
+                  <Heading level={2}>Default shortcuts</Heading>
+                  <Table
+                    rows={shortcuts()}
+                    columns={[
+                      {
+                        label: "Keys",
+                        header: true,
+                        cell: (shortcut) => <Shortcut keys={shortcut.keys} />,
+                      },
+                      { label: "Does", cell: (shortcut) => shortcut.does },
+                    ]}
+                  />
+                </Stack>
               </section>
             )}
           </Show>
           <Show when={doc().props.length}>
             <section>
-              <Heading level={2}>{utility() ? "Exports" : "Props"}</Heading>
-              <Table
-                rows={doc().props}
-                columns={[
-                  {
-                    label: utility() ? "Export" : "Prop",
-                    header: true,
-                    class: "font-mono",
-                    cell: (prop) => prop.name,
-                  },
-                  { label: "Type", class: "font-mono text-fl-muted", cell: (prop) => prop.type },
-                  {
-                    label: "Default",
-                    class: "font-mono text-fl-muted",
-                    cell: (prop) => prop.default ?? "—",
-                  },
-                  { label: "Description", cell: (prop) => <Prose text={prop.description} /> },
-                ]}
-              />
+              <Stack>
+                <Heading level={2}>{utility() ? "Exports" : "Props"}</Heading>
+                <Table
+                  rows={doc().props}
+                  columns={[
+                    {
+                      label: utility() ? "Export" : "Prop",
+                      header: true,
+                      class: "font-mono",
+                      cell: (prop) => prop.name,
+                    },
+                    { label: "Type", class: "font-mono text-fl-muted", cell: (prop) => prop.type },
+                    {
+                      label: "Default",
+                      class: "font-mono text-fl-muted",
+                      cell: (prop) => prop.default ?? "—",
+                    },
+                    { label: "Description", cell: (prop) => <Prose text={prop.description} /> },
+                  ]}
+                />
+              </Stack>
             </section>
           </Show>
           <Show when={doc().dos || doc().donts}>
             <section>
-              <Heading level={2} class="mb-4">
-                Usage
-              </Heading>
               {/* Do and Don't only label two lists; one alone is just the section's */}
               <Show
                 when={doc().dos && doc().donts}
-                fallback={<Bullets>{bullets(doc().dos ?? doc().donts!)}</Bullets>}
+                fallback={
+                  <>
+                    <Heading level={2}>Usage</Heading>
+                    <Bullets>{bullets(doc().dos ?? doc().donts!)}</Bullets>
+                  </>
+                }
               >
                 <Stack gap="group">
+                  <Heading level={2}>Usage</Heading>
                   <div>
                     <Heading level={3}>Do</Heading>
                     <Bullets>{bullets(doc().dos!)}</Bullets>

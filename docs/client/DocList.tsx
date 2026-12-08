@@ -8,7 +8,7 @@ import Prose from "./Prose";
 // a group's components, each with what it's for
 export default function ComponentList(props: { group: Doc["group"] }) {
   return (
-    <div class="max-w-4xl">
+    <Stack gap="group" class="max-w-4xl">
       <Title title={props.group} />
       <List>
         <For each={docs.filter((doc) => doc.group === props.group)}>
@@ -24,6 +24,6 @@ export default function ComponentList(props: { group: Doc["group"] }) {
           )}
         </For>
       </List>
-    </div>
+    </Stack>
   );
 }

@@ -42,7 +42,7 @@ export default function Title(
     if (navigated() && first()) $title?.querySelector("h1")?.focus({ preventScroll: true });
   });
   return (
-    <div class={["mb-6", props.class]}>
+    <div class={props.class}>
       {/* as tall with actions as without, so titles don't move between pages */}
       <Stack direction="horizontal" gap="group" justify="between" class="min-h-9">
         <div ref={(el) => ($title = el)} class="min-w-0">

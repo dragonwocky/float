@@ -6,7 +6,7 @@ export default {
   design: [
     "Four gaps, by relationship rather than size: `related`, `default`, `group` and `section`.",
     "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
-    "Components have no margins of their own, apart from a heading's under it, which a Stack replaces with its gap.",
+    "Components have no margins around them, so a Stack's gap is all the space between them; except Bullets and Numbers, which space themselves after a heading or paragraph, and Page, which keeps its margin in the Shell.",
     "A horizontal stack wraps, its rows spaced as a vertical stack's. Text at its end fills the rest of its row, so it wraps beside an icon rather than dropping below.",
   ],
   props: [
@@ -43,6 +43,7 @@ export default {
   semantics: ["A `<div>` with no role: use List for a list."],
   dos: [
     "Pick the gap by how related things are, and let the step set the size.",
+    "Keep Bullets and Numbers, with the heading or paragraph above them, out of a Stack, in a `<section>` or `<div>`.",
     "Let a horizontal stack wrap; use `breakpoint` only when wrapped items would look uneven.",
   ],
   donts: ["Don't add margins to what's in a Stack to tune the spacing."],

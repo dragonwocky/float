@@ -77,46 +77,53 @@ render(
 export default function GettingStarted() {
   const [filename, setFilename] = createSignal("vite.config.ts");
   return (
-    <div class="max-w-4xl">
+    <Stack gap="group" class="max-w-4xl">
       <Title
         title="Getting started"
         description="Float is a layered design system for apps and docs."
       />
       <Stack gap="section">
         <section>
-          <Heading level={2}>Install</Heading>
-          <Stack gap="group">
-            <Text>
-              Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
-              icons.
-            </Text>
-            <Code lang="sh" code={install} lineNumbers={false} />
+          <Stack>
+            <Heading level={2}>Install</Heading>
+            <Stack gap="group">
+              <Text>
+                Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended
+                for icons.
+              </Text>
+              <Code lang="sh" code={install} lineNumbers={false} />
+            </Stack>
           </Stack>
         </section>
         <section>
-          <Heading level={2}>Set up</Heading>
-          <Stack gap="group">
-            <Text>
-              Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
-              styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
-            </Text>
-            <Code
-              files={Object.keys(files)}
-              filename={filename()}
-              setFilename={setFilename}
-              lang={files[filename()].lang}
-              code={files[filename()].code}
-            />
+          <Stack>
+            <Heading level={2}>Set up</Heading>
+            <Stack gap="group">
+              <Text>
+                Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
+                styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
+              </Text>
+              <Code
+                files={Object.keys(files)}
+                filename={filename()}
+                setFilename={setFilename}
+                lang={files[filename()].lang}
+                code={files[filename()].code}
+              />
+            </Stack>
           </Stack>
         </section>
         <section>
-          <Heading level={2}>Build with it</Heading>
-          <Text>
-            Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
-            <code>class</code> to size and position. Wrap anything in a Skeleton to show it loading.
-          </Text>
+          <Stack>
+            <Heading level={2}>Build with it</Heading>
+            <Text>
+              Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
+              <code>class</code> to size and position. Wrap anything in a Skeleton to show it
+              loading.
+            </Text>
+          </Stack>
         </section>
       </Stack>
-    </div>
+    </Stack>
   );
 }

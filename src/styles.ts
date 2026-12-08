@@ -139,9 +139,10 @@ const checkClass = (error?: string) => [
 const checkLabelClass =
   "items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
 
-// Bullets' and Numbers': set as Text is, looser, and apart from a heading above
+// Bullets' and Numbers': set as Text is, looser, and as far from a heading or paragraph above as
+// items are apart; less after a paragraph, whose line isn't trimmed to its letters
 const proseListClass =
-  "max-w-prose list-none space-y-4 text-sm/relaxed text-pretty [:is(h2,h3)+&]:mt-4";
+  "max-w-prose list-none space-y-4 text-sm/relaxed text-pretty [:is(h2,h3)+&]:mt-4 [p+&]:mt-2.75";
 
 // their items: markers drawn in the line, so they start at the left edge, as the text above does,
 // with the lines after hung beside them

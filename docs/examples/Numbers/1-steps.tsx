@@ -1,10 +1,10 @@
-import { Numbers, Stack, Text } from "@dragonwocky/float";
+import { Numbers, Text } from "@dragonwocky/float";
 
 export default function Steps() {
   return (
-    <Stack gap="related">
+    <div>
       <Text>To send an invoice:</Text>
       <Numbers>{["Add the client.", "Add each item.", "Download the PDF."]}</Numbers>
-    </Stack>
+    </div>
   );
 }

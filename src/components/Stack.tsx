@@ -67,8 +67,6 @@ export default function Stack(
               props.breakpoint && ["*:grow", below[props.breakpoint]],
             ]
           : ["flex-col", props.align && aligns[props.align]],
-        // spaced by the gap alone, not by a heading's own margin too
-        "[&>:is(h2,h3)]:mb-0",
         props.class,
       ]}
     >

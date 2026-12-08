@@ -1,12 +1,12 @@
-import { Button, setPalette, Title, Icon } from "@dragonwocky/float";
+import { Button, setPalette, Stack, Title, Icon } from "@dragonwocky/float";
 import Rocket from "@lucide/solid/icons/rocket";
 import Search from "@lucide/solid/icons/search";
 
 export default function NotFound() {
   return (
-    <>
+    <Stack gap="group">
       <Title title="Page not found" description="This page could not be found." />
-      <div class="mt-6 flex gap-2">
+      <Stack direction="horizontal" gap="related">
         <Button href="/" accent>
           <Icon>
             <Rocket />
@@ -19,7 +19,7 @@ export default function NotFound() {
           </Icon>
           Search
         </Button>
-      </div>
-    </>
+      </Stack>
+    </Stack>
   );
 }

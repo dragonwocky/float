@@ -61,25 +61,26 @@ export default function Section(
         props.class,
       ]}
     >
-      <Stack direction="horizontal" gap="group" justify="between" class="mb-3">
-        {/* spaced by its row, so the arrows centre on it */}
-        <Heading level={2} id={heading}>
-          {props.title}
-        </Heading>
-        <Stack direction="horizontal" gap="related">
-          <Action label={labels[-1]} disabled={first()} onClick={() => go(-1)}>
-            <Icon>
-              <ArrowUp />
-            </Icon>
-          </Action>
-          <Action label={labels[1]} disabled={last()} onClick={() => go(1)}>
-            <Icon>
-              <ArrowDown />
-            </Icon>
-          </Action>
+      <Stack>
+        <Stack direction="horizontal" gap="group" justify="between">
+          <Heading level={2} id={heading}>
+            {props.title}
+          </Heading>
+          <Stack direction="horizontal" gap="related">
+            <Action label={labels[-1]} disabled={first()} onClick={() => go(-1)}>
+              <Icon>
+                <ArrowUp />
+              </Icon>
+            </Action>
+            <Action label={labels[1]} disabled={last()} onClick={() => go(1)}>
+              <Icon>
+                <ArrowDown />
+              </Icon>
+            </Action>
+          </Stack>
         </Stack>
+        <div>{props.children}</div>
       </Stack>
-      {props.children}
     </section>
   );
 }

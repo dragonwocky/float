@@ -5,6 +5,7 @@ import {
   Row,
   Menu,
   Skeleton,
+  Stack,
   Table,
   Tabs,
   Text,
@@ -25,7 +26,7 @@ const services = [
 // a project's page: its actions in a menu by its title, and a tab for each view of it
 export default function Views() {
   return (
-    <>
+    <Stack gap="group">
       <Title title="Website" parents={[{ label: "Projects", href: "#" }]}>
         <Menu
           label="Project actions"
@@ -92,6 +93,6 @@ export default function Views() {
           },
         ]}
       />
-    </>
+    </Stack>
   );
 }

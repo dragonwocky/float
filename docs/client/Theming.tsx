@@ -105,110 +105,119 @@ export default function Theming() {
     setPicked((n) => n + 1);
   });
   return (
-    <div class="max-w-4xl">
+    <Stack gap="group" class="max-w-4xl">
       <Title
         title="Theming"
         description="Every colour is worked out from two: a base, which tints the neutrals, and an accent. Dark mode is worked out from the same two."
       />
       <Stack gap="section">
         <section>
-          <Heading level={2}>Choose your colours</Heading>
-          <Stack gap="group">
-            <Text>
-              Set either in your CSS, after importing float. Any colour works: the base's lightness
-              is ignored, so the neutrals stay as readable.
-            </Text>
-            <Code
-              lang="css"
-              code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
-            />
-            <Text>Or try some here, on every page, until you reload.</Text>
-            <Stack direction="horizontal" gap="group" align="end">
-              <For each={["Base", "Accent"]}>
-                {(label, i) => (
-                  <Input
-                    label={label}
-                    type="color"
-                    value={values()[i()]}
-                    setValue={(value) => pick(themed[i()], value)}
-                  />
-                )}
-              </For>
-              <Button
-                onClick={() => {
-                  cancelAnimationFrame(frame);
-                  themed.forEach((name) => style.removeProperty(name));
-                  readValues();
-                  setPicked((n) => n + 1);
-                }}
-              >
-                Reset
-              </Button>
+          <Stack>
+            <Heading level={2}>Choose your colours</Heading>
+            <Stack gap="group">
+              <Text>
+                Set either in your CSS, after importing float. Any colour works: the base's
+                lightness is ignored, so the neutrals stay as readable.
+              </Text>
+              <Code
+                lang="css"
+                code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
+              />
+              <Text>Or try some here, on every page, until you reload.</Text>
+              <Stack direction="horizontal" gap="group" align="end">
+                <For each={["Base", "Accent"]}>
+                  {(label, i) => (
+                    <Input
+                      label={label}
+                      type="color"
+                      value={values()[i()]}
+                      setValue={(value) => pick(themed[i()], value)}
+                    />
+                  )}
+                </For>
+                <Button
+                  onClick={() => {
+                    cancelAnimationFrame(frame);
+                    themed.forEach((name) => style.removeProperty(name));
+                    readValues();
+                    setPicked((n) => n + 1);
+                  }}
+                >
+                  Reset
+                </Button>
+              </Stack>
             </Stack>
           </Stack>
         </section>
         <section>
-          <Heading level={2}>Surfaces</Heading>
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-6">
-            <For each={Object.entries(surfaces)}>
-              {([name, bg]) => (
-                <Stack gap="related">
-                  <div class={["h-12 rounded-md border border-fl-border", bg]} />
-                  <Text size="small" tone="muted">
-                    <code>fl-{name}</code>
-                  </Text>
-                </Stack>
-              )}
-            </For>
-          </div>
-        </section>
-        <section>
-          <Heading level={2}>Contrast</Heading>
-          <Stack gap="group">
-            <Text>
-              Each text colour on each background, as WCAG measures it, for the colours and theme
-              you're seeing. 14px text needs 4.5, which every colour meets with any base and accent.
-            </Text>
-            <Table
-              // the same rows throughout, so only their numbers change
-              rows={Object.keys(texts) as (keyof typeof texts)[]}
-              columns={[
-                {
-                  label: "Text",
-                  header: true,
-                  cell: (text) => <span class={texts[text]}>fl-{text}</span>,
-                },
-                ...Object.keys(backgrounds).map((bg, i) => ({
-                  label: `On fl-${bg}`,
-                  cell: (text: keyof typeof texts) => {
-                    const ratio = () => ratios()[text]?.[i] ?? 0;
-                    return (
-                      <Stack direction="horizontal" gap="related">
-                        <span class="tabular-nums">{ratio().toFixed(1)}</span>
-                        <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
-                      </Stack>
-                    );
-                  },
-                })),
-              ]}
-            />
-            <div aria-hidden="true" class="hidden">
-              <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
-                {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
+          <Stack>
+            <Heading level={2}>Surfaces</Heading>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-6">
+              <For each={Object.entries(surfaces)}>
+                {([name, bg]) => (
+                  <Stack gap="related">
+                    <div class={["h-12 rounded-md border border-fl-border", bg]} />
+                    <Text size="small" tone="muted">
+                      <code>fl-{name}</code>
+                    </Text>
+                  </Stack>
+                )}
               </For>
             </div>
           </Stack>
         </section>
         <section>
-          <Heading level={2}>Dark mode</Heading>
-          <Text>
-            Dark mode follows the device's scheme in the stylesheet alone, so it's right before any
-            script runs. Your own styles can use Tailwind's <code>dark:</code> variant, which
-            follows a chosen scheme too. To read or choose one from code, see{" "}
-            <Link href="/utilities/scheme">scheme</Link>.
-          </Text>
+          <Stack>
+            <Heading level={2}>Contrast</Heading>
+            <Stack gap="group">
+              <Text>
+                Each text colour on each background, as WCAG measures it, for the colours and theme
+                you're seeing. 14px text needs 4.5, which every colour meets with any base and
+                accent.
+              </Text>
+              <Table
+                // the same rows throughout, so only their numbers change
+                rows={Object.keys(texts) as (keyof typeof texts)[]}
+                columns={[
+                  {
+                    label: "Text",
+                    header: true,
+                    cell: (text) => <span class={texts[text]}>fl-{text}</span>,
+                  },
+                  ...Object.keys(backgrounds).map((bg, i) => ({
+                    label: `On fl-${bg}`,
+                    cell: (text: keyof typeof texts) => {
+                      const ratio = () => ratios()[text]?.[i] ?? 0;
+                      return (
+                        <Stack direction="horizontal" gap="related">
+                          <span class="tabular-nums">{ratio().toFixed(1)}</span>
+                          <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
+                        </Stack>
+                      );
+                    },
+                  })),
+                ]}
+              />
+              <div aria-hidden="true" class="hidden">
+                <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
+                  {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
+                </For>
+              </div>
+            </Stack>
+          </Stack>
+        </section>
+        <section>
+          <Stack>
+            <Heading level={2}>Dark mode</Heading>
+            <Text>
+              Dark mode follows the device's scheme in the stylesheet alone, so it's right before
+              any script runs. Your own styles can use Tailwind's <code>dark:</code> variant, which
+              follows a chosen scheme too. To read or choose one from code, see{" "}
+              <Link href="/utilities/scheme">scheme</Link>.
+            </Text>
+          </Stack>
         </section>
       </Stack>
-    </div>
+    </Stack>
   );
 }

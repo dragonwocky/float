@@ -3,7 +3,7 @@ import { Button, Heading, Stack, Text } from "@dragonwocky/float";
 export default function Gaps() {
   return (
     <Stack gap="group">
-      <Stack gap="related">
+      <Stack>
         <Heading level={3}>Notifications</Heading>
         <Text tone="muted">Sent when someone mentions you.</Text>
       </Stack>

@@ -3,14 +3,12 @@ import type { ParentProps } from "solid-js";
 
 import type { Class } from "../types";
 
-// set closer to what they head than to what's before them; a page's h1 is placed by Title
+// with no margins: a Stack spaces them. a page's h1 is placed by Title
 const levels = {
   1: "font-display font-semibold text-2xl",
   // apart from 14px body text by size and colour, so medium is weight enough
-  // spaced from what they introduce on Stack's scale: default under a section's, related under a
-  // group's; a Stack's own gap replaces it
-  2: "mb-3 text-lg font-medium",
-  3: "mb-1.5 text-base font-medium text-fl-muted",
+  2: "text-lg font-medium",
+  3: "text-base font-medium text-fl-muted",
 };
 
 export default function Heading(
