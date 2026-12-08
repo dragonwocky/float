@@ -1,4 +1,4 @@
-import { Heading, Surface, Text } from "sparks";
+import { Heading, Surface, Text } from "@dragonwocky/sparks";
 
 export default function Card() {
   return (

@@ -1,5 +1,5 @@
+import { Checkbox, Field, Stack } from "@dragonwocky/sparks";
 import { createSignal, For } from "solid-js";
-import { Checkbox, Field, Stack } from "sparks";
 
 const channels = ["Email", "Push", "SMS"];
 

@@ -1,4 +1,4 @@
-import { Link, Text } from "sparks";
+import { Link, Text } from "@dragonwocky/sparks";
 
 export default function InText() {
   return (

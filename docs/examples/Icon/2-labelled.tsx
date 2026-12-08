@@ -1,5 +1,5 @@
+import { Icon, Text } from "@dragonwocky/sparks";
 import Lock from "@lucide/solid/icons/lock";
-import { Icon, Text } from "sparks";
 
 export default function Labelled() {
   return (

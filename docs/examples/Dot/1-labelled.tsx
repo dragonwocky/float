@@ -1,4 +1,4 @@
-import { Dot, Stack, Text } from "sparks";
+import { Dot, Stack, Text } from "@dragonwocky/sparks";
 
 export default function Labelled() {
   return (

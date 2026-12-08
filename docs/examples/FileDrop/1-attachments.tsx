@@ -1,5 +1,5 @@
+import { FileDrop } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { FileDrop } from "sparks";
 
 export default function Attachments() {
   const [files, setFiles] = createSignal<File[]>([]);

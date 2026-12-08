@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "Spreads items over a surface that scrolls both ways, zooms, and can be dragged.",
-  imports: 'import { Canvas, Layer } from "sparks";',
+  imports: 'import { Canvas, Layer } from "@dragonwocky/sparks";',
   props: [
     { name: "label", type: "string", description: "What it shows." },
     {

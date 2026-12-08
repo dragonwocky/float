@@ -3,10 +3,10 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A field for code, highlighted as it's typed, which can point out warnings.",
-  imports: 'import { CodeEditor, type Warning, type Mark } from "sparks";',
+  imports: 'import { CodeEditor, type Warning, type Mark } from "@dragonwocky/sparks";',
   design: [
-    "Its colours match Code's.",
-    "Indentation and runs of spaces show as dots.",
+    "Its colours, and its filename, tabs and copy button, match Code's.",
+    "Indentation and runs of spaces show as dots, unless `spaces` is false.",
     "Warnings are underlined in red and listed under it.",
   ],
   props: [
@@ -39,9 +39,32 @@ export default {
       description: "`{ start, end, title, detail }`, where detail marks code with backticks.",
     },
     {
+      name: "lineNumbers",
+      type: "boolean",
+      default: "true",
+      description: "A gutter of line numbers beside the code, which stays put as it scrolls.",
+    },
+    {
+      name: "spaces",
+      type: "boolean",
+      default: "true",
+      description: "Indentation, trailing spaces and runs of them shown as dots.",
+    },
+    {
       name: "filename",
       type: "string",
       description: "Shown above the code, inside its border, e.g. `compose.yaml`.",
+    },
+    {
+      name: "files",
+      type: "string[]",
+      description:
+        "Each a tab above the code, `filename` the one shown, e.g. a compose file and its Caddyfile. Swap the code as it changes.",
+    },
+    {
+      name: "setFilename",
+      type: "(filename: string) => void",
+      description: "Called with the tab pressed.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
@@ -49,5 +72,6 @@ export default {
     "A `<textarea>` over a coloured copy, so typing, selection, undo and screen readers work as in any field.",
     "Tab indents; Escape, then Tab, moves on, so it's never a keyboard trap.",
     "Warnings describe the field; one under the caret or pointer opens with its detail.",
+    "Copying is announced.",
   ],
 } satisfies Doc;

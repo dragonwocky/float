@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Status",
   description: "Says what just happened, in the corner, until it's closed.",
-  imports: 'import { Toasts, toast } from "sparks";',
+  imports: 'import { Toasts, toast } from "@dragonwocky/sparks";',
   design: ["Toasts stay until closed, newest last.", "Each tone but neutral has a Notice's icon."],
   props: [
     {

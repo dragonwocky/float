@@ -1,6 +1,6 @@
+import { hint, Tooltip } from "@dragonwocky/sparks";
 import Info from "@lucide/solid/icons/info";
 import { createUniqueId } from "solid-js";
-import { hint, Tooltip } from "sparks";
 
 export default function OnAnything() {
   const tip = createUniqueId();

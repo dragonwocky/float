@@ -12,9 +12,9 @@ import {
   type ParentProps,
 } from "solid-js";
 
-import { route } from "../router";
+import { duration, route } from "../router";
 import { scheme, toggleScheme } from "../scheme";
-import { isShortcut, shortcuts } from "../shortcuts";
+import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
@@ -56,7 +56,7 @@ const InSidebar = createContext<(() => boolean) | null>(null);
 function Item(
   props: ButtonProps<{
     label: string;
-    shortcut?: { keys: string[]; aria: string };
+    shortcut?: string[];
     // shown as current, e.g. for a group whose page is open
     current?: boolean;
     // kept on the bar above the page on narrow windows, e.g. search
@@ -69,8 +69,10 @@ function Item(
     active = () => {
       if (props.current) return true;
       if (!("href" in props)) return false;
-      const path = route().pathname.replace(/\/$/, "");
-      return path === props.href || path.startsWith(`${props.href}/`);
+      // without trailing slashes, so the root's is "", which no other page is under
+      const path = route().pathname.replace(/\/$/, ""),
+        href = props.href.replace(/\/$/, "");
+      return path === href || (!!href && path.startsWith(`${href}/`));
     };
   return (
     <>
@@ -78,7 +80,7 @@ function Item(
         {...buttonProps(props)}
         aria-label={props.label}
         aria-current={active() ? "page" : undefined}
-        aria-keyshortcuts={props.shortcut?.aria}
+        aria-keyshortcuts={props.shortcut && ariaKeys(props.shortcut)}
         // a link without an icon has nothing to show on the collapsed rail
         data-icon={props.children ? "" : undefined}
         interestfor={collapsed() || props.shortcut ? tip : undefined}
@@ -96,12 +98,8 @@ function Item(
             bar() ? "px-2" : "px-3",
             // around the entry, rather than the link to the window's edge
             "group-focus-visible:outline-2 outline-sp-accent",
-            active()
-              ? [
-                  "before:absolute before:my-0.5 before:inset-x-1.5 before:inset-y-0",
-                  "before:rounded-lg before:bg-sp-accent before:w-1 bg-sp-selected",
-                ]
-              : "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
+            // the accent bar beside it is the nav's, which slides between them
+            active() ? "bg-sp-selected" : "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
           ]}
         >
           <Show when={props.children}>
@@ -114,7 +112,7 @@ function Item(
       <Tooltip
         id={tip}
         side={bar() ? "bottom" : "right"}
-        shortcut={props.shortcut?.keys}
+        shortcut={props.shortcut}
         class={!collapsed() && "pl-1"}
       >
         {/* already visible when expanded, leaving just the shortcut */}
@@ -231,6 +229,10 @@ export default function Sidebar(
     };
 
   let $aside: HTMLElement | undefined,
+    $nav: HTMLElement | undefined,
+    $bar: HTMLDivElement | undefined,
+    // where the accent bar is, in the nav's scrolled coordinates
+    at: { x: number; y: number; height: number } | undefined,
     // where the press began, until it moves enough to be a drag
     pressed: number | undefined,
     // the edge's distance from the pointer, so it doesn't jump to it
@@ -264,6 +266,50 @@ export default function Sidebar(
     requestAnimationFrame(() =>
       $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" }),
     );
+  });
+
+  // beside the current link, sliding there from the last as the page changes; groups' links can
+  // all be current, e.g. a group's icon on the rail, so the first shown is. given the link
+  // clicked, it starts before the page it opens is drawn, rather than once it has been
+  const placeBar = (slide: boolean, clicked?: Element) => {
+    if (!$nav || !$bar) return;
+    const current =
+      clicked
+      ?? [...$nav.querySelectorAll("[aria-current=page]")].find((el) => el.getClientRects().length);
+    $bar.hidden = !current;
+    if (!current) return void (at = undefined);
+    const nav = $nav.getBoundingClientRect(),
+      link = current.getBoundingClientRect(),
+      // inset as the link's own background is: 6px in, 2px from each end
+      to = {
+        x: link.left - nav.left + $nav.scrollLeft + 6,
+        y: link.top - nav.top + $nav.scrollTop + 2,
+        height: link.height - 4,
+      },
+      from = at;
+    at = to;
+    Object.assign($bar.style, { translate: `${to.x}px ${to.y}px`, height: `${to.height}px` });
+    // quicker than a tab's background, as it's only a hint of where the page came from
+    const ms = duration(80);
+    // translate alone, which runs off the main thread while the page is drawn; links are as tall
+    if (slide && from && ms && (from.x !== to.x || from.y !== to.y))
+      $bar.animate(
+        { translate: [`${from.x}px ${from.y}px`, `${to.x}px ${to.y}px`] },
+        { duration: ms, easing: "ease" },
+      );
+  };
+  onSettled(() => {
+    if (!$nav) return;
+    const current = new MutationObserver(() => placeBar(true)),
+      resized = new ResizeObserver(() => placeBar(false));
+    // class too, as links are hidden and shown as it collapses
+    current.observe($nav, { subtree: true, attributeFilter: ["aria-current", "class"] });
+    resized.observe($nav);
+    placeBar(false);
+    return () => {
+      current.disconnect();
+      resized.disconnect();
+    };
   });
 
   createEffect(over, (over) => {
@@ -326,9 +372,24 @@ export default function Sidebar(
           </div>
         </Show>
         <nav
+          ref={(el) => ($nav = el)}
+          // before the router's, on the document, opens the page; those it leaves to the browser,
+          // e.g. a new tab, don't move it
+          onClick={(event) => {
+            const link = (event.target as Element).closest("a[href]");
+            if (
+              link
+              && !event.button
+              && !event.metaKey
+              && !event.ctrlKey
+              && !event.shiftKey
+              && !event.altKey
+            )
+              placeBar(true, link);
+          }}
           aria-label={props.label ?? "Main"}
           class={[
-            "flex gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain",
+            "relative flex gap-1 min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain",
             // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
             bar() ? "items-center order-last" : "grow flex-col pr-2",
             // its scrollbar out into the page's margin, against the page's edge
@@ -336,10 +397,17 @@ export default function Sidebar(
           ]}
         >
           {props.children}
+          {/* last, so it's drawn over the links, which are positioned */}
+          <div
+            ref={(el) => ($bar = el)}
+            aria-hidden="true"
+            hidden
+            class="absolute top-0 left-0 w-1 rounded-lg bg-sp-accent pointer-events-none"
+          />
         </nav>
         <Item
           label={scheme() === "dark" ? "Light theme" : "Dark theme"}
-          shortcut={shortcuts.theme}
+          shortcut={[mod, "⇧", "L"]}
           onClick={toggleScheme}
           bar
           // as far from the links as their groups are from each other
@@ -351,7 +419,7 @@ export default function Sidebar(
         </Item>
         <Item
           label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
-          shortcut={shortcuts.sidebar}
+          shortcut={[ctrl, "["]}
           onClick={toggleSidebar}
           bar
           class={bar() && "order-first"}

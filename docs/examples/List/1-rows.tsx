@@ -1,5 +1,5 @@
+import { Badge, List, Row } from "@dragonwocky/sparks";
 import FileText from "@lucide/solid/icons/file-text";
-import { Badge, List, Row } from "sparks";
 
 export default function Rows() {
   return (

@@ -1,10 +1,10 @@
+import { match, rank } from "@dragonwocky/psyche";
+import { type Command, mod, toggleSidebar, toggleScheme } from "@dragonwocky/sparks";
 import Palette from "@lucide/solid/icons/palette";
 import PanelLeft from "@lucide/solid/icons/panel-left";
 import Rocket from "@lucide/solid/icons/rocket";
 import Shapes from "@lucide/solid/icons/shapes";
 import SunMoon from "@lucide/solid/icons/sun-moon";
-import { match, rank } from "psyche";
-import { type Command, shortcuts, toggleSidebar, toggleScheme } from "sparks";
 
 import { docs, groups } from "./docs";
 
@@ -30,14 +30,14 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
       label: "Toggle theme",
       icon: () => <SunMoon />,
       run: toggleScheme,
-      shortcut: shortcuts.theme.keys,
+      shortcut: [mod, "⇧", "L"],
     },
     {
       group: "Action",
       label: "Toggle sidebar",
       icon: () => <PanelLeft />,
       run: toggleSidebar,
-      shortcut: shortcuts.sidebar.keys,
+      shortcut: [mod === "⌘" ? "⌃" : "Ctrl", "["],
     },
   ];
 

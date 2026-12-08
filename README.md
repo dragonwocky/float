@@ -18,13 +18,13 @@ pnpm add sparks@npm:@dragonwocky/sparks
 Or from git, by tag:
 
 ```sh
-pnpm add sparks@github:dragonwocky/sparks#semver:^0.1.0
+pnpm add @dragonwocky/sparks
 ```
 
 Import its styles in your CSS, in place of Tailwind's own import:
 
 ```css
-@import "sparks/index.css";
+@import "@dragonwocky/sparks/index.css";
 ```
 
 Then import each component from its own path:

@@ -1,5 +1,5 @@
+import { Combobox, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Combobox, Stack } from "sparks";
 
 const people = [
   "Ada Lovelace",

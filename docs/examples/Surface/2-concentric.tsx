@@ -1,4 +1,4 @@
-import { Surface, Inner } from "sparks";
+import { Surface, Inner } from "@dragonwocky/sparks";
 
 export default function Concentric() {
   return (

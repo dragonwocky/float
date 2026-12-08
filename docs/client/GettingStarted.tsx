@@ -1,8 +1,8 @@
-import { Code, Heading, Stack, Text, Title } from "sparks";
+import { Code, Heading, Stack, Text, Title } from "@dragonwocky/sparks";
 
-const css = `@import "sparks/index.css";`,
+const css = `@import "@dragonwocky/sparks/index.css";`,
   shell = `import { render } from "@solidjs/web";
-import { Item, Page, Route, Shell, Sidebar, Title } from "sparks";
+import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/sparks";
 import House from "@lucide/solid/icons/house";
 
 render(
@@ -38,9 +38,9 @@ export default function GettingStarted() {
               sparks is installed from GitHub, and ships its source: your app compiles it, with
               Solid 2, Tailwind 4 and Vite.
             </Text>
-            <Code lang="sh" code="pnpm add sparks@github:dragonwocky/sparks#semver:^0.1.0" />
+            <Code lang="sh" code="pnpm add @dragonwocky/sparks" lineNumbers={false} />
             <Text>Then import its styles in your CSS, in place of Tailwind's own import.</Text>
-            <Code lang="css" code={css} />
+            <Code lang="css" code={css} lineNumbers={false} />
           </Stack>
         </section>
         <section>
@@ -70,7 +70,8 @@ export default function GettingStarted() {
             <Text>
               Each component's page says how it looks and behaves, how it's read and used from the
               keyboard, and what it falls back to in browsers without the features it's built on.
-              The utilities they're built on, e.g. shortcuts and the router, are yours to use too.
+              The utilities they're built on, e.g. the router and the colour scheme, are yours to
+              use too.
             </Text>
           </Stack>
         </section>

@@ -1,8 +1,19 @@
+import {
+  Badge,
+  Icon,
+  List,
+  Row,
+  Menu,
+  Skeleton,
+  Table,
+  Tabs,
+  Text,
+  Title,
+} from "@dragonwocky/sparks";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
-import { Badge, Icon, List, Row, Menu, Skeleton, Table, Tabs, Text, Title } from "sparks";
 
 const services = [
     { name: "web", image: "nginx:1.27", status: "Running" },

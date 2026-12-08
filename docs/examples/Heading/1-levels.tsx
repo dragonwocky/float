@@ -1,4 +1,4 @@
-import { Heading, Stack, Text } from "sparks";
+import { Heading, Stack, Text } from "@dragonwocky/sparks";
 
 export default function Levels() {
   return (

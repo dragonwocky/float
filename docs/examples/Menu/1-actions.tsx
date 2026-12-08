@@ -1,8 +1,8 @@
+import { Icon, Menu } from "@dragonwocky/sparks";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
-import { Icon, Menu } from "sparks";
 
 export default function Actions() {
   return (

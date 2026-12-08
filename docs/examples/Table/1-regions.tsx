@@ -1,4 +1,4 @@
-import { Badge, Table } from "sparks";
+import { Badge, Table } from "@dragonwocky/sparks";
 
 const regions = [
   { name: "Sydney", code: "syd", latency: 12, status: "Running" },

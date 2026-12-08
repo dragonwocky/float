@@ -1,5 +1,5 @@
+import { Button, Icon, Stack } from "@dragonwocky/sparks";
 import Plus from "@lucide/solid/icons/plus";
-import { Button, Icon, Stack } from "sparks";
 
 export default function Actions() {
   return (

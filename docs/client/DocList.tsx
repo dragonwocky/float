@@ -1,5 +1,5 @@
+import { List, Row, Stack, Text, Title } from "@dragonwocky/sparks";
 import { For } from "solid-js";
-import { List, Row, Stack, Text, Title } from "sparks";
 
 import { slug } from "./commands";
 import { docs, type Doc } from "./docs";

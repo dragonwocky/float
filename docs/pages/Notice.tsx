@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Status",
   description: "A message about a page or section, shown in place for as long as it's true.",
-  imports: 'import { Notice, type Tone } from "sparks";',
+  imports: 'import { Notice, type Tone } from "@dragonwocky/sparks";',
   design: ["Each tone but neutral has its own icon, so it's told apart by more than colour."],
   props: [
     {

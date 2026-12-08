@@ -1,5 +1,5 @@
+import { Radios } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Radios } from "sparks";
 
 export default function Plan() {
   const [plan, setPlan] = createSignal("monthly");

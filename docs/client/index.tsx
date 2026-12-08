@@ -1,20 +1,20 @@
-import Palette from "@lucide/solid/icons/palette";
-import Rocket from "@lucide/solid/icons/rocket";
-import SearchIcon from "@lucide/solid/icons/search";
-import { render } from "@solidjs/web";
-import { For } from "solid-js";
 import {
   Commands,
   setCommands,
   Page,
   Route,
   Shell,
-  shortcuts,
+  mod,
   Sidebar,
   Group,
   Item,
   Toasts,
-} from "sparks";
+} from "@dragonwocky/sparks";
+import Palette from "@lucide/solid/icons/palette";
+import Rocket from "@lucide/solid/icons/rocket";
+import SearchIcon from "@lucide/solid/icons/search";
+import { render } from "@solidjs/web";
+import { For } from "solid-js";
 
 import { search, slug } from "./commands";
 import ComponentList from "./DocList";
@@ -30,7 +30,7 @@ render(
       <Commands search={search} />
       <Toasts />
       <Sidebar>
-        <Item label="Search" shortcut={shortcuts.commands} bar onClick={() => setCommands(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommands(true)}>
           <SearchIcon />
         </Item>
         <Item label="Getting started" href="/">

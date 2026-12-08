@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Actions",
   description: "A button that opens a list of commands and links.",
-  imports: 'import { Menu, type MenuItem } from "sparks";',
+  imports: 'import { Menu, type MenuItem } from "@dragonwocky/sparks";',
   design: [
     "Opens beside its button, flipping to stay on screen.",
     "Fades in quickly, without motion when reduced motion is preferred.",

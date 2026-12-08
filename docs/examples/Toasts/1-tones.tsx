@@ -1,4 +1,4 @@
-import { Button, Stack, toast } from "sparks";
+import { Button, Stack, toast } from "@dragonwocky/sparks";
 
 export default function Tones() {
   return (

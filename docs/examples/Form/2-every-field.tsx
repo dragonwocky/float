@@ -1,4 +1,3 @@
-import { createSignal } from "solid-js";
 import {
   Combobox,
   FileDrop,
@@ -9,7 +8,8 @@ import {
   Slider,
   Stack,
   Textarea,
-} from "sparks";
+} from "@dragonwocky/sparks";
+import { createSignal } from "solid-js";
 
 // every field is drawn in a Field, so their labels, hints and errors line up
 export default function EveryField() {

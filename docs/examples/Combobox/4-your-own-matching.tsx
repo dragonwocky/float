@@ -1,6 +1,6 @@
-import { match } from "psyche";
+import { match } from "@dragonwocky/psyche";
+import { Combobox } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Combobox } from "sparks";
 
 // psyche's fuzzy match: "grcehop" still finds Grace Hopper
 const fuzzy = (query: string, suggestion: string) => match(query, suggestion).score > 0;

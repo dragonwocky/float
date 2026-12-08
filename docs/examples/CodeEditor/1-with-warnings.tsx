@@ -1,5 +1,5 @@
+import { CodeEditor, type Mark } from "@dragonwocky/sparks";
 import { createMemo, createSignal } from "solid-js";
-import { CodeEditor, type Mark } from "sparks";
 
 // ${NAME} anywhere, inside strings too, coloured as a class name
 const variables = (code: string): Mark[] =>

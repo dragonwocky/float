@@ -1,5 +1,5 @@
+import { List, Empty, Row, Search, Stack } from "@dragonwocky/sparks";
 import { createSignal, For } from "solid-js";
-import { List, Empty, Row, Search, Stack } from "sparks";
 
 const fruit = ["Apple", "Apricot", "Banana", "Cherry", "Grape"];
 

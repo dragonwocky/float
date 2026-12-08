@@ -1,4 +1,4 @@
-import { Stack, Textarea } from "sparks";
+import { Stack, Textarea } from "@dragonwocky/sparks";
 
 export default function States() {
   return (

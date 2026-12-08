@@ -1,20 +1,27 @@
-import { Avatar, Stack, Text } from "sparks";
+import { Avatar, Stack, Text, Icon } from "@dragonwocky/sparks";
 
 export default function BesideAName() {
   return (
     <Stack>
-      {/* A. E. Chalon's portrait of her, from 1840, in the public domain */}
-      <Text>
-        <Avatar name="Ada Lovelace" picture="/ada-lovelace.jpg" /> Ada Lovelace deployed web
-      </Text>
+      <Stack direction="horizontal" gap="related">
+        <Icon>
+          <Avatar name="Ada Lovelace" picture="/ada-lovelace.jpg" />
+        </Icon>
+        <Text>Ada Lovelace deployed web</Text>
+      </Stack>
       {/* a picture that fails to load leaves the initial */}
-      <Text>
-        <Avatar name="Grace Hopper" picture="/no-such-picture.png" /> Grace Hopper changed api's
-        environment
-      </Text>
-      <Text>
-        <Avatar name="Alan Turing" /> Alan Turing created the project
-      </Text>
+      <Stack direction="horizontal" gap="related">
+        <Icon>
+          <Avatar name="Grace Hopper" picture="/no-such-picture.png" />
+        </Icon>
+        <Text>Grace Hopper changed api's environment</Text>
+      </Stack>
+      <Stack direction="horizontal" gap="related">
+        <Icon>
+          <Avatar name="Alan Turing" />
+        </Icon>
+        <Text>Alan Turing created the project</Text>
+      </Stack>
     </Stack>
   );
 }

@@ -1,5 +1,5 @@
+import { Button, Form, Heading, Input, Modal } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Button, Form, Heading, Input, Modal } from "sparks";
 
 export default function Rename() {
   const [open, setOpen] = createSignal(false),

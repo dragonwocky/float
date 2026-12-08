@@ -1,5 +1,5 @@
+import { Field, Stack, Switch } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Field, Stack, Switch } from "sparks";
 
 // settings that take effect at once, under one label
 export default function SwitchGroup() {

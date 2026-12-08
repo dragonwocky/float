@@ -1,4 +1,4 @@
-import { Button, Input, Skeleton, Stack } from "sparks";
+import { Button, Input, Skeleton, Stack } from "@dragonwocky/sparks";
 
 export default function Form() {
   return (

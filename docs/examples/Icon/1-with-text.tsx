@@ -1,6 +1,6 @@
+import { Icon, Stack, Text } from "@dragonwocky/sparks";
 import Info from "@lucide/solid/icons/info";
 import Lock from "@lucide/solid/icons/lock";
-import { Icon, Stack, Text } from "sparks";
 
 export default function WithText() {
   return (

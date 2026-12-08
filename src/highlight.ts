@@ -8,8 +8,9 @@ type Mark = { start: number; end: number; type: ShjToken | "warning" | "space"; 
 const colour = (pick: (theme: ShjTheme) => string | undefined) =>
   `light-dark(${pick(github.light)}, ${pick(github.dark)})`;
 
-// the gutter's line numbers, and the dots for spaces
-const numbers = colour((theme) => theme.numbers);
+// the gutter's line numbers, and the dots for spaces, quieter
+const numbers = colour((theme) => theme.numbers),
+  dots = `color-mix(in oklab, ${numbers} 50%, transparent)`;
 
 // from the theme objects, so not expressible as tailwind classes; added once, for every block
 const style = document.createElement("style");
@@ -19,7 +20,7 @@ style.textContent = [
   ),
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
   "::highlight(sp-code-warning) { text-decoration: underline solid var(--color-sp-danger) 2px; }",
-  `::highlight(sp-code-space) { color: color-mix(in oklab, ${numbers} 50%, transparent); }`,
+  `::highlight(sp-code-space) { color: ${dots}; }`,
 ].join("\n");
 document.head.append(style);
 
@@ -65,4 +66,4 @@ function paint(
   return { ranges, clear: () => mine.forEach(([target, range]) => target.delete(range)) };
 }
 
-export { numbers, paint, type Mark };
+export { dots, numbers, paint, type Mark };

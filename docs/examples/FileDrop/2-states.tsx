@@ -1,4 +1,4 @@
-import { FileDrop, Stack } from "sparks";
+import { FileDrop, Stack } from "@dragonwocky/sparks";
 
 export default function States() {
   return (

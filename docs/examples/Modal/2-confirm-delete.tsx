@@ -1,5 +1,15 @@
+import {
+  Button,
+  Form,
+  Heading,
+  Input,
+  Modal,
+  Notice,
+  Stack,
+  Text,
+  toast,
+} from "@dragonwocky/sparks";
 import { createSignal, Show } from "solid-js";
-import { Button, Form, Heading, Input, Modal, Notice, Stack, Text, toast } from "sparks";
 
 // stands in for your api; fails now and then, to show the error
 const remove = (name: string) =>

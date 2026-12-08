@@ -1,4 +1,4 @@
-import { Bullets } from "sparks";
+import { Bullets } from "@dragonwocky/sparks";
 
 export default function Points() {
   return (

@@ -3,11 +3,12 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "sparks";',
+  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "@dragonwocky/sparks";',
   design: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles, and opens over the page.",
     "Its links scroll, keeping the current page's in view, while the toggles stay put.",
+    "The current page's link is marked with an accent bar, which slides to the next as the page changes.",
     "Collapsed, a group with an icon shows as it; a link without an icon shows only expanded.",
   ],
   props: [
@@ -15,7 +16,7 @@ export default {
       name: "children",
       type: "JSX.Element",
       description:
-        "`Item`s: `label`, an optional icon, an `href` or `onClick`, and `bar` to keep it on the bar on narrow windows; and `Group`s of them.",
+        "`Item`s: `label`, an optional icon, an `href` or `onClick`, `shortcut` keys as on Button, and `bar` to keep it on the bar on narrow windows; and `Group`s of them.",
     },
     {
       name: "Group",

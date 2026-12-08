@@ -1,4 +1,4 @@
-import { Title } from "sparks";
+import { Title } from "@dragonwocky/sparks";
 
 export default function Nested() {
   return (

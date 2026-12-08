@@ -1,8 +1,4 @@
-import FolderKanban from "@lucide/solid/icons/folder-kanban";
-import House from "@lucide/solid/icons/house";
-import SearchIcon from "@lucide/solid/icons/search";
-import Settings from "@lucide/solid/icons/settings";
-import { match, rank } from "psyche";
+import { match, rank } from "@dragonwocky/psyche";
 import {
   Commands,
   setCommands,
@@ -11,12 +7,16 @@ import {
   Profile,
   Route,
   Shell,
-  shortcuts,
+  mod,
   Sidebar,
   Item,
   Title,
   Toasts,
-} from "sparks";
+} from "@dragonwocky/sparks";
+import FolderKanban from "@lucide/solid/icons/folder-kanban";
+import House from "@lucide/solid/icons/house";
+import SearchIcon from "@lucide/solid/icons/search";
+import Settings from "@lucide/solid/icons/settings";
 
 const pages: Command[] = [
   { group: "Pages", label: "Home", href: "/", icon: () => <House /> },
@@ -39,7 +39,7 @@ export default function TheWholeApp() {
       <Commands search={search} />
       <Toasts />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="/settings" />}>
-        <Item label="Search" shortcut={shortcuts.commands} bar onClick={() => setCommands(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommands(true)}>
           <SearchIcon />
         </Item>
         {pages.map((page) => (

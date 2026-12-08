@@ -2,19 +2,13 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Utilities",
-  description: "The keys sparks listens for, and a check for your own.",
-  imports: 'import { isShortcut, mod, shortcuts } from "sparks";',
+  description: "The platform's modifier, and a check for shortcuts of your own.",
+  imports: 'import { isShortcut, mod } from "@dragonwocky/sparks";',
   props: [
     {
       name: "mod",
       type: '"⌘" | "Ctrl"',
       description: "The platform's modifier: ⌘ on Apple devices, Ctrl elsewhere.",
-    },
-    {
-      name: "shortcuts",
-      type: "Record<string, { keys: string[]; aria: string }>",
-      description:
-        "Those sparks handles: `commands` (mod K) opens Commands, `theme` (mod ⇧ L) toggles the scheme and `sidebar` (⌃ [) toggles the Sidebar. `keys` are for Kbd and a Command's `shortcut`, `aria` for `aria-keyshortcuts`.",
     },
     {
       name: "isShortcut",
@@ -24,8 +18,10 @@ export default {
     },
   ],
   dos: [
-    "Show a shortcut with Kbd, one key each, from `shortcuts` or `mod`.",
+    "Show a shortcut with Kbd, one key each, using `mod` for ⌘ or Ctrl.",
     "Leave keys typed into fields alone, as Search does with /.",
   ],
-  donts: ["Take a key the browser or sparks already uses, e.g. mod [ goes back."],
+  donts: [
+    "Take a key the browser or sparks already uses: mod [ goes back, and Commands, Shell and the Sidebar take mod K, mod ⇧ L and ⌃ [.",
+  ],
 } satisfies Doc;

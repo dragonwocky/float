@@ -1,5 +1,5 @@
+import { Input, Select, Switch, TableEditor } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Input, Select, Switch, TableEditor } from "sparks";
 
 type Member = { email: string; role: string; starts: string; notify: boolean };
 

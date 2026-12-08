@@ -1,4 +1,4 @@
-import { Button, Heading, Stack, Text } from "sparks";
+import { Button, Heading, Stack, Text } from "@dragonwocky/sparks";
 
 export default function Gaps() {
   return (

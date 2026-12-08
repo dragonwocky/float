@@ -1,4 +1,4 @@
-import { List, Empty } from "sparks";
+import { List, Empty } from "@dragonwocky/sparks";
 
 export default function NoRows() {
   return (

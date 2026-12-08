@@ -1,0 +1,316 @@
+import Check from "@lucide/solid/icons/check";
+import Copy from "@lucide/solid/icons/copy";
+import type { JSX } from "@solidjs/web";
+import type { ShjLanguages } from "rangi";
+import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+
+import Action from "./components/Action";
+import Icon from "./components/Icon";
+import { numbers, paint, type Mark } from "./highlight";
+import { surfaceClass } from "./styles";
+import type { Class } from "./types";
+
+// what Code and CodeEditor share: their frame, gutter, warnings and dots
+
+// shown as dots: indentation, trailing spaces and runs, not single spaces between words
+const SPACES = /^ +| {2,}| +$/gm,
+  // ligatures off, which a textarea would inherit
+  mono = "font-mono text-sm leading-6 whitespace-pre [font-feature-settings:normal]";
+
+// a stretch of the code to underline and explain; detail marks code with backticks
+type Warning = { start: number; end: number; title: string; detail: string };
+
+// the props both take, other than the code itself
+type CodeProps = {
+  // any language rangi knows, e.g. "tsx"; none leaves it plain
+  lang?: string;
+  // grammars of your own, by name
+  languages?: ShjLanguages;
+  // coloured over the language's tokens, e.g. variables found by the caller
+  marks?: (code: string) => Mark[];
+  // found by the caller, which knows what the code is for
+  warnings?: Warning[];
+  // a gutter of line numbers, on unless false
+  lineNumbers?: boolean;
+  // shown above the code, inside its border
+  filename?: string;
+  // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile
+  files?: string[];
+  setFilename?: (filename: string) => void;
+  class?: Class;
+};
+
+// colours a text node's tokens, then its warnings, marks and, if dotted, its runs of spaces;
+// returns each warning's range, and a function that removes them all
+const paintCode = (
+  node: Text,
+  code: string,
+  opt: Pick<CodeProps, "lang" | "languages" | "marks"> & { warnings: Warning[]; dots: boolean },
+) => {
+  const painted = paint(node, code, {
+    lang: opt.lang,
+    languages: opt.languages,
+    marks: [
+      // first, so their ranges are found by index
+      ...opt.warnings.map((warning) => ({ ...warning, type: "warning" as const, priority: 2 })),
+      ...(opt.marks?.(code) ?? []),
+      ...(opt.dots
+        ? [...code.matchAll(SPACES)].map((match) => ({
+            start: match.index,
+            end: match.index + match[0].length,
+            type: "space" as const,
+            priority: 3,
+          }))
+        : []),
+    ],
+  });
+  return {
+    ranges: opt.warnings.map((warning, i): [Warning, Range] => [warning, painted.ranges[i]]),
+    clear: painted.clear,
+  };
+};
+
+// a warning's popover, opened under the pointer or caret, and the list of them under the code
+function createWarnings(code: () => string, given: () => Warning[] | undefined) {
+  let $popover: HTMLDivElement | undefined,
+    hiding: ReturnType<typeof setTimeout> | undefined,
+    // each warning's range in the code, for finding the one under the pointer
+    ranges: [Warning, Range][] = [];
+  const hint = createUniqueId(),
+    // dropped if out of range, e.g. found against an older value
+    warnings = createMemo(() => (given() ?? []).filter((warning) => warning.end <= code().length)),
+    // one line per distinct warning, e.g. the same one in two places
+    titles = createMemo(() => [...new Set(warnings().map((warning) => warning.title))]),
+    [shown, setShown] = createSignal<Warning>();
+
+  // the popover sits under the warning's text, or above it near the bottom of the viewport
+  const show = ([warning, range]: [Warning, Range]) => {
+      clearTimeout(hiding);
+      if (!$popover) return;
+      setShown(warning);
+      const rect = range.getBoundingClientRect(),
+        above = rect.bottom + 160 > innerHeight;
+      Object.assign($popover.style, {
+        left: `${Math.max(8, Math.min(rect.left, innerWidth - 328))}px`,
+        top: above ? "auto" : `${rect.bottom + 6}px`,
+        bottom: above ? `${innerHeight - rect.top + 6}px` : "auto",
+      });
+      if (!$popover.matches(":popover-open")) $popover.showPopover();
+    },
+    hide = () => {
+      clearTimeout(hiding);
+      setShown(undefined);
+      if ($popover?.matches(":popover-open")) $popover.hidePopover();
+    },
+    // a moment's grace, so the pointer can cross the gap onto the popover
+    hideSoon = () => {
+      clearTimeout(hiding);
+      hiding = setTimeout(hide, 150);
+    },
+    underPointer = (x: number, y: number) =>
+      ranges.find(([, range]) =>
+        [...range.getClientRects()].some(
+          (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
+        ),
+      ),
+    // shows the warning found, or hides the one shown
+    sync = (found: [Warning, Range] | undefined) => {
+      if (found) show(found);
+      else if (shown()) hideSoon();
+    };
+
+  const view = () => (
+    <>
+      <div
+        ref={(el) => ($popover = el)}
+        popover="hint"
+        role="tooltip"
+        onPointerEnter={() => clearTimeout(hiding)}
+        onPointerLeave={hideSoon}
+        class={[
+          surfaceClass({ overlay: true }),
+          "inset-auto m-0 w-max max-w-xs open:animate-fade-in px-3 py-2 text-xs text-sp-fg",
+        ]}
+      >
+        <Show when={shown()}>
+          {(warning) => (
+            <>
+              <p class="font-medium text-sp-danger">{warning().title}</p>
+              <p class="mt-1 text-sp-muted">
+                <For
+                  each={warning()
+                    .detail.split("`")
+                    .map((part, i) => ({ part, code: i % 2 === 1 }))}
+                >
+                  {(piece) =>
+                    piece.code ? (
+                      <code class="font-mono whitespace-nowrap text-sp-fg">{piece.part}</code>
+                    ) : (
+                      piece.part
+                    )
+                  }
+                </For>
+              </p>
+            </>
+          )}
+        </Show>
+      </div>
+      <Show when={titles().length}>
+        <ul id={hint} class="mt-1.5 text-xs text-sp-danger">
+          <For each={titles()}>{(title) => <li>{title}</li>}</For>
+        </ul>
+      </Show>
+    </>
+  );
+
+  return {
+    hint,
+    warnings,
+    ranges: () => ranges,
+    setRanges: (to: [Warning, Range][]) => (ranges = to),
+    underPointer,
+    sync,
+    hide,
+    hideSoon,
+    view,
+  };
+}
+
+// the border, the filename or tabs with a copy button, and the gutter beside the code
+function CodeFrame(
+  props: Omit<CodeProps, "lang" | "languages" | "marks" | "warnings"> & {
+    code: string;
+    lines: number;
+    warnings: ReturnType<typeof createWarnings>;
+    gutterRef?: (el: HTMLDivElement) => void;
+    // the frame's own, e.g. CodeEditor's focus outline
+    frameClass?: Class;
+    children: JSX.Element;
+  },
+) {
+  // what copying did, until it's shown long enough to read
+  const [copied, setCopied] = createSignal<"Copied" | "Couldn't copy">();
+  let resetting: ReturnType<typeof setTimeout> | undefined;
+  const header = () => !!(props.files || props.filename),
+    copy = () => (
+      <Action
+        label={copied() ?? "Copy"}
+        onClick={async () => {
+          // refused without permission, or outside https
+          const done = await navigator.clipboard.writeText(props.code).then(
+            () => true,
+            () => false,
+          );
+          setCopied(done ? "Copied" : "Couldn't copy");
+          clearTimeout(resetting);
+          resetting = setTimeout(() => setCopied(undefined), 2000);
+        }}
+      >
+        <Icon>
+          <Show when={copied() === "Copied"} fallback={<Copy />}>
+            <Check />
+          </Show>
+        </Icon>
+      </Action>
+    );
+  return (
+    // the code's lines share line boxes with its background, so none is trimmed
+    <div data-untrimmed class={props.class}>
+      <div
+        class={[
+          "relative rounded-lg border border-sp-border bg-sp-raised text-sp-fg",
+          props.frameClass,
+        ]}
+      >
+        {/* the copy button: in the filename's row, or beside the code without one */}
+        <Show when={header()}>
+          {/* the filename's text where a tab's is, so the row's as tall either way */}
+          <div
+            class={[
+              "flex items-center justify-between gap-2 py-1 pr-2 border-b border-sp-border",
+              props.files ? "pl-1.5" : "pl-3",
+            ]}
+          >
+            <Show
+              when={props.files}
+              fallback={<p class="truncate font-mono text-xs text-sp-muted">{props.filename}</p>}
+            >
+              {(files) => (
+                <div class="flex gap-1 min-w-0 overflow-x-auto">
+                  <For each={files()}>
+                    {(file) => (
+                      <button
+                        type="button"
+                        aria-pressed={file === props.filename ? "true" : "false"}
+                        onClick={() => props.setFilename?.(file)}
+                        class={[
+                          "shrink-0 px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
+                          file === props.filename
+                            ? "text-sp-fg bg-sp-selected"
+                            : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
+                        ]}
+                      >
+                        {file}
+                      </button>
+                    )}
+                  </For>
+                </div>
+              )}
+            </Show>
+            {copy()}
+          </div>
+        </Show>
+        <div class="flex rounded-[inherit]">
+          <Show when={props.lineNumbers ?? true}>
+            {/* sized in ch of its own font; the absolute inner adds no height */}
+            <div
+              aria-hidden="true"
+              class={["relative shrink-0 select-none", mono]}
+              style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
+            >
+              <div
+                ref={props.gutterRef}
+                class="absolute inset-0 overflow-hidden pt-3 pb-10 pl-3 pr-2 text-right"
+                style={{ color: numbers }}
+              >
+                {Array.from({ length: props.lines }, (_, i) => i + 1).join("\n")}
+              </div>
+            </div>
+          </Show>
+          <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
+          {/* its own column, so long lines scroll short of it rather than under it */}
+          <Show when={!header()}>
+            <div class="shrink-0 pt-2 px-2">{copy()}</div>
+          </Show>
+        </div>
+        <span aria-live="polite" class="sr-only">
+          {copied() ?? ""}
+        </span>
+      </div>
+      {props.warnings.view()}
+    </div>
+  );
+}
+
+// the code's padding, beside the gutter or the border, as much at the end as the start; with
+// room, as far again as a textarea's scrollbars take, for a copy scrolled in step with one
+const codePadding = (props: CodeProps, room = false) => {
+  const gutter = props.lineNumbers ?? true;
+  return [
+    "pt-3",
+    room ? "pb-10" : "pb-3",
+    gutter ? "pl-2" : "pl-3",
+    room ? "pr-10" : gutter ? "pr-2" : "pr-3",
+  ];
+};
+
+export {
+  CodeFrame,
+  codePadding,
+  createWarnings,
+  mono,
+  paintCode,
+  SPACES,
+  type CodeProps,
+  type Warning,
+};

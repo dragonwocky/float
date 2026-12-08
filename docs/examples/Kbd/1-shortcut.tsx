@@ -1,4 +1,4 @@
-import { Kbd, mod, Text } from "sparks";
+import { Kbd, mod, Text } from "@dragonwocky/sparks";
 
 export default function Shortcut() {
   return (

@@ -1,4 +1,4 @@
-import { Numbers, Stack, Text } from "sparks";
+import { Numbers, Stack, Text } from "@dragonwocky/sparks";
 
 export default function Steps() {
   return (

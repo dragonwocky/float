@@ -1,5 +1,5 @@
+import { Select } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Select } from "sparks";
 
 export default function Multiple() {
   const [tags, setTags] = createSignal(["bug"]);

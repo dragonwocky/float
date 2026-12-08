@@ -1,5 +1,5 @@
+import { Combobox } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Combobox } from "sparks";
 
 export default function Labels() {
   const [labels, setLabels] = createSignal(["design", "urgent"]);

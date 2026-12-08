@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Picks one of a few options, all in view.",
-  imports: 'import { Radios, type RadioOption } from "sparks";',
+  imports: 'import { Radios, type RadioOption } from "@dragonwocky/sparks";',
   design: [
     "Drawn as Checkboxes, but round and without a tick.",
     "An option's description sits closer to it than to the next option.",

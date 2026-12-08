@@ -29,8 +29,9 @@ export default {
     { name: "disabled", type: "boolean", description: "Can't be pressed. Without an `href`." },
     {
       name: "shortcut",
-      type: "{ keys, aria }",
-      description: "Its keyboard shortcut, shown in a tooltip, e.g. `shortcuts`.",
+      type: "string[]",
+      description:
+        'Its keys, shown in a tooltip and set as `aria-keyshortcuts`, e.g. `[mod, "K"]`.',
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

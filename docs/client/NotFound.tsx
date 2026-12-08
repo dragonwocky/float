@@ -1,6 +1,6 @@
+import { Button, route, Title, Icon } from "@dragonwocky/sparks";
 import Refresh from "@lucide/solid/icons/refresh-cw";
 import Rocket from "@lucide/solid/icons/rocket";
-import { Button, route, Title, Icon } from "sparks";
 
 export default function NotFound() {
   return (

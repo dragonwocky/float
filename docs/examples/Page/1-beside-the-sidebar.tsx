@@ -1,5 +1,5 @@
+import { Page, Route, Shell, Sidebar, Item, Title } from "@dragonwocky/sparks";
 import House from "@lucide/solid/icons/house";
-import { Page, Route, Shell, Sidebar, Item, Title } from "sparks";
 
 export default function BesideTheSidebar() {
   return (

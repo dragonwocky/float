@@ -1,8 +1,8 @@
+import { match, rank } from "@dragonwocky/psyche";
+import { Commands, type Command, mod, toggleScheme } from "@dragonwocky/sparks";
 import House from "@lucide/solid/icons/house";
 import Inbox from "@lucide/solid/icons/inbox";
 import SunMoon from "@lucide/solid/icons/sun-moon";
-import { match, rank } from "psyche";
-import { Commands, type Command, shortcuts, toggleScheme } from "sparks";
 
 const commands: Command[] = [
   { group: "Go to", label: "Home", icon: () => <House />, href: "/" },
@@ -12,7 +12,7 @@ const commands: Command[] = [
     label: "Toggle theme",
     icon: () => <SunMoon />,
     run: toggleScheme,
-    shortcut: shortcuts.theme.keys,
+    shortcut: [mod, "⇧", "L"],
   },
 ];
 

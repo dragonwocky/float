@@ -1,5 +1,5 @@
+import { isShortcut, Kbd, mod, Text, toast } from "@dragonwocky/sparks";
 import { onSettled } from "solid-js";
-import { isShortcut, Kbd, mod, shortcuts, Text, toast } from "sparks";
 
 export default function YourOwn() {
   onSettled(() => {
@@ -13,13 +13,7 @@ export default function YourOwn() {
   });
   return (
     <Text>
-      Press <Kbd>{mod}</Kbd> <Kbd>S</Kbd> to save, or{" "}
-      {shortcuts.commands.keys.map((key) => (
-        <>
-          <Kbd>{key}</Kbd>{" "}
-        </>
-      ))}
-      to search.
+      Press <Kbd>{mod}</Kbd> <Kbd>S</Kbd> to save, or <Kbd>{mod}</Kbd> <Kbd>K</Kbd> to search.
     </Text>
   );
 }

@@ -1,5 +1,5 @@
+import { Button, Progress, Stack } from "@dragonwocky/sparks";
 import { createSignal, onCleanup } from "solid-js";
-import { Button, Progress, Stack } from "sparks";
 
 export default function Animated() {
   const [sent, setSent] = createSignal(0),

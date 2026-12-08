@@ -1,5 +1,16 @@
+import {
+  Badge,
+  Button,
+  Code,
+  Heading,
+  Input,
+  Stack,
+  Table,
+  Text,
+  scheme,
+  Title,
+} from "@dragonwocky/sparks";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
-import { Badge, Button, Code, Heading, Input, Stack, Table, Text, scheme, Title } from "sparks";
 
 type RGB = [number, number, number];
 
@@ -200,7 +211,7 @@ export default function Theming() {
             </Text>
             <Code
               lang="ts"
-              code={`import { scheme, setScheme, toggleScheme } from "sparks";
+              code={`import { scheme, setScheme, toggleScheme } from "@dragonwocky/sparks";
 
 scheme(); // "light" | "dark": the one shown
 setScheme("dark"); // keeps it and applies it

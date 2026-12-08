@@ -1,4 +1,4 @@
-import { Select, Stack } from "sparks";
+import { Select, Stack } from "@dragonwocky/sparks";
 
 const plans = [
   { value: "hobby", label: "Hobby" },

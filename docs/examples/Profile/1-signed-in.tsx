@@ -1,4 +1,4 @@
-import { Profile, toast } from "sparks";
+import { Profile, toast } from "@dragonwocky/sparks";
 
 export default function SignedIn() {
   return (

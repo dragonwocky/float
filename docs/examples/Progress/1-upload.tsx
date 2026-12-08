@@ -1,4 +1,4 @@
-import { Progress, Stack } from "sparks";
+import { Progress, Stack } from "@dragonwocky/sparks";
 
 export default function Upload() {
   return (

@@ -17,18 +17,14 @@
     "./src/scheme.ts",
     "./src/router.ts",
     "./src/highlight.ts",
-    "./src/islands/Tooltip.tsx"
+    "./src/components/Tooltip.tsx"
   ],
   "exports": {
     ".": "./src/index.ts",
     "./index.css": "./src/index.css",
-    "./highlight": "./src/highlight.ts",
     "./router": "./src/router.ts",
-    "./shortcuts": "./src/shortcuts.ts",
-    "./spread": "./src/spread.ts",
     "./scheme": "./src/scheme.ts",
-    "./types": "./src/types.ts",
-    "./*": "./src/islands/*.tsx"
+    "./*": "./src/components/*.tsx"
   },
   "publishConfig": {
     "access": "public"

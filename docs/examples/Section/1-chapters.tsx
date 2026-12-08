@@ -1,4 +1,4 @@
-import { Section, Text } from "sparks";
+import { Section, Text } from "@dragonwocky/sparks";
 
 export default function Chapters() {
   return (

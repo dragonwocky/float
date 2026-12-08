@@ -4,7 +4,8 @@
 
 /* found even when installed in node_modules, which tailwind skips; highlight.ts for the
    variables its styles use */
-@source "./islands";
+@source "./components";
+@source "./code.tsx";
 @source "./highlight.ts";
 @source "./styles.ts";
 

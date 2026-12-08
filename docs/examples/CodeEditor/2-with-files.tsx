@@ -1,5 +1,5 @@
+import { CodeEditor } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { CodeEditor } from "sparks";
 
 export default function WithFiles() {
   const [files, setFiles] = createSignal<Record<string, string>>({

@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A label, hint and error around a control of your own.",
-  imports: 'import { Field, type Control } from "sparks";',
+  imports: 'import { Field, type Control } from "@dragonwocky/sparks";',
   design: ["Its label is above the control, and its hint below, replaced by its error, in red."],
   props: [
     { name: "label", type: "string", description: "What the control is for." },

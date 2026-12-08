@@ -1,4 +1,4 @@
-import { Avatar, Table } from "sparks";
+import { Avatar, Table } from "@dragonwocky/sparks";
 
 export default function Labelled() {
   return (

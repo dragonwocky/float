@@ -1,4 +1,4 @@
-import { Badge, Stack } from "sparks";
+import { Badge, Stack } from "@dragonwocky/sparks";
 
 export default function States() {
   return (

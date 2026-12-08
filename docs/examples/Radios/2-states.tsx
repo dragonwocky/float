@@ -1,5 +1,5 @@
+import { Radios, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Radios, Stack } from "sparks";
 
 export default function States() {
   const [region, setRegion] = createSignal<string>();

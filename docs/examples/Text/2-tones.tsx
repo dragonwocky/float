@@ -1,4 +1,4 @@
-import { Stack, Text } from "sparks";
+import { Stack, Text } from "@dragonwocky/sparks";
 
 export default function Tones() {
   return (

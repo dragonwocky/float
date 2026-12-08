@@ -1,5 +1,5 @@
+import { Segmented, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Segmented, Stack } from "sparks";
 
 const views = [
   { value: "list", label: "List" },

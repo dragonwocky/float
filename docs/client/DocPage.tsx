@@ -1,5 +1,5 @@
+import { Bullets, Code, Heading, Parameters, Stack, Table, Title } from "@dragonwocky/sparks";
 import { For, Show, useContext } from "solid-js";
-import { Bullets, Code, Heading, Parameters, Stack, Table, Title } from "sparks";
 
 import { slug } from "./commands";
 import Example from "./DocExample";
@@ -24,7 +24,11 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
               parents={[{ label: doc().group, href: `/${slug(doc().group)}` }]}
               description={<Prose text={doc().description} />}
             />
-            <Code code={doc().imports ?? `import { ${doc().name} } from "sparks";`} lang="ts" />
+            <Code
+              code={doc().imports ?? `import { ${doc().name} } from "@dragonwocky/sparks";`}
+              lang="ts"
+              lineNumbers={false}
+            />
           </div>
           <For each={examples(doc().name)}>
             {(example) => (

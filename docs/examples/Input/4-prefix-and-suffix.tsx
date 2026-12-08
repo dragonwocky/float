@@ -1,4 +1,4 @@
-import { Input, Stack } from "sparks";
+import { Input, Stack } from "@dragonwocky/sparks";
 
 export default function PrefixAndSuffix() {
   return (

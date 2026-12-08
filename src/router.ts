@@ -110,7 +110,9 @@ document.addEventListener("click", (event) => {
   if (anchor.target && anchor.target !== "_self") return;
   if (anchor.hash && anchor.href.split("#")[0] === location.href.split("#")[0]) return;
   event.preventDefault();
-  navigate(anchor.href);
+  // after the next frame's painted, so what the click starts, e.g. the Sidebar's bar sliding,
+  // is under way before the page it opens is drawn, which holds up the main thread
+  requestAnimationFrame(() => setTimeout(() => navigate(anchor.href)));
 });
 
 export { route, navigate, navigated, duration, redirect, restoreScroll };

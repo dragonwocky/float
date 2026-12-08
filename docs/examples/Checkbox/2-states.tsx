@@ -1,5 +1,5 @@
+import { Checkbox, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
-import { Checkbox, Stack } from "sparks";
 
 export default function States() {
   const [terms, setTerms] = createSignal(false),

@@ -1,4 +1,4 @@
-import { Button, Form, Input, Surface } from "sparks";
+import { Button, Form, Input, Surface } from "@dragonwocky/sparks";
 
 export default function InACard() {
   return (
