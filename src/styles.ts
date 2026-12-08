@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
 import { duration } from "./motion";
+import { relative } from "./router";
 import type { Class } from "./types";
 
 // a link with an href, or a button
@@ -21,7 +22,7 @@ type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
 >;
 
 const buttonProps = (props: ButtonProps) => ({
-  href: "href" in props ? props.href : undefined,
+  href: "href" in props ? relative(props.href) : undefined,
   type: "type" in props ? props.type : undefined,
   onClick: "onClick" in props ? props.onClick : undefined,
   disabled: "disabled" in props ? props.disabled : undefined,

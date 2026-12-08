@@ -3,6 +3,7 @@ import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
+import { relative } from "../router";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
@@ -150,7 +151,7 @@ export default function Table<T>(props: {
                           >
                             {(href) => (
                               <a
-                                href={href()(row)}
+                                href={relative(href()(row))}
                                 data-row-link
                                 data-bone="text"
                                 class="after:absolute after:inset-0 focus-visible:outline-none"

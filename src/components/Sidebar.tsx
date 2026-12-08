@@ -15,7 +15,7 @@ import {
 } from "solid-js";
 
 import { duration } from "../motion";
-import { route } from "../router";
+import { route, relative } from "../router";
 import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
@@ -178,7 +178,7 @@ function Group(
               fallback={<span class="truncate">{props.label}</span>}
             >
               {(href) => (
-                <a href={href()} class="truncate hover:text-fl-fg">
+                <a href={relative(href())} class="truncate hover:text-fl-fg">
                   {props.label}
                 </a>
               )}

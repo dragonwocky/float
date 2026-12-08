@@ -26,7 +26,7 @@ const services = [
 export default function Views() {
   return (
     <>
-      <Title title="Website" parents={[{ label: "Projects", href: "/projects" }]}>
+      <Title title="Website" parents={[{ label: "Projects", href: "#" }]}>
         <Menu
           label="Project actions"
           items={[

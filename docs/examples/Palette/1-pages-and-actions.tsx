@@ -8,8 +8,8 @@ import SunMoon from "@lucide/solid/icons/sun-moon";
 import { createSignal } from "solid-js";
 
 const commands: Command[] = [
-  { group: "Go to", label: "Home", icon: () => <House />, href: "/" },
-  { group: "Go to", label: "Inbox", icon: () => <Inbox />, href: "/inbox" },
+  { group: "Go to", label: "Home", icon: () => <House />, href: "#" },
+  { group: "Go to", label: "Inbox", icon: () => <Inbox />, href: "#" },
   {
     group: "Action",
     label: "Toggle theme",
@@ -33,7 +33,7 @@ const [projects, setProjects] = createSignal<Command[]>([]),
         group: "Projects",
         label,
         icon: () => <Folder />,
-        href: `/projects/${label.toLowerCase().replace(" ", "-")}`,
+        href: "#",
       })),
     );
 

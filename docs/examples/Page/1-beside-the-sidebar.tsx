@@ -6,10 +6,10 @@ export default function BesideTheSidebar() {
   return (
     <Shell>
       <Sidebar>
-        <Item label="Home" href="/">
+        <Item label="Home" href="#">
           <House />
         </Item>
-        <Item label="Map" href="/map">
+        <Item label="Map" href="#">
           <MapIcon />
         </Item>
       </Sidebar>

@@ -2,7 +2,7 @@ import ChevronRight from "@lucide/solid/icons/chevron-right";
 import type { JSX } from "@solidjs/web";
 import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
-import { navigated, route } from "../router";
+import { navigated, route, relative } from "../router";
 import type { Class } from "../types";
 import Heading from "./Heading";
 import Icon from "./Icon";
@@ -58,7 +58,7 @@ export default function Title(
                         <Chevron />
                       </Show>
                       <a
-                        href={crumb.href}
+                        href={relative(crumb.href)}
                         data-bone="text"
                         class={[
                           crumbClass,
@@ -75,7 +75,7 @@ export default function Title(
                 <li class="flex items-start gap-2 min-w-0">
                   <Chevron />
                   <Heading level={1}>
-                    <a href={route().pathname} aria-current="page">
+                    <a href={relative(route().pathname)} aria-current="page">
                       {props.title}
                     </a>
                   </Heading>

@@ -1,4 +1,3 @@
-import { match, rank } from "@dragonwocky/psyche";
 import {
   Palette,
   setPalette,
@@ -13,15 +12,16 @@ import {
   Title,
   Toasts,
 } from "@dragonwocky/float";
+import { match, rank } from "@dragonwocky/psyche";
 import FolderKanban from "@lucide/solid/icons/folder-kanban";
 import House from "@lucide/solid/icons/house";
 import SearchIcon from "@lucide/solid/icons/search";
 import Settings from "@lucide/solid/icons/settings";
 
 const pages: Command[] = [
-  { group: "Pages", label: "Home", href: "/", icon: () => <House /> },
-  { group: "Pages", label: "Projects", href: "/projects", icon: () => <FolderKanban /> },
-  { group: "Pages", label: "Settings", href: "/settings", icon: () => <Settings /> },
+  { group: "Pages", label: "Home", href: "#", icon: () => <House /> },
+  { group: "Pages", label: "Projects", href: "#", icon: () => <FolderKanban /> },
+  { group: "Pages", label: "Settings", href: "#", icon: () => <Settings /> },
 ];
 
 // every page until something's typed, then the best matches first
@@ -38,7 +38,7 @@ export default function TheWholeApp() {
     <Shell>
       <Palette search={search} />
       <Toasts />
-      <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="/settings" />}>
+      <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
         <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
           <SearchIcon />
         </Item>

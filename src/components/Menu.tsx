@@ -2,6 +2,7 @@ import { dynamic, type JSX } from "@solidjs/web";
 import { createUniqueId, For, type ParentProps } from "solid-js";
 
 import { markSide } from "../origin";
+import { relative } from "../router";
 import { buttonClass, popupMotion, surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
@@ -133,7 +134,7 @@ function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => vo
   const El = dynamic(() => ("href" in props.item ? "a" : "button"));
   return (
     <El
-      href={"href" in props.item ? props.item.href : undefined}
+      href={"href" in props.item ? relative(props.item.href) : undefined}
       target={"href" in props.item ? props.item.target : undefined}
       rel={"href" in props.item && props.item.target === "_blank" ? "noopener" : undefined}
       type={"href" in props.item ? undefined : "button"}

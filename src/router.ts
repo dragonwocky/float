@@ -1,6 +1,22 @@
 import { createSignal } from "solid-js";
 
-const [route, setRoute] = createSignal(new URL(location.href), {
+// where the app is served from, e.g. "/float", from vite's base; "" at the root
+// @ts-ignore -- written out in full, as vite replaces it
+const served: string = import.meta.env.BASE_URL,
+  base = served.startsWith("/") ? served.replace(/\/$/, "") : "";
+
+// a path in the app, e.g. "/theming", as the browser needs it; other urls are left as they are
+const relative = (href: string) =>
+    href.startsWith("/") && !href.startsWith("//") ? base + href : href,
+  within = (url: URL) => url.pathname === base || url.pathname.startsWith(`${base}/`),
+  // the page's url, as the app knows it: without the base
+  here = () => {
+    const url = new URL(location.href);
+    if (within(url)) url.pathname = url.pathname.slice(base.length) || "/";
+    return url;
+  };
+
+const [route, setRoute] = createSignal(here(), {
   // a new URL for the same place isn't a change, which would load the page's data again
   equals: (a, b) => a.href === b.href,
 });
@@ -8,20 +24,21 @@ const [route, setRoute] = createSignal(new URL(location.href), {
 // identifies a history entry, e.g. for Page to find where it was scrolled to
 const entry = () => ({ entry: Math.random() });
 
-const redirect = (href: string) => {
-    const dest = new URL(href, location.href);
-    if (dest.origin === location.origin) {
-      history.replaceState(entry(), "", dest);
-      dispatchEvent(new Event("popstate"));
-    } else location.replace(dest);
-  },
-  navigate = (href: string) => {
-    const dest = new URL(href, location.href);
-    if (dest.href === route().href) return;
+// to a url as the browser knows it
+const go = (dest: URL) => {
+    if (dest.href === location.href) return;
     if (dest.origin === location.origin) {
       history.pushState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.assign(dest);
+  },
+  navigate = (href: string) => go(new URL(relative(href), location.href)),
+  redirect = (href: string) => {
+    const dest = new URL(relative(href), location.href);
+    if (dest.origin === location.origin) {
+      history.replaceState(entry(), "", dest);
+      dispatchEvent(new Event("popstate"));
+    } else location.replace(dest);
   };
 
 addEventListener("DOMContentLoaded", () => {
@@ -36,7 +53,7 @@ addEventListener("popstate", () => {
   changes++;
   // the first, or one for a #hash, which the browser adds and scrolls to
   if (!history.state?.entry) history.replaceState(entry(), "");
-  setRoute(new URL(location.href));
+  setRoute(here());
 });
 
 document.addEventListener("click", (event) => {
@@ -48,10 +65,13 @@ document.addEventListener("click", (event) => {
   if (!anchor || anchor.hasAttribute("download")) return;
   if (anchor.target && anchor.target !== "_self") return;
   if (anchor.hash && anchor.href.split("#")[0] === location.href.split("#")[0]) return;
+  const dest = new URL(anchor.href);
+  // elsewhere on the same site, outside the app, e.g. beside its base
+  if (dest.origin === location.origin && !within(dest)) return;
   event.preventDefault();
   // after the next frame's painted, so what the click starts, e.g. the Sidebar's bar sliding,
   // is under way before the page it opens is drawn, which holds up the main thread
-  requestAnimationFrame(() => setTimeout(() => navigate(anchor.href)));
+  requestAnimationFrame(() => setTimeout(() => go(dest)));
 });
 
-export { route, navigate, navigated, redirect };
+export { route, navigate, navigated, redirect, relative };

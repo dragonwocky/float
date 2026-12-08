@@ -3,12 +3,7 @@ import { useContext } from "solid-js";
 
 function Project() {
   const params = useContext(Parameters);
-  return (
-    <Title
-      title={`Project ${params?.()?.id}`}
-      parents={[{ label: "Projects", href: "/projects" }]}
-    />
-  );
+  return <Title title={`Project ${params?.()?.id}`} parents={[{ label: "Projects", href: "#" }]} />;
 }
 
 export default function PagesWithParameters() {
