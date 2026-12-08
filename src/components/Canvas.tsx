@@ -20,7 +20,7 @@ import Icon from "./Icon";
 const GAP = 64,
   // around them all, to clear the controls floating over the canvas
   EDGE = 96,
-  // left of the first item, if it's wider than the canvas
+  // left of and above the items, if they don't fit in the canvas
   MARGIN = 40,
   SIZE = { width: 4096, height: 3072 },
   DOTS = 16,
@@ -225,25 +225,42 @@ export default function Canvas(
     },
     move: ({ x, y }) => $canvas?.scrollTo(from.left - x, from.top - y),
   });
-  // starts at the biggest item, as the corner is empty
+  // starts with the items centred, as the corner is empty; from the top left of them, if they don't fit
   createEffect(
     () => {
       placed();
-      const [first] = props.boxes.toSorted((a, b) => b.width * b.height - a.width * a.height);
-      return first && untrack(() => ({ ...first, ...at(first.id) }));
+      if (!props.boxes.length) return;
+      return untrack(() => {
+        const all = props.boxes.map((box) => ({ ...box, ...at(box.id) })),
+          x = Math.min(...all.map((box) => box.x)),
+          y = Math.min(...all.map((box) => box.y));
+        return {
+          x,
+          y,
+          width: Math.max(...all.map((box) => box.x + box.width)) - x,
+          height: Math.max(...all.map((box) => box.y + box.height)) - y,
+        };
+      });
     },
-    (first) => {
-      if (!first || !$canvas) return;
+    (items) => {
+      if (!items || !$canvas) return;
       const { clientWidth, clientHeight } = $canvas,
         scale = untrack(zoom);
       $canvas.scrollTo(
-        first.x * scale - Math.max(MARGIN, (clientWidth - first.width * scale) / 2),
-        first.y * scale + (first.height * scale - clientHeight) / 2,
+        items.x * scale - Math.max(MARGIN, (clientWidth - items.width * scale) / 2),
+        items.y * scale - Math.max(MARGIN, (clientHeight - items.height * scale) / 2),
       );
     },
   );
   return (
-    <div class={["relative grow min-h-0 flex", props.class]}>
+    <div
+      class={[
+        "relative grow min-h-0 flex",
+        // the canvas's focus ring, drawn over its layers rather than under them
+        "after:absolute after:inset-0 after:z-10 after:pointer-events-none after:-outline-offset-2 after:outline-sp-accent has-[>[tabindex]:focus-visible]:after:outline-2",
+        props.class,
+      ]}
+    >
       <div
         ref={(el) => {
           $canvas = el;
@@ -259,7 +276,7 @@ export default function Canvas(
         onTouchStart={onTouch}
         onTouchEnd={onTouch}
         onTouchCancel={onTouch}
-        class="grow min-w-0 overflow-auto overscroll-contain scrollbar-none touch-pan-x touch-pan-y focus-visible:-outline-offset-2"
+        class="grow min-w-0 overflow-auto overscroll-contain scrollbar-none touch-pan-x touch-pan-y focus-visible:outline-none"
       >
         <div
           class={[
@@ -375,7 +392,13 @@ function Layer(props: ParentProps<{ id: string; class?: Class }>) {
     <li
       data-layer={props.id}
       data-selected={selected(props.id) ? "" : undefined}
-      class={["absolute w-max", by() && "cursor-grabbing", props.class]}
+      class={[
+        "absolute w-max",
+        // its focus ring is drawn on what it holds, to follow its corners
+        "focus-visible:outline-none focus-visible:*:outline-2 focus-visible:*:outline-offset-2 focus-visible:*:outline-sp-accent",
+        by() && "cursor-grabbing",
+        props.class,
+      ]}
       style={{
         left: `${place().x}px`,
         top: `${place().y}px`,
