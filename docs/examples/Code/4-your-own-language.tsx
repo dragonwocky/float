@@ -1,4 +1,4 @@
-import { Code } from "@dragonwocky/sparks";
+import { Code } from "@dragonwocky/float";
 import type { ShjLanguages } from "rangi";
 
 // rules of a pattern and the token type it's coloured as, as rangi's own languages are; each

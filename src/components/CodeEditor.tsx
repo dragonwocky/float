@@ -86,7 +86,7 @@ export default function CodeEditor(
       warnings={warnings}
       gutterRef={(el) => ($gutter = el)}
       // the code's, not the file tabs' or copy button's, which have their own
-      frameClass="has-[textarea:focus]:outline-2 -outline-offset-1 outline-sp-accent"
+      frameClass="has-[textarea:focus]:outline-2 -outline-offset-1 outline-fl-accent"
     >
       {/* the coloured copy the transparent textarea is typed over */}
       <pre
@@ -128,7 +128,7 @@ export default function CodeEditor(
           "relative block m-0 w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
           mono,
           codePadding(props),
-          "text-transparent caret-sp-fg selection:bg-sp-accent/25 selection:text-transparent",
+          "text-transparent caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
         ]}
       />
     </CodeFrame>

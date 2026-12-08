@@ -39,12 +39,12 @@ importers:
 
   docs:
     dependencies:
+      '@dragonwocky/float':
+        specifier: workspace:*
+        version: link:..
       '@dragonwocky/psyche':
         specifier: ^1.3.0
         version: 1.3.0
-      '@dragonwocky/sparks':
-        specifier: workspace:*
-        version: link:..
       '@lucide/solid':
         specifier: ^1.88.0
         version: 1.88.0(solid-js@2.0.4)

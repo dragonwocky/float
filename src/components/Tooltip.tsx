@@ -50,7 +50,7 @@ export default function Tooltip(
         }[props.side ?? "bottom"],
         props.shortcut && "pr-1",
         surfaceClass({ overlay: true }),
-        "open:flex items-center gap-2 px-2 py-1 text-xs font-medium text-sp-fg",
+        "open:flex items-center gap-2 px-2 py-1 text-xs font-medium text-fl-fg",
         props.class,
       ]}
     >

@@ -4,7 +4,7 @@ export default {
   group: "Utilities",
   description:
     "The URL as a signal. Same-site links are routed without a reload; Route and Page are built on it.",
-  imports: 'import { navigate, redirect, route } from "@dragonwocky/sparks";',
+  imports: 'import { navigate, redirect, route } from "@dragonwocky/float";',
   props: [
     {
       name: "route",

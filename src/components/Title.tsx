@@ -64,7 +64,7 @@ export default function Title(
                           crumbClass,
                           // on one line, cut short only if wider than the whole trail
                           "truncate",
-                          "text-sp-muted hover:text-sp-fg hover:underline underline-offset-4 decoration-2",
+                          "text-fl-muted hover:text-fl-fg hover:underline underline-offset-4 decoration-2",
                         ]}
                       >
                         {crumb.label}
@@ -102,7 +102,7 @@ export default function Title(
 // a divider, which screen readers skip; centred on the first line of the step after it
 function Chevron() {
   return (
-    <span class={["flex items-center h-lh text-sp-subtle", crumbClass]}>
+    <span class={["flex items-center h-lh text-fl-subtle", crumbClass]}>
       <span class="flex text-xl">
         <Icon>
           <ChevronRight />

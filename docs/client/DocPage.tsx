@@ -1,4 +1,4 @@
-import { Bullets, Code, Heading, Parameters, Stack, Table, Title } from "@dragonwocky/sparks";
+import { Bullets, Code, Heading, Parameters, Stack, Table, Title } from "@dragonwocky/float";
 import { For, Show, useContext } from "solid-js";
 
 import { slug } from "./commands";
@@ -25,7 +25,7 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
               description={<Prose text={doc().description} />}
             />
             <Code
-              code={doc().imports ?? `import { ${doc().name} } from "@dragonwocky/sparks";`}
+              code={doc().imports ?? `import { ${doc().name} } from "@dragonwocky/float";`}
               lang="ts"
               lineNumbers={false}
             />
@@ -50,10 +50,10 @@ export default function ComponentPage(props: { group: Doc["group"] }) {
                     class: "font-mono",
                     cell: (prop) => prop.name,
                   },
-                  { label: "Type", class: "font-mono text-sp-muted", cell: (prop) => prop.type },
+                  { label: "Type", class: "font-mono text-fl-muted", cell: (prop) => prop.type },
                   {
                     label: "Default",
-                    class: "font-mono text-sp-muted",
+                    class: "font-mono text-fl-muted",
                     cell: (prop) => prop.default ?? "—",
                   },
                   { label: "Description", cell: (prop) => <Prose text={prop.description} /> },

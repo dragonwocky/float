@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Shell",
   description: "Finds a page or runs a command by typing, opened with ⌘K or Ctrl K.",
-  imports: 'import { Palette, setPalette, type Command } from "@dragonwocky/sparks";',
+  imports: 'import { Palette, setPalette, type Command } from "@dragonwocky/float";',
   design: ["Results update as you type, grouped, with each command's shortcut."],
   props: [
     {

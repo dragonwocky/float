@@ -1,4 +1,4 @@
-import { Table } from "@dragonwocky/sparks";
+import { Table } from "@dragonwocky/float";
 
 export default function Empty() {
   return (

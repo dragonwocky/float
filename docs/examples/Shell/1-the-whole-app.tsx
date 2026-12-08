@@ -12,7 +12,7 @@ import {
   Item,
   Title,
   Toasts,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import FolderKanban from "@lucide/solid/icons/folder-kanban";
 import House from "@lucide/solid/icons/house";
 import SearchIcon from "@lucide/solid/icons/search";

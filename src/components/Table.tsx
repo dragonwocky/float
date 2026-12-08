@@ -94,7 +94,7 @@ export default function Table<T>(props: {
           </tr>
         </thead>
         {/* a row with a line under it is as much taller, as a List's or TableEditor's is */}
-        <tbody class="[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:h-[calc(--spacing(11)+1px)] [&>tr>*]:border-sp-border">
+        <tbody class="[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:h-[calc(--spacing(11)+1px)] [&>tr>*]:border-fl-border">
           <For
             each={rows()}
             fallback={
@@ -111,7 +111,7 @@ export default function Table<T>(props: {
                   tableClass.hover,
                   clickable() && [
                     "relative cursor-pointer",
-                    "has-[[data-row-link]:focus-visible]:outline-2 has-[[data-row-link]:focus-visible]:outline-sp-accent has-[[data-row-link]:focus-visible]:-outline-offset-2",
+                    "has-[[data-row-link]:focus-visible]:outline-2 has-[[data-row-link]:focus-visible]:outline-fl-accent has-[[data-row-link]:focus-visible]:-outline-offset-2",
                   ],
                 ]}
               >
@@ -181,7 +181,7 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
       aria-label={`Sort by ${props.label.toLowerCase()}${props.dir ? `, ${orders[props.dir]}` : ""}`}
       onClick={props.onClick}
       class={[
-        "relative flex items-center gap-1 text-left font-medium hover:text-sp-fg cursor-pointer",
+        "relative flex items-center gap-1 text-left font-medium hover:text-fl-fg cursor-pointer",
         // a larger area to press
         "after:absolute after:-inset-2",
         props.class,

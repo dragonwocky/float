@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A field for code, highlighted as it's typed, which can point out warnings.",
-  imports: 'import { CodeEditor, type Warning, type Mark } from "@dragonwocky/sparks";',
+  imports: 'import { CodeEditor, type Warning, type Mark } from "@dragonwocky/float";',
   design: [
     "Its colours, and its filename, tabs and copy button, match Code's.",
     "Indentation and runs of spaces show as dots, unless `spaces` is false.",

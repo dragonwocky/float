@@ -19,7 +19,7 @@ export default function Form(
       // what a table in it runs edge to edge across
       data-bleed
       aria-busy={submitting() ? "true" : undefined}
-      class={["[--sp-bleed:--spacing(6)]", props.class]}
+      class={["[--fl-bleed:--spacing(6)]", props.class]}
       ref={(el) => ($form = el)}
       onSubmit={async (event) => {
         setSubmitting(true);
@@ -44,8 +44,8 @@ export default function Form(
       <Stack
         gap="group"
         class={[
-          "p-(--sp-bleed)",
-          "[&>:last-child:has(.bleed)]:-mb-(--sp-bleed)",
+          "p-(--fl-bleed)",
+          "[&>:last-child:has(.bleed)]:-mb-(--fl-bleed)",
           "[&>:last-child_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
         ]}
       >
@@ -55,8 +55,8 @@ export default function Form(
         <div
           inert={submitting()}
           class={[
-            "p-3 flex justify-end gap-2 border-t rounded-b-(--sp-inner)",
-            "bg-sp-surface border-sp-border",
+            "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
+            "bg-fl-surface border-fl-border",
             // the buttons pulse, rather than the footer behind them
             submitting() && "motion-safe:*:animate-pulse",
           ]}

@@ -1,4 +1,4 @@
-import { Section, Text } from "@dragonwocky/sparks";
+import { Section, Text } from "@dragonwocky/float";
 
 export default function Chapters() {
   return (

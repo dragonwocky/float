@@ -1,4 +1,4 @@
-import { Combobox } from "@dragonwocky/sparks";
+import { Combobox } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function FreeText() {

@@ -1,4 +1,4 @@
-import { Code, type Mark } from "@dragonwocky/sparks";
+import { Code, type Mark } from "@dragonwocky/float";
 
 const service = "image: nginx:latest\nenvironment:\n  HOST: ${HOST}  \n";
 

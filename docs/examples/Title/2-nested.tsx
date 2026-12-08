@@ -1,4 +1,4 @@
-import { Title } from "@dragonwocky/sparks";
+import { Title } from "@dragonwocky/float";
 
 export default function Nested() {
   return (

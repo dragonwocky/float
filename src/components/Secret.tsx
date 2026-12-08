@@ -90,7 +90,7 @@ export default function Secret(props: {
           // on the box around it and its button, or on the field itself without one
           shown()
             ? "placeholder-shown:font-sans [&_input:placeholder-shown]:font-sans"
-            : "placeholder:text-sp-muted [&_input::placeholder]:text-sp-muted",
+            : "placeholder:text-fl-muted [&_input::placeholder]:text-fl-muted",
           props.class,
         ]}
       />

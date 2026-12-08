@@ -8,7 +8,7 @@ import {
   Stack,
   Text,
   toast,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import { createSignal, Show } from "solid-js";
 
 // stands in for your api; fails now and then, to show the error

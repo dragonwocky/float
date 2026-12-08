@@ -1,4 +1,4 @@
-import { Button, Title } from "@dragonwocky/sparks";
+import { Button, Title } from "@dragonwocky/float";
 
 export default function WithActions() {
   return (

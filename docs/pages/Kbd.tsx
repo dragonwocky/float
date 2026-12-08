@@ -11,6 +11,6 @@ export default {
   semantics: ['A `<kbd>`; symbol keys are read by name, e.g. "Command".'],
   dos: [
     "Put the shortcut on the control it presses too, with `aria-keyshortcuts`.",
-    "Use `mod`, from sparks, for ⌘ or Ctrl, so each platform sees its own key.",
+    "Use `mod`, from float, for ⌘ or Ctrl, so each platform sees its own key.",
   ],
 } satisfies Doc;

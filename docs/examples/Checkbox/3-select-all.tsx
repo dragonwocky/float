@@ -1,4 +1,4 @@
-import { Checkbox, Stack } from "@dragonwocky/sparks";
+import { Checkbox, Stack } from "@dragonwocky/float";
 import { createSignal, For } from "solid-js";
 
 const files = ["report.pdf", "budget.xlsx", "notes.md"];

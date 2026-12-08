@@ -1,4 +1,4 @@
-import { Combobox, Stack } from "@dragonwocky/sparks";
+import { Combobox, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const people = [

@@ -1,4 +1,4 @@
-import { Input, TableEditor } from "@dragonwocky/sparks";
+import { Input, TableEditor } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 type Variable = { name: string; value: string };

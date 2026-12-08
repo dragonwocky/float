@@ -20,7 +20,7 @@ export default function Shell(props: ParentProps<{ class?: Class }>) {
     return () => removeEventListener("keydown", onKeydown);
   });
   return (
-    <div class={["flex max-md:flex-col w-full h-full bg-sp-canvas text-sp-fg", props.class]}>
+    <div class={["flex max-md:flex-col w-full h-full bg-fl-canvas text-fl-fg", props.class]}>
       <Loader />
       {props.children}
     </div>
@@ -59,7 +59,7 @@ function Loader() {
     <div
       ref={(el) => ($loader = el)}
       aria-hidden="true"
-      class="fixed z-100 w-0 h-0.5 inset-0 bg-sp-accent"
+      class="fixed z-100 w-0 h-0.5 inset-0 bg-fl-accent"
     />
   );
 }

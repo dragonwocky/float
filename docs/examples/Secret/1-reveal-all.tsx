@@ -1,4 +1,4 @@
-import { Button, Secret, Stack } from "@dragonwocky/sparks";
+import { Button, Secret, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function RevealAll() {

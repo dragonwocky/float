@@ -1,4 +1,4 @@
-import { Button, Icon, Stack, toast } from "@dragonwocky/sparks";
+import { Button, Icon, Stack, toast } from "@dragonwocky/float";
 import Plus from "@lucide/solid/icons/plus";
 
 export default function AccentAndDisabled() {

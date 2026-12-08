@@ -1,4 +1,4 @@
-import { CodeEditor } from "@dragonwocky/sparks";
+import { CodeEditor } from "@dragonwocky/float";
 import type { ShjLanguages } from "rangi";
 import { createSignal } from "solid-js";
 

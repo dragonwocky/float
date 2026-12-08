@@ -51,7 +51,7 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
         ref={(el) => ($list = el)}
         role="tablist"
         aria-label={props.label}
-        style={{ "--sp-indicator": anchor(index()) }}
+        style={{ "--fl-indicator": anchor(index()) }}
         class={[
           "relative flex gap-1 mb-6 -m-0.5 p-0.5 overflow-x-auto scrollbar-none",
           indicatorClass,
@@ -76,8 +76,8 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
                 "forced-colors:aria-selected:after:absolute forced-colors:aria-selected:after:inset-x-2",
                 "forced-colors:aria-selected:after:bottom-0 forced-colors:aria-selected:after:border-b-2",
                 current() === tab
-                  ? "text-sp-fg not-supports-[position-anchor:--a]:bg-sp-selected"
-                  : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
+                  ? "text-fl-fg not-supports-[position-anchor:--a]:bg-fl-selected"
+                  : "text-fl-muted hover:text-fl-fg hover:bg-fl-hover",
               ]}
             >
               {tab.label}

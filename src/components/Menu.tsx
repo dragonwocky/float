@@ -82,7 +82,7 @@ export default function Menu(
           if ($menu?.matches(":popover-open")) items()[0]?.focus();
           else $trigger?.click();
         }}
-        class={[buttonClass(props.accent), "aria-expanded:bg-sp-selected", props.class]}
+        class={[buttonClass(props.accent), "aria-expanded:bg-fl-selected", props.class]}
       >
         {props.children}
       </button>
@@ -117,7 +117,7 @@ export default function Menu(
           <For each={props.items}>
             {(item) =>
               item === "separator" ? (
-                <hr class="my-1 -mx-1 border-sp-border" />
+                <hr class="my-1 -mx-1 border-fl-border" />
               ) : (
                 <Entry item={item} onSelect={close} />
               )
@@ -145,9 +145,9 @@ function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => vo
         if ("onSelect" in props.item) props.item.onSelect();
       }}
       class={[
-        "flex items-center gap-2 px-2 py-1.5 rounded-(--sp-inner) text-sm text-left cursor-pointer",
-        "outline-none focus:bg-sp-hover",
-        props.item.danger && "text-sp-danger",
+        "flex items-center gap-2 px-2 py-1.5 rounded-(--fl-inner) text-sm text-left cursor-pointer",
+        "outline-none focus:bg-fl-hover",
+        props.item.danger && "text-fl-danger",
       ]}
     >
       {/* as wide without an icon, so labels line up */}

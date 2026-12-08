@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "A card of rows, divided by lines.",
-  imports: 'import { List, Empty, Row } from "@dragonwocky/sparks";',
+  imports: 'import { List, Empty, Row } from "@dragonwocky/float";',
   design: [
     "Rows are 44px tall, with corners concentric with the list's.",
     "Too narrow for its rows, it scrolls sideways rather than squashing them.",

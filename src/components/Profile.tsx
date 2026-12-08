@@ -38,8 +38,8 @@ export default function Profile(
       >
         <div
           class={[
-            "flex items-start gap-2 rounded-md px-2.5 py-2 text-sp-muted group-focus-visible:outline-2 outline-sp-accent",
-            interactive() && "hover:bg-sp-hover hover:text-sp-fg",
+            "flex items-start gap-2 rounded-md px-2.5 py-2 text-fl-muted group-focus-visible:outline-2 outline-fl-accent",
+            interactive() && "hover:bg-fl-hover hover:text-fl-fg",
           ]}
         >
           <Avatar name={props.name} picture={props.picture} />
@@ -47,7 +47,7 @@ export default function Profile(
             <div class="truncate font-medium">
               <span data-bone="text">{props.name}</span>
             </div>
-            <div class="truncate text-xs text-sp-muted">
+            <div class="truncate text-xs text-fl-muted">
               <span data-bone="text">{props.email}</span>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function Profile(
       </Profile>
       <Tooltip id={tip} side="right">
         {props.name}
-        <Show when={props.email}>{(email) => <span class="text-sp-muted">{email()}</span>}</Show>
+        <Show when={props.email}>{(email) => <span class="text-fl-muted">{email()}</span>}</Show>
       </Tooltip>
     </>
   );

@@ -11,7 +11,7 @@ import Stack from "./Stack";
 
 // the sections scrolled through with $section's arrows: those in the same Page, in order
 const siblings = ($section: HTMLElement) => [
-  ...($section.closest("main") ?? document).querySelectorAll<HTMLElement>("[data-sp-section]"),
+  ...($section.closest("main") ?? document).querySelectorAll<HTMLElement>("[data-fl-section]"),
 ];
 
 const labels = { [-1]: "Previous section", 1: "Next section" };
@@ -51,7 +51,7 @@ export default function Section(
     <section
       ref={(el) => ($section = el)}
       id={props.id}
-      data-sp-section
+      data-fl-section
       aria-labelledby={heading}
       tabindex={-1}
       // the Page's height, inside its padding, which it scrolls to just inside of

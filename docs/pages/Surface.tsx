@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "A card on the page, or an overlay above it.",
-  imports: 'import { Surface, Inner } from "@dragonwocky/sparks";',
+  imports: 'import { Surface, Inner } from "@dragonwocky/float";',
   design: [
     "A card has a border; an overlay has a ring and a shadow; never both.",
     "A card in a card drops its border and background.",

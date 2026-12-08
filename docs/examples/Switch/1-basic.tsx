@@ -1,4 +1,4 @@
-import { Switch } from "@dragonwocky/sparks";
+import { Switch } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function Basic() {

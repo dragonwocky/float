@@ -1,4 +1,4 @@
-import { Badge, List, Row, Skeleton } from "@dragonwocky/sparks";
+import { Badge, List, Row, Skeleton } from "@dragonwocky/float";
 import Folder from "@lucide/solid/icons/folder";
 import { For } from "solid-js";
 

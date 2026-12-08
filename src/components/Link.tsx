@@ -9,8 +9,8 @@ export default function Link(props: ParentProps<{ href: string; class?: Class }>
       href={props.href}
       data-bone="text"
       class={[
-        "text-sp-accent underline underline-offset-2 decoration-1 decoration-sp-accent/40",
-        "hover:decoration-sp-accent hover:decoration-2",
+        "text-fl-accent underline underline-offset-2 decoration-1 decoration-fl-accent/40",
+        "hover:decoration-fl-accent hover:decoration-2",
         props.class,
       ]}
     >

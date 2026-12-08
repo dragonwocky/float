@@ -1,4 +1,4 @@
-import { Input, TableEditor } from "@dragonwocky/sparks";
+import { Input, TableEditor } from "@dragonwocky/float";
 
 type Domain = { host: string };
 

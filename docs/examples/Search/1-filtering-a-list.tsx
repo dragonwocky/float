@@ -1,4 +1,4 @@
-import { List, Empty, Row, Search, Stack } from "@dragonwocky/sparks";
+import { List, Empty, Row, Search, Stack } from "@dragonwocky/float";
 import { createSignal, For } from "solid-js";
 
 const fruit = ["Apple", "Apricot", "Banana", "Cherry", "Grape"];

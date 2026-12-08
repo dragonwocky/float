@@ -8,7 +8,7 @@ import {
   Slider,
   Stack,
   Textarea,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // every field is drawn in a Field, so their labels, hints and errors line up

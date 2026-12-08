@@ -9,7 +9,7 @@ import {
   Tabs,
   Text,
   Title,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";

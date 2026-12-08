@@ -53,7 +53,7 @@ export default function Radios(props: {
                 <span class="flex flex-col gap-y-1.5">
                   <span data-bone="text">{option.label}</span>
                   <Show when={option.description}>
-                    <span class="text-xs text-sp-muted">{option.description}</span>
+                    <span class="text-xs text-fl-muted">{option.description}</span>
                   </Show>
                 </span>
               </label>

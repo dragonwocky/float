@@ -1,4 +1,4 @@
-import { isShortcut, Kbd, mod, Text, toast } from "@dragonwocky/sparks";
+import { isShortcut, Kbd, mod, Text, toast } from "@dragonwocky/float";
 import { onSettled } from "solid-js";
 
 export default function YourOwn() {

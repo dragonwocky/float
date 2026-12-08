@@ -257,7 +257,7 @@ export default function Canvas(
       class={[
         "relative grow min-h-0 flex",
         // the canvas's focus ring, drawn over its layers rather than under them
-        "after:absolute after:inset-0 after:z-10 after:pointer-events-none after:-outline-offset-2 after:outline-sp-accent has-[>[tabindex]:focus-visible]:after:outline-2",
+        "after:absolute after:inset-0 after:z-10 after:pointer-events-none after:-outline-offset-2 after:outline-fl-accent has-[>[tabindex]:focus-visible]:after:outline-2",
         props.class,
       ]}
     >
@@ -282,7 +282,7 @@ export default function Canvas(
           class={[
             "flex w-max min-w-full min-h-full select-none cursor-grab active:cursor-grabbing",
             // dots
-            "bg-radial from-sp-subtle/45 from-[calc(var(--zoom)*0.75px)] to-transparent to-[calc(var(--zoom)*1.25px)]",
+            "bg-radial from-fl-subtle/45 from-[calc(var(--zoom)*0.75px)] to-transparent to-[calc(var(--zoom)*1.25px)]",
           ]}
           style={{
             "--zoom": `${zoom()}`,
@@ -314,13 +314,13 @@ export default function Canvas(
       <div
         role="group"
         aria-label="Zoom"
-        class="absolute bottom-4 right-4 z-20 rounded-md border border-sp-border bg-sp-raised text-xs"
+        class="absolute bottom-4 right-4 z-20 rounded-md border border-fl-border bg-fl-raised text-xs"
       >
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
           <Action
             label="Zoom out"
-            class="text-sp-subtle! rounded-[inherit]!"
+            class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
           >
             <Icon>
@@ -331,13 +331,13 @@ export default function Canvas(
             type="button"
             aria-label={`Reset zoom, ${Math.round(zoom() * 100)}%`}
             onClick={() => zoomTo(1)}
-            class="w-13 self-stretch rounded-[inherit] tabular-nums cursor-pointer hover:bg-sp-hover text-sp-muted"
+            class="w-13 self-stretch rounded-[inherit] tabular-nums cursor-pointer hover:bg-fl-hover text-fl-muted"
           >
             {Math.round(zoom() * 100)}%
           </button>
           <Action
             label="Zoom in"
-            class="text-sp-subtle! rounded-[inherit]!"
+            class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() * ZOOM_STEP)}
           >
             <Icon>
@@ -395,7 +395,7 @@ function Layer(props: ParentProps<{ id: string; class?: Class }>) {
       class={[
         "absolute w-max",
         // its focus ring is drawn on what it holds, to follow its corners
-        "focus-visible:outline-none focus-visible:*:outline-2 focus-visible:*:outline-offset-2 focus-visible:*:outline-sp-accent",
+        "focus-visible:outline-none focus-visible:*:outline-2 focus-visible:*:outline-offset-2 focus-visible:*:outline-fl-accent",
         by() && "cursor-grabbing",
         props.class,
       ]}

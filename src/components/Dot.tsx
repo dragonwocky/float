@@ -4,11 +4,11 @@ import type { Class, Tone } from "../types";
 import Tooltip, { hint } from "./Tooltip";
 
 const tones: Record<Tone, string> = {
-  neutral: "bg-sp-subtle",
-  info: "bg-sp-info",
-  success: "bg-sp-success",
-  warning: "bg-sp-warning",
-  danger: "bg-sp-danger",
+  neutral: "bg-fl-subtle",
+  info: "bg-fl-info",
+  success: "bg-fl-success",
+  warning: "bg-fl-warning",
+  danger: "bg-fl-danger",
 };
 
 // without a label it's decorative, so pair it with visible text; with one, it's its tooltip

@@ -1,4 +1,4 @@
-import { Progress, Stack } from "@dragonwocky/sparks";
+import { Progress, Stack } from "@dragonwocky/float";
 
 export default function PercentAndCount() {
   return (

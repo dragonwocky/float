@@ -1,4 +1,4 @@
-import { Input, Stack } from "@dragonwocky/sparks";
+import { Input, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function Field() {

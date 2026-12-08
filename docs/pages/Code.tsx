@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Typography",
   description: "A block of code, highlighted, with a button to copy it.",
-  imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/sparks";',
+  imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/float";',
   design: [
     "Its colours follow the page's theme, and match CodeEditor's.",
     "Long lines scroll rather than wrap.",

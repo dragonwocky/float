@@ -1,8 +1,8 @@
-import { Code, Heading, Stack, Text, Title } from "@dragonwocky/sparks";
+import { Code, Heading, Stack, Text, Title } from "@dragonwocky/float";
 
-const css = `@import "@dragonwocky/sparks/index.css";`,
+const css = `@import "@dragonwocky/float/index.css";`,
   shell = `import { render } from "@solidjs/web";
-import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/sparks";
+import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 
 render(
@@ -35,10 +35,10 @@ export default function GettingStarted() {
           <Heading level={2}>Install</Heading>
           <Stack gap="group">
             <Text>
-              sparks is installed from GitHub, and ships its source: your app compiles it, with
+              float is installed from GitHub, and ships its source: your app compiles it, with
               Solid 2, Tailwind 4 and Vite.
             </Text>
-            <Code lang="sh" code="pnpm add @dragonwocky/sparks" lineNumbers={false} />
+            <Code lang="sh" code="pnpm add @dragonwocky/float" lineNumbers={false} />
             <Text>Then import its styles in your CSS, in place of Tailwind's own import.</Text>
             <Code lang="css" code={css} lineNumbers={false} />
           </Stack>
@@ -47,7 +47,7 @@ export default function GettingStarted() {
           <Heading level={2}>Use it</Heading>
           <Stack gap="group">
             <Text>
-              Import components from sparks. An app's Shell holds a Sidebar and a Page of Routes,
+              Import components from float. An app's Shell holds a Sidebar and a Page of Routes,
               each of which starts with a Title.
             </Text>
             <Code lang="tsx" code={shell} />

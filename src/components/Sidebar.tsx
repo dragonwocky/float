@@ -33,20 +33,20 @@ const RAIL = 56,
   wide = matchMedia("(min-width: 48rem)"),
   [narrow, setNarrow] = createSignal(!wide.matches),
   [collapsed, setCollapsed] = createSignal(
-    !wide.matches || stored.get("sp-sidebar-collapsed") === "true",
+    !wide.matches || stored.get("fl-sidebar-collapsed") === "true",
   ),
   // collapsed to a bar above the page, rather than a rail beside it
   bar = () => narrow() && collapsed(),
-  savedWidth = () => Number(stored.get("sp-sidebar-width")) || 224,
+  savedWidth = () => Number(stored.get("fl-sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
-    if (wide.matches) stored.set("sp-sidebar-collapsed", `${to}`);
+    if (wide.matches) stored.set("fl-sidebar-collapsed", `${to}`);
     setCollapsed(to);
   },
   toggleSidebar = () => collapse(!collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
-    if (to >= MIN) stored.set("sp-sidebar-width", `${clamp(to)}`);
+    if (to >= MIN) stored.set("fl-sidebar-width", `${clamp(to)}`);
     setWidth(savedWidth());
     collapse(to < MIN);
   };
@@ -99,13 +99,13 @@ function Item(
             "flex items-center gap-3 h-8 rounded-md text-sm",
             bar() ? "px-2" : "px-3",
             // around the entry, rather than the link to the window's edge
-            "group-focus-visible:outline-2 outline-sp-accent",
+            "group-focus-visible:outline-2 outline-fl-accent",
             // the accent bar beside it is the nav's, which slides between them
-            active() ? "bg-sp-selected" : "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
+            active() ? "bg-fl-selected" : "text-fl-muted hover:bg-fl-hover hover:text-fl-fg",
           ]}
         >
           <Show when={props.children}>
-            <span class="shrink-0 text-sp-muted [&>svg]:size-4">{props.children}</span>
+            <span class="shrink-0 text-fl-muted [&>svg]:size-4">{props.children}</span>
           </Show>
           {/* squeezed out, rather than removed, as the sidebar narrows */}
           <span class={["truncate font-medium", bar() && "hidden"]}>{props.label}</span>
@@ -160,7 +160,7 @@ function Group(
           <p
             id={id}
             class={[
-              "flex items-center h-8 pl-7 pr-3 text-xs font-medium text-sp-muted",
+              "flex items-center h-8 pl-7 pr-3 text-xs font-medium text-fl-muted",
               // still names the group on the rail
               collapsed() && "sr-only",
             ]}
@@ -171,7 +171,7 @@ function Group(
               fallback={<span class="truncate">{props.label}</span>}
             >
               {(href) => (
-                <a href={href()} class="truncate hover:text-sp-fg">
+                <a href={href()} class="truncate hover:text-fl-fg">
                   {props.label}
                 </a>
               )}
@@ -211,12 +211,12 @@ function Theme(props: { class?: Class }) {
         class={[
           "[appearance:base-select] flex items-center w-full h-8 rounded-md text-sm font-medium cursor-pointer",
           bar() ? "px-2" : "px-3",
-          "text-sp-muted hover:bg-sp-hover hover:text-sp-fg focus-visible:outline-2 outline-sp-accent",
+          "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent",
           "[&::picker-icon]:hidden",
           // as a Select's dropdown, at least as wide as the expanded sidebar's links
           "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1 [&::picker(select)]:p-1",
-          "[&::picker(select)]:rounded-lg [&::picker(select)]:border-0 [&::picker(select)]:ring [&::picker(select)]:ring-sp-border",
-          "[&::picker(select)]:bg-sp-raised [&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
+          "[&::picker(select)]:rounded-lg [&::picker(select)]:border-0 [&::picker(select)]:ring [&::picker(select)]:ring-fl-border",
+          "[&::picker(select)]:bg-fl-raised [&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
           "open:[&::picker(select)]:min-w-[max(anchor-size(width),--spacing(32))]",
           "open:[&::picker(select)]:animate-menu-in motion-reduce:[&::picker(select)]:animate-none",
         ]}
@@ -236,9 +236,9 @@ function Theme(props: { class?: Class }) {
               value={theme.value}
               class={[
                 "flex items-center gap-2 px-2 py-1.5 rounded-[calc(var(--radius-lg)-var(--spacing))]",
-                "text-sm font-normal text-sp-fg cursor-pointer outline-none",
-                "hover:bg-sp-hover focus-visible:bg-sp-hover [&>svg]:size-4 [&>svg]:text-sp-muted",
-                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-sp-accent",
+                "text-sm font-normal text-fl-fg cursor-pointer outline-none",
+                "hover:bg-fl-hover focus-visible:bg-fl-hover [&>svg]:size-4 [&>svg]:text-fl-muted",
+                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent",
               ]}
             >
               {theme.icon()}
@@ -396,7 +396,7 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-sp-scrim transition-opacity",
+          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity",
           !over() && "opacity-0 pointer-events-none",
         ]}
       />
@@ -410,7 +410,7 @@ export default function Sidebar(
           bar() ? "items-center px-2 py-1.5" : "flex-col py-3",
           // one or the other: in tailwind's order, relative would win
           over()
-            ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-sp-canvas shadow-lg ring ring-sp-border"
+            ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-fl-canvas shadow-lg ring ring-fl-border"
             : "relative",
           props.class,
         ]}
@@ -463,7 +463,7 @@ export default function Sidebar(
             ref={(el) => ($bar = el)}
             aria-hidden="true"
             hidden
-            class="absolute top-0 left-0 w-1 rounded-lg bg-sp-accent pointer-events-none"
+            class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
           />
         </nav>
         {/* as far from the links as their groups are from each other */}
@@ -515,10 +515,10 @@ export default function Sidebar(
               // lights the page's border, brightest by the pointer
               "after:absolute after:inset-y-0 after:left-3 after:w-px after:mask-y-from-95%",
               "after:[--from:calc(var(--y,50%)-(--spacing(51)))] after:[--to:calc(var(--y,50%)+(--spacing(45)))]",
-              "after:bg-linear-[transparent,var(--color-sp-subtle)_var(--from)_var(--to),transparent]",
+              "after:bg-linear-[transparent,var(--color-fl-subtle)_var(--from)_var(--to),transparent]",
               "after:opacity-0 after:transition-opacity hover:after:opacity-100",
               // focused, the whole border is accented in place of an outline
-              "outline-none focus-visible:after:opacity-100 focus-visible:after:bg-none focus-visible:after:bg-sp-accent",
+              "outline-none focus-visible:after:opacity-100 focus-visible:after:bg-none focus-visible:after:bg-fl-accent",
             ]}
           />
           <Tooltip

@@ -124,14 +124,14 @@ export default function Combobox(props: {
           class={[
             inputClass(props.error),
             "flex flex-wrap items-center gap-1.5 min-h-8 px-1.5 py-1 cursor-text",
-            "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
+            "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
           ]}
         >
           <For each={props.values}>
             {(value) => (
               <span
                 data-bone
-                class="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-sm bg-sp-selected text-sm/5"
+                class="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-sm bg-fl-selected text-sm/5"
               >
                 {value}
                 <button
@@ -151,7 +151,7 @@ export default function Combobox(props: {
                       $input?.focus();
                     }
                   }}
-                  class="p-0.5 rounded-xs text-sp-muted not-disabled:hover:text-sp-fg cursor-pointer disabled:cursor-default"
+                  class="p-0.5 rounded-xs text-fl-muted not-disabled:hover:text-fl-fg cursor-pointer disabled:cursor-default"
                 >
                   <X aria-hidden="true" class="size-3" />
                 </button>
@@ -191,7 +191,7 @@ export default function Combobox(props: {
               setOpen(false);
               add(text());
             }}
-            class="grow w-0 min-w-24 h-6 px-1.5 bg-transparent text-sm/5 outline-none placeholder:text-sp-subtle"
+            class="grow w-0 min-w-24 h-6 px-1.5 bg-transparent text-sm/5 outline-none placeholder:text-fl-subtle"
           />
           <ul
             ref={(el) => {
@@ -206,7 +206,7 @@ export default function Combobox(props: {
             style={{ "position-anchor": `--${control.id}` }}
             class={[
               // as a Select's dropdown: an overlay, below unless there's no room
-              "inset-auto m-0 my-1 p-1 rounded-lg border-0 ring ring-sp-border bg-sp-raised text-sp-fg",
+              "inset-auto m-0 my-1 p-1 rounded-lg border-0 ring ring-fl-border bg-fl-raised text-fl-fg",
               "shadow-xs dark:shadow-md min-w-[anchor-size(width)] max-h-60 overflow-y-auto",
               "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]",
               popupMotion,
@@ -227,8 +227,8 @@ export default function Combobox(props: {
                   class={[
                     // as a Select's options, with corners concentric with the dropdown's
                     "flex items-center rounded-[calc(var(--radius-lg)-var(--spacing))] px-2 py-1.5 text-sm cursor-pointer",
-                    "hover:bg-sp-hover",
-                    active() === i() && "bg-sp-hover",
+                    "hover:bg-fl-hover",
+                    active() === i() && "bg-fl-hover",
                   ]}
                 >
                   {/* inside, as truncated text's clip is widened with margins, which would pull

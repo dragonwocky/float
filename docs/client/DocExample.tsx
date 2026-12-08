@@ -1,4 +1,4 @@
-import { Code, Tabs, Text } from "@dragonwocky/sparks";
+import { Code, Tabs, Text } from "@dragonwocky/float";
 import { dynamic } from "@solidjs/web";
 import { Show } from "solid-js";
 
@@ -19,7 +19,7 @@ export default function Example(props: { example: ExampleType }) {
             // fills it to its edges, as it would a page
             <div
               class={[
-                "@container overflow-hidden rounded-lg border border-sp-border bg-sp-canvas",
+                "@container overflow-hidden rounded-lg border border-fl-border bg-fl-canvas",
                 props.example.dir !== "Canvas" && "p-6 sm:p-10",
               ]}
             >

@@ -17,11 +17,11 @@ export default function Page(
   onSettled(() => (props.restore && $page ? restoreScroll($page) : undefined));
   return (
     // beside the Sidebar, or under its bar on narrow windows
-    <div class="grow min-w-0 min-h-0 m-2 max-md:mt-0 rounded-lg bg-sp-canvas">
+    <div class="grow min-w-0 min-h-0 m-2 max-md:mt-0 rounded-lg bg-fl-canvas">
       <main
         ref={(el) => ($page = el)}
         class={[
-          "relative h-full overflow-auto rounded-lg border bg-sp-surface border-sp-border",
+          "relative h-full overflow-auto rounded-lg border bg-fl-surface border-fl-border",
           // its own stacking, so nothing in it rises over the sidebar opened over it
           "isolate",
           // sized by the window, not what's in it, so a Section can be as tall as it with cqh

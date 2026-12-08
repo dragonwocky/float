@@ -1,4 +1,4 @@
-import { Link, Text } from "@dragonwocky/sparks";
+import { Link, Text } from "@dragonwocky/float";
 
 export default function InText() {
   return (

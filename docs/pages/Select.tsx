@@ -6,7 +6,7 @@ export default {
   design: [
     "Opens below unless there's no room.",
     "Typing filters the options, rather than jumping to the first match; Arrow up from the first option goes back to the filter.",
-    "Drawn by sparks where the browser supports `appearance: base-select`; elsewhere it's the browser's own, without the filter.",
+    "Drawn by float where the browser supports `appearance: base-select`; elsewhere it's the browser's own, without the filter.",
   ],
   props: [
     { name: "label", type: "string", description: "What's being chosen." },

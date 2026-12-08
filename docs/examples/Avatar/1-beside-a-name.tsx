@@ -1,4 +1,4 @@
-import { Avatar, Stack, Text, Icon } from "@dragonwocky/sparks";
+import { Avatar, Stack, Text, Icon } from "@dragonwocky/float";
 
 export default function BesideAName() {
   return (

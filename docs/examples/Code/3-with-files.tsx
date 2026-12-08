@@ -1,4 +1,4 @@
-import { Code } from "@dragonwocky/sparks";
+import { Code } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const files: Record<string, string> = {

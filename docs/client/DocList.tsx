@@ -1,4 +1,4 @@
-import { List, Row, Stack, Text, Title } from "@dragonwocky/sparks";
+import { List, Row, Stack, Text, Title } from "@dragonwocky/float";
 import { For } from "solid-js";
 
 import { slug } from "./commands";

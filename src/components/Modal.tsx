@@ -43,7 +43,7 @@ export default function Modal(
         "size-full max-w-none max-h-none p-6 sm:p-12 overflow-clip bg-transparent text-inherit",
         "overscroll-contain backdrop:overflow-hidden backdrop:overscroll-contain",
         "open:flex items-center justify-center opacity-0 open:opacity-100 motion-safe:open:animate-pop",
-        "transition-[opacity,display,overlay] transition-discrete backdrop:bg-sp-scrim backdrop:transition-opacity",
+        "transition-[opacity,display,overlay] transition-discrete backdrop:bg-fl-scrim backdrop:transition-opacity",
         "backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
       ]}
     >

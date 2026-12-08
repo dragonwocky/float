@@ -1,4 +1,4 @@
-import { Button, Progress, Stack } from "@dragonwocky/sparks";
+import { Button, Progress, Stack } from "@dragonwocky/float";
 import { createSignal, onCleanup } from "solid-js";
 
 export default function Animated() {

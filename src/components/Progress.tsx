@@ -28,16 +28,16 @@ export default function Progress(props: {
       hideLabel={props.hideLabel}
       hint={props.hint}
       class={props.class}
-      aside={<span class="text-xs font-medium tabular-nums text-sp-fg">{text()}</span>}
+      aside={<span class="text-xs font-medium tabular-nums text-fl-fg">{text()}</span>}
     >
       {(control) => (
-        // drawn by sparks, as only some browsers can animate a native bar's fill; the native one
+        // drawn by float, as only some browsers can animate a native bar's fill; the native one
         // is still there, unseen, for screen readers
         <div
           data-bone
           class={[
             // a Slider's track, centred in a line as tall as its thumb
-            "relative h-1.5 my-1.25 rounded-full overflow-hidden bg-sp-selected",
+            "relative h-1.5 my-1.25 rounded-full overflow-hidden bg-fl-selected",
             "forced-colors:outline forced-colors:outline-1",
           ]}
         >
@@ -54,7 +54,7 @@ export default function Progress(props: {
             aria-hidden="true"
             style={{ width: `${Math.min(100, Math.max(0, (props.value / max()) * 100))}%` }}
             class={[
-              "h-full rounded-full bg-sp-accent",
+              "h-full rounded-full bg-fl-accent",
               rising().up
                 && "transition-[width] duration-300 ease-out motion-reduce:transition-none",
               "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",

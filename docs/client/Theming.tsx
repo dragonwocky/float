@@ -9,32 +9,32 @@ import {
   Text,
   scheme,
   Title,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
 
 type RGB = [number, number, number];
 
 // full class names, so tailwind generates them
 const surfaces = {
-    canvas: "bg-sp-canvas",
-    surface: "bg-sp-surface",
-    raised: "bg-sp-raised",
-    border: "bg-sp-border",
-    hover: "bg-sp-hover",
-    selected: "bg-sp-selected",
+    canvas: "bg-fl-canvas",
+    surface: "bg-fl-surface",
+    raised: "bg-fl-raised",
+    border: "bg-fl-border",
+    hover: "bg-fl-hover",
+    selected: "bg-fl-selected",
   },
   texts = {
-    fg: "text-sp-fg",
-    muted: "text-sp-muted",
-    subtle: "text-sp-subtle",
-    accent: "text-sp-accent",
-    info: "text-sp-info",
-    success: "text-sp-success",
-    warning: "text-sp-warning",
-    danger: "text-sp-danger",
+    fg: "text-fl-fg",
+    muted: "text-fl-muted",
+    subtle: "text-fl-subtle",
+    accent: "text-fl-accent",
+    info: "text-fl-info",
+    success: "text-fl-success",
+    warning: "text-fl-warning",
+    danger: "text-fl-danger",
   },
-  backgrounds = { canvas: "bg-sp-canvas", surface: "bg-sp-surface", raised: "bg-sp-raised" },
-  themed = ["--sp-base", "--sp-accent"];
+  backgrounds = { canvas: "bg-fl-canvas", surface: "bg-fl-surface", raised: "bg-fl-raised" },
+  themed = ["--fl-base", "--fl-accent"];
 
 // wcag's relative luminance of an srgb colour, 0 to 255 a channel
 const channel = (value: number) => {
@@ -114,12 +114,12 @@ export default function Theming() {
           <Heading level={2}>Choose your colours</Heading>
           <Stack gap="group">
             <Text>
-              Set either in your CSS, after importing sparks. Any colour works: the base's lightness
+              Set either in your CSS, after importing float. Any colour works: the base's lightness
               is ignored, so the neutrals stay as readable.
             </Text>
             <Code
               lang="css"
-              code={`:root {\n  --sp-base: var(--color-stone-500);\n  --sp-accent: var(--color-indigo-500);\n}`}
+              code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
             />
             <Text>Or try some here, on every page, until you reload.</Text>
             <Stack direction="horizontal" gap="group" align="end">
@@ -152,9 +152,9 @@ export default function Theming() {
             <For each={Object.entries(surfaces)}>
               {([name, bg]) => (
                 <Stack gap="related">
-                  <div class={["h-12 rounded-md border border-sp-border", bg]} />
+                  <div class={["h-12 rounded-md border border-fl-border", bg]} />
                   <Text size="small" tone="muted">
-                    <code>sp-{name}</code>
+                    <code>fl-{name}</code>
                   </Text>
                 </Stack>
               )}
@@ -175,10 +175,10 @@ export default function Theming() {
                 {
                   label: "Text",
                   header: true,
-                  cell: (text) => <span class={texts[text]}>sp-{text}</span>,
+                  cell: (text) => <span class={texts[text]}>fl-{text}</span>,
                 },
                 ...Object.keys(backgrounds).map((bg, i) => ({
-                  label: `On sp-${bg}`,
+                  label: `On fl-${bg}`,
                   cell: (text: keyof typeof texts) => {
                     const ratio = () => ratios()[text]?.[i] ?? 0;
                     return (
@@ -202,17 +202,17 @@ export default function Theming() {
           <Heading level={2}>Dark mode</Heading>
           <Stack gap="group">
             <Text>
-              sparks follows the device's scheme, in the stylesheet alone, so it's right before any
+              float follows the device's scheme, in the stylesheet alone, so it's right before any
               script runs and as the device changes. Once light or dark is chosen, with the
               Sidebar's theme select, <code>⇧⌘L</code> in the Shell, or{" "}
               <code>setScheme("dark")</code>, it's kept in localStorage as{" "}
-              <code>sp-color-scheme</code> and <code>.light</code> or <code>.dark</code> is added to
+              <code>fl-color-scheme</code> and <code>.light</code> or <code>.dark</code> is added to
               the root. Your own styles can use Tailwind's <code>dark:</code> variant, which follows
               both. Choosing system removes the class, and the device's is followed again.
             </Text>
             <Code
               lang="ts"
-              code={`import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/sparks";
+              code={`import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/float";
 
 scheme(); // "light" | "dark": the one shown
 schemeChoice(); // "light" | "dark" | "system": the one chosen

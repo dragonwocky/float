@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "@dragonwocky/sparks";',
+  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "@dragonwocky/float";',
   design: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles, and opens over the page.",

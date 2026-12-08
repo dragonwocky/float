@@ -1,4 +1,4 @@
-import { Select } from "@dragonwocky/sparks";
+import { Select } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function Multiple() {

@@ -1,4 +1,4 @@
-import { Textarea } from "@dragonwocky/sparks";
+import { Textarea } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function Validated() {

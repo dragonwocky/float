@@ -6,7 +6,7 @@ type Scheme = "light" | "dark";
 // system follows the device's
 type SchemeChoice = Scheme | "system";
 
-const KEY = "sp-color-scheme",
+const KEY = "fl-color-scheme",
   device = matchMedia("(prefers-color-scheme: dark)"),
   kept = (): SchemeChoice => {
     const choice = stored.get(KEY);

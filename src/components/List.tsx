@@ -35,13 +35,13 @@ function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
           tableClass.row,
           tableClass.inset,
           // the list's corners, inside its border, so outlines follow them
-          "in-[li:first-child]:rounded-t-(--sp-inner) in-[li:last-child]:rounded-b-(--sp-inner)",
-          interactive() && "cursor-pointer hover:bg-sp-hover focus-visible:-outline-offset-2",
+          "in-[li:first-child]:rounded-t-(--fl-inner) in-[li:last-child]:rounded-b-(--fl-inner)",
+          interactive() && "cursor-pointer hover:bg-fl-hover focus-visible:-outline-offset-2",
           props.class,
         ]}
       >
         <Show when={props.icon}>
-          <span data-bone class="shrink-0 text-sp-muted [&>svg]:size-4">
+          <span data-bone class="shrink-0 text-fl-muted [&>svg]:size-4">
             {props.icon}
           </span>
         </Show>
@@ -49,7 +49,7 @@ function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
           <span data-bone="text">{props.children}</span>
         </span>
         <Show when={meta()}>
-          <span class="ml-auto flex items-center gap-2 text-xs text-sp-muted">{meta()}</span>
+          <span class="ml-auto flex items-center gap-2 text-xs text-fl-muted">{meta()}</span>
         </Show>
       </El>
     </li>

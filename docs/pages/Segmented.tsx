@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Picks one of two to four short options, as a row of buttons.",
-  imports: 'import { Segmented, type SegmentedOption } from "@dragonwocky/sparks";',
+  imports: 'import { Segmented, type SegmentedOption } from "@dragonwocky/float";',
   design: [
     "One bordered row of options, a word or two each; the chosen one is filled, as a selected tab is.",
     "In forced colours mode the chosen option is outlined.",

@@ -1,4 +1,4 @@
-import { CodeEditor, type Mark } from "@dragonwocky/sparks";
+import { CodeEditor, type Mark } from "@dragonwocky/float";
 import { createMemo, createSignal } from "solid-js";
 
 // ${NAME} anywhere, inside strings too, coloured as a class name

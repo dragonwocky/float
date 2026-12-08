@@ -29,7 +29,7 @@ const TOGGLE_ALL = "",
   styled = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select"),
   // an option's icon or image, a line tall so it centres on its label, and copied into the button
   optionIcon =
-    "flex items-center shrink-0 h-lh text-sp-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
+    "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
 
 // a customizable select: designed in css, while the browser keeps keyboard and screen reader support.
 // typing filters its options, in place of the browser's jump to the first match
@@ -158,7 +158,7 @@ export default function Select(props: {
       }}
       // not a choice of the select's
       onChange={(event) => event.stopPropagation()}
-      class="grow w-0 min-w-28 py-2 text-sm/5 bg-transparent font-mono font-normal outline-none placeholder-shown:font-sans placeholder:text-sp-subtle"
+      class="grow w-0 min-w-28 py-2 text-sm/5 bg-transparent font-mono font-normal outline-none placeholder-shown:font-sans placeholder:text-fl-subtle"
     />
   );
 
@@ -217,11 +217,11 @@ export default function Select(props: {
         onChange={onChange}
         class={[
           "[appearance:base-select] max-w-full py-1.25 pl-3 pr-2",
-          "rounded-md border border-sp-border bg-sp-raised dark:bg-transparent text-sm/5 cursor-pointer",
-          "not-disabled:hover:bg-sp-hover focus-visible:-outline-offset-1",
+          "rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5 cursor-pointer",
+          "not-disabled:hover:bg-fl-hover focus-visible:-outline-offset-1",
           "disabled:cursor-default disabled:opacity-50",
-          "has-[option[value='']:disabled:checked]:text-sp-subtle",
-          props.error && "ring-1 ring-sp-danger",
+          "has-[option[value='']:disabled:checked]:text-fl-subtle",
+          props.error && "ring-1 ring-fl-danger",
           // browsers write "2 selected" for several, and ignore the button: drawn over below
           // and size it themselves, so it's stretched to that
           values()
@@ -243,7 +243,7 @@ export default function Select(props: {
           "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
           // an overlay: a ring and a shadow, rather than a border
           "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
-          "[&::picker(select)]:ring [&::picker(select)]:ring-sp-border [&::picker(select)]:bg-sp-raised",
+          "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
           "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md open:[&::picker(select)]:min-w-[anchor-size(width)]",
         ]}
       >
@@ -252,7 +252,7 @@ export default function Select(props: {
           <selectedcontent class="grow min-w-0 flex items-center gap-2 truncate text-left" />
           <ChevronDown
             aria-hidden="true"
-            class="size-4 shrink-0 text-sp-subtle transition group-open:rotate-180"
+            class="size-4 shrink-0 text-fl-subtle transition group-open:rotate-180"
           />
         </button>
         <Show when={!values() && options().length && props.placeholder}>
@@ -261,13 +261,13 @@ export default function Select(props: {
           </option>
         </Show>
         <Show when={styled}>
-          <div class="sticky -top-1 -mx-1 -mt-1 mb-1 flex items-center gap-2 px-3 border-b border-sp-border bg-sp-raised text-sm text-sp-fg">
-            <Search aria-hidden="true" class="size-4 shrink-0 text-sp-subtle" />
+          <div class="sticky -top-1 -mx-1 -mt-1 mb-1 flex items-center gap-2 px-3 border-b border-fl-border bg-fl-raised text-sm text-fl-fg">
+            <Search aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
             {filter()}
           </div>
         </Show>
         <Show when={noMatches()}>
-          <p role="status" class="px-3 py-6 text-center text-sm font-normal text-sp-muted">
+          <p role="status" class="px-3 py-6 text-center text-sm font-normal text-fl-muted">
             No results
           </p>
         </Show>
@@ -289,15 +289,15 @@ export default function Select(props: {
                 }}
                 class={[
                   // the browser's own list has no ticks, so what's chosen is tinted
-                  !styled && "checked:bg-sp-tint checked:text-sp-on-tint",
+                  !styled && "checked:bg-fl-tint checked:text-fl-on-tint",
                   // the dropdown's, less its padding
                   "rounded-[calc(var(--radius-lg)-var(--spacing))]",
-                  "flex items-center gap-2 px-2 py-1.5 text-sm text-sp-fg cursor-pointer",
+                  "flex items-center gap-2 px-2 py-1.5 text-sm text-fl-fg cursor-pointer",
                   "disabled:opacity-50 disabled:cursor-default",
-                  "not-disabled:hover:bg-sp-hover focus-visible:bg-sp-hover outline-none",
-                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-sp-accent [&::checkmark]:appearance-none",
+                  "not-disabled:hover:bg-fl-hover focus-visible:bg-fl-hover outline-none",
+                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
                   // what enter chooses from the filter
-                  query() && first() === option() && "group-has-[input:focus]:bg-sp-hover",
+                  query() && first() === option() && "group-has-[input:focus]:bg-fl-hover",
                   // multiple selects' are checkboxes otherwise
                   "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
                 ]}
@@ -320,7 +320,7 @@ export default function Select(props: {
               event.preventDefault();
               toggle(event.currentTarget, true);
             }}
-            class="sticky -bottom-1 -mx-1 -mb-1 mt-1 px-3 py-2 border-t border-sp-border bg-sp-raised text-sm text-sp-muted cursor-pointer outline-none hover:text-sp-fg focus-visible:text-sp-fg focus-visible:font-medium [&::checkmark]:hidden"
+            class="sticky -bottom-1 -mx-1 -mb-1 mt-1 px-3 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
           >
             {allChosen() ? "Clear all" : "Select all"}
           </option>
@@ -331,7 +331,7 @@ export default function Select(props: {
           aria-hidden="true"
           class={[
             "pointer-events-none relative row-start-2 col-start-1 min-w-0 flex items-center gap-2 py-1.25 pl-3 pr-2 border border-transparent text-sm/5",
-            !options().length && "text-sp-subtle",
+            !options().length && "text-fl-subtle",
           ]}
         >
           <Show when={!allChosen() && chosen()[0]?.icon}>
@@ -342,9 +342,9 @@ export default function Select(props: {
             {allChosen() ? props.placeholder : (chosen()[0]?.label ?? "None")}
           </span>
           <Show when={chosen().length > 1 && !allChosen()}>
-            <span class="shrink-0 text-sp-muted">+{chosen().length - 1}</span>
+            <span class="shrink-0 text-fl-muted">+{chosen().length - 1}</span>
           </Show>
-          <ChevronDown class="size-4 shrink-0 text-sp-subtle" />
+          <ChevronDown class="size-4 shrink-0 text-fl-subtle" />
         </span>
       </Show>
       <Notes id={id} hint={props.hint} error={props.error} />

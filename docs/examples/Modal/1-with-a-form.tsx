@@ -1,4 +1,4 @@
-import { Button, Form, Heading, Input, Modal } from "@dragonwocky/sparks";
+import { Button, Form, Heading, Input, Modal } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function WithAForm() {

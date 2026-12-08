@@ -1,4 +1,4 @@
-import { Radios } from "@dragonwocky/sparks";
+import { Radios } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function WithDescriptions() {

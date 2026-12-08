@@ -1,4 +1,4 @@
-import { Icon, Menu } from "@dragonwocky/sparks";
+import { Icon, Menu } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";

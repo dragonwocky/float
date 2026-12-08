@@ -30,7 +30,7 @@ export default function Slider(props: {
       hint={props.hint}
       error={props.error}
       class={props.class}
-      aside={<span class="text-xs font-medium tabular-nums text-sp-fg">{text()}</span>}
+      aside={<span class="text-xs font-medium tabular-nums text-fl-fg">{text()}</span>}
     >
       {(control) => (
         <input
@@ -52,9 +52,9 @@ export default function Slider(props: {
             "disabled:cursor-default disabled:opacity-50 forced-colors:appearance-auto",
             // the track, filled in the accent colour up to the thumb
             "[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full",
-            "[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-sp-accent)_var(--fill),var(--color-sp-selected)_var(--fill))]",
-            "[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-sp-selected",
-            "[&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-sp-accent",
+            "[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-fl-accent)_var(--fill),var(--color-fl-selected)_var(--fill))]",
+            "[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-fl-selected",
+            "[&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-fl-accent",
             // the thumb, centred on the track
             "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:-mt-1.25 [&::-webkit-slider-thumb]:size-4",
             "[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow",

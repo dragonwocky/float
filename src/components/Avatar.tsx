@@ -20,7 +20,7 @@ export default function Avatar(props: {
     >
       <span
         data-bone
-        class="relative flex items-center justify-center size-5 rounded-full overflow-hidden bg-sp-selected text-xs text-sp-fg font-medium"
+        class="relative flex items-center justify-center size-5 rounded-full overflow-hidden bg-fl-selected text-xs text-fl-fg font-medium"
       >
         {/* under the picture, so it shows if that's missing or fails to load */}
         <span>{props.name.charAt(0).toUpperCase()}</span>
@@ -31,7 +31,7 @@ export default function Avatar(props: {
               alt=""
               referrerpolicy="no-referrer"
               onError={(event) => (event.currentTarget.hidden = true)}
-              class="absolute inset-0 size-full object-cover bg-sp-surface"
+              class="absolute inset-0 size-full object-cover bg-fl-surface"
             />
           )}
         </Show>

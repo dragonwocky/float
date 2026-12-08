@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "Rows of values under labelled columns.",
-  imports: 'import { Table, type Column } from "@dragonwocky/sparks";',
+  imports: 'import { Table, type Column } from "@dragonwocky/float";',
   design: [
     "Its header sticks as it scrolls.",
     "Hovered rows are highlighted.",

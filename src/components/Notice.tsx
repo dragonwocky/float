@@ -49,7 +49,7 @@ export default function Notice(props: ParentProps<{ tone?: Tone; title?: string;
             {props.title}
           </p>
         </Show>
-        <div class="text-sp-muted">{props.children}</div>
+        <div class="text-fl-muted">{props.children}</div>
       </div>
     </div>
   );

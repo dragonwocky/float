@@ -6,12 +6,12 @@ import type { Class } from "../types";
 import Tooltip from "./Tooltip";
 
 const tones = {
-  neutral: "text-sp-muted hover:bg-sp-hover hover:text-sp-fg",
-  danger: "text-sp-muted hover:bg-sp-hover hover:text-sp-danger",
+  neutral: "text-fl-muted hover:bg-fl-hover hover:text-fl-fg",
+  danger: "text-fl-muted hover:bg-fl-hover hover:text-fl-danger",
   confirm:
-    "bg-sp-success/5 text-sp-success ring-1 ring-inset ring-sp-success/15 hover:bg-sp-success/10",
+    "bg-fl-success/5 text-fl-success ring-1 ring-inset ring-fl-success/15 hover:bg-fl-success/10",
   discard:
-    "bg-sp-danger/5 text-sp-danger ring-1 ring-inset ring-sp-danger/15 hover:bg-sp-danger/10",
+    "bg-fl-danger/5 text-fl-danger ring-1 ring-inset ring-fl-danger/15 hover:bg-fl-danger/10",
 };
 
 // icon-only button: the tooltip shows its label, so the two always match
@@ -40,7 +40,7 @@ export default function Action(
         disabled={props.disabled}
         class={[
           "p-1.5 rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
-          props.disabled ? "text-sp-muted" : tones[props.tone ?? "neutral"],
+          props.disabled ? "text-fl-muted" : tones[props.tone ?? "neutral"],
           // a line as tall as its Icon, so it's square
           "text-sm/4",
           interestTrigger,

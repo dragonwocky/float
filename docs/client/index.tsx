@@ -9,7 +9,7 @@ import {
   Group,
   Item,
   Toasts,
-} from "@dragonwocky/sparks";
+} from "@dragonwocky/float";
 import PaletteIcon from "@lucide/solid/icons/palette";
 import Rocket from "@lucide/solid/icons/rocket";
 import SearchIcon from "@lucide/solid/icons/search";
@@ -30,7 +30,7 @@ render(
     <Shell>
       <Palette search={search} />
       <Toasts />
-      <Sidebar brand={<img src={float} alt="sparks" class="size-4" />}>
+      <Sidebar brand={<img src={float} alt="float" class="size-4" />}>
         <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
           <SearchIcon />
         </Item>

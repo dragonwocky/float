@@ -1,4 +1,4 @@
-import { Kbd, mod, Text } from "@dragonwocky/sparks";
+import { Kbd, mod, Text } from "@dragonwocky/float";
 
 export default function InText() {
   return (

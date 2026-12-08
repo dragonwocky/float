@@ -42,7 +42,7 @@ export default function Checkbox(props: {
             "peer size-4 rounded-sm",
             checkClass(props.error),
             // half-ticked, filled as a checked one is; the tick brings the motion
-            "indeterminate:border-sp-accent/60 indeterminate:bg-sp-tint",
+            "indeterminate:border-fl-accent/60 indeterminate:bg-fl-tint",
           ]}
         />
         <Check
@@ -50,7 +50,7 @@ export default function Checkbox(props: {
           stroke-width={3}
           // grows from the centre as it fades in, easing at both ends; only fades with reduced motion
           class={[
-            "pointer-events-none absolute inset-0 m-auto size-3 text-sp-on-tint",
+            "pointer-events-none absolute inset-0 m-auto size-3 text-fl-on-tint",
             "opacity-0 scale-0 peer-checked:opacity-100 peer-checked:scale-100 motion-reduce:scale-100",
             "transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)]",
           ].join(" ")}

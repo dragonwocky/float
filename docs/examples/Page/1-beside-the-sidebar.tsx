@@ -1,4 +1,4 @@
-import { Page, Route, route, Shell, Sidebar, Item, Title } from "@dragonwocky/sparks";
+import { Page, Route, route, Shell, Sidebar, Item, Title } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 import MapIcon from "@lucide/solid/icons/map";
 
@@ -19,7 +19,7 @@ export default function BesideTheSidebar() {
           <Title title="Home" />
         </Route>
         <Route pattern={{ pathname: "/map" }}>
-          <div class="grow bg-sp-surface" />
+          <div class="grow bg-fl-surface" />
         </Route>
       </Page>
     </Shell>

@@ -1,4 +1,4 @@
-import { Segmented, Stack } from "@dragonwocky/sparks";
+import { Segmented, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const views = [

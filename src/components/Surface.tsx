@@ -24,7 +24,7 @@ function Inner(
 ) {
   return (
     <div
-      class={["rounded-(--sp-inner) px-3 py-2", props.selected && "bg-sp-selected", props.class]}
+      class={["rounded-(--fl-inner) px-3 py-2", props.selected && "bg-fl-selected", props.class]}
     >
       {props.children}
     </div>

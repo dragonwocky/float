@@ -108,13 +108,13 @@ export default function Palette(props: {
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-sp-border outline-none text-sm placeholder:text-sp-subtle"
+        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-fl-border outline-none text-sm placeholder:text-fl-subtle"
       />
       <ul
         id={`${uid}-list`}
         role="listbox"
         aria-label="Command palette"
-        class="max-h-96 overflow-auto p-1.5 [--sp-pad:--spacing(1.5)]"
+        class="max-h-96 overflow-auto p-1.5 [--fl-pad:--spacing(1.5)]"
       >
         <For
           each={results()}
@@ -129,11 +129,11 @@ export default function Palette(props: {
               onPointerMove={() => setActive(i())}
               onClick={() => run(command())}
               class={[
-                "flex items-center gap-3 min-h-9 px-3 rounded-(--sp-inner) text-sm cursor-pointer",
-                active() === i() && "bg-sp-selected",
+                "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
+                active() === i() && "bg-fl-selected",
               ]}
             >
-              <span class="shrink-0 text-sp-muted [&>svg]:size-4">{command().icon()}</span>
+              <span class="shrink-0 text-fl-muted [&>svg]:size-4">{command().icon()}</span>
               <span class="grow truncate">{command().label}</span>
               <Show when={command().shortcut}>
                 {(keys) => (
@@ -142,13 +142,13 @@ export default function Palette(props: {
                   </span>
                 )}
               </Show>
-              <span class="text-xs text-sp-muted">{command().group}</span>
+              <span class="text-xs text-fl-muted">{command().group}</span>
             </li>
           )}
         </For>
       </ul>
       <Show when={!results().length}>
-        <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-sp-muted">
+        <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
           No results
         </p>
       </Show>

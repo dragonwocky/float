@@ -1,4 +1,4 @@
-import { Bullets } from "@dragonwocky/sparks";
+import { Bullets } from "@dragonwocky/float";
 
 export default function Points() {
   return (

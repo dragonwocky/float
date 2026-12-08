@@ -1,4 +1,4 @@
-import { Dot, Stack, Text } from "@dragonwocky/sparks";
+import { Dot, Stack, Text } from "@dragonwocky/float";
 
 export default function Labelled() {
   return (

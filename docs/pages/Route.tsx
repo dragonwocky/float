@@ -3,7 +3,7 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Navigation",
   description: "Shows its content when the URL matches its pattern.",
-  imports: 'import { Route, Parameters, navigate } from "@dragonwocky/sparks";',
+  imports: 'import { Route, Parameters, navigate } from "@dragonwocky/float";',
   props: [
     {
       name: "pattern",

@@ -31,16 +31,16 @@ const buttonClass = (accent?: boolean) => [
   "rounded-md px-3 py-1.5 cursor-pointer disabled:cursor-default disabled:opacity-50",
   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
   accent
-    ? "ring ring-sp-accent/60 bg-sp-tint text-sp-on-tint not-disabled:hover:bg-sp-tint-hover"
-    : "text-current not-disabled:hover:bg-sp-hover",
+    ? "ring ring-fl-accent/60 bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover"
+    : "text-current not-disabled:hover:bg-fl-hover",
 ];
 
 const inputClass = (error?: string) => [
-  "rounded-md text-current placeholder:text-sp-subtle",
+  "rounded-md text-current placeholder:text-fl-subtle",
   // the outline covers the border, rather than going around it
   "border focus-visible:-outline-offset-1",
-  "bg-sp-raised dark:bg-transparent border-sp-border",
-  error && "ring-1 ring-sp-danger outline-sp-danger",
+  "bg-fl-raised dark:bg-transparent border-fl-border",
+  error && "ring-1 ring-fl-danger outline-fl-danger",
   // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
   "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
   // a colour input's swatch fills it, to its rounded corners inside the border
@@ -49,23 +49,23 @@ const inputClass = (error?: string) => [
 ];
 
 const pads = {
-  none: "[--sp-pad:0px]",
-  tight: "p-1 [--sp-pad:--spacing(1)]",
-  normal: "p-4 [--sp-pad:--spacing(4)]",
-  loose: "p-6 [--sp-pad:--spacing(6)]",
+  none: "[--fl-pad:0px]",
+  tight: "p-1 [--fl-pad:--spacing(1)]",
+  normal: "p-4 [--fl-pad:--spacing(4)]",
+  loose: "p-6 [--fl-pad:--spacing(6)]",
 };
 
 // a card on the page, or an overlay above it. its Inners, and components drawn in it, round
-// their corners with rounded-(--sp-inner), so they're concentric with it
+// their corners with rounded-(--fl-inner), so they're concentric with it
 const surfaceClass = (props: { overlay?: boolean; table?: boolean; pad?: keyof typeof pads }) => [
-  "surface rounded-lg bg-sp-raised [--sp-radius:var(--radius-lg)]",
-  "[--sp-inner:max(0px,calc(var(--sp-radius)-var(--sp-pad)-var(--sp-edge)))]",
+  "surface rounded-lg bg-fl-raised [--fl-radius:var(--radius-lg)]",
+  "[--fl-inner:max(0px,calc(var(--fl-radius)-var(--fl-pad)-var(--fl-edge)))]",
   pads[props.pad ?? "none"],
   // a border on the page, or a ring with a shadow above it, never both
   props.overlay
-    ? "ring ring-sp-border shadow-xs dark:shadow-md [--sp-edge:0px]"
+    ? "ring ring-fl-border shadow-xs dark:shadow-md [--fl-edge:0px]"
     : [
-        "border border-sp-border [--sp-edge:1px]",
+        "border border-fl-border [--fl-edge:1px]",
         // a card in a card is just its contents; a table in a modal keeps its lines, and in a
         // modal's form runs edge to edge, so has none at its sides
         props.table
@@ -87,20 +87,20 @@ const interestTrigger = [
 
 // text colours, shared by Text and Icon
 const textTones = {
-  muted: "text-sp-muted",
-  subtle: "text-sp-subtle",
-  accent: "text-sp-accent",
-  info: "text-sp-info",
-  success: "text-sp-success",
-  warning: "text-sp-warning",
-  danger: "text-sp-danger",
+  muted: "text-fl-muted",
+  subtle: "text-fl-subtle",
+  accent: "text-fl-accent",
+  info: "text-fl-info",
+  success: "text-fl-success",
+  warning: "text-fl-warning",
+  danger: "text-fl-danger",
 };
 
 // a menu or dropdown's motion: in from 95%, faded and 8px towards its trigger, on the side
 // markSide says; out to 95%, faded, kept drawn while it fades. quick, so suggestions opened by
 // typing keep up
 const popupMotion = [
-  "open:animate-menu-in duration-100 data-[side=top]:[--sp-slide:0.5rem]",
+  "open:animate-menu-in duration-100 data-[side=top]:[--fl-slide:0.5rem]",
   "opacity-0 scale-95 open:opacity-100 open:scale-100",
   "transition-[opacity,scale,display,overlay] transition-discrete ease-[ease]",
   "motion-reduce:animate-none motion-reduce:transition-none",
@@ -110,9 +110,9 @@ const popupMotion = [
 // straight away
 const checkClass = (error?: string) => [
   "shrink-0 m-0 appearance-none cursor-pointer disabled:cursor-default",
-  "border border-sp-border bg-sp-raised dark:not-checked:bg-transparent",
-  "not-checked:not-disabled:hover:border-sp-subtle checked:border-sp-accent/60 checked:bg-sp-tint",
-  error && "ring-1 ring-sp-danger",
+  "border border-fl-border bg-fl-raised dark:not-checked:bg-transparent",
+  "not-checked:not-disabled:hover:border-fl-subtle checked:border-fl-accent/60 checked:bg-fl-tint",
+  error && "ring-1 ring-fl-danger",
 ];
 
 // the label beside one, which toggles it too
@@ -120,27 +120,27 @@ const checkLabelClass =
   "items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
 
 // Bullets' and Numbers': set as Text is, with quieter markers
-const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-sp-subtle";
+const proseListClass = "max-w-prose pl-5 space-y-2 text-sm text-pretty marker:text-fl-subtle";
 
 // on what scrolls a table sideways: in a modal's form, it takes the form's padding at its sides,
 // and at its end when it's last there; "bleed" marks it for the form
-const bleedClass = "bleed in-[[data-bleed]]:-mx-(--sp-bleed)";
+const bleedClass = "bleed in-[[data-bleed]]:-mx-(--fl-bleed)";
 
 // what tables and table-like lists share, so they read as one
 const tableClass = {
-  header: "bg-sp-header border-b border-sp-border",
-  heading: "text-xs font-medium text-sp-muted whitespace-nowrap",
-  rows: "divide-y divide-sp-border",
+  header: "bg-fl-header border-b border-fl-border",
+  heading: "text-xs font-medium text-fl-muted whitespace-nowrap",
+  rows: "divide-y divide-fl-border",
   row: "min-h-11",
   inset: "px-4",
-  hover: "hover:bg-sp-hover",
-  empty: "px-4 py-6 text-center text-sm text-sp-muted",
+  hover: "hover:bg-fl-hover",
+  empty: "px-4 py-6 text-center text-sm text-fl-muted",
 };
 
-// the background behind a row's chosen item, e.g. a tab: put on the item named by --sp-indicator
+// the background behind a row's chosen item, e.g. a tab: put on the item named by --fl-indicator
 // with anchor positioning, which slide moves it from the one chosen before
 const indicatorClass = [
-  "before:absolute before:[position-anchor:var(--sp-indicator)] before:rounded-md before:bg-sp-selected",
+  "before:absolute before:[position-anchor:var(--fl-indicator)] before:rounded-md before:bg-fl-selected",
   "before:[top:anchor(top)] before:[left:anchor(left)] before:origin-left",
   "before:[width:anchor-size(width)] before:[height:anchor-size(height)]",
   "not-supports-[position-anchor:--a]:before:hidden",

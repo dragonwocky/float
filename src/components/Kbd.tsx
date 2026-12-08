@@ -22,7 +22,7 @@ export default function Kbd(props: ParentProps<{ class?: Class }>) {
       data-bone
       class={[
         "inline-flex items-center justify-center min-w-5 min-h-5 px-1 rounded",
-        "bg-sp-hover font-sans text-xs text-sp-muted",
+        "bg-fl-hover font-sans text-xs text-fl-muted",
         props.class,
       ]}
     >

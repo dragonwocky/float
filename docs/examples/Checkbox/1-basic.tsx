@@ -1,4 +1,4 @@
-import { Checkbox, Stack } from "@dragonwocky/sparks";
+import { Checkbox, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function Basic() {

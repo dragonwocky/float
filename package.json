@@ -1,12 +1,12 @@
 {
-  "name": "@dragonwocky/sparks",
+  "name": "@dragonwocky/float",
   "version": "0.1.0",
   "description": "Calm, consistent web app interfaces from components that take meaning, not styles, built on the browser's own elements",
   "license": "MIT",
   "author": "dragonwocky <thedragonring.bod@gmail.com> (https://dragonwocky.me/)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dragonwocky/sparks"
+    "url": "git+https://github.com/dragonwocky/float"
   },
   "files": [
     "./src/"

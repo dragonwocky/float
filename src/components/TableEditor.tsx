@@ -238,8 +238,8 @@ export default function TableEditor<T>(props: {
       // a Switch or Checkbox as a field: centred on the fields' line, under its heading
       "[&>label]:h-8 [&>label]:items-center [&>label]:pl-3.25",
       // the row's ring is its fields' focus and error, as they're drawn bare
-      "ring-inset ring-sp-accent has-[input:focus,textarea:focus]:ring-2",
-      "has-aria-invalid:ring-1 has-aria-invalid:ring-sp-danger",
+      "ring-inset ring-fl-accent has-[input:focus,textarea:focus]:ring-2",
+      "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
       // its fields' notes and its own, in line with the fields' text
       "[&_[data-note]]:px-3.25",
     ],
@@ -249,14 +249,14 @@ export default function TableEditor<T>(props: {
       if ($row) $row.draggable = on;
     },
     // the line between two rows that a dragged one would be dropped on
-    line = "before:absolute before:inset-x-0 before:h-0.5 before:bg-sp-accent before:z-1",
+    line = "before:absolute before:inset-x-0 before:h-0.5 before:bg-fl-accent before:z-1",
     note = (error: string | undefined) => (
       <p
         data-own
         data-note
         aria-live="polite"
         style={{ "grid-column": `${lead() + 1} / -1` }}
-        class="empty:hidden text-xs text-sp-danger"
+        class="empty:hidden text-xs text-fl-danger"
       >
         {error}
       </p>
@@ -301,7 +301,7 @@ export default function TableEditor<T>(props: {
               class={[
                 ["grid", tableClass.rows],
                 // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
-                "*:first:rounded-t-(--sp-inner) [&>ul:first-child>li:first-child]:rounded-t-(--sp-inner) *:last:rounded-b-(--sp-inner)",
+                "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
                 // fields are bare, so typed text lines up with the headings; the row draws the rest
                 "[&_[data-bone]:not(select,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,[type=checkbox])]:bg-transparent",
                 "[&_[data-bone]:not(select,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,[type=checkbox])]:outline-none",
@@ -398,13 +398,13 @@ export default function TableEditor<T>(props: {
                             row,
                             dragging() === at() && "opacity-60",
                             props.bulk && selected().includes(at())
-                              ? "bg-sp-selected"
+                              ? "bg-fl-selected"
                               : tableClass.hover,
-                            errorOf(at()) && "ring-1 ring-sp-danger",
+                            errorOf(at()) && "ring-1 ring-fl-danger",
                             gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
                             gap() === props.rows.length
                               && shown === props.rows.length - 1 && [
-                                "after:absolute after:inset-x-0 after:h-0.5 after:bg-sp-accent after:z-1",
+                                "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
                                 "after:-bottom-px after:translate-y-1/2",
                               ],
                           ]}
@@ -453,7 +453,7 @@ export default function TableEditor<T>(props: {
                                   $row.querySelector<HTMLElement>("[data-handle]"),
                                 );
                               }}
-                              class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-8 w-6 rounded-md text-sp-subtle hover:text-sp-fg cursor-grab active:cursor-grabbing disabled:invisible"
+                              class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-8 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
                             >
                               <GripVertical aria-hidden="true" class="size-4" />
                             </button>
@@ -547,7 +547,7 @@ export default function TableEditor<T>(props: {
                         return void event.currentTarget.closest("form")?.requestSubmit();
                       void add();
                     }}
-                    class={[row, addError() && "ring-1 ring-sp-danger"]}
+                    class={[row, addError() && "ring-1 ring-fl-danger"]}
                   >
                     <Show when={props.bulk}>
                       <span data-own class="w-9" />

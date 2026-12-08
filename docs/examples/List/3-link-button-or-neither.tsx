@@ -1,4 +1,4 @@
-import { Badge, List, Row } from "@dragonwocky/sparks";
+import { Badge, List, Row } from "@dragonwocky/float";
 import Bell from "@lucide/solid/icons/bell";
 import Settings from "@lucide/solid/icons/settings";
 import User from "@lucide/solid/icons/user";

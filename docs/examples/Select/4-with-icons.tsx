@@ -1,4 +1,4 @@
-import { Select } from "@dragonwocky/sparks";
+import { Select } from "@dragonwocky/float";
 import DollarSign from "@lucide/solid/icons/dollar-sign";
 import Euro from "@lucide/solid/icons/euro";
 import JapaneseYen from "@lucide/solid/icons/japanese-yen";

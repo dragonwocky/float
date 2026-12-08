@@ -92,30 +92,30 @@ export default function FileDrop(props: {
                 ? "inline-flex items-center gap-2 h-8 px-3 rounded-md border border-dashed text-sm font-medium cursor-pointer"
                 : "flex flex-col items-center gap-2 px-4 py-8 rounded-md border border-dashed text-center text-sm cursor-pointer",
               // tinted, unlike the fields around it, in either theme; darker hovered
-              "bg-sp-hover not-has-disabled:hover:bg-sp-selected transition-colors",
+              "bg-fl-hover not-has-disabled:hover:bg-fl-selected transition-colors",
               "has-disabled:opacity-50 has-disabled:cursor-default",
               // the input's focus, shown around the zone, as the input itself is hidden
-              "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
+              "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
               // dragged over, everything in it is coloured to read on the tint
               over()
-                ? "border-sp-accent bg-sp-tint text-sp-on-tint **:text-sp-on-tint"
-                : "border-sp-border text-sp-muted",
-              props.error && "ring-1 ring-sp-danger",
+                ? "border-fl-accent bg-fl-tint text-fl-on-tint **:text-fl-on-tint"
+                : "border-fl-border text-fl-muted",
+              props.error && "ring-1 ring-fl-danger",
             ]}
           >
             <Upload
               aria-hidden="true"
-              class={`${props.compact ? "size-4" : "size-5"} shrink-0 text-sp-subtle`}
+              class={`${props.compact ? "size-4" : "size-5"} shrink-0 text-fl-subtle`}
             />
             <Show
               when={!props.compact}
               fallback={
-                <span class="text-sp-fg">Choose {props.multiple ? "files" : "a file"}</span>
+                <span class="text-fl-fg">Choose {props.multiple ? "files" : "a file"}</span>
               }
             >
               <span>
                 Drop {props.multiple ? "files" : "a file"} here, or{" "}
-                <span class="font-medium text-sp-fg underline underline-offset-2">browse</span>
+                <span class="font-medium text-fl-fg underline underline-offset-2">browse</span>
               </span>
             </Show>
             <input
@@ -135,10 +135,10 @@ export default function FileDrop(props: {
             <ul class="mt-3 flex flex-col gap-1.5">
               <For each={props.files}>
                 {(file) => (
-                  <li class="flex items-center gap-3 min-h-11 pl-1.5 pr-2 py-1.5 rounded-md border border-sp-border text-sm">
+                  <li class="flex items-center gap-3 min-h-11 pl-1.5 pr-2 py-1.5 rounded-md border border-fl-border text-sm">
                     <Preview file={file} />
                     <span class="grow truncate">{file.name}</span>
-                    <span class="shrink-0 text-xs tabular-nums text-sp-muted">{sizeOf(file)}</span>
+                    <span class="shrink-0 text-xs tabular-nums text-fl-muted">{sizeOf(file)}</span>
                     {/* kept as chosen while it's disabled */}
                     <Show when={!props.disabled}>
                       <Action
@@ -165,12 +165,12 @@ export default function FileDrop(props: {
 function Preview(props: { file: File }) {
   if (!props.file.type.startsWith("image/"))
     return (
-      <span class="flex items-center justify-center size-8 shrink-0 rounded-sm bg-sp-hover text-sp-subtle">
+      <span class="flex items-center justify-center size-8 shrink-0 rounded-sm bg-fl-hover text-fl-subtle">
         <FileIcon aria-hidden="true" class="size-4" />
       </span>
     );
   // read from memory, and let go once the file is removed
   const url = URL.createObjectURL(props.file);
   onCleanup(() => URL.revokeObjectURL(url));
-  return <img src={url} alt="" class="size-8 shrink-0 rounded-sm object-cover bg-sp-hover" />;
+  return <img src={url} alt="" class="size-8 shrink-0 rounded-sm object-cover bg-fl-hover" />;
 }

@@ -10,7 +10,7 @@ const levels = {
   // spaced from what they introduce on Stack's scale: default under a section's, related under a
   // group's; a Stack's own gap replaces it
   2: "mb-3 text-lg font-medium",
-  3: "mb-1.5 text-base font-medium text-sp-muted",
+  3: "mb-1.5 text-base font-medium text-fl-muted",
 };
 
 export default function Heading(

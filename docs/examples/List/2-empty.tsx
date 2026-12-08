@@ -1,4 +1,4 @@
-import { List, Empty } from "@dragonwocky/sparks";
+import { List, Empty } from "@dragonwocky/float";
 
 export default function NoRows() {
   return (

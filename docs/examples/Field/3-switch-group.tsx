@@ -1,4 +1,4 @@
-import { Field, Stack, Switch } from "@dragonwocky/sparks";
+import { Field, Stack, Switch } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // settings that take effect at once, under one label

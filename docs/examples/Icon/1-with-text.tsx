@@ -1,4 +1,4 @@
-import { Icon, Stack, Text } from "@dragonwocky/sparks";
+import { Icon, Stack, Text } from "@dragonwocky/float";
 import Info from "@lucide/solid/icons/info";
 import Lock from "@lucide/solid/icons/lock";
 

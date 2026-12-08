@@ -1,4 +1,4 @@
-import { Action, Button, Icon, Input, TableEditor } from "@dragonwocky/sparks";
+import { Action, Button, Icon, Input, TableEditor } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import { createSignal } from "solid-js";
 

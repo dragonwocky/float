@@ -1,4 +1,4 @@
-import { Field } from "@dragonwocky/sparks";
+import { Field } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // a control of your own, a price with its currency in the box: spreading control onto the
@@ -17,12 +17,12 @@ export default function OwnControl() {
       {(control) => (
         <div
           class={[
-            "flex items-center gap-1 h-8 px-3 rounded-md border border-sp-border bg-sp-raised dark:bg-transparent text-sm/5",
-            "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
-            "has-aria-invalid:ring-1 has-aria-invalid:ring-sp-danger",
+            "flex items-center gap-1 h-8 px-3 rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5",
+            "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
+            "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
           ]}
         >
-          <span aria-hidden="true" class="text-sp-muted">
+          <span aria-hidden="true" class="text-fl-muted">
             $
           </span>
           <input

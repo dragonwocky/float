@@ -42,12 +42,12 @@ export default function Segmented(props: {
       {(control) => (
         <div
           ref={(el) => ($row = el)}
-          style={{ "--sp-indicator": anchor(chosen()) }}
+          style={{ "--fl-indicator": anchor(chosen()) }}
           class={[
-            "relative inline-flex gap-1 p-0.5 rounded-lg border border-sp-border",
+            "relative inline-flex gap-1 p-0.5 rounded-lg border border-fl-border",
             indicatorClass,
             chosen() < 0 && "before:hidden",
-            props.error && "ring-1 ring-sp-danger",
+            props.error && "ring-1 ring-fl-danger",
           ]}
         >
           <For each={props.options}>
@@ -58,11 +58,11 @@ export default function Segmented(props: {
                 class={[
                   // positioned, so it's drawn over the background
                   "relative px-3 py-1 rounded-md text-sm/4 font-medium cursor-pointer",
-                  "text-sp-muted not-has-disabled:hover:text-sp-fg has-checked:text-sp-fg",
-                  "not-supports-[position-anchor:--a]:has-checked:bg-sp-selected",
+                  "text-fl-muted not-has-disabled:hover:text-fl-fg has-checked:text-fl-fg",
+                  "not-supports-[position-anchor:--a]:has-checked:bg-fl-selected",
                   "has-disabled:opacity-50 has-disabled:cursor-default",
                   // the radio's focus, shown around its button
-                  "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
+                  "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
                   // forced colours drop backgrounds; a transparent border is drawn in them
                   "border border-transparent not-has-checked:forced-colors:border-[Canvas]",
                 ]}

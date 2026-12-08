@@ -122,16 +122,16 @@ export default function Input(
               class={[
                 inputClass(valid.error()),
                 "flex items-center gap-2 h-8 w-full px-3 text-sm/5 cursor-text",
-                "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-sp-accent",
+                "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
                 props.class,
               ]}
             >
               <Show when={props.prefix}>
-                <span class="shrink-0 text-sp-muted">{props.prefix}</span>
+                <span class="shrink-0 text-fl-muted">{props.prefix}</span>
               </Show>
               {input}
               <Show when={props.suffix}>
-                <span class="shrink-0 text-sp-muted">{props.suffix}</span>
+                <span class="shrink-0 text-fl-muted">{props.suffix}</span>
               </Show>
             </div>
           </Show>

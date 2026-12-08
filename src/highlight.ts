@@ -16,21 +16,21 @@ const numbers = colour((theme) => theme.numbers),
 const style = document.createElement("style");
 style.textContent = [
   ...(Object.keys(github.dark.tokens) as ShjToken[]).map(
-    (type) => `::highlight(sp-code-${type}) { color: ${colour((theme) => theme.tokens[type])}; }`,
+    (type) => `::highlight(fl-code-${type}) { color: ${colour((theme) => theme.tokens[type])}; }`,
   ),
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
-  "::highlight(sp-code-warning) { text-decoration: underline solid var(--color-sp-danger) 2px; }",
-  `::highlight(sp-code-space) { color: ${dots}; }`,
+  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
+  `::highlight(fl-code-space) { color: ${dots}; }`,
 ].join("\n");
 document.head.append(style);
 
 // highlights are page-wide, so each block adds and removes only its own ranges
 const highlight = (type: string, priority: number) => {
-  let found = CSS.highlights.get(`sp-code-${type}`);
+  let found = CSS.highlights.get(`fl-code-${type}`);
   if (!found) {
     found = new Highlight();
     found.priority = priority;
-    CSS.highlights.set(`sp-code-${type}`, found);
+    CSS.highlights.set(`fl-code-${type}`, found);
   }
   return found;
 };

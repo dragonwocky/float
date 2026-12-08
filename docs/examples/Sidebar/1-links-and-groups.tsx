@@ -1,4 +1,4 @@
-import { setPalette, Profile, mod, Sidebar, Group, Item } from "@dragonwocky/sparks";
+import { setPalette, Profile, mod, Sidebar, Group, Item } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 import Inbox from "@lucide/solid/icons/inbox";
 import SearchIcon from "@lucide/solid/icons/search";

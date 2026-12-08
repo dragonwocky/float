@@ -4,7 +4,7 @@ import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
 import { Beside, described } from "./Field";
 
-// a setting that's on or off and takes effect at once; drawn by sparks, as only some
+// a setting that's on or off and takes effect at once; drawn by float, as only some
 // browsers draw a native switch
 export default function Switch(props: {
   label: string;
@@ -40,7 +40,7 @@ export default function Switch(props: {
             // drawn as a Checkbox is: off, an unchecked box; on, a checked one, its knob as the tick
             checkClass(props.error),
             "before:absolute before:top-px before:left-px before:size-3 before:rounded-full",
-            "before:bg-sp-subtle checked:before:bg-sp-on-tint",
+            "before:bg-fl-subtle checked:before:bg-fl-on-tint",
             "checked:before:translate-x-3 motion-safe:before:transition-[translate,background-color]",
           ]}
         />

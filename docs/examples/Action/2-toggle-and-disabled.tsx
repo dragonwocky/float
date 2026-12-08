@@ -1,4 +1,4 @@
-import { Action, Icon, Stack } from "@dragonwocky/sparks";
+import { Action, Icon, Stack } from "@dragonwocky/float";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import Pin from "@lucide/solid/icons/pin";

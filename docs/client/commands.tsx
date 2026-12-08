@@ -1,5 +1,5 @@
 import { match, rank } from "@dragonwocky/psyche";
-import { type Command, mod, toggleSidebar, toggleScheme, setScheme } from "@dragonwocky/sparks";
+import { type Command, mod, toggleSidebar, toggleScheme, setScheme } from "@dragonwocky/float";
 import Contrast from "@lucide/solid/icons/contrast";
 import Moon from "@lucide/solid/icons/moon";
 import PaletteIcon from "@lucide/solid/icons/palette";

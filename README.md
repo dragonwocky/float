@@ -1,6 +1,6 @@
-# sparks
+# float
 
-sparks is for building web apps that feel considered without a designer in the room. Its components take content and meaning, not styles: you say which fields belong together, which button is the main action, which notice is a warning, and sparks decides the spacing, type, colour and motion, the same way every time. Pages come out calm and consistent, from the first screen to the fiftieth.
+float is for building web apps that feel considered without a designer in the room. Its components take content and meaning, not styles: you say which fields belong together, which button is the main action, which notice is a warning, and float decides the spacing, type, colour and motion, the same way every time. Pages come out calm and consistent, from the first screen to the fiftieth.
 
 It leans on the browser rather than working around it. Each component is the platform's own element (`<dialog>`, popovers, `<select>`, `<table>`), so the keyboard, screen readers and the back button work as people expect, and newer features fall back to the browser's defaults where they're missing.
 
@@ -8,31 +8,31 @@ It's written for Solid and Tailwind, and ships its source, so your app compiles 
 
 ## Install
 
-sparks ships its source, so your app compiles it, with Solid 2, Tailwind 4 and Vite. It's published as
-`@dragonwocky/sparks`; install it as `sparks`, the name its imports use:
+float ships its source, so your app compiles it, with Solid 2, Tailwind 4 and Vite. It's published as
+`@dragonwocky/float`; install it as `float`, the name its imports use:
 
 ```sh
-pnpm add sparks@npm:@dragonwocky/sparks
+pnpm add float@npm:@dragonwocky/float
 ```
 
 Or from git, by tag:
 
 ```sh
-pnpm add @dragonwocky/sparks
+pnpm add @dragonwocky/float
 ```
 
 Import its styles in your CSS, in place of Tailwind's own import:
 
 ```css
-@import "@dragonwocky/sparks/index.css";
+@import "@dragonwocky/float/index.css";
 ```
 
 Then import each component from its own path:
 
 ```tsx
-import Button from "sparks/Button";
-import Stack from "sparks/Stack";
-import Text from "sparks/Text";
+import Button from "float/Button";
+import Stack from "float/Stack";
+import Text from "float/Text";
 
 <Stack>
   <Text>Ready to publish?</Text>
@@ -42,18 +42,18 @@ import Text from "sparks/Text";
 
 ## Theming
 
-Every colour is worked out from two, which you can set after importing sparks:
+Every colour is worked out from two, which you can set after importing float:
 
 ```css
 :root {
-  --sp-base: var(--color-stone-500);
-  --sp-accent: var(--color-indigo-500);
+  --fl-base: var(--color-stone-500);
+  --fl-accent: var(--color-indigo-500);
 }
 ```
 
 ## Docs
 
-The docs are built from sparks itself: every component's examples, props, the rules it enforces and how it works with a keyboard and screen reader, the utilities they're built on, and a theming page.
+The docs are built from float itself: every component's examples, props, the rules it enforces and how it works with a keyboard and screen reader, the utilities they're built on, and a theming page.
 
 ```sh
 pnpm install

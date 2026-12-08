@@ -4,7 +4,7 @@ export default {
   group: "Utilities",
   description:
     "The colour scheme, light or dark: the one chosen, kept between visits, or the device's, on system.",
-  imports: 'import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/sparks";',
+  imports: 'import { scheme, schemeChoice, setScheme, toggleScheme } from "@dragonwocky/float";',
   props: [
     {
       name: "scheme",

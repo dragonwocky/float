@@ -129,14 +129,14 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         onPointerLeave={hideSoon}
         class={[
           surfaceClass({ overlay: true }),
-          "inset-auto m-0 w-max max-w-xs open:animate-fade-in px-3 py-2 text-xs text-sp-fg",
+          "inset-auto m-0 w-max max-w-xs open:animate-fade-in px-3 py-2 text-xs text-fl-fg",
         ]}
       >
         <Show when={shown()}>
           {(warning) => (
             <>
-              <p class="font-medium text-sp-danger">{warning().title}</p>
-              <p class="mt-1 text-sp-muted">
+              <p class="font-medium text-fl-danger">{warning().title}</p>
+              <p class="mt-1 text-fl-muted">
                 <For
                   each={warning()
                     .detail.split("`")
@@ -144,7 +144,7 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
                 >
                   {(piece) =>
                     piece.code ? (
-                      <code class="font-mono whitespace-nowrap text-sp-fg">{piece.part}</code>
+                      <code class="font-mono whitespace-nowrap text-fl-fg">{piece.part}</code>
                     ) : (
                       piece.part
                     )
@@ -156,7 +156,7 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         </Show>
       </div>
       <Show when={titles().length}>
-        <ul id={hint} class="mt-1.5 text-xs text-sp-danger">
+        <ul id={hint} class="mt-1.5 text-xs text-fl-danger">
           <For each={titles()}>{(title) => <li>{title}</li>}</For>
         </ul>
       </Show>
@@ -218,7 +218,7 @@ function CodeFrame(
     <div data-untrimmed class={props.class}>
       <div
         class={[
-          "relative rounded-lg border border-sp-border bg-sp-raised text-sp-fg",
+          "relative rounded-lg border border-fl-border bg-fl-raised text-fl-fg",
           props.frameClass,
         ]}
       >
@@ -227,13 +227,13 @@ function CodeFrame(
           {/* the filename's text where a tab's is, so the row's as tall either way */}
           <div
             class={[
-              "flex items-center justify-between gap-2 py-1 pr-2 border-b border-sp-border",
+              "flex items-center justify-between gap-2 py-1 pr-2 border-b border-fl-border",
               props.files ? "pl-1.5" : "pl-3",
             ]}
           >
             <Show
               when={props.files}
-              fallback={<p class="truncate font-mono text-xs text-sp-muted">{props.filename}</p>}
+              fallback={<p class="truncate font-mono text-xs text-fl-muted">{props.filename}</p>}
             >
               {(files) => (
                 <div class="flex gap-1 min-w-0 overflow-x-auto">
@@ -246,8 +246,8 @@ function CodeFrame(
                         class={[
                           "shrink-0 px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
                           file === props.filename
-                            ? "text-sp-fg bg-sp-selected"
-                            : "text-sp-muted hover:text-sp-fg hover:bg-sp-hover",
+                            ? "text-fl-fg bg-fl-selected"
+                            : "text-fl-muted hover:text-fl-fg hover:bg-fl-hover",
                         ]}
                       >
                         {file}
