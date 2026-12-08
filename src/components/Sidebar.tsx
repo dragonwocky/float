@@ -233,7 +233,8 @@ function Theme(props: { class?: Class }) {
               : "peer absolute inset-0 w-full opacity-0 cursor-pointer"
           }
         >
-          <button type="button" class="flex items-center w-full min-w-0">
+          {/* inert as the browser already has it, said outright for audits that don't know */}
+          <button type="button" inert class="flex items-center w-full min-w-0">
             <selectedcontent
               class={[
                 "flex items-center gap-3 min-w-0 [&>svg]:size-4 [&>svg]:shrink-0",
