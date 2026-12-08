@@ -47,8 +47,8 @@
 
 :root {
   /* every other neutral is mixed from the base: override either to retheme */
-  --sp-base: var(--color-zinc-500);
-  --sp-accent: var(--color-rose-500);
+  --sp-base: var(--color-mist-500);
+  --sp-accent: #0de0af;
 }
 
 :root {
@@ -99,8 +99,8 @@
   --sp-accent-legible: oklch(from var(--sp-accent) min(l, 0.55) c h);
   --sp-info: oklch(from var(--color-blue-500) min(l, 0.55) c h);
   --sp-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
-  --sp-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
-  --sp-warning: oklch(from var(--color-amber-500) min(l, 0.55) c h);
+  --sp-success: var(--color-emerald-500);
+  --sp-warning: var(--color-yellow-500);
 
   @variant dark {
     color-scheme: dark;
@@ -115,8 +115,8 @@
     --sp-accent-legible: oklch(from var(--sp-accent) max(l, 0.65) c h);
     --sp-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
     --sp-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
-    --sp-success: var(--color-emerald-500);
-    --sp-warning: var(--color-amber-500);
+    --sp-success: var(--color-green-500);
+    --sp-warning: var(--color-yellow-400);
   }
 }
 
@@ -200,6 +200,30 @@
     selectedcontent
   ):where(:not(p *, [data-untrimmed] *)) {
     text-box: trim-both cap alphabetic;
+  }
+  /* inline code in a run of text, which trimmed sits above the text's baseline */
+  :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      label,
+      legend,
+      caption,
+      figcaption,
+      summary,
+      a,
+      button,
+      li,
+      th,
+      td,
+      dt,
+      dd
+    )
+    code {
+    text-box: normal;
   }
   /* trimmed to its cap height and baseline, truncated text would be clipped there, so its
      clip is widened past them, without changing its size */
