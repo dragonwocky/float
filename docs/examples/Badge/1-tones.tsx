@@ -1,6 +1,6 @@
 import { Badge, Stack } from "@dragonwocky/sparks";
 
-export default function States() {
+export default function Tones() {
   return (
     <Stack direction="horizontal" gap="related">
       <Badge tone="info">Deploying</Badge>

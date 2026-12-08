@@ -5,7 +5,7 @@ type Variable = { name: string; value: string };
 
 const byName = (a: Variable, b: Variable) => a.name.localeCompare(b.name);
 
-export default function Variables() {
+export default function DraftsAndChecks() {
   const [variables, setVariables] = createSignal<Variable[]>([
     { name: "API_URL", value: "https://api.example.com" },
     { name: "LOG_LEVEL", value: "info" },

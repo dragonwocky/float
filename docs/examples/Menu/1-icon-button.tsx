@@ -4,7 +4,7 @@ import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
 
-export default function Actions() {
+export default function IconButton() {
   return (
     <Menu
       label="More actions"

@@ -7,7 +7,7 @@ const regions = [
   { name: "Virginia", code: "iad", latency: 201, status: "Running" },
 ];
 
-export default function Regions() {
+export default function Sortable() {
   return (
     <Table
       class="max-h-48"

@@ -1,7 +1,7 @@
 import { Combobox } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Labels() {
+export default function FreeText() {
   const [labels, setLabels] = createSignal(["design", "urgent"]);
   return (
     <Combobox

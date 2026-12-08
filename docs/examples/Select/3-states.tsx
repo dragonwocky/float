@@ -16,6 +16,7 @@ export default function States() {
         options={plans}
       />
       <Select label="Team plan" value="pro" options={plans} disabled />
+      <Select label="Team" empty="No teams yet." options={[]} />
     </Stack>
   );
 }

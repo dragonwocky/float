@@ -3,7 +3,7 @@ import { createSignal, For } from "solid-js";
 
 const fruit = ["Apple", "Apricot", "Banana", "Cherry", "Grape"];
 
-export default function Filter() {
+export default function FilteringAList() {
   const [query, setQuery] = createSignal(""),
     shown = () => fruit.filter((name) => name.toLowerCase().includes(query().toLowerCase()));
   return (

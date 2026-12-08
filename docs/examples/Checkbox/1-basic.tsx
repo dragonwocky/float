@@ -1,7 +1,7 @@
 import { Checkbox, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Options() {
+export default function Basic() {
   const [comments, setComments] = createSignal(true),
     [mentions, setMentions] = createSignal(false);
   return (

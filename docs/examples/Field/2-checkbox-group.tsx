@@ -13,6 +13,7 @@ export default function CheckboxGroup() {
       group
       label="Notify me by"
       hint="Only about mentions and replies."
+      aside={`${chosen().length} of ${channels.length}`}
       error={chosen().length ? undefined : "Pick at least one."}
     >
       {() => (

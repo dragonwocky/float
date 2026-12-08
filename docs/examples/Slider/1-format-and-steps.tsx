@@ -1,7 +1,7 @@
 import { Slider, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Volume() {
+export default function FormatAndSteps() {
   const [volume, setVolume] = createSignal(40),
     [delay, setDelay] = createSignal(1.5);
   return (

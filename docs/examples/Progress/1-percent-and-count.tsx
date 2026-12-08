@@ -1,6 +1,6 @@
 import { Progress, Stack } from "@dragonwocky/sparks";
 
-export default function Upload() {
+export default function PercentAndCount() {
   return (
     <Stack gap="group" class="max-w-sm">
       <Progress label="Uploading report.pdf" value={64} />

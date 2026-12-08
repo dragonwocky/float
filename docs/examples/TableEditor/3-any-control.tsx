@@ -1,7 +1,7 @@
 import { Input, Select, Switch, TableEditor } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-type Member = { email: string; role: string; starts: string; notify: boolean };
+type Member = { id: string; email: string; role: string; starts: string; notify: boolean };
 
 const roles = [
   { value: "owner", label: "Owner" },
@@ -9,20 +9,32 @@ const roles = [
   { value: "viewer", label: "Viewer" },
 ];
 
-export default function Team() {
+export default function AnyControl() {
   const [members, setMembers] = createSignal<Member[]>([
-    { email: "ada@example.com", role: "owner", starts: "2026-01-12", notify: true },
-    { email: "lin@example.com", role: "editor", starts: "2026-03-02", notify: false },
+    { id: "1", email: "ada@example.com", role: "owner", starts: "2026-01-12", notify: true },
+    { id: "2", email: "lin@example.com", role: "editor", starts: "2026-03-02", notify: false },
   ]);
   return (
     <TableEditor
       label="Team"
       rows={members()}
       setRows={setMembers}
-      blank={() => ({ email: "", role: "viewer", starts: "", notify: true })}
+      // emails can be edited, so rows are told apart by id
+      key={(member) => member.id}
+      blank={() => ({
+        id: crypto.randomUUID(),
+        email: "",
+        role: "viewer",
+        starts: "",
+        notify: true,
+      })}
       columns="minmax(0, 1fr) 8rem 10rem 5rem"
       headings={["Email", "Role", "Starts", "Notify"]}
       add="Add member"
+      hint="Invites are sent to new members."
+      error={
+        members().some((member) => member.role === "owner") ? undefined : "Keep at least one owner."
+      }
       class="max-w-2xl"
     >
       {(member, set, i) => (

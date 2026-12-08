@@ -17,6 +17,7 @@ export default function States() {
         setValue={setView}
         options={views}
       />
+      <Segmented label="Default view" error="Choose a default view." options={views} />
       <Segmented label="Layout" disabled value="list" options={views} />
     </Stack>
   );

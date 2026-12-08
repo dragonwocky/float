@@ -1,6 +1,6 @@
 import { Kbd, mod, Text } from "@dragonwocky/sparks";
 
-export default function Shortcut() {
+export default function InText() {
   return (
     <Text>
       Press <Kbd>{mod}</Kbd> <Kbd>K</Kbd> to search, or <Kbd>⇧</Kbd> <Kbd>⌥</Kbd> <Kbd>N</Kbd> for a

@@ -1,7 +1,7 @@
 import { Button, Secret, Stack } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Keys() {
+export default function RevealAll() {
   const [stripe, setStripe] = createSignal("sk_live_51Hc2e7Qx9"),
     [webhook, setWebhook] = createSignal("whsec_4f9a0c"),
     [all, setAll] = createSignal(false);

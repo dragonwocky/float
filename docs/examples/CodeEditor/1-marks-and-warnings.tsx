@@ -9,7 +9,7 @@ const variables = (code: string): Mark[] =>
     type: "class",
   }));
 
-export default function WithWarnings() {
+export default function MarksAndWarnings() {
   const [config, setConfig] = createSignal(
       ["name: web", "image: nginx:latest", "port: 8080", "host: ${HOST}", ""].join("\n"),
     ),

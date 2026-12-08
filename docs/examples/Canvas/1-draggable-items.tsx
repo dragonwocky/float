@@ -3,7 +3,7 @@ import { createSignal, For } from "solid-js";
 
 const boxes = ["web", "api", "db", "cache"].map((id) => ({ id, width: 160, height: 72 }));
 
-export default function Items() {
+export default function DraggableItems() {
   const [moved, setMoved] = createSignal({});
   return (
     <Canvas label="Services" boxes={boxes} moved={moved()} setMoved={setMoved} class="h-96">

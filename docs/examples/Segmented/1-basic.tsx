@@ -1,7 +1,7 @@
 import { Segmented } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Period() {
+export default function Basic() {
   const [period, setPeriod] = createSignal("week");
   return (
     <Segmented

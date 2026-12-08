@@ -4,7 +4,7 @@ import { createSignal } from "solid-js";
 
 type Item = { description: string; quantity: string; price: string };
 
-export default function InvoiceItems() {
+export default function ReorderAndActions() {
   const [items, setItems] = createSignal<Item[]>([
     { description: "Design review", quantity: "2", price: "150" },
     { description: "Hosting", quantity: "1", price: "40" },

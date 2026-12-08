@@ -1,10 +1,10 @@
-import { Button, Icon, Stack } from "@dragonwocky/sparks";
+import { Button, Icon, Stack, toast } from "@dragonwocky/sparks";
 import Plus from "@lucide/solid/icons/plus";
 
-export default function Actions() {
+export default function AccentAndDisabled() {
   return (
     <Stack direction="horizontal" gap="related">
-      <Button accent>
+      <Button accent shortcut={["N"]} onClick={() => toast("A project would be made here.")}>
         <Icon>
           <Plus />
         </Icon>

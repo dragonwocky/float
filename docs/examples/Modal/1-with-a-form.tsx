@@ -1,7 +1,7 @@
 import { Button, Form, Heading, Input, Modal } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function Rename() {
+export default function WithAForm() {
   const [open, setOpen] = createSignal(false),
     [name, setName] = createSignal("Quarterly report");
   return (

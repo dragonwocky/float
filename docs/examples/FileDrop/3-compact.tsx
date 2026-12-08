@@ -1,7 +1,7 @@
 import { FileDrop } from "@dragonwocky/sparks";
 import { createSignal } from "solid-js";
 
-export default function CompactLogo() {
+export default function Compact() {
   const [logo, setLogo] = createSignal<File[]>([]);
   return (
     <FileDrop

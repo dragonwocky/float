@@ -11,6 +11,7 @@ export default function States() {
         checked={previews()}
         setChecked={setPreviews}
       />
+      <Switch label="Two-factor sign-in" error="Required by your organisation." checked={false} />
       <Switch label="Custom domains" hint="Available on the Pro plan." disabled checked={false} />
     </Stack>
   );
