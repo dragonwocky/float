@@ -208,7 +208,7 @@ const themes: { value: SchemeChoice; label: string; icon: () => JSX.Element }[] 
 
 // a select drawn as an Item: the chosen theme's icon, and its label unless collapsed. where the
 // browser can't draw it, e.g. Firefox, its own select is laid unseen over the same
-function Theme(props: { class?: Class }) {
+function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined }) {
   const chosen = () => themes.find((theme) => theme.value === scheme())!;
   return (
     <div class={["block", bar() ? "pl-0" : "pl-4", props.class]}>
@@ -217,7 +217,16 @@ function Theme(props: { class?: Class }) {
           aria-label="Theme"
           aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
           value={scheme()}
-          onChange={(event) => setScheme(event.currentTarget.value as SchemeChoice)}
+          onChange={(event) => {
+            const scroll = props.scroll();
+            const top = scroll?.scrollTop;
+            setScheme(event.currentTarget.value as SchemeChoice);
+            if (scroll && top !== undefined) {
+              requestAnimationFrame(() => {
+                scroll.scrollTop = top;
+              });
+            }
+          }}
           class={
             styledSelect
               ? [
@@ -318,6 +327,7 @@ export default function Sidebar(
 
   let $aside: HTMLElement | undefined,
     $nav: HTMLElement | undefined,
+    $scroll: HTMLDivElement | undefined,
     $foot: HTMLDivElement | undefined,
     $bar: HTMLDivElement | undefined,
     // where the accent bar is, in the nav's scrolled coordinates
@@ -455,6 +465,7 @@ export default function Sidebar(
       >
         {/* all of it scrolls, so the scrollbar runs its full height; on the bar, only links do */}
         <div
+          ref={(el) => ($scroll = el)}
           class={
             bar()
               ? "contents"
@@ -522,7 +533,7 @@ export default function Sidebar(
                 : "sticky bottom-0 z-1 shrink-0 flex flex-col gap-1 pt-3 pb-3 md:pb-1 pr-2 bg-fl-canvas"
             }
           >
-            <Theme class={bar() && "ml-auto"} />
+            <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
             <Item
               label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
               shortcut={[ctrl, "["]}
