@@ -3,6 +3,7 @@ import Upload from "@lucide/solid/icons/upload";
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
+import { dangerEdge } from "../styles";
 import type { Class } from "../types";
 import Action from "./Action";
 import Field from "./Field";
@@ -99,8 +100,7 @@ export default function FileDrop(props: {
               // dragged over, everything in it is coloured to read on the tint
               over()
                 ? "border-fl-accent bg-fl-tint text-fl-on-tint **:text-fl-on-tint"
-                : "border-fl-border text-fl-muted",
-              props.error && "ring-1 ring-fl-danger",
+                : ["text-fl-muted", props.error ? dangerEdge : "border-fl-border"],
             ]}
           >
             <Upload

@@ -11,7 +11,7 @@ import {
   untrack,
 } from "solid-js";
 
-import { pickerClass as defaultPickerClass, styledSelect as styled } from "../styles";
+import { dangerEdge, pickerClass as defaultPickerClass, styledSelect as styled } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import { described, Label, Notes } from "./Field";
@@ -273,13 +273,13 @@ export default function Select(props: {
               ? "border-0 bg-transparent p-0!"
               : [
                   "py-1.25 pl-3 pr-2",
-                  "rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5 cursor-pointer",
+                  "rounded-md border bg-fl-raised dark:bg-transparent text-sm/5 cursor-pointer",
+                  props.error ? dangerEdge : "border-fl-border",
                 ],
             "not-disabled:hover:bg-fl-hover focus-visible:-outline-offset-1",
             props.trigger && "focus-visible:outline-2 focus-visible:outline-fl-accent",
             "disabled:cursor-default disabled:opacity-50",
             "has-[option[value='']:disabled:checked]:text-fl-subtle",
-            props.error && "ring-1 ring-fl-danger",
             // room for its clear button, in place of the chevron
             clearable() && "pr-8",
             // browsers write "2 selected" for several, and ignore the button: drawn over below

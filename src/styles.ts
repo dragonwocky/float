@@ -32,19 +32,23 @@ const buttonProps = (props: ButtonProps) => ({
 });
 
 const buttonClass = (accent?: boolean) => [
-  "rounded-md px-3 py-1.5 cursor-pointer disabled:cursor-default disabled:opacity-50",
+  "rounded-md px-3 py-2 cursor-pointer disabled:cursor-default disabled:opacity-50",
   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
   accent
-    ? "ring ring-fl-accent/60 bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover"
+    ? "inset-ring inset-ring-fl-accent/60 bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover"
     : "text-current not-disabled:hover:bg-fl-hover",
 ];
+
+// an invalid field's edge: a red border with a ring inside it, as bold as a ring outside would be,
+// but no bigger than the fields beside it
+const dangerEdge = "border-fl-danger inset-ring inset-ring-fl-danger";
 
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
   // the outline covers the border, rather than going around it
   "border focus-visible:-outline-offset-1",
-  "bg-fl-raised dark:bg-transparent border-fl-border",
-  error && "ring-1 ring-fl-danger outline-fl-danger",
+  "bg-fl-raised dark:bg-transparent",
+  error ? [dangerEdge, "outline-fl-danger"] : "border-fl-border",
   // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
   "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
   // a colour input's swatch fills it, to its rounded corners inside the border
@@ -133,9 +137,10 @@ const pickerClass = [
 // straight away
 const checkClass = (error?: string) => [
   "shrink-0 m-0 appearance-none cursor-pointer disabled:cursor-default",
-  "border border-fl-border bg-fl-raised dark:not-checked:bg-transparent",
-  "not-checked:not-disabled:hover:border-fl-subtle checked:border-fl-accent/60 checked:bg-fl-tint",
-  error && "ring-1 ring-fl-danger",
+  "border bg-fl-raised dark:not-checked:bg-transparent checked:bg-fl-tint",
+  error
+    ? dangerEdge
+    : "border-fl-border not-checked:not-disabled:hover:border-fl-subtle checked:border-fl-accent/60",
 ];
 
 // the label beside one, which toggles it too
@@ -205,6 +210,7 @@ export {
   proseListClass,
   slide,
   bleedClass,
+  dangerEdge,
   pickerClass,
   styledSelect,
   surfaceClass,

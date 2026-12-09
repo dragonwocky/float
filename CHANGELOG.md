@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Button, Menu: an accent one's outline is drawn inside it, so it's as tall as the buttons beside it.
+- Table: cells don't wrap, as the table scrolls sideways instead.
+- Button, Menu: as tall as an input, select or page button beside them (32px, from 28px).
+- Input, Textarea, Combobox, Select, Segmented, FileDrop, Checkbox, Radios, Switch: an error's red edge is the border and a ring inside it, so an invalid field is no bigger than those beside it.
+
 ## 0.2.3 (2026-12-10)
 
 ### Changed

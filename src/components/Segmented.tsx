@@ -1,6 +1,6 @@
 import { createEffect, createUniqueId, For } from "solid-js";
 
-import { indicatorClass, slide } from "../styles";
+import { dangerEdge, indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import Field from "./Field";
 
@@ -44,10 +44,10 @@ export default function Segmented(props: {
           ref={(el) => ($row = el)}
           style={{ "--fl-indicator": anchor(chosen()) }}
           class={[
-            "relative inline-flex gap-1 p-0.5 rounded-lg border border-fl-border",
+            "relative inline-flex gap-1 p-0.5 rounded-lg border",
+            props.error ? dangerEdge : "border-fl-border",
             indicatorClass,
             chosen() < 0 && "before:hidden",
-            props.error && "ring-1 ring-fl-danger",
           ]}
         >
           <For each={props.options}>

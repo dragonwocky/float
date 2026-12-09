@@ -141,8 +141,9 @@ export default function Table<T>(props: {
                       <Cell
                         scope={column.header ? "row" : undefined}
                         class={[
-                          // centred, so badges and buttons share the text's midline
-                          "h-11 py-3 align-middle",
+                          // centred, so badges and buttons share the text's midline; on one line, as
+                          // the table scrolls sideways instead
+                          "h-11 py-3 align-middle whitespace-nowrap",
                           column.header && "font-medium",
                           tableClass.inset,
                           clickable() && at() !== linkAt() && "[&_:is(a,button)]:relative",
