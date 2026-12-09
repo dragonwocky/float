@@ -444,7 +444,16 @@ export default function Sidebar(
                     "shrink-0 flex items-center h-8 pl-4 mb-3"
               }
             >
-              <div class={["flex", !bar() && "px-3"]}>{props.brand}</div>
+              {/* the app's home, as a site's logo is */}
+              <a
+                href={relative("/")}
+                class={[
+                  "flex rounded-md focus-visible:outline-2 outline-fl-accent",
+                  !bar() && "px-3",
+                ]}
+              >
+                {props.brand}
+              </a>
             </div>
           </Show>
           <nav

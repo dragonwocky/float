@@ -28,7 +28,7 @@ export default {
       name: "brand",
       type: "JSX.Element",
       description:
-        "The app's mark, e.g. an `<img>` 16px square: atop the sidebar, or centred on the bar on narrow windows.",
+        "The app's mark, e.g. an `<img>` 16px square with alt text: atop the sidebar, or centred on the bar on narrow windows. It links to the app's root.",
     },
     {
       name: "label",
