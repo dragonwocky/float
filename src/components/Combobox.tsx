@@ -94,7 +94,9 @@ export default function Combobox(props: {
       const step = event.key === "ArrowDown" ? 1 : -1;
       setActive((i) => ((i + 1 + step + count + 1) % (count + 1)) - 1);
     } else if (event.key === "Enter") {
-      // a form around it isn't submitted
+      // with nothing typed or picked, it submits a form around it, as an input does
+      if (!text().trim() && active() < 0) return;
+      // otherwise it adds what's typed, rather than submitting
       event.preventDefault();
       // strict, the best match stands in for what's typed
       const picked =

@@ -8,6 +8,7 @@ export default {
     "A value already there isn't added or suggested again.",
     "Suggestions are those containing what's typed, ignoring case, unless `match` says otherwise.",
     "Strict, Enter adds the best match, and anything else is dropped.",
+    "With nothing typed or picked, Enter submits the form it's in.",
   ],
   props: [
     { name: "label", type: "string", description: "What to add." },
