@@ -1,5 +1,7 @@
+import ChevronsDown from "@lucide/solid/icons/chevrons-down";
+import ChevronsUp from "@lucide/solid/icons/chevrons-up";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createMemo } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 
 import {
   CodeFrame,
@@ -11,7 +13,10 @@ import {
   type CodeProps,
   type Warning,
 } from "../code";
+import { conflictsIn, type Conflict } from "../diff";
 import type { Mark } from "../highlight";
+import Action from "./Action";
+import Icon from "./Icon";
 
 export default function CodeEditor(
   props: CodeProps & {
@@ -26,14 +31,88 @@ export default function CodeEditor(
 ) {
   let $pre: HTMLPreElement | undefined,
     $gutter: HTMLDivElement | undefined,
+    $marks: HTMLDivElement | undefined,
+    $textarea: HTMLTextAreaElement | undefined,
     // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap
     escaped = false;
-  const warnings = createWarnings(
+  // changes left between conflict markers, e.g. from withConflicts, which it can't be saved with
+  const conflicts = createMemo(() => conflictsIn(props.value)),
+    starts = createMemo(() => {
+      const at = [0];
+      for (let i = 0; i < props.value.length; i++) if (props.value[i] === "\n") at.push(i + 1);
+      return at;
+    }),
+    warnings = createWarnings(
       () => props.value,
-      () => props.warnings,
+      () => [
+        ...(props.warnings ?? []),
+        ...conflicts().map((conflict): Warning => {
+          const line = conflict.open >= 0 ? conflict.open : conflict.close,
+            start = starts()[line];
+          return {
+            start,
+            end: start + props.value.split("\n")[line].length,
+            title: "A change to resolve",
+            detail:
+              "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
+          };
+        }),
+      ],
     ),
     lines = createMemo(() => props.value.split("\n").length),
-    dotted = () => props.renderSpaces ?? true;
+    dotted = () => props.renderSpaces ?? true,
+    // each line's side of a change, to tint it
+    sides = createMemo(() => {
+      const found = conflicts();
+      if (!found.length) return [];
+      const rows: ("before" | "after" | undefined)[] = Array.from({ length: lines() });
+      for (const { open, split, close } of found) {
+        if (open < 0) continue;
+        const end = close < 0 ? lines() - 1 : close;
+        for (let i = open; i <= end; i++) rows[i] = split >= 0 && i > split ? "after" : "before";
+      }
+      return rows;
+    }),
+    // the change the caret's in, else the first that can be resolved by a side
+    [caret, setCaret] = createSignal(0),
+    current = createMemo((): Conflict | undefined => {
+      const whole = conflicts().filter((c) => c.open >= 0 && c.split >= 0 && c.close >= 0),
+        line = starts().findLastIndex((start) => start <= caret());
+      return whole.find((c) => c.open <= line && line <= c.close) ?? whole[0];
+    }),
+    keep = (side: "before" | "after") => {
+      const conflict = current(),
+        el = $textarea;
+      if (!conflict || !el) return;
+      const { open, split, close } = conflict,
+        all = props.value.split("\n"),
+        kept = side === "before" ? all.slice(open + 1, split) : all.slice(split + 1, close);
+      // only the change's lines are replaced, so undo has the least to put back
+      let from = starts()[open],
+        to = starts()[close] + all[close].length;
+      // with nothing kept, a line break goes too, as resolve's lines do
+      if (!kept.length) {
+        if (close + 1 < all.length) to++;
+        else if (open > 0) from--;
+      }
+      const text = kept.join("\n");
+      el.focus();
+      el.setSelectionRange(from, to);
+      // execCommand keeps native undo
+      if (!document.execCommand("insertText", false, text)) {
+        el.setRangeText(text, from, to, "end");
+        props.setValue(el.value);
+      }
+      setCaret(from);
+    };
+
+  createEffect(
+    () => conflicts().length,
+    (count) =>
+      $textarea?.setCustomValidity(
+        count ? `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.` : "",
+      ),
+  );
 
   createEffect(
     () =>
@@ -90,9 +169,55 @@ export default function CodeEditor(
       lines={lines()}
       warnings={warnings}
       gutterRef={(el) => ($gutter = el)}
+      toolbar={
+        <>
+          <Show when={current()}>
+            {(conflict) => (
+              <>
+                <Action
+                  label={`Keep ${conflict().before || "the first side"}`}
+                  onClick={() => keep("before")}
+                >
+                  <Icon>
+                    <ChevronsUp />
+                  </Icon>
+                </Action>
+                <Action
+                  label={`Use ${conflict().after || "the second side"}`}
+                  onClick={() => keep("after")}
+                >
+                  <Icon>
+                    <ChevronsDown />
+                  </Icon>
+                </Action>
+              </>
+            )}
+          </Show>
+          {props.toolbar}
+        </>
+      }
       // the code's, not the file tabs' or copy button's, which have their own
       frameClass="has-[textarea:focus]:outline-2 -outline-offset-1 outline-fl-accent"
     >
+      <Show when={sides().length}>
+        <div
+          ref={(el) => ($marks = el)}
+          aria-hidden="true"
+          class="absolute inset-0 overflow-hidden pt-3 pb-10 pointer-events-none"
+        >
+          <For each={sides()}>
+            {(side) => (
+              <div
+                class={[
+                  "h-6",
+                  side === "before" && "bg-fl-danger/10",
+                  side === "after" && "bg-fl-success/10",
+                ]}
+              />
+            )}
+          </For>
+        </div>
+      </Show>
       {/* the coloured copy the transparent textarea is typed over */}
       <pre
         ref={(el) => ($pre = el)}
@@ -107,6 +232,7 @@ export default function CodeEditor(
         {`${dotted() ? props.value.replace(SPACES, (run) => "·".repeat(run.length)) : props.value}\n`}
       </pre>
       <textarea
+        ref={(el) => ($textarea = el)}
         aria-label={props.label}
         aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
         spellcheck="false"
@@ -114,15 +240,25 @@ export default function CodeEditor(
         autocomplete="off"
         wrap="off"
         value={props.value}
-        onInput={(event) => props.setValue(event.currentTarget.value)}
+        onInput={(event) => {
+          props.setValue(event.currentTarget.value);
+          setCaret(event.currentTarget.selectionStart);
+        }}
         onKeyDown={onKeyDown}
-        onKeyUp={(event) => event.key !== "Escape" && sync(event.currentTarget)}
-        onClick={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
+        onKeyUp={(event) => {
+          setCaret(event.currentTarget.selectionStart);
+          if (event.key !== "Escape") sync(event.currentTarget);
+        }}
+        onClick={(event) => {
+          setCaret(event.currentTarget.selectionStart);
+          sync(event.currentTarget, { x: event.clientX, y: event.clientY });
+        }}
         onPointerMove={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
         onPointerLeave={warnings.hideSoon}
         onBlur={warnings.hideSoon}
         onScroll={(event) => {
           warnings.hide();
+          if ($marks) $marks.scrollTop = event.currentTarget.scrollTop;
           if (!$pre) return;
           $pre.scrollTop = event.currentTarget.scrollTop;
           $pre.scrollLeft = event.currentTarget.scrollLeft;

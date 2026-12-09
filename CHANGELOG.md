@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
+- `withConflicts(before, after, labels)` merges two versions of a file, leaving each change between conflict markers for CodeEditor to resolve; `conflictsIn(code)` finds those left.
+
 ### Fixed
+
+- Code: its highlights are cleared as the code or diff changes, rather than left behind.
 
 - Button, Menu: an accent one's outline is drawn inside it, so it's as tall as the buttons beside it.
 - Table: cells don't wrap, as the table scrolls sideways instead.

@@ -16,6 +16,7 @@ export { default as Code } from "./components/Code";
 export * from "./components/Code";
 export { default as CodeEditor } from "./components/CodeEditor";
 export * from "./components/CodeEditor";
+export { conflictsIn, withConflicts, type Conflict } from "./diff";
 export { default as Combobox } from "./components/Combobox";
 export * from "./components/Combobox";
 export { default as Pagination } from "./components/Pagination";
