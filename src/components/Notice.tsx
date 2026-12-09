@@ -72,7 +72,7 @@ export default function Notice(
       ) : (
         <>
           {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
-          <div class="flex flex-col gap-y-1.5 min-w-0">
+          <div class="flex flex-col gap-y-1.5 flex-1 min-w-0">
             <Show when={props.title}>
               <p class="font-medium" data-bone="text">
                 {props.title}

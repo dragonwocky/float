@@ -8,7 +8,7 @@ import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import Action from "./components/Action";
 import Icon from "./components/Icon";
 import { numbers, paint, type Mark } from "./highlight";
-import { surfaceClass } from "./styles";
+import { bleedClass, surfaceClass, tableClass } from "./styles";
 import type { Class } from "./types";
 
 // what Code and CodeEditor share: their frame, gutter, warnings and dots
@@ -194,6 +194,8 @@ function CodeFrame(
     actions?: JSX.Element;
     // the frame's own, e.g. CodeEditor's focus outline
     frameClass?: Class;
+    // drawn as a table is, so it runs to a bleed context's edges
+    bleed?: boolean;
     children: JSX.Element;
   },
 ) {
@@ -225,13 +227,20 @@ function CodeFrame(
   return (
     // the code's lines share line boxes with its background, so none is trimmed
     <div data-untrimmed class={props.class}>
-      <div class={["relative text-fl-fg", surfaceClass({}), props.frameClass]}>
+      <div
+        class={[
+          "relative text-fl-fg",
+          props.bleed ? [surfaceClass({ table: true }), bleedClass] : surfaceClass({}),
+          props.frameClass,
+        ]}
+      >
         {/* the copy button: in the filename's row, or beside the code without one */}
         <Show when={header()}>
           {/* the filename's text where a tab's is, so the row's as tall either way */}
           <div
             class={[
-              "flex items-center justify-between gap-2 py-1 pr-2 border-b border-fl-border",
+              "flex items-center justify-between gap-2 py-1 pr-2 rounded-t-[inherit]",
+              tableClass.header,
               props.files ? "pl-1.5" : "pl-3",
             ]}
           >

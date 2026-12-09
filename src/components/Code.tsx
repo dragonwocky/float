@@ -220,6 +220,7 @@ export default function Code(
   return (
     <CodeFrame
       {...props}
+      bleed
       lines={lines()}
       // in the version each line is from, so a removed line and the one added in its place share one
       numbers={comparing() ? changes()?.map((line) => line.index + 1) : undefined}
