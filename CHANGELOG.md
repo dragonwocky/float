@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 (2026-12-10)
+
+### Changed
+
+- CodeEditor: drawn as a table is, so it runs to a modal form's edges, as TableEditor does.
+
 ## 0.2.2 (2026-12-10)
 
 ### Changed
