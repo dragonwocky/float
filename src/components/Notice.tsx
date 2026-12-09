@@ -1,7 +1,7 @@
 import CircleCheck from "@lucide/solid/icons/circle-check";
-import CircleExclamationPoint from "@lucide/solid/icons/circle-exclamation-point";
 import CircleX from "@lucide/solid/icons/circle-x";
 import Info from "@lucide/solid/icons/info";
+import TriangleExclamationPoint from "@lucide/solid/icons/triangle-exclamation-point";
 import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
@@ -24,7 +24,7 @@ const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
   ),
   warning: () => (
     <Icon tone="warning">
-      <CircleExclamationPoint />
+      <TriangleExclamationPoint />
     </Icon>
   ),
   danger: () => (

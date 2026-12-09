@@ -1,6 +1,8 @@
 import {
   Palette,
   setPalette,
+  Badge,
+  collapsed,
   Page,
   Route,
   Shell,
@@ -14,8 +16,9 @@ import PaletteIcon from "@lucide/solid/icons/palette";
 import Rocket from "@lucide/solid/icons/rocket";
 import SearchIcon from "@lucide/solid/icons/search";
 import { render } from "@solidjs/web";
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 
+import { version } from "../../package.json";
 import { search, slug } from "./commands";
 import ComponentList from "./DocList";
 import ComponentPage from "./DocPage";
@@ -30,7 +33,16 @@ render(
     <Shell>
       <Palette search={search} />
       <Toasts />
-      <Sidebar brand={<img src={float} alt="float" class="size-4" />}>
+      <Sidebar
+        brand={
+          <span class="flex items-center gap-2">
+            <img src={float} alt="float" class="size-4" />
+            <Show when={!collapsed()}>
+              <Badge>v{version}</Badge>
+            </Show>
+          </span>
+        }
+      >
         <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
           <SearchIcon />
         </Item>
