@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 (2026-12-09)
+
+### Breaking
+
+- Code: rename `previous` to `diff`.
+
+### Added
+
+- CodeEditor: `toolbar` controls beside copy and `actions` below the code.
+- Notice: `bleed` lets content use its full inner width.
+- Stack: `breakpoint="none"` keeps a horizontal stack at every size.
+
+### Fixed
+
+- CodeEditor: the actions bar follows the editor's rounded bottom corners.
+
 ## 0.2.0 (2026-12-09)
 
 ### Breaking
