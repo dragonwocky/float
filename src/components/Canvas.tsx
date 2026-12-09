@@ -247,15 +247,28 @@ export default function Canvas(
         items.x * scale - Math.max(MARGIN, (clientWidth - items.width * scale) / 2),
         items.y * scale - Math.max(MARGIN, (clientHeight - items.height * scale) / 2),
       );
-    };
-  // starts with the items centred
-  createEffect(
-    () => {
-      placed();
-      return untrack(bounds);
     },
-    (items) => centre(items, untrack(zoom)),
-  );
+    // all of them in view and centred, at 100% or as near as they fit
+    fit = (items: ReturnType<typeof bounds>) => {
+      if (!items || !$canvas) return;
+      const { clientWidth, clientHeight } = $canvas,
+        scale = Math.max(
+          MIN_ZOOM,
+          Math.min(
+            1,
+            (clientWidth - MARGIN * 2) / items.width,
+            (clientHeight - MARGIN * 2) / items.height,
+          ),
+        );
+      setZoom(scale);
+      flush();
+      centre(items, scale);
+    };
+  // starts with the items in view
+  createEffect(() => {
+    placed();
+    return untrack(bounds);
+  }, fit);
   return (
     <div
       class={[
@@ -323,13 +336,9 @@ export default function Canvas(
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
           <Action
-            label="Reset zoom"
+            label="Zoom to fit"
             class="text-fl-subtle! rounded-[inherit]!"
-            onClick={() => {
-              zoomTo(1);
-              // back to 100%, on what's in it
-              centre(untrack(bounds), 1);
-            }}
+            onClick={() => fit(untrack(bounds))}
           >
             <Icon>
               <Maximize />

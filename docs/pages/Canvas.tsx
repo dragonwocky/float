@@ -27,7 +27,7 @@ export default {
   design: [
     "It fills a flex column: give its parent `flex flex-col` and a height.",
     "A dropped or moved item goes above the others.",
-    "Reset zoom returns it to 100% and centres what's in it.",
+    "It opens with everything in view, at 100% or zoomed out as far as that takes; Zoom to fit returns there, and 0 to 100%.",
   ],
   semantics: [
     'A focusable `role="group"`, which scrolls with the keyboard, zooms with + and −, and resets with 0.',
