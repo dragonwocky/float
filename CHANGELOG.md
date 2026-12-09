@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.2.0 (2026-12-09)
 
 ### Breaking
 
@@ -42,6 +42,6 @@
 - The Sidebar's scrollbar runs as tall as the Page.
 - float compiles in dev once installed.
 
-## 0.1.0 — 2026-12-07
+## 0.1.0 (2026-12-07)
 
 First release.
