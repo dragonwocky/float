@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.2 (2026-12-10)
+
+### Changed
+
+- Code: drawn as a table is, so it runs to a bleed context's edges, e.g. a `bleed` Notice's.
+- Code, CodeEditor: the filename and tabs row has a table header's background.
+
+### Fixed
+
+- Notice: content fills its width, so code blocks and other wide content aren't sized to fit.
+
 ## 0.2.1 (2026-12-09)
 
 ### Breaking
