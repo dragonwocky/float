@@ -14,8 +14,8 @@ type Column<T> = {
   header?: boolean;
   // on its cells, e.g. font-mono or tabular-nums
   class?: Class;
-  // its heading is a button that sorts the rows by it
-  sort?: (a: T, b: T) => number;
+  // its heading is a button that sorts the rows by it; true when setSort sorts them instead
+  sort?: ((a: T, b: T) => number) | true;
 };
 
 // the column the rows are sorted by, and which way
@@ -32,6 +32,8 @@ const nextSort = (now: Sort | undefined, by: number): Sort | undefined =>
 export default function Table<T>(props: {
   columns: Column<T>[];
   rows: T[];
+  // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
+  minRows?: number;
   // shown in place of rows, when there are none
   empty?: string;
   // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
@@ -39,14 +41,27 @@ export default function Table<T>(props: {
   href?: (row: T) => string;
   // instead, what clicking a row does, by a button in the same place
   onClick?: (row: T) => void;
+  // given, the rows are sorted by whoever gives them, e.g. a server sorting all of its pages
+  sort?: Sort;
+  setSort?: (sort: Sort | undefined) => void;
   class?: Class;
 }) {
-  const [sort, setSort] = createSignal<Sort>(),
+  const [ownSort, setOwnSort] = createSignal<Sort>(),
+    sort = () => (props.setSort ? props.sort : ownSort()),
+    setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),
     rows = createMemo(() => {
       const by = sort(),
         compare = by && props.columns[by.by]?.sort;
-      return compare ? props.rows.toSorted((a, b) => by.dir * compare(a, b)) : props.rows;
+      return by && typeof compare === "function"
+        ? props.rows.toSorted((a, b) => by.dir * compare(a, b))
+        : props.rows;
     }),
+    padding = () =>
+      rows().length
+        ? Array.from({
+            length: Math.max(0, Math.ceil(props.minRows ?? 0) - rows().length),
+          })
+        : [],
     clickable = () => !!(props.href || props.onClick),
     // the column whose cell links its row
     linkAt = () =>
@@ -76,7 +91,7 @@ export default function Table<T>(props: {
                   scope="col"
                   aria-sort={dir(at()) && orders[dir(at())!]}
                   class={[
-                    "h-11 py-4 align-top",
+                    "h-11 py-3 align-middle",
                     tableClass.header,
                     tableClass.inset,
                     tableClass.heading,
@@ -86,7 +101,7 @@ export default function Table<T>(props: {
                     <SortButton
                       label={column.label}
                       dir={dir(at())}
-                      onClick={() => setSort((now) => nextSort(now, at()))}
+                      onClick={() => setSort(nextSort(sort(), at()))}
                     />
                   </Show>
                 </th>
@@ -124,7 +139,7 @@ export default function Table<T>(props: {
                         scope={column.header ? "row" : undefined}
                         class={[
                           // centred, so badges and buttons share the text's midline
-                          "h-11 py-4 align-middle",
+                          "h-11 py-3 align-middle",
                           column.header && "font-medium",
                           tableClass.inset,
                           clickable() && at() !== linkAt() && "[&_:is(a,button)]:relative",
@@ -165,6 +180,16 @@ export default function Table<T>(props: {
                     );
                   }}
                 </For>
+              </tr>
+            )}
+          </For>
+          <For each={padding()}>
+            {() => (
+              <tr aria-hidden="true">
+                <td
+                  colspan={props.columns.length}
+                  class={["h-11 py-3 align-middle", tableClass.inset]}
+                />
               </tr>
             )}
           </For>
