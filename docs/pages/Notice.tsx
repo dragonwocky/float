@@ -13,6 +13,13 @@ export default {
       description: "How much it matters.",
     },
     { name: "title", type: "string", description: "The message in a few words." },
+    {
+      name: "bleed",
+      type: "boolean",
+      default: "false",
+      description:
+        "Mark the body as a bleed context: Float's Table, List and TableEditor can extend to the notice's inner edges; other children stay within its padding.",
+    },
     { name: "children", type: "JSX.Element", description: "More detail, and what to do about it." },
     { name: "class", type: "Class", description: "For size and position." },
   ],

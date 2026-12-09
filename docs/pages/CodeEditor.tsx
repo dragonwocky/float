@@ -8,6 +8,7 @@ export default {
     "Its colours, and its filename, tabs and copy button, match Code's.",
     "Indentation and runs of spaces show as dots, unless `spaces` is false.",
     "Warnings are underlined in red and listed under it.",
+    "An actions bar can attach fields and buttons to the bottom of the editor.",
   ],
   props: [
     { name: "label", type: "string", description: "What the code is, e.g. a file name." },
@@ -16,6 +17,16 @@ export default {
       name: "setValue",
       type: "(value: string) => void",
       description: "Called as it's typed into.",
+    },
+    {
+      name: "toolbar",
+      type: "JSX.Element",
+      description: "Controls shown beside the copy button in the editor header.",
+    },
+    {
+      name: "actions",
+      type: "JSX.Element",
+      description: "Fields and buttons shown in an actions bar attached to the editor.",
     },
     {
       name: "lang",
@@ -73,5 +84,6 @@ export default {
     "Tab indents; Escape, then Tab, moves on, so it's never a keyboard trap.",
     "Warnings describe the field; one under the caret or pointer opens with its detail.",
     "Copying is announced.",
+    "Actions remain after the code field in the reading and tab order.",
   ],
 } satisfies Doc;

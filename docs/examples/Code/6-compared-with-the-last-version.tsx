@@ -16,5 +16,5 @@ const compose = `services:
     restart: always`;
 
 export default function ComparedWithTheLastVersion() {
-  return <Code lang="yaml" filename="compose.yaml" code={compose} previous={previous} />;
+  return <Code lang="yaml" filename="compose.yaml" code={compose} diff={previous} />;
 }

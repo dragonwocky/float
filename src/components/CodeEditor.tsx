@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo } from "solid-js";
 
 import {
@@ -17,6 +18,8 @@ export default function CodeEditor(
     label: string;
     value: string;
     setValue: (value: string) => void;
+    toolbar?: JSX.Element;
+    actions?: JSX.Element;
     // indentation and runs of spaces shown as dots, on unless false
     renderSpaces?: boolean;
   },

@@ -190,6 +190,8 @@ function CodeFrame(
     comparing?: boolean;
     onCompare?: () => void;
     gutterRef?: (el: HTMLDivElement) => void;
+    toolbar?: JSX.Element;
+    actions?: JSX.Element;
     // the frame's own, e.g. CodeEditor's focus outline
     frameClass?: Class;
     children: JSX.Element;
@@ -198,7 +200,7 @@ function CodeFrame(
   // what copying did, until it's shown long enough to read
   const [copied, setCopied] = createSignal<"Copied" | "Couldn't copy">();
   let resetting: ReturnType<typeof setTimeout> | undefined;
-  const header = () => !!(props.files || props.filename || props.onCompare),
+  const header = () => !!(props.files || props.filename || props.onCompare || props.toolbar),
     copy = () => (
       <Action
         label={copied() ?? (props.comparing ? "Copy diff" : "Copy")}
@@ -223,12 +225,7 @@ function CodeFrame(
   return (
     // the code's lines share line boxes with its background, so none is trimmed
     <div data-untrimmed class={props.class}>
-      <div
-        class={[
-          "relative rounded-lg border border-fl-border bg-fl-raised text-fl-fg",
-          props.frameClass,
-        ]}
-      >
+      <div class={["relative text-fl-fg", surfaceClass({}), props.frameClass]}>
         {/* the copy button: in the filename's row, or beside the code without one */}
         <Show when={header()}>
           {/* the filename's text where a tab's is, so the row's as tall either way */}
@@ -264,7 +261,8 @@ function CodeFrame(
                 </div>
               )}
             </Show>
-            <div class="flex items-center gap-1">
+            <div role="group" aria-label="Code actions" class="flex items-center gap-1">
+              {props.toolbar}
               <Show when={props.onCompare}>
                 <Action
                   label={props.comparing ? "Hide diff" : "Show diff"}
@@ -303,6 +301,16 @@ function CodeFrame(
             <div class="shrink-0 pt-2 px-2">{copy()}</div>
           </Show>
         </div>
+        {props.actions && (
+          <div
+            class={[
+              "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
+              "bg-fl-surface border-fl-border",
+            ]}
+          >
+            {props.actions}
+          </div>
+        )}
         <span aria-live="polite" class="sr-only">
           {copied() ?? ""}
         </span>

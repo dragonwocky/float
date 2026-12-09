@@ -43,8 +43,8 @@ export default function Stack(
     justify?: "between" | "end";
     // false keeps a horizontal stack on one line, shrinking what can shrink
     wrap?: boolean;
-    // a horizontal stack runs down instead when its container is narrower than this
-    breakpoint?: keyof typeof below;
+    // a horizontal stack runs down instead when its container is narrower than this; none keeps it across
+    breakpoint?: "none" | keyof typeof below;
     // recommended for size and position only
     class?: Class;
   }>,
@@ -66,7 +66,8 @@ export default function Stack(
               aligns[props.align ?? "center"],
               props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
               // side by side, its children share the row; stretched down when it runs down
-              props.breakpoint && ["*:grow", below[props.breakpoint]],
+              props.breakpoint
+                && props.breakpoint !== "none" && ["*:grow", below[props.breakpoint]],
             ]
           : ["flex-col", props.align && aligns[props.align]],
         props.class,

@@ -142,7 +142,7 @@ export default function Code(
   props: CodeProps & {
     code: string;
     // when given, a button toggles an inline diff against this earlier version
-    previous?: string;
+    diff?: string;
     // show an otherwise invisible empty line after a trailing newline
     showTrailingNewline?: boolean;
     // indentation and runs of spaces shown as dots, off unless true
@@ -162,7 +162,7 @@ export default function Code(
     ),
     // only worked out while shown
     changes = createMemo(() =>
-      !comparing() || props.previous === undefined ? [] : diff(props.previous, props.code),
+      !comparing() || props.diff === undefined ? [] : diff(props.diff, props.code),
     ),
     lines = createMemo(() => (comparing() ? (changes()?.length ?? 1) : currentLines())),
     lineStarts = (code: string) => {
@@ -171,7 +171,7 @@ export default function Code(
       return starts;
     },
     changeRows = createMemo(() => {
-      const before = props.previous ?? "",
+      const before = props.diff ?? "",
         after = props.code,
         sources = {
           before: { starts: lineStarts(before), marks: props.marks?.(before) ?? [] },
@@ -233,7 +233,7 @@ export default function Code(
       }
       warnings={warnings}
       comparing={comparing()}
-      onCompare={props.previous === undefined ? undefined : () => setComparing((value) => !value)}
+      onCompare={props.diff === undefined ? undefined : () => setComparing((value) => !value)}
     >
       <Show
         when={!comparing()}

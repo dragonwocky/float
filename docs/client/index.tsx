@@ -10,6 +10,7 @@ import {
   Sidebar,
   Group,
   Item,
+  Stack,
   Toasts,
 } from "@dragonwocky/float";
 import PaletteIcon from "@lucide/solid/icons/palette";
@@ -35,12 +36,12 @@ render(
       <Toasts />
       <Sidebar
         brand={
-          <span class="flex items-center gap-2">
+          <Stack direction="horizontal" gap="related" wrap={false} breakpoint="none">
             <img src={float} alt="float" class="size-4" />
             <Show when={!collapsed()}>
               <Badge>v{version}</Badge>
             </Show>
-          </span>
+          </Stack>
         }
       >
         <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>

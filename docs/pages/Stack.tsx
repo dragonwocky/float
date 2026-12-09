@@ -42,9 +42,10 @@ export default {
     },
     {
       name: "breakpoint",
-      type: '"sm" | "md" | "lg"',
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"none"',
       description:
-        "Horizontal only: runs down instead, its children stretched, when its container is narrower than this; side by side, its children share the row. For side-by-side fields or cards that shouldn't sit side by side when squeezed. Containers are Page, Modal and anything with `@container`.",
+        "Horizontal only: runs down instead, its children stretched, when its container is narrower than this; `none` keeps it across. For side-by-side fields or cards that shouldn't sit side by side when squeezed. Containers are Page, Modal and anything with `@container`.",
     },
     { name: "class", type: "Class", description: "Recommended for size and position only." },
   ],

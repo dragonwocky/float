@@ -35,22 +35,53 @@ const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
 };
 
 // a message about a page or section, in place, for as long as it's true; drawn as a toast is
-export default function Notice(props: ParentProps<{ tone?: Tone; title?: string; class?: Class }>) {
+export default function Notice(
+  props: ParentProps<{ tone?: Tone; title?: string; bleed?: boolean; class?: Class }>,
+) {
+  const heading = () => (
+    <div class="flex items-start gap-2 min-w-0">
+      {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
+      <Show when={props.title}>
+        {(title) => (
+          <p class="font-medium" data-bone="text">
+            {title()}
+          </p>
+        )}
+      </Show>
+    </div>
+  );
   return (
     <div
       // a danger notice shown later interrupts; any other is read when it's reached
       role={props.tone === "danger" ? "alert" : "status"}
-      class={[surfaceClass({}), "flex items-start gap-2 px-4 py-3 text-sm", props.class]}
+      class={[
+        surfaceClass({}),
+        props.bleed
+          ? "flex flex-col gap-y-3 px-4 pt-3 pb-0 text-sm"
+          : "flex items-start gap-2 px-4 py-3 text-sm",
+        props.class,
+      ]}
     >
-      {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
-      <div class="flex flex-col gap-y-1.5 min-w-0">
-        <Show when={props.title}>
-          <p class="font-medium" data-bone="text">
-            {props.title}
-          </p>
-        </Show>
-        <div class="text-fl-muted">{props.children}</div>
-      </div>
+      {props.bleed ? (
+        <>
+          <Show when={props.title || props.tone !== "neutral"}>{heading()}</Show>
+          <div data-bleed class="text-fl-muted [--fl-bleed:--spacing(4)]">
+            {props.children}
+          </div>
+        </>
+      ) : (
+        <>
+          {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
+          <div class="flex flex-col gap-y-1.5 min-w-0">
+            <Show when={props.title}>
+              <p class="font-medium" data-bone="text">
+                {props.title}
+              </p>
+            </Show>
+            <div class="text-fl-muted">{props.children}</div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
