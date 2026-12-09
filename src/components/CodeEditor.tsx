@@ -84,6 +84,8 @@ export default function CodeEditor(
   return (
     <CodeFrame
       {...props}
+      // as TableEditor does, it runs to a modal form's edges
+      bleed
       code={props.value}
       lines={lines()}
       warnings={warnings}

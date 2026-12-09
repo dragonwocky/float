@@ -18,7 +18,7 @@ export default {
       type: "boolean",
       default: "false",
       description:
-        "Mark the body as a bleed context: Float's Table, List, TableEditor and Code can extend to the notice's inner edges; other children stay within its padding.",
+        "Mark the body as a bleed context: Float's Table, List, TableEditor, Code and CodeEditor can extend to the notice's inner edges; other children stay within its padding.",
     },
     { name: "children", type: "JSX.Element", description: "More detail, and what to do about it." },
     { name: "class", type: "Class", description: "For size and position." },
