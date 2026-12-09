@@ -20,6 +20,11 @@ export default {
       description: "Makes it a link, to go somewhere rather than do something.",
     },
     {
+      name: "target",
+      type: '"_blank"',
+      description: "With an `href`, opens it in a new tab, e.g. another app's page.",
+    },
+    {
       name: "type",
       type: '"button" | "submit" | "reset"',
       default: '"submit" in a form',

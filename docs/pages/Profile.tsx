@@ -17,6 +17,11 @@ export default {
     },
     { name: "href", type: "string", description: "Where pressing it goes, e.g. their account." },
     {
+      name: "target",
+      type: '"_blank"',
+      description: "With an `href`, opens it in a new tab, e.g. another app's page.",
+    },
+    {
       name: "onClick",
       type: "(event) => void",
       description: "What pressing it does, e.g. open a Menu. Without an `href`.",

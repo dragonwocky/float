@@ -9,8 +9,9 @@ import type { Class } from "./types";
 
 // a link with an href, or a button
 type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
+  // a target of "_blank" opens it in a new tab, e.g. another app's page
   (
-    | { href: string }
+    | { href: string; target?: "_blank" }
     | {
         type?: JSX.ButtonHTMLAttributes<HTMLButtonElement>["type"];
         onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
@@ -23,6 +24,8 @@ type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
 
 const buttonProps = (props: ButtonProps) => ({
   href: "href" in props ? relative(props.href) : undefined,
+  target: "href" in props ? props.target : undefined,
+  rel: "href" in props && props.target === "_blank" ? "noopener" : undefined,
   type: "type" in props ? props.type : undefined,
   onClick: "onClick" in props ? props.onClick : undefined,
   disabled: "disabled" in props ? props.disabled : undefined,
