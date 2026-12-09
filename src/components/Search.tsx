@@ -1,10 +1,8 @@
-import X from "@lucide/solid/icons/x";
 import { onSettled, Show } from "solid-js";
 
 import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";
-import Action from "./Action";
-import Icon from "./Icon";
+import Clear from "./Clear";
 import Input from "./Input";
 
 // a search landmark, focused by pressing /
@@ -51,18 +49,13 @@ export default function Search(props: {
           class={[props.class, "pr-9 [&::-webkit-search-cancel-button]:appearance-none"]}
         />
         <Show when={props.value && props.setValue}>
-          <Action
+          <Clear
             label="Clear search"
             onClick={() => {
               props.setValue?.("");
               $search?.focus();
             }}
-            class="absolute right-1 top-1/2 -translate-y-1/2"
-          >
-            <Icon>
-              <X />
-            </Icon>
-          </Action>
+          />
         </Show>
       </div>
     </search>

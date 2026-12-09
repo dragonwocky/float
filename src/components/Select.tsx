@@ -1,6 +1,5 @@
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import Search from "@lucide/solid/icons/search";
-import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -14,9 +13,8 @@ import {
 
 import { pickerClass as defaultPickerClass, styledSelect as styled } from "../styles";
 import type { Class } from "../types";
-import Action from "./Action";
+import Clear from "./Clear";
 import { described, Label, Notes } from "./Field";
-import Icon from "./Icon";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -419,15 +417,7 @@ export default function Select(props: {
           </span>
         </Show>
         <Show when={clearable()}>
-          <Action
-            label={`Clear ${props.label.toLowerCase()}`}
-            onClick={clear}
-            class="absolute right-1 top-1/2 -translate-y-1/2"
-          >
-            <Icon>
-              <X />
-            </Icon>
-          </Action>
+          <Clear label={`Clear ${props.label.toLowerCase()}`} onClick={clear} />
         </Show>
       </div>
       <Notes id={id} hint={props.hint} error={props.error} />
