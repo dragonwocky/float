@@ -8,6 +8,7 @@ export default {
     "Horizontal gaps are a step larger, as space across reads smaller than the same space down.",
     "Components have no margins around them, so a Stack's gap is all the space between them; except Bullets and Numbers, which space themselves after a heading or paragraph, and Page, which keeps its margin in the Shell.",
     "A horizontal stack wraps, its rows spaced as a vertical stack's. Text at its end fills the rest of its row, so it wraps beside an icon rather than dropping below.",
+    "Set `wrap` to false when a line must stay one line, e.g. a value beside its label, and let what can shrink truncate.",
   ],
   props: [
     {
@@ -31,6 +32,13 @@ export default {
       name: "justify",
       type: '"between" | "end"',
       description: "Horizontal only: pushes things apart, or to the end.",
+    },
+    {
+      name: "wrap",
+      type: "boolean",
+      default: "true",
+      description:
+        "Horizontal only: `false` keeps it on one line, shrinking what can shrink, e.g. a table cell's details.",
     },
     {
       name: "breakpoint",

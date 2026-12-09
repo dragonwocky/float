@@ -41,6 +41,8 @@ export default function Stack(
     align?: keyof typeof aligns;
     // along a horizontal stack
     justify?: "between" | "end";
+    // false keeps a horizontal stack on one line, shrinking what can shrink
+    wrap?: boolean;
     // a horizontal stack runs down instead when its container is narrower than this
     breakpoint?: keyof typeof below;
     // recommended for size and position only
@@ -56,7 +58,7 @@ export default function Stack(
         props.direction === "horizontal"
           ? [
               // wraps onto more lines, spaced down as a vertical stack of the same gap
-              "flex-wrap",
+              props.wrap === false ? "flex-nowrap" : "flex-wrap",
               horizontal[gap()],
               // Text at the end fills what's left of its row, so it wraps beside an icon rather than
               // below it; elsewhere it's as wide as its words, so what follows stays beside them
