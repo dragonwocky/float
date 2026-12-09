@@ -7,6 +7,10 @@
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
 - `withConflicts(before, after, labels)` merges two versions of a file, leaving each change between conflict markers for CodeEditor to resolve; `conflictsIn(code)` finds those left.
 
+### Changed
+
+- Inter and Lora are bundled from `@fontsource-variable` rather than loaded from rsms.me and jsdelivr, so an app that can't reach the internet has them, and serves them itself. The sans font is named `"Inter Variable"`, from `InterVariable`.
+
 ### Fixed
 
 - Code: its highlights are cleared as the code or diff changes, rather than left behind.

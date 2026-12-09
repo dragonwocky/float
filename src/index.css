@@ -1,5 +1,6 @@
-@import url("https://rsms.me/inter/inter.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.0/index.css");
+/* bundled, so an app that can't reach the internet has them too; Inter with its optical sizes */
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/lora";
 @import "tailwindcss";
 
 /* found even when installed in node_modules, which tailwind skips; highlight.ts for the
@@ -235,7 +236,7 @@
 
 @theme {
   --font-display: "Lora Variable", sans-serif;
-  --font-sans: InterVariable, sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
   --animate-pop: pop 150ms ease;
   --animate-menu-in: menu-in 100ms ease;
