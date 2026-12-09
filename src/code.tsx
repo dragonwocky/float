@@ -1,5 +1,6 @@
 import Check from "@lucide/solid/icons/check";
 import Copy from "@lucide/solid/icons/copy";
+import GitCompare from "@lucide/solid/icons/git-compare";
 import type { JSX } from "@solidjs/web";
 import type { ShjLanguages } from "rangi";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
@@ -181,7 +182,13 @@ function CodeFrame(
   props: Omit<CodeProps, "lang" | "languages" | "marks" | "warnings"> & {
     code: string;
     lines: number;
+    // each line's number, when they aren't 1 to lines, e.g. a diff's
+    numbers?: number[];
+    // what's copied, when it isn't the code, e.g. a diff's lines
+    copyText?: string;
     warnings: ReturnType<typeof createWarnings>;
+    comparing?: boolean;
+    onCompare?: () => void;
     gutterRef?: (el: HTMLDivElement) => void;
     // the frame's own, e.g. CodeEditor's focus outline
     frameClass?: Class;
@@ -191,13 +198,13 @@ function CodeFrame(
   // what copying did, until it's shown long enough to read
   const [copied, setCopied] = createSignal<"Copied" | "Couldn't copy">();
   let resetting: ReturnType<typeof setTimeout> | undefined;
-  const header = () => !!(props.files || props.filename),
+  const header = () => !!(props.files || props.filename || props.onCompare),
     copy = () => (
       <Action
-        label={copied() ?? "Copy"}
+        label={copied() ?? (props.comparing ? "Copy diff" : "Copy")}
         onClick={async () => {
           // refused without permission, or outside https
-          const done = await navigator.clipboard.writeText(props.code).then(
+          const done = await navigator.clipboard.writeText(props.copyText ?? props.code).then(
             () => true,
             () => false,
           );
@@ -257,7 +264,20 @@ function CodeFrame(
                 </div>
               )}
             </Show>
-            {copy()}
+            <div class="flex items-center gap-1">
+              <Show when={props.onCompare}>
+                <Action
+                  label={props.comparing ? "Hide diff" : "Show diff"}
+                  pressed={props.comparing}
+                  onClick={props.onCompare}
+                >
+                  <Icon>
+                    <GitCompare />
+                  </Icon>
+                </Action>
+              </Show>
+              {copy()}
+            </div>
           </div>
         </Show>
         <div class="flex rounded-[inherit]">
@@ -273,7 +293,7 @@ function CodeFrame(
                 class="absolute inset-0 overflow-hidden pt-3 pb-10 pl-3 pr-2 text-right"
                 style={{ color: numbers }}
               >
-                {Array.from({ length: props.lines }, (_, i) => i + 1).join("\n")}
+                {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join("\n")}
               </div>
             </div>
           </Show>
@@ -287,7 +307,7 @@ function CodeFrame(
           {copied() ?? ""}
         </span>
       </div>
-      {props.warnings.view()}
+      <Show when={!props.comparing}>{props.warnings.view()}</Show>
     </div>
   );
 }

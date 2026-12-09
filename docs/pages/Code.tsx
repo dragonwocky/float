@@ -8,9 +8,22 @@ export default {
     "Its colours follow the page's theme, and match CodeEditor's.",
     "Long lines scroll rather than wrap.",
     "Warnings are underlined in red and listed under it.",
+    "When a previous version is given, an action toggles an inline, syntax-highlighted diff.",
+    "In the diff, each line is numbered as it is in its own version, and copying copies the diff.",
   ],
   props: [
     { name: "code", type: "string", description: "The code." },
+    {
+      name: "previous",
+      type: "string",
+      description: "An earlier version, compared inline when its action is pressed.",
+    },
+    {
+      name: "showTrailingNewline",
+      type: "boolean",
+      default: "false",
+      description: "Show the final empty line when the code ends with a newline.",
+    },
     {
       name: "lang",
       type: "string",
@@ -68,6 +81,7 @@ export default {
     "Focusable, so long lines scroll with the keyboard.",
     "Line numbers and dots are hidden from screen readers and left out of selections and copies.",
     "Warnings describe the code; one under the pointer opens with its detail.",
+    "The comparison action is available when `previous` is given and shows added and removed lines.",
     "Copying is announced.",
     "Each file's tab is a button, pressed while its file is shown.",
   ],
