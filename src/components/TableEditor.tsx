@@ -318,16 +318,19 @@ export default function TableEditor<T>(props: {
                   ]}
                 >
                   <Show when={props.bulk}>
+                    {/* kept empty without rows, so the headings stay over their columns */}
                     <span class="flex items-center justify-center w-9">
-                      <Checkbox
-                        label="Select all rows"
-                        hideLabel
-                        checked={props.rows.length > 0 && selected().length === props.rows.length}
-                        mixed={selected().length > 0 && selected().length < props.rows.length}
-                        setChecked={(on) =>
-                          setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])
-                        }
-                      />
+                      <Show when={props.rows.length}>
+                        <Checkbox
+                          label="Select all rows"
+                          hideLabel
+                          checked={selected().length === props.rows.length}
+                          mixed={selected().length > 0 && selected().length < props.rows.length}
+                          setChecked={(on) =>
+                            setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])
+                          }
+                        />
+                      </Show>
                     </span>
                   </Show>
                   <Show
