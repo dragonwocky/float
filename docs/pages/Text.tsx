@@ -7,6 +7,7 @@ export default {
     '14px; 12px with `size="small"`, for metadata, and 16px with `size="large"`, for what a page is for.',
     "`<strong>` is medium weight, never bold.",
     "Lines are capped at a readable length.",
+    "`Inline` takes the same props as Text, for text within a line, where a paragraph can't go, e.g. an error beside a toolbar's buttons. Unsized, it's the size around it.",
   ],
   props: [
     {
@@ -19,6 +20,12 @@ export default {
       type: '"small" | "large"',
       description:
         "12px, for metadata such as timestamps and counts; 16px, for what a page is for, under its title.",
+    },
+    {
+      name: "alert",
+      type: "boolean",
+      description:
+        'Read out as it appears, by `role="alert"`: for an error shown after something fails, e.g. with `tone="danger"`.',
     },
     {
       name: "children",
@@ -37,7 +44,7 @@ export default {
     "Use `muted` for supporting text under a heading or in an empty state.",
   ],
   donts: [
-    "Don't put a Text inside a button, link or label: a paragraph can't go there.",
+    "Don't put a Text inside a button, link or label: a paragraph can't go there. Use `Inline`.",
     'Don\'t use `size="small"` for content people need to read.',
   ],
 } satisfies Doc;
