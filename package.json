@@ -56,12 +56,12 @@
     "solid-js": "^2.0.4",
     "tailwindcss": "^4.3.4"
   },
-  "packageManager": "pnpm@12.28.0",
   "devEngines": {
     "runtime": {
       "name": "node",
       "version": "^26.14.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.28.0"
 }

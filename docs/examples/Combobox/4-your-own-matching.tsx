@@ -1,5 +1,5 @@
-import { match } from "@dragonwocky/psyche";
 import { Combobox } from "@dragonwocky/float";
+import { match } from "@dragonwocky/psyche";
 import { createSignal } from "solid-js";
 
 // psyche's fuzzy match: "grcehop" still finds Grace Hopper
