@@ -226,32 +226,35 @@ export default function Canvas(
     },
     move: ({ x, y }) => $canvas?.scrollTo(from.left - x, from.top - y),
   });
-  // starts with the items centred, as the corner is empty; from the top left of them, if they don't fit
-  createEffect(
-    () => {
-      placed();
+  // where everything is: from its top left, and its size
+  const bounds = () => {
       if (!props.boxes.length) return;
-      return untrack(() => {
-        const all = props.boxes.map((box) => ({ ...box, ...at(box.id) })),
-          x = Math.min(...all.map((box) => box.x)),
-          y = Math.min(...all.map((box) => box.y));
-        return {
-          x,
-          y,
-          width: Math.max(...all.map((box) => box.x + box.width)) - x,
-          height: Math.max(...all.map((box) => box.y + box.height)) - y,
-        };
-      });
+      const all = props.boxes.map((box) => ({ ...box, ...at(box.id) })),
+        x = Math.min(...all.map((box) => box.x)),
+        y = Math.min(...all.map((box) => box.y));
+      return {
+        x,
+        y,
+        width: Math.max(...all.map((box) => box.x + box.width)) - x,
+        height: Math.max(...all.map((box) => box.y + box.height)) - y,
+      };
     },
-    (items) => {
+    // centred, as the corner is empty; from the top left of them, if they don't fit
+    centre = (items: ReturnType<typeof bounds>, scale: number) => {
       if (!items || !$canvas) return;
-      const { clientWidth, clientHeight } = $canvas,
-        scale = untrack(zoom);
+      const { clientWidth, clientHeight } = $canvas;
       $canvas.scrollTo(
         items.x * scale - Math.max(MARGIN, (clientWidth - items.width * scale) / 2),
         items.y * scale - Math.max(MARGIN, (clientHeight - items.height * scale) / 2),
       );
+    };
+  // starts with the items centred
+  createEffect(
+    () => {
+      placed();
+      return untrack(bounds);
     },
+    (items) => centre(items, untrack(zoom)),
   );
   return (
     <div
@@ -322,7 +325,11 @@ export default function Canvas(
           <Action
             label="Reset zoom"
             class="text-fl-subtle! rounded-[inherit]!"
-            onClick={() => zoomTo(1)}
+            onClick={() => {
+              zoomTo(1);
+              // back to 100%, on what's in it
+              centre(untrack(bounds), 1);
+            }}
           >
             <Icon>
               <Maximize />
