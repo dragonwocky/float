@@ -13,6 +13,7 @@
 
 ### Fixed
 
+- Code, CodeEditor: warnings are listed inside the frame, within its focus outline and clear of a form's actions below it.
 - Canvas: opens with everything in view, zoomed out as far as that takes, rather than at 100% from the top left of items that don't fit. The reset button is now Zoom to fit, which returns there; 0 still zooms to 100%.
 - Code: its highlights are cleared as the code or diff changes, rather than left behind.
 

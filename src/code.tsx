@@ -157,7 +157,7 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         </Show>
       </div>
       <Show when={titles().length}>
-        <ul id={hint} class="mt-1.5 text-xs text-fl-danger">
+        <ul id={hint} class="px-3 pb-3 text-xs text-fl-danger">
           <For each={titles()}>{(title) => <li>{title}</li>}</For>
         </ul>
       </Show>
@@ -310,6 +310,8 @@ function CodeFrame(
             <div class="shrink-0 pt-2 px-2">{copy()}</div>
           </Show>
         </div>
+        {/* in its frame, so they're inside its outline and clear of a form's actions below */}
+        <Show when={!props.comparing}>{props.warnings.view()}</Show>
         {props.actions && (
           <div
             class={[
@@ -324,7 +326,6 @@ function CodeFrame(
           {copied() ?? ""}
         </span>
       </div>
-      <Show when={!props.comparing}>{props.warnings.view()}</Show>
     </div>
   );
 }
