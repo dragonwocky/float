@@ -37,6 +37,7 @@ export default function Secret(props: {
   const [own, setOwn] = createSignal(false),
     [focused, setFocused] = createSignal(false),
     revealed = () => props.revealed ?? own(),
+    canToggle = () => props.revealed === undefined || !!props.setRevealed,
     // an empty one has nothing to hide, and shows its placeholder
     shown = () => revealed() || focused() || !props.value,
     toggle = () => {
@@ -46,6 +47,35 @@ export default function Secret(props: {
     },
     // its button isn't the field, so focusing it leaves the value hidden
     field = (event: FocusEvent) => event.target instanceof HTMLInputElement;
+  // without a setter it's read, not edited: shown as text, kept to a line so revealing it moves
+  // nothing around it
+  if (!props.setValue)
+    return (
+      <span class={["flex min-w-0 items-center justify-end gap-2", props.class]}>
+        <span
+          class={[
+            "w-40 shrink-0 truncate text-right font-mono text-xs",
+            !revealed() && "text-fl-muted",
+          ]}
+          title={revealed() && props.value ? props.value : undefined}
+        >
+          {revealed() ? (props.value ?? "") : MASK}
+        </span>
+        <Show when={props.revealable !== false && canToggle()}>
+          <Action
+            label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
+            pressed={revealed()}
+            onClick={toggle}
+          >
+            <Icon>
+              <Show when={revealed()} fallback={<Eye />}>
+                <EyeOff />
+              </Show>
+            </Icon>
+          </Action>
+        </Show>
+      </span>
+    );
   return (
     <div
       class="min-w-0"
@@ -70,7 +100,7 @@ export default function Secret(props: {
         autocomplete="off"
         spellcheck={false}
         suffix={
-          props.revealable === false ? undefined : (
+          props.revealable === false || !canToggle() ? undefined : (
             <Action
               label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
               pressed={revealed()}

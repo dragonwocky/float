@@ -7,6 +7,7 @@ export default {
   design: [
     "Hidden, it's eight dots whatever its length, and the value isn't in the page.",
     "Focused, it shows the value until it's left; its button keeps it shown.",
+    "Without `setValue` it's read, not edited: the value is text, kept to one line so revealing it moves nothing around it.",
     "Its value is monospaced, so 0 and O are told apart.",
   ],
   props: [
@@ -20,7 +21,7 @@ export default {
     {
       name: "setValue",
       type: "(value: string) => void",
-      description: "Called as it's typed into.",
+      description: "Called as it's typed into. Without it, the value is read-only.",
     },
     {
       name: "revealed",
