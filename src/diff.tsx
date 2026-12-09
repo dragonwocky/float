@@ -167,16 +167,11 @@ const OPEN = "<<<<<<<",
   SPLIT = "=======",
   CLOSE = ">>>>>>>";
 
-// after merged into before, with each change's two sides left between conflict markers to resolve
-export const withConflicts = (
-  before: string,
-  after: string,
-  labels: { before: string; after: string },
-) => {
+// after merged into before, with each change's two sides left between bare conflict markers to
+// resolve: before's above =======, after's below. Unlabelled, so nothing in them reads as content
+export const withConflicts = (before: string, after: string) => {
   const block = (removed: string[], added: string[]) =>
-    removed.length || added.length
-      ? [`${OPEN} ${labels.before}`, ...removed, SPLIT, ...added, `${CLOSE} ${labels.after}`]
-      : [];
+    removed.length || added.length ? [OPEN, ...removed, SPLIT, ...added, CLOSE] : [];
   const lines = diff(before, after);
   // too much changed to compare: the whole of each
   if (!lines) return block(before.split("\n"), after.split("\n")).join("\n");
@@ -196,25 +191,18 @@ export const withConflicts = (
 };
 
 // a change still to resolve, by line: its markers, -1 for one that's missing
-export type Conflict = {
-  open: number;
-  split: number;
-  close: number;
-  before: string;
-  after: string;
-};
+export type Conflict = { open: number; split: number; close: number };
 
 // every change left between markers; a marker out of place is one too, so it's never saved
 export const conflictsIn = (code: string): Conflict[] => {
   const lines = code.split("\n"),
-    found: Conflict[] = [],
-    label = (line: string | undefined, marker: string) => line?.slice(marker.length).trim() ?? "";
+    found: Conflict[] = [];
   for (let i = 0; i < lines.length; i++) {
     const opens = lines[i].startsWith(OPEN),
       stray = lines[i] === SPLIT || lines[i].startsWith(CLOSE);
     if (!opens && !stray) continue;
     if (stray) {
-      found.push({ open: -1, split: -1, close: i, before: "", after: "" });
+      found.push({ open: -1, split: -1, close: i });
       continue;
     }
     let split = -1,
@@ -227,46 +215,22 @@ export const conflictsIn = (code: string): Conflict[] => {
         break;
       }
     }
-    found.push({
-      open: i,
-      split,
-      close,
-      before: label(lines[i], OPEN),
-      after: close < 0 ? "" : label(lines[close], CLOSE),
-    });
+    found.push({ open: i, split, close });
     if (close >= 0) i = close;
     else i = j - 1;
   }
   return found;
 };
 
-// the code with a change resolved to one side, or both, in order
-export const resolve = (code: string, conflict: Conflict, side: "before" | "after" | "both") => {
-  const lines = code.split("\n"),
-    { open, split, close } = conflict;
-  if (open < 0 || split < 0 || close < 0) return code;
-  const kept = {
-    before: lines.slice(open + 1, split),
-    after: lines.slice(split + 1, close),
-    both: [...lines.slice(open + 1, split), ...lines.slice(split + 1, close)],
-  }[side];
-  return [...lines.slice(0, open), ...kept, ...lines.slice(close + 1)].join("\n");
-};
-
 {
-  const merged = withConflicts("a\nb\nc\n", "a\nx\nc\nd\n", { before: "old", after: "new" }),
-    found = conflictsIn(merged);
+  const merged = withConflicts("a\nb\nc\n", "a\nx\nc\nd\n");
   console.assert(
-    merged
-      === "a\n<<<<<<< old\nb\n=======\nx\n>>>>>>> new\nc\n<<<<<<< old\n=======\nd\n>>>>>>> new\n",
-    "each change's sides between markers, the rest as it was",
+    merged === "a\n<<<<<<<\nb\n=======\nx\n>>>>>>>\nc\n<<<<<<<\n=======\nd\n>>>>>>>\n",
+    "each change's sides between bare markers, the rest as it was",
   );
-  console.assert(
-    resolve(resolve(merged, found[1], "after"), found[0], "before") === "a\nb\nc\nd\n",
-    "a resolved change leaves the side kept",
-  );
+  console.assert(conflictsIn(merged).length === 2, "finds each change");
   console.assert(
     conflictsIn("a\n=======\nb").length === 1 && conflictsIn("<<<<<<< x\na").length === 1,
-    "a lone marker is a conflict too",
+    "a lone marker, or one with a label, is a conflict too",
   );
 }

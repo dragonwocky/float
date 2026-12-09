@@ -5,7 +5,7 @@
 ### Added
 
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
-- `withConflicts(before, after, labels)` merges two versions of a file, leaving each change between conflict markers for CodeEditor to resolve; `conflictsIn(code)` finds those left.
+- `withConflicts(before, after)` merges two versions of a file, leaving each change between bare conflict markers for CodeEditor to resolve, before's lines above `=======` and after's below; `conflictsIn(code)` finds those left.
 
 ### Changed
 

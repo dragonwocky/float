@@ -9,7 +9,7 @@ export default {
     "Indentation and runs of spaces show as dots, unless `spaces` is false.",
     "Warnings are underlined in red and listed under it.",
     "An actions bar can attach fields and buttons to the bottom of the editor.",
-    "Changes left between git's conflict markers are tinted by side and warned on, and the field is invalid until each is resolved, so its form can't be saved. Buttons keep one side of the change at the caret; `withConflicts(before, after, labels)` merges two versions this way.",
+    "Changes left between git's conflict markers are tinted by side and warned on, and the field is invalid until each is resolved, so its form can't be saved. Buttons keep one side of the change at the caret; `withConflicts(before, after)` merges two versions this way, before's lines above each `=======` and after's below.",
   ],
   props: [
     { name: "label", type: "string", description: "What the code is, e.g. a file name." },

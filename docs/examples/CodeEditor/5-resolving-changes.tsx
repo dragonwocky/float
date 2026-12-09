@@ -14,9 +14,7 @@ const deployed = `app.example.com {
 `;
 
 export default function ResolvingChanges() {
-  const [code, setCode] = createSignal(
-    withConflicts(deployed, next, { before: "deployed", after: "1.2.0" }),
-  );
+  const [code, setCode] = createSignal(withConflicts(deployed, next));
   return (
     <Form onSubmit={() => true}>
       <CodeEditor

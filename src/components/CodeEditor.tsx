@@ -52,7 +52,7 @@ export default function CodeEditor(
           return {
             start,
             end: start + props.value.split("\n")[line].length,
-            title: "A change to resolve",
+            title: "Resolve changes",
             detail:
               "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
           };
@@ -172,26 +172,18 @@ export default function CodeEditor(
       toolbar={
         <>
           <Show when={current()}>
-            {(conflict) => (
-              <>
-                <Action
-                  label={`Keep ${conflict().before || "the first side"}`}
-                  onClick={() => keep("before")}
-                >
-                  <Icon>
-                    <ChevronsUp />
-                  </Icon>
-                </Action>
-                <Action
-                  label={`Use ${conflict().after || "the second side"}`}
-                  onClick={() => keep("after")}
-                >
-                  <Icon>
-                    <ChevronsDown />
-                  </Icon>
-                </Action>
-              </>
-            )}
+            <>
+              <Action label="Keep the lines above =======" onClick={() => keep("before")}>
+                <Icon>
+                  <ChevronsUp />
+                </Icon>
+              </Action>
+              <Action label="Keep the lines below =======" onClick={() => keep("after")}>
+                <Icon>
+                  <ChevronsDown />
+                </Icon>
+              </Action>
+            </>
           </Show>
           {props.toolbar}
         </>
