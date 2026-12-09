@@ -9,6 +9,7 @@ export default function Multiple() {
       placeholder="All labels"
       values={tags()}
       setValues={setTags}
+      clearTo="all"
       options={[
         { value: "bug", label: "Bug" },
         { value: "feature", label: "Feature" },

@@ -1,5 +1,6 @@
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import Search from "@lucide/solid/icons/search";
+import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -11,9 +12,11 @@ import {
   untrack,
 } from "solid-js";
 
-import { pickerClass, styledSelect as styled } from "../styles";
+import { pickerClass as defaultPickerClass, styledSelect as styled } from "../styles";
 import type { Class } from "../types";
+import Action from "./Action";
 import { described, Label, Notes } from "./Field";
+import Icon from "./Icon";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -23,39 +26,59 @@ declare module "@solidjs/web" {
   }
 }
 
-// the value of the last option of a multiple select, which chooses all or none
-const TOGGLE_ALL = "",
-  // an option's icon or image, a line tall so it centres on its label, and copied into the button
-  optionIcon =
-    "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
+type Option = {
+  value: string;
+  label: string;
+  icon?: () => JSX.Element;
+  disabled?: boolean;
+};
+
+// an option's icon or image, a line tall so it centres on its label, and copied into the button
+const optionIcon =
+  "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
 
 // a customizable select: designed in css, while the browser keeps keyboard and screen reader support.
 // typing filters its options, in place of the browser's jump to the first match
 export default function Select(props: {
   label: string;
   // icon, before its label, is any icon or a small image, e.g. a flag
-  options: { value: string; label: string; icon?: () => JSX.Element; disabled?: boolean }[];
+  options: Option[];
   value?: string;
   setValue?: (value: string) => void;
   // given instead, for choosing any number of options
   values?: string[];
   setValues?: (values: string[]) => void;
+  // what clearing a multi-select restores: none for forms, all for filters
+  clearTo?: "all" | "none";
+  // whether to show the option filter in browsers with a styled picker
+  searchable?: boolean;
+  // custom trigger contents, e.g. a sidebar item instead of a field control
+  trigger?: (selected: Option | undefined) => JSX.Element;
+  // classes on the custom trigger and its fallback
+  triggerClass?: Class;
+  pickerClass?: Class;
+  "aria-keyshortcuts"?: string;
   // shown, disabled, when there's nothing to choose
   empty?: string;
   // whether an option's label matches what's typed: by default, if it contains it, ignoring case
   match?: (query: string, label: string) => boolean;
   // shown until something is chosen, rather than defaulting to the first option
   placeholder?: string;
+  // before its label, e.g. a filter icon that says what it picks
+  icon?: () => JSX.Element;
   // for a select whose purpose is clear from where it sits, e.g. in a table row
   hideLabel?: boolean;
   hint?: string;
   error?: string;
   disabled?: boolean;
+  // fills its parent, instead of sizing to its contents
+  fullWidth?: boolean;
   name?: string;
   class?: Class;
 }) {
   const id = createUniqueId(),
     [query, setQuery] = createSignal(""),
+    searchable = () => props.searchable !== false,
     // props may be worked out again each time they're read
     options = createMemo(() => props.options),
     // matched once per keystroke, rather than for each place an option is checked
@@ -71,12 +94,29 @@ export default function Select(props: {
             : options(),
         ),
     ),
-    matches = (option: (typeof props.options)[number]) => matching().has(option),
+    matches = (option: (typeof props.options)[number]) => !searchable() || matching().has(option),
     values = createMemo(() => props.values),
     chosen = createMemo(() => options().filter(({ value }) => values()?.includes(value))),
+    selected = createMemo(() =>
+      values()
+        ? chosen()[0]
+        : (options().find((option) => option.value === props.value)
+          ?? (!props.placeholder ? options()[0] : undefined)),
+    ),
     allChosen = () => chosen().length === options().length,
     first = createMemo(() => options().find((option) => !option.disabled && matches(option))),
-    noMatches = () => !!query() && !matching().size,
+    noMatches = () => searchable() && !!query() && !matching().size,
+    clearTo = () => props.clearTo ?? "none",
+    clearable = () =>
+      !!options().length
+      && (values()
+        ? !!props.setValues && (clearTo() === "all" ? !allChosen() : !!chosen().length)
+        : !!props.setValue && !!props.value && !!props.placeholder),
+    clear = () => {
+      if (values())
+        props.setValues?.(clearTo() === "all" ? options().map((option) => option.value) : []);
+      else props.setValue?.("");
+    },
     // a filter doesn't outlast the dropdown it was typed into
     reset = (select: HTMLSelectElement) => {
       if (!select.matches(":open")) setQuery("");
@@ -111,7 +151,7 @@ export default function Select(props: {
     // leaves the keys that edit text to the filter, and the rest to the browser
     onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLSelectElement }) => {
       // the browser's own keys, with nothing to filter
-      if (!styled) return;
+      if (!styled || !searchable()) return;
       const select = event.currentTarget,
         open = select.matches(":open"),
         { key } = event,
@@ -173,167 +213,223 @@ export default function Select(props: {
       if (options().find((option) => option.value === select.value)?.disabled) return sync(value());
       return props.setValue?.(select.value);
     }
-    const picked = [...select.selectedOptions].map((option) => option.value),
-      all = options().map((option) => option.value);
-    if (!picked.includes(TOGGLE_ALL)) return props.setValues?.(picked);
-    // acts as a button, so it's never left chosen
-    select.options[select.options.length - 1].selected = false;
-    props.setValues?.(allChosen() ? [] : all);
+    const picked = [...select.selectedOptions].map((option) => option.value);
+    props.setValues?.(picked);
   };
 
   return (
-    <div class={["relative", values() && "grid w-36 max-w-full", props.class]}>
+    <div
+      class={[
+        "relative",
+        values() && "grid",
+        values() && !props.fullWidth && "w-36 max-w-full",
+        props.fullWidth && "w-full",
+        props.class,
+      ]}
+    >
       <Label for={id} class={props.hideLabel && "sr-only"}>
         {props.label}
       </Label>
-      <select
-        id={id}
-        data-bone
-        // before it has options, as single selects start with the first chosen
-        ref={(select) => {
-          $select = select;
-          select.multiple = !!untrack(() => values());
-        }}
-        size={values() && (styled ? 1 : Math.min(options().length + 1, 6))}
-        // on a multiple select, setting any value deselects the rest
-        {...(values() ? {} : { value: value() })}
-        disabled={props.disabled || !options().length}
-        name={props.name}
-        aria-invalid={props.error ? "true" : undefined}
-        aria-describedby={described(id, props)}
-        onKeyDown={onKeyDown}
-        // a multiple select opens on an option; from the filter, or between options, stay there
-        onFocusIn={({ target, relatedTarget: from }) => {
-          if (
-            target instanceof HTMLOptionElement
-            && from !== $filter
-            && !(from instanceof HTMLOptionElement)
-          )
-            $filter?.focus();
-        }}
-        onPointerDown={(event) => reset(event.currentTarget)}
-        onChange={onChange}
+      <div
         class={[
-          "[appearance:base-select] max-w-full py-1.25 pl-3 pr-2",
-          "rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5 cursor-pointer",
-          "not-disabled:hover:bg-fl-hover focus-visible:-outline-offset-1",
-          "disabled:cursor-default disabled:opacity-50",
-          "has-[option[value='']:disabled:checked]:text-fl-subtle",
-          props.error && "ring-1 ring-fl-danger",
-          // browsers write "2 selected" for several, and ignore the button: drawn over below
-          // and size it themselves, so it's stretched to that
+          "relative max-w-full",
           values()
-            ? styled
-              ? "row-start-2 col-start-1 py-0! w-full text-transparent!"
-              : "row-start-2 col-start-1 w-full py-1"
-            : "min-w-32",
-          // replaced by the chevron in the button
-          "group [&::picker-icon]:hidden",
-          pickerClass,
-          // below unless it doesn't fit, rather than on whichever side has more room
-          "open:[&::picker(select)]:[position-try-order:normal] open:[&::picker(select)]:min-w-[anchor-size(width)]",
+            ? "row-start-2 col-start-1 grid"
+            : props.trigger || props.fullWidth
+              ? "w-full"
+              : "w-fit",
         ]}
       >
-        <button type="button" class="flex items-center gap-2 w-full min-w-0">
-          {/* a row, as the chosen option's icon is copied in with its label */}
-          <selectedcontent class="grow min-w-0 flex items-center gap-2 truncate text-left" />
-          <ChevronDown
-            aria-hidden="true"
-            class="size-4 shrink-0 text-fl-subtle transition group-open:rotate-180"
-          />
-        </button>
-        <Show when={!values() && options().length && props.placeholder}>
-          <option value="" disabled hidden>
-            {props.placeholder}
-          </option>
-        </Show>
-        <Show when={styled}>
-          <div class="sticky -top-1 -mx-1 -mt-1 mb-1 flex items-center gap-2 px-3 border-b border-fl-border bg-fl-raised text-sm text-fl-fg">
-            <Search aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
-            {filter()}
-          </div>
-        </Show>
-        <Show when={noMatches()}>
-          <p role="status" class="px-3 py-6 text-center text-sm font-normal text-fl-muted">
-            No results
-          </p>
-        </Show>
-        <Show when={options().length} fallback={<option value="">{props.empty}</option>}>
-          {/* keyed, as replacing the chosen one makes browsers choose the first */}
-          <For each={options()} keyed={(option) => option.value}>
-            {(option) => (
-              <option
-                value={option().value}
-                selected={values()?.includes(option().value) ?? option().value === props.value}
-                hidden={!matches(option())}
-                disabled={option().disabled}
-                // the browser's own list chooses only what's clicked, unless ctrl is held: a click
-                // toggles one, as the styled one's does
-                onMouseDown={(event) => {
-                  if (styled || !values() || option().disabled) return;
-                  event.preventDefault();
-                  toggle(event.currentTarget, !event.currentTarget.selected);
-                }}
-                class={[
-                  // the browser's own list has no ticks, so what's chosen is tinted
-                  !styled && "checked:bg-fl-tint checked:text-fl-on-tint",
-                  // the dropdown's, less its padding
-                  "rounded-[calc(var(--radius-lg)-var(--spacing))]",
-                  "flex items-center gap-2 px-2 py-1.5 text-sm text-fl-fg cursor-pointer",
-                  "disabled:opacity-50 disabled:cursor-default",
-                  "not-disabled:hover:bg-fl-hover focus-visible:bg-fl-hover outline-none",
-                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
-                  // what enter chooses from the filter
-                  query() && first() === option() && "group-has-[input:focus]:bg-fl-hover",
-                  // multiple selects' are checkboxes otherwise
-                  "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
-                ]}
-              >
-                <Show when={option().icon}>
-                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                </Show>
-                {option().label}
-              </option>
-            )}
-          </For>
-        </Show>
-        <Show when={values() && options().length}>
-          <option
-            value={TOGGLE_ALL}
-            hidden={!!query()}
-            // as a button, without ctrl, in the browser's own list
-            onMouseDown={(event) => {
-              if (styled) return;
-              event.preventDefault();
-              toggle(event.currentTarget, true);
-            }}
-            class="sticky -bottom-1 -mx-1 -mb-1 mt-1 px-3 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
-          >
-            {allChosen() ? "Clear all" : "Select all"}
-          </option>
-        </Show>
-      </select>
-      <Show when={values() && styled}>
-        <span
-          aria-hidden="true"
+        <select
+          id={id}
+          data-bone
+          // before it has options, as single selects start with the first chosen
+          ref={(select) => {
+            $select = select;
+            select.multiple = !!untrack(() => values());
+          }}
+          size={values() && (styled ? 1 : Math.min(options().length + 1, 6))}
+          // on a multiple select, setting any value deselects the rest
+          {...(values() ? {} : { value: value() })}
+          disabled={props.disabled || !options().length}
+          name={props.name}
+          aria-keyshortcuts={props["aria-keyshortcuts"]}
+          aria-invalid={props.error ? "true" : undefined}
+          aria-describedby={described(id, props)}
+          onKeyDown={onKeyDown}
+          // a multiple select opens on an option; from the filter, or between options, stay there
+          onFocusIn={({ target, relatedTarget: from }) => {
+            if (
+              searchable()
+              && target instanceof HTMLOptionElement
+              && from !== $filter
+              && !(from instanceof HTMLOptionElement)
+            )
+              $filter?.focus();
+          }}
+          onPointerDown={(event) => reset(event.currentTarget)}
+          onChange={onChange}
           class={[
-            "pointer-events-none relative row-start-2 col-start-1 min-w-0 flex items-center gap-2 py-1.25 pl-3 pr-2 border border-transparent text-sm/5",
-            !options().length && "text-fl-subtle",
+            "[appearance:base-select] max-w-full",
+            props.trigger
+              ? "border-0 bg-transparent p-0!"
+              : [
+                  "py-1.25 pl-3 pr-2",
+                  "rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5 cursor-pointer",
+                ],
+            "not-disabled:hover:bg-fl-hover focus-visible:-outline-offset-1",
+            props.trigger && "focus-visible:outline-2 focus-visible:outline-fl-accent",
+            "disabled:cursor-default disabled:opacity-50",
+            "has-[option[value='']:disabled:checked]:text-fl-subtle",
+            props.error && "ring-1 ring-fl-danger",
+            // room for its clear button, in place of the chevron
+            clearable() && "pr-8",
+            // browsers write "2 selected" for several, and ignore the button: drawn over below
+            // and size it themselves, so it's stretched to that
+            values()
+              ? styled
+                ? "col-start-1 row-start-1 h-8 py-0! w-full text-transparent!"
+                : "col-start-1 row-start-1 w-full py-1"
+              : props.trigger
+                ? styled
+                  ? "h-8 w-full"
+                  : "peer absolute inset-0 w-full opacity-0 cursor-pointer"
+                : ["h-8 min-w-32", props.fullWidth && "w-full"],
+            // replaced by the chevron in the button
+            "group [&::picker-icon]:hidden",
+            defaultPickerClass,
+            props.pickerClass,
+            // below unless it doesn't fit, rather than on whichever side has more room
+            "open:[&::picker(select)]:[position-try-order:normal] open:[&::picker(select)]:min-w-[anchor-size(width)]",
           ]}
         >
-          <Show when={!allChosen() && chosen()[0]?.icon}>
-            {(icon) => <span class={optionIcon}>{icon()()}</span>}
+          <button
+            type="button"
+            inert
+            class={[
+              props.triggerClass ?? "flex items-center gap-2 w-full min-w-0",
+              props.disabled && "cursor-default opacity-50",
+            ]}
+          >
+            {props.trigger ? (
+              props.trigger(selected())
+            ) : (
+              <>
+                {/* a row, as the chosen option's icon is copied in with its label */}
+                <Show when={props.icon}>
+                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                </Show>
+                <selectedcontent class="grow min-w-0 flex items-center gap-2 truncate text-left" />
+                <Show when={!clearable()}>
+                  <ChevronDown
+                    aria-hidden="true"
+                    class="size-4 shrink-0 text-fl-subtle transition group-open:rotate-180"
+                  />
+                </Show>
+              </>
+            )}
+          </button>
+          <Show when={!values() && options().length && props.placeholder}>
+            <option value="" disabled hidden>
+              {props.placeholder}
+            </option>
           </Show>
-          <span class="grow truncate">
-            {/* all of them is no choice */}
-            {allChosen() ? props.placeholder : (chosen()[0]?.label ?? "None")}
+          <Show when={styled && searchable()}>
+            <div class="sticky -top-1 -mx-1 -mt-1 mb-1 flex items-center gap-2 px-3 border-b border-fl-border bg-fl-raised text-sm text-fl-fg">
+              <Search aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
+              {filter()}
+            </div>
+          </Show>
+          <Show when={noMatches()}>
+            <p role="status" class="px-3 py-6 text-center text-sm font-normal text-fl-muted">
+              No results
+            </p>
+          </Show>
+          <Show when={options().length} fallback={<option value="">{props.empty}</option>}>
+            {/* keyed, as replacing the chosen one makes browsers choose the first */}
+            <For each={options()} keyed={(option) => option.value}>
+              {(option) => (
+                <option
+                  value={option().value}
+                  selected={values()?.includes(option().value) ?? option().value === props.value}
+                  hidden={!matches(option())}
+                  disabled={option().disabled}
+                  // the browser's own list chooses only what's clicked, unless ctrl is held: a click
+                  // toggles one, as the styled one's does
+                  onMouseDown={(event) => {
+                    if (styled || !values() || option().disabled) return;
+                    event.preventDefault();
+                    toggle(event.currentTarget, !event.currentTarget.selected);
+                  }}
+                  class={[
+                    // the browser's own list has no ticks, so what's chosen is tinted
+                    !styled && "checked:bg-fl-tint checked:text-fl-on-tint",
+                    // the dropdown's, less its padding
+                    "rounded-[calc(var(--radius-lg)-var(--spacing))]",
+                    "flex items-center gap-2 px-2 py-1.5 text-sm text-fl-fg cursor-pointer",
+                    "disabled:opacity-50 disabled:cursor-default",
+                    "not-disabled:hover:bg-fl-hover focus-visible:bg-fl-hover outline-none",
+                    "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
+                    // what enter chooses from the filter
+                    query() && first() === option() && "group-has-[input:focus]:bg-fl-hover",
+                    // multiple selects' are checkboxes otherwise
+                    "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
+                  ]}
+                >
+                  <Show when={option().icon}>
+                    {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                  </Show>
+                  {option().label}
+                </option>
+              )}
+            </For>
+          </Show>
+        </select>
+        <Show when={props.trigger && !styled}>
+          <div
+            aria-hidden="true"
+            class={["pointer-events-none", props.triggerClass, props.disabled && "opacity-50"]}
+          >
+            {props.trigger?.(selected())}
+          </div>
+        </Show>
+        <Show when={values() && styled}>
+          <span
+            aria-hidden="true"
+            class={[
+              "pointer-events-none relative col-start-1 row-start-1 h-8 min-w-0 flex items-center gap-2 py-1.25 pl-3 pr-2 border border-transparent text-sm/5",
+              clearable() && "pr-8",
+              !options().length && "text-fl-subtle",
+            ]}
+          >
+            <Show when={props.icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
+            <Show when={!allChosen() && chosen()[0]?.icon}>
+              {(icon) => <span class={optionIcon}>{icon()()}</span>}
+            </Show>
+            <span class="grow truncate">
+              {/* all of them is no choice */}
+              {allChosen() ? props.placeholder : (chosen()[0]?.label ?? "None")}
+            </span>
+            <Show when={chosen().length > 1 && !allChosen()}>
+              <span class="shrink-0 text-fl-muted">+{chosen().length - 1}</span>
+            </Show>
+            <Show when={!clearable()}>
+              <ChevronDown class="size-4 shrink-0 text-fl-subtle" />
+            </Show>
           </span>
-          <Show when={chosen().length > 1 && !allChosen()}>
-            <span class="shrink-0 text-fl-muted">+{chosen().length - 1}</span>
-          </Show>
-          <ChevronDown class="size-4 shrink-0 text-fl-subtle" />
-        </span>
-      </Show>
+        </Show>
+        <Show when={clearable()}>
+          <Action
+            label={`Clear ${props.label.toLowerCase()}`}
+            onClick={clear}
+            class="absolute right-1 top-1/2 -translate-y-1/2"
+          >
+            <Icon>
+              <X />
+            </Icon>
+          </Action>
+        </Show>
+      </div>
       <Notes id={id} hint={props.hint} error={props.error} />
     </div>
   );
