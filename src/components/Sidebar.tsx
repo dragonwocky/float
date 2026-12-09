@@ -8,7 +8,6 @@ import {
   createEffect,
   createSignal,
   createUniqueId,
-  For,
   onSettled,
   Show,
   type ParentProps,
@@ -19,14 +18,9 @@ import { route, relative } from "../router";
 import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
-import {
-  buttonProps,
-  type ButtonProps,
-  interestTrigger,
-  pickerClass,
-  styledSelect,
-} from "../styles";
+import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
+import Select from "./Select";
 import Tooltip from "./Tooltip";
 
 const RAIL = 56,
@@ -206,85 +200,48 @@ const themes: { value: SchemeChoice; label: string; icon: () => JSX.Element }[] 
   { value: "system", label: "System theme", icon: () => <SunMoon /> },
 ];
 
-// a select drawn as an Item: the chosen theme's icon, and its label unless collapsed. where the
-// browser can't draw it, e.g. Firefox, its own select is laid unseen over the same
+// a Select drawn as an Item: the chosen theme's icon, and its label unless collapsed
 function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined }) {
-  const chosen = () => themes.find((theme) => theme.value === scheme())!;
   return (
-    <div class={["block", bar() ? "pl-0" : "pl-4", props.class]}>
-      <div class="relative">
-        <select
-          aria-label="Theme"
-          aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
-          value={scheme()}
-          onChange={(event) => {
-            const scroll = props.scroll();
-            const top = scroll?.scrollTop;
-            setScheme(event.currentTarget.value as SchemeChoice);
-            if (scroll && top !== undefined) {
-              requestAnimationFrame(() => {
-                scroll.scrollTop = top;
-              });
-            }
-          }}
-          class={
-            styledSelect
-              ? [
-                  "[appearance:base-select] flex items-center w-full h-8 rounded-md text-sm font-medium cursor-pointer",
-                  bar() ? "px-2" : "px-3",
-                  "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent",
-                  "[&::picker-icon]:hidden",
-                  pickerClass,
-                  // as a Menu's width; it opens upwards, except from the bar, so slides from below
-                  "open:[&::picker(select)]:min-w-48",
-                  !bar() && "[&::picker(select)]:[--fl-slide:0.5rem]",
-                ]
-              : "peer absolute inset-0 w-full opacity-0 cursor-pointer"
-          }
-        >
-          {/* inert as the browser already has it, said outright for audits that don't know */}
-          <button type="button" inert class="flex items-center w-full min-w-0">
-            <selectedcontent
-              class={[
-                "flex items-center gap-3 min-w-0 [&>svg]:size-4 [&>svg]:shrink-0",
-                // squeezed out, as an Item's label is
-                (collapsed() || bar()) && "[&>span]:hidden",
-              ]}
-            />
-          </button>
-          <For each={themes}>
-            {(theme) => (
-              <option
-                value={theme.value}
-                class={[
-                  "flex items-center gap-2 px-2 py-1.5 rounded-[calc(var(--radius-lg)-var(--spacing))]",
-                  "text-sm font-normal text-fl-fg cursor-pointer outline-none",
-                  "hover:bg-fl-hover focus-visible:bg-fl-hover [&>svg]:size-[1.15em]",
-                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent",
-                ]}
-              >
-                {theme.icon()}
-                <span class="truncate">{theme.label}</span>
-              </option>
-            )}
-          </For>
-        </select>
-        <Show when={!styledSelect}>
-          <div
-            aria-hidden="true"
-            class={[
-              "pointer-events-none flex items-center gap-3 h-8 rounded-md text-sm font-medium",
-              bar() ? "px-2" : "px-3",
-              "text-fl-muted peer-hover:bg-fl-hover peer-hover:text-fl-fg",
-              "peer-focus-visible:outline-2 outline-fl-accent [&>svg]:size-4 [&>svg]:shrink-0",
-            ]}
-          >
-            {chosen().icon()}
-            <span class={["truncate", (collapsed() || bar()) && "hidden"]}>{chosen().label}</span>
-          </div>
-        </Show>
-      </div>
-    </div>
+    <Select
+      label="Theme"
+      hideLabel
+      aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
+      value={scheme()}
+      setValue={(value) => {
+        const scroll = props.scroll();
+        const top = scroll?.scrollTop;
+        setScheme(value as SchemeChoice);
+        if (scroll && top !== undefined) {
+          requestAnimationFrame(() => {
+            scroll.scrollTop = top;
+          });
+        }
+      }}
+      options={themes}
+      searchable={false}
+      trigger={(theme) => (
+        <>
+          {theme?.icon?.()}
+          <span class={["truncate", (collapsed() || bar()) && "hidden"]}>{theme?.label}</span>
+        </>
+      )}
+      triggerClass={[
+        "flex items-center gap-3 min-w-0 w-full h-8 rounded-md text-sm font-medium cursor-pointer",
+        bar() ? "px-2" : "px-3",
+        "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent [&>svg]:size-4 [&>svg]:shrink-0",
+        "peer-hover:bg-fl-hover peer-hover:text-fl-fg peer-focus-visible:outline-2 peer-focus-visible:outline-fl-accent",
+      ]}
+      pickerClass={[
+        // as a Menu's width; it opens upwards, except from the bar, so slides from below
+        "open:[&::picker(select)]:min-w-48",
+        bar()
+          ? "[&::picker(select)]:[position-area:block-end] [&::picker(select)]:[position-try-fallbacks:flip-block]"
+          : "[&::picker(select)]:[position-area:block-start] [&::picker(select)]:[position-try-fallbacks:flip-block]",
+        !bar() && "[&::picker(select)]:[--fl-slide:0.5rem]",
+      ]}
+      class={["block", bar() ? "pl-0" : "pl-4", props.class]}
+    />
   );
 }
 
