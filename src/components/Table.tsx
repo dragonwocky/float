@@ -9,6 +9,8 @@ import type { Class } from "../types";
 
 type Column<T> = {
   label: string;
+  // what a Sort names it by, if not its label, e.g. when columns can be hidden or relabelled
+  key?: string;
   cell: (row: T) => JSX.Element;
   // names its row, e.g. the first column of names
   header?: boolean;
@@ -18,14 +20,15 @@ type Column<T> = {
   sort?: ((a: T, b: T) => number) | true;
 };
 
-// the column the rows are sorted by, and which way
-type Sort = { by: number; dir: 1 | -1 };
+// the column the rows are sorted by, by its key or label, and which way
+type Sort = { by: string; dir: 1 | -1 };
 
 const orders = { 1: "ascending", [-1]: "descending" } as const;
 
 // ascending, then descending, then back to their own order
-const nextSort = (now: Sort | undefined, by: number): Sort | undefined =>
-  now?.by !== by ? { by, dir: 1 } : now.dir === 1 ? { by, dir: -1 } : undefined;
+const nextSort = (now: Sort | undefined, by: string): Sort | undefined =>
+    now?.by !== by ? { by, dir: 1 } : now.dir === 1 ? { by, dir: -1 } : undefined,
+  keyOf = (column: { key?: string; label: string }) => column.key ?? column.label;
 
 // rows of values under labelled columns; scrolls in both directions under a sticky header. it has
 // no caption: the section it's in, and its heading, say what it shows
@@ -51,7 +54,7 @@ export default function Table<T>(props: {
     setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),
     rows = createMemo(() => {
       const by = sort(),
-        compare = by && props.columns[by.by]?.sort;
+        compare = by && props.columns.find((column) => keyOf(column) === by.by)?.sort;
       return by && typeof compare === "function"
         ? props.rows.toSorted((a, b) => by.dir * compare(a, b))
         : props.rows;
@@ -70,7 +73,7 @@ export default function Table<T>(props: {
         props.columns.findIndex((column) => column.header),
       ),
     // which way the rows are sorted by a column, if they are
-    dir = (at: number) => (sort()?.by === at ? sort()?.dir : undefined);
+    dir = (column: Column<T>) => (sort()?.by === keyOf(column) ? sort()?.dir : undefined);
   return (
     // focusable, so it scrolls with the keyboard
     <div
@@ -86,10 +89,10 @@ export default function Table<T>(props: {
         <thead class="sticky top-0 z-1">
           <tr>
             <For each={props.columns}>
-              {(column, at) => (
+              {(column) => (
                 <th
                   scope="col"
-                  aria-sort={dir(at()) && orders[dir(at())!]}
+                  aria-sort={dir(column) && orders[dir(column)!]}
                   class={[
                     "h-11 py-3 align-middle",
                     tableClass.header,
@@ -100,8 +103,8 @@ export default function Table<T>(props: {
                   <Show when={column.sort} fallback={<span data-bone="text">{column.label}</span>}>
                     <SortButton
                       label={column.label}
-                      dir={dir(at())}
-                      onClick={() => setSort(nextSort(sort(), at()))}
+                      dir={dir(column)}
+                      onClick={() => setSort(nextSort(sort(), keyOf(column)))}
                     />
                   </Show>
                 </th>
@@ -225,4 +228,4 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
   );
 }
 
-export { nextSort, SortButton, type Column, type Sort };
+export { keyOf, nextSort, SortButton, type Column, type Sort };

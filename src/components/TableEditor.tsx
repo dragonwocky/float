@@ -111,7 +111,7 @@ export default function TableEditor<T>(props: {
       void (props.drafts ? props.rows : props.rows.length);
       return untrack(() => {
         const indices = props.rows.map((_, at) => at),
-          compare = by && headings()[by.by]?.sort;
+          compare = by && headings().find((heading) => heading.label === by.by)?.sort;
         return compare
           ? indices.sort((a, b) => by.dir * compare(props.rows[a], props.rows[b]))
           : indices;
@@ -334,7 +334,7 @@ export default function TableEditor<T>(props: {
                     when={props.bulk && selected().length}
                     fallback={
                       <For each={headings()} keyed={false}>
-                        {(heading, at) => (
+                        {(heading) => (
                           <Show
                             when={heading().sort}
                             fallback={
@@ -345,8 +345,8 @@ export default function TableEditor<T>(props: {
                           >
                             <SortButton
                               label={heading().label}
-                              dir={sort()?.by === at ? sort()?.dir : undefined}
-                              onClick={() => setSort((now) => nextSort(now, at))}
+                              dir={sort()?.by === heading().label ? sort()?.dir : undefined}
+                              onClick={() => setSort((now) => nextSort(now, heading().label))}
                               class="px-3.25"
                             />
                           </Show>
