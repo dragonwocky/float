@@ -7,7 +7,7 @@ export default {
     "One row, which scrolls when the tabs don't fit.",
     "Panels are kept once opened, so switching back is instant; a skeleton shows while one's first drawn.",
     "In forced colours mode the selected tab is underlined.",
-    "A link's #id opens the tab with that id, e.g. /settings#billing.",
+    "A link's #id opens the tab with that id, e.g. /settings#billing; choosing one puts its id in the address, so a reload keeps it. Give each tab an id that's unique on its page.",
   ],
   props: [
     { name: "label", type: "string", description: "What the tabs are views of." },

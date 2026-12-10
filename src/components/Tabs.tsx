@@ -1,5 +1,14 @@
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  createUniqueId,
+  For,
+  Loading,
+  onSettled,
+  Show,
+  untrack,
+} from "solid-js";
 
 import { route } from "../router";
 import { indicatorClass, slide } from "../styles";
@@ -17,8 +26,8 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
   let $list: HTMLDivElement | undefined;
   const uid = createUniqueId(),
     // the one a link's #id names, e.g. /settings#billing
-    linked = () => {
-      const id = decodeURIComponent(route().hash.slice(1));
+    linked = (hash = route().hash) => {
+      const id = decodeURIComponent(hash.slice(1));
       return props.tabs.some((tab) => tab.id === id) ? id : undefined;
     },
     [selected, setSelected] = createSignal(untrack(linked)),
@@ -29,6 +38,12 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
       // once the skeleton has been painted, as drawing a panel holds that up
       requestAnimationFrame(() => setTimeout(() => setOpened((prev) => new Set([...prev, id]))));
     },
+    // chosen, so a reload keeps it; replaced, not pushed, so back leaves the page rather than
+    // stepping through its tabs, and without telling the router, which would load the page again
+    choose = (id: string) => {
+      open(id);
+      history.replaceState(history.state, "", `#${encodeURIComponent(id)}`);
+    },
     current = () => props.tabs.find((tab) => tab.id === selected()) ?? props.tabs[0],
     index = () => props.tabs.indexOf(current()),
     tabId = (tab: Tab) => `${uid}-tab-${tab.id}`,
@@ -38,9 +53,16 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
 
   createEffect(index, (i, prev) => slide($list, prev, i));
-  // and a link to another while it's open
-  createEffect(linked, (id) => {
+  // and a link to another while it's open: from another page, or as the router doesn't see the
+  // hash a tab writes, by a #link on this one
+  const follow = (id?: string) => {
     if (id && id !== untrack(selected)) open(id);
+  };
+  createEffect(() => linked(), follow);
+  onSettled(() => {
+    const onHash = () => follow(linked(location.hash));
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
   });
 
   // arrow keys move between tabs, as in the aria tabs pattern, and each is reached with Tab too
@@ -50,7 +72,7 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     if (next === undefined) return;
     event.preventDefault();
     const tab = props.tabs[next > last ? 0 : next < 0 ? last : next];
-    open(tab.id);
+    choose(tab.id);
     document.getElementById(tabId(tab))?.focus();
   };
 
@@ -75,7 +97,7 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
               data-bone
               type="button"
               aria-selected={current() === tab ? "true" : "false"}
-              onClick={() => open(tab.id)}
+              onClick={() => choose(tab.id)}
               onKeyDown={(event) => onKeyDown(event, i())}
               style={{ "anchor-name": anchor(i()) }}
               class={[
