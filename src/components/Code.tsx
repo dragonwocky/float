@@ -4,6 +4,7 @@ import {
   CodeFrame,
   codePadding,
   createWarnings,
+  levelled,
   mono,
   paintCode,
   SPACES,
@@ -38,10 +39,7 @@ export default function Code(
     trailingNewline = () => !!props.showTrailingNewline && props.code.endsWith("\n"),
     warnings = createWarnings(
       () => props.code,
-      () => [
-        ...(props.warnings ?? []),
-        ...(props.infos ?? []).map((info) => ({ ...info, info: true })),
-      ],
+      () => [...levelled(props)],
     ),
     // a trailing newline adds no line to a pre
     currentLines = createMemo(

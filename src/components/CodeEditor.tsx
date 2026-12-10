@@ -7,11 +7,13 @@ import {
   CodeFrame,
   codePadding,
   createWarnings,
+  levelled,
   mono,
   paintCode,
   SPACES,
   type CodeProps,
   type Info,
+  type Marked,
   type Warning,
 } from "../code";
 import { conflictsIn, type Conflict } from "../diff";
@@ -46,14 +48,14 @@ export default function CodeEditor(
     warnings = createWarnings(
       () => props.value,
       () => [
-        ...(props.warnings ?? []),
-        ...(props.infos ?? []).map((info) => ({ ...info, info: true })),
-        ...conflicts().map((conflict): Warning => {
+        ...levelled(props),
+        ...conflicts().map((conflict): Marked => {
           const line = conflict.open >= 0 ? conflict.open : conflict.close,
             start = starts()[line];
           return {
             start,
             end: start + props.value.split("\n")[line].length,
+            level: "error",
             title: "Resolve changes",
             detail:
               "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
@@ -108,15 +110,16 @@ export default function CodeEditor(
       setCaret(from);
     };
 
-  // a warning stops its form being submitted, as a change left to resolve does; an info doesn't
+  // an error stops its form being submitted, as a change left to resolve does; a warning or an
+  // info doesn't
   createEffect(
-    () => [conflicts().length, props.warnings?.length ?? 0] as const,
-    ([changes, warned]) =>
+    () => [conflicts().length, props.errors?.length ?? 0] as const,
+    ([changes, errors]) =>
       $textarea?.setCustomValidity(
         changes
           ? `Resolve ${changes === 1 ? "the change" : `all ${changes} changes`} first.`
-          : warned
-            ? `Fix ${warned === 1 ? "the warning" : `all ${warned} warnings`} first.`
+          : errors
+            ? `Fix ${errors === 1 ? "the error" : `all ${errors} errors`} first.`
             : "",
       ),
   );

@@ -20,10 +20,16 @@ const SPACES = /^ +| {2,}| +$/gm,
 
 // a stretch of the code to underline and explain; detail marks code with backticks
 type Warning = { start: number; end: number; title: string; detail: string };
-// the same, for advice: in blue, and it doesn't stop a form being submitted
+// the same, for advice
 type Info = Warning;
-// either, as they're shown together
-type Marked = Warning & { info?: boolean };
+// any of them, as they're shown together: errors in red, warnings in yellow, infos in blue
+type Level = "error" | "warning" | "info";
+type Marked = Warning & { level: Level };
+const tones: Record<Level, string> = {
+  error: "text-fl-danger",
+  warning: "text-fl-warning",
+  info: "text-fl-info",
+};
 
 // the props both take, other than the code itself
 type CodeProps = {
@@ -33,7 +39,9 @@ type CodeProps = {
   languages?: ShjLanguages;
   // coloured over the language's tokens, e.g. variables found by the caller
   marks?: (code: string) => Mark[];
-  // found by the caller, which knows what the code is for
+  // found by the caller, which knows what the code is for. in a CodeEditor, an error stops its form
+  // being submitted; a warning or an info doesn't
+  errors?: Warning[];
   warnings?: Warning[];
   infos?: Info[];
   // a gutter of line numbers, on unless false
@@ -60,7 +68,7 @@ const paintCode = (
       // first, so their ranges are found by index
       ...opt.warnings.map((warning) => ({
         ...warning,
-        type: warning.info ? ("info" as const) : ("warning" as const),
+        type: warning.level,
         priority: 2,
       })),
       ...(opt.marks?.(code) ?? []),
@@ -80,6 +88,13 @@ const paintCode = (
   };
 };
 
+// the props' errors, warnings and infos, in that order
+const levelled = (props: Pick<CodeProps, "errors" | "warnings" | "infos">): Marked[] => [
+  ...(props.errors ?? []).map((one) => ({ ...one, level: "error" as const })),
+  ...(props.warnings ?? []).map((one) => ({ ...one, level: "warning" as const })),
+  ...(props.infos ?? []).map((one) => ({ ...one, level: "info" as const })),
+];
+
 // a warning's popover, opened under the pointer or caret, and the list of them under the code
 function createWarnings(code: () => string, given: () => Marked[] | undefined) {
   let $popover: HTMLDivElement | undefined,
@@ -92,8 +107,8 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
     // one line per distinct warning, e.g. the same one in two places; a sentence, so it ends in a
     // full stop, as the title doesn't
     titles = createMemo(() =>
-      [...new Map(warnings().map((one) => [`${!!one.info} ${one.title}`, one])).values()].map(
-        ({ title, info }) => ({ line: /[.!?]$/.test(title) ? title : `${title}.`, info }),
+      [...new Map(warnings().map((one) => [`${one.level} ${one.title}`, one])).values()].map(
+        ({ title, level }) => ({ line: /[.!?]$/.test(title) ? title : `${title}.`, level }),
       ),
     ),
     [shown, setShown] = createSignal<Marked>();
@@ -150,9 +165,7 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
         <Show when={shown()}>
           {(warning) => (
             <>
-              <p class={["font-medium", warning().info ? "text-fl-info" : "text-fl-danger"]}>
-                {warning().title}
-              </p>
+              <p class={["font-medium", tones[warning().level]]}>{warning().title}</p>
               <p class="mt-1 text-fl-muted">
                 <For
                   each={warning()
@@ -174,9 +187,7 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
       </div>
       <Show when={titles().length}>
         <ul id={hint} class="px-3 pb-3 text-xs">
-          <For each={titles()}>
-            {(one) => <li class={one.info ? "text-fl-info" : "text-fl-danger"}>{one.line}</li>}
-          </For>
+          <For each={titles()}>{(one) => <li class={tones[one.level]}>{one.line}</li>}</For>
         </ul>
       </Show>
     </>
@@ -197,7 +208,7 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
 
 // the border, the filename or tabs with a copy button, and the gutter beside the code
 function CodeFrame(
-  props: Omit<CodeProps, "lang" | "languages" | "marks" | "warnings"> & {
+  props: Omit<CodeProps, "lang" | "languages" | "marks" | "errors" | "warnings" | "infos"> & {
     code: string;
     lines: number;
     // each line's number, when they aren't 1 to lines, e.g. a diff's
@@ -364,6 +375,7 @@ export {
   CodeFrame,
   codePadding,
   createWarnings,
+  levelled,
   mono,
   paintCode,
   SPACES,

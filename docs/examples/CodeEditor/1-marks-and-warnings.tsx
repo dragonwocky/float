@@ -13,8 +13,8 @@ export default function MarksAndWarnings() {
   const [config, setConfig] = createSignal(
       ["name: web", "image: nginx:latest", "port: 80", "host: ${HOST}", ""].join("\n"),
     ),
-    // a port below 1024 needs root, so it's wrong; latest is only advised against
-    warnings = createMemo(() => {
+    // a port below 1024 needs root, so it's an error; latest is allowed, but a warning
+    errors = createMemo(() => {
       const port = /^port: (\d+)$/m.exec(config());
       return port && Number(port[1]) < 1024
         ? [
@@ -27,7 +27,7 @@ export default function MarksAndWarnings() {
           ]
         : [];
     }),
-    infos = createMemo(() => {
+    warnings = createMemo(() => {
       const at = config().indexOf(":latest");
       return at < 0
         ? []
@@ -48,8 +48,8 @@ export default function MarksAndWarnings() {
       value={config()}
       setValue={setConfig}
       marks={variables}
+      errors={errors()}
       warnings={warnings()}
-      infos={infos()}
     />
   );
 }

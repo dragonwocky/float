@@ -5,7 +5,7 @@ import { github } from "rangi/themes";
 type Mark = {
   start: number;
   end: number;
-  type: ShjToken | "warning" | "info" | "space";
+  type: ShjToken | "error" | "warning" | "info" | "space";
   priority?: number;
 };
 
@@ -26,7 +26,8 @@ style.textContent = [
   ),
   `::highlight(fl-code-cmnt) { color: ${numbers}; }`,
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
-  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
+  "::highlight(fl-code-error) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
+  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-warning) 2px; }",
   "::highlight(fl-code-info) { text-decoration: underline solid var(--color-fl-info) 2px; }",
   `::highlight(fl-code-space) { color: ${dots}; }`,
 ].join("\n");

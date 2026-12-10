@@ -42,16 +42,20 @@ export default {
         "Stretches to colour as a token type over the language's, e.g. variables: `{ start, end, type, priority? }`.",
     },
     {
-      name: "warnings",
+      name: "errors",
       type: "Warning[]",
       description:
         "`{ start, end, title, detail }`, where detail marks code with backticks: underlined and listed in red.",
     },
     {
+      name: "warnings",
+      type: "Warning[]",
+      description: "The same shape, for what's allowed but probably wrong: in yellow.",
+    },
+    {
       name: "infos",
       type: "Info[]",
-      description:
-        "Advice, the same shape as a warning: underlined and listed in blue, and never stops a form.",
+      description: "The same shape, for advice: in blue.",
     },
     {
       name: "filename",
