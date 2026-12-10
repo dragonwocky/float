@@ -1,7 +1,23 @@
-/* bundled, so an app that can't reach the internet has them too; Inter with its optical sizes */
-@import "@fontsource-variable/inter/opsz.css";
+/* bundled, so an app that can't reach the internet has them too */
 @import "@fontsource-variable/lora";
 @import "tailwindcss";
+
+/* Inter's own files, as rsms.me serves them: whole, as Google's subsets leave out its symbols,
+   e.g. the ✓ a select ticks with */
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: InterVariable;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/InterVariable-Italic.woff2") format("woff2");
+}
 
 /* found even when installed in node_modules, which tailwind skips; highlight.ts for the
    variables its styles use */
@@ -236,7 +252,7 @@
 
 @theme {
   --font-display: "Lora Variable", sans-serif;
-  --font-sans: "Inter Variable", sans-serif;
+  --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
   --animate-pop: pop 150ms ease;
   --animate-menu-in: menu-in 100ms ease;

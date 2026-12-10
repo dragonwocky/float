@@ -10,7 +10,7 @@
 
 ### Changed
 
-- Inter and Lora are bundled from `@fontsource-variable` rather than loaded from rsms.me and jsdelivr, so an app that can't reach the internet has them, and serves them itself. The sans font is named `"Inter Variable"`, from `InterVariable`.
+- Inter and Lora are bundled rather than loaded from rsms.me and jsdelivr, so an app that can't reach the internet has them, and serves them itself. Inter is rsms's own variable font files, whole, as rsms.me served them; Lora is `@fontsource-variable/lora`.
 
 ### Fixed
 
