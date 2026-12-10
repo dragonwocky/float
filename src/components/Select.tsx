@@ -32,6 +32,9 @@ type Option = {
 };
 
 // an option's icon or image, a line tall so it centres on its label, and copied into the button
+// a multiple select's last option, which chooses all of them or none
+const TOGGLE_ALL = "";
+
 const optionIcon =
   "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
 
@@ -212,7 +215,10 @@ export default function Select(props: {
       return props.setValue?.(select.value);
     }
     const picked = [...select.selectedOptions].map((option) => option.value);
-    props.setValues?.(picked);
+    if (!picked.includes(TOGGLE_ALL)) return props.setValues?.(picked);
+    // acts as a button, so it's never left chosen
+    select.options[select.options.length - 1].selected = false;
+    props.setValues?.(allChosen() ? [] : options().map((option) => option.value));
   };
 
   return (
@@ -381,6 +387,21 @@ export default function Select(props: {
                 </option>
               )}
             </For>
+          </Show>
+          <Show when={values() && options().length}>
+            <option
+              value={TOGGLE_ALL}
+              hidden={!!query()}
+              // as a button, without ctrl, in the browser's own list
+              onMouseDown={(event) => {
+                if (styled) return;
+                event.preventDefault();
+                toggle(event.currentTarget, true);
+              }}
+              class="sticky -bottom-1 -mx-1 -mb-1 mt-1 px-3 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
+            >
+              {allChosen() ? "Clear all" : "Select all"}
+            </option>
           </Show>
         </select>
         <Show when={props.trigger && !styled}>
