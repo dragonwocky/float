@@ -20,6 +20,10 @@ const SPACES = /^ +| {2,}| +$/gm,
 
 // a stretch of the code to underline and explain; detail marks code with backticks
 type Warning = { start: number; end: number; title: string; detail: string };
+// the same, for advice: in blue, and it doesn't stop a form being submitted
+type Info = Warning;
+// either, as they're shown together
+type Marked = Warning & { info?: boolean };
 
 // the props both take, other than the code itself
 type CodeProps = {
@@ -31,6 +35,7 @@ type CodeProps = {
   marks?: (code: string) => Mark[];
   // found by the caller, which knows what the code is for
   warnings?: Warning[];
+  infos?: Info[];
   // a gutter of line numbers, on unless false
   lineNumbers?: boolean;
   // shown above the code, inside its border
@@ -46,14 +51,18 @@ type CodeProps = {
 const paintCode = (
   node: Text,
   code: string,
-  opt: Pick<CodeProps, "lang" | "languages" | "marks"> & { warnings: Warning[]; dots: boolean },
+  opt: Pick<CodeProps, "lang" | "languages" | "marks"> & { warnings: Marked[]; dots: boolean },
 ) => {
   const painted = paint(node, code, {
     lang: opt.lang,
     languages: opt.languages,
     marks: [
       // first, so their ranges are found by index
-      ...opt.warnings.map((warning) => ({ ...warning, type: "warning" as const, priority: 2 })),
+      ...opt.warnings.map((warning) => ({
+        ...warning,
+        type: warning.info ? ("info" as const) : ("warning" as const),
+        priority: 2,
+      })),
       ...(opt.marks?.(code) ?? []),
       ...(opt.dots
         ? [...code.matchAll(SPACES)].map((match) => ({
@@ -66,26 +75,31 @@ const paintCode = (
     ],
   });
   return {
-    ranges: opt.warnings.map((warning, i): [Warning, Range] => [warning, painted.ranges[i]]),
+    ranges: opt.warnings.map((warning, i): [Marked, Range] => [warning, painted.ranges[i]]),
     clear: painted.clear,
   };
 };
 
 // a warning's popover, opened under the pointer or caret, and the list of them under the code
-function createWarnings(code: () => string, given: () => Warning[] | undefined) {
+function createWarnings(code: () => string, given: () => Marked[] | undefined) {
   let $popover: HTMLDivElement | undefined,
     hiding: ReturnType<typeof setTimeout> | undefined,
     // each warning's range in the code, for finding the one under the pointer
-    ranges: [Warning, Range][] = [];
+    ranges: [Marked, Range][] = [];
   const hint = createUniqueId(),
     // dropped if out of range, e.g. found against an older value
     warnings = createMemo(() => (given() ?? []).filter((warning) => warning.end <= code().length)),
-    // one line per distinct warning, e.g. the same one in two places
-    titles = createMemo(() => [...new Set(warnings().map((warning) => warning.title))]),
-    [shown, setShown] = createSignal<Warning>();
+    // one line per distinct warning, e.g. the same one in two places; a sentence, so it ends in a
+    // full stop, as the title doesn't
+    titles = createMemo(() =>
+      [...new Map(warnings().map((one) => [`${!!one.info} ${one.title}`, one])).values()].map(
+        ({ title, info }) => ({ line: /[.!?]$/.test(title) ? title : `${title}.`, info }),
+      ),
+    ),
+    [shown, setShown] = createSignal<Marked>();
 
   // the popover sits under the warning's text, or above it near the bottom of the viewport
-  const show = ([warning, range]: [Warning, Range]) => {
+  const show = ([warning, range]: [Marked, Range]) => {
       clearTimeout(hiding);
       if (!$popover) return;
       setShown(warning);
@@ -115,7 +129,7 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         ),
       ),
     // shows the warning found, or hides the one shown
-    sync = (found: [Warning, Range] | undefined) => {
+    sync = (found: [Marked, Range] | undefined) => {
       if (found) show(found);
       else if (shown()) hideSoon();
     };
@@ -136,7 +150,9 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         <Show when={shown()}>
           {(warning) => (
             <>
-              <p class="font-medium text-fl-danger">{warning().title}</p>
+              <p class={["font-medium", warning().info ? "text-fl-info" : "text-fl-danger"]}>
+                {warning().title}
+              </p>
               <p class="mt-1 text-fl-muted">
                 <For
                   each={warning()
@@ -157,8 +173,10 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
         </Show>
       </div>
       <Show when={titles().length}>
-        <ul id={hint} class="px-3 pb-3 text-xs text-fl-danger">
-          <For each={titles()}>{(title) => <li>{title}</li>}</For>
+        <ul id={hint} class="px-3 pb-3 text-xs">
+          <For each={titles()}>
+            {(one) => <li class={one.info ? "text-fl-info" : "text-fl-danger"}>{one.line}</li>}
+          </For>
         </ul>
       </Show>
     </>
@@ -168,7 +186,7 @@ function createWarnings(code: () => string, given: () => Warning[] | undefined) 
     hint,
     warnings,
     ranges: () => ranges,
-    setRanges: (to: [Warning, Range][]) => (ranges = to),
+    setRanges: (to: [Marked, Range][]) => (ranges = to),
     underPointer,
     sync,
     hide,
@@ -350,5 +368,7 @@ export {
   paintCode,
   SPACES,
   type CodeProps,
+  type Info,
+  type Marked,
   type Warning,
 };

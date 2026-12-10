@@ -44,7 +44,14 @@ export default {
     {
       name: "warnings",
       type: "Warning[]",
-      description: "`{ start, end, title, detail }`, where detail marks code with backticks.",
+      description:
+        "`{ start, end, title, detail }`, where detail marks code with backticks: underlined and listed in red.",
+    },
+    {
+      name: "infos",
+      type: "Info[]",
+      description:
+        "Advice, the same shape as a warning: underlined and listed in blue, and never stops a form.",
     },
     {
       name: "filename",

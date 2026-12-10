@@ -11,9 +11,23 @@ const variables = (code: string): Mark[] =>
 
 export default function MarksAndWarnings() {
   const [config, setConfig] = createSignal(
-      ["name: web", "image: nginx:latest", "port: 8080", "host: ${HOST}", ""].join("\n"),
+      ["name: web", "image: nginx:latest", "port: 80", "host: ${HOST}", ""].join("\n"),
     ),
+    // a port below 1024 needs root, so it's wrong; latest is only advised against
     warnings = createMemo(() => {
+      const port = /^port: (\d+)$/m.exec(config());
+      return port && Number(port[1]) < 1024
+        ? [
+            {
+              start: port.index + 6,
+              end: port.index + port[0].length,
+              title: "Use a port above 1023",
+              detail: "Ports below `1024` need root.",
+            },
+          ]
+        : [];
+    }),
+    infos = createMemo(() => {
       const at = config().indexOf(":latest");
       return at < 0
         ? []
@@ -21,7 +35,7 @@ export default function MarksAndWarnings() {
             {
               start: at + 1,
               end: at + 7,
-              title: "Unpinned image",
+              title: "Pin the image",
               detail: "`latest` changes under you: pin a version, e.g. `nginx:1.27`.",
             },
           ];
@@ -35,6 +49,7 @@ export default function MarksAndWarnings() {
       setValue={setConfig}
       marks={variables}
       warnings={warnings()}
+      infos={infos()}
     />
   );
 }

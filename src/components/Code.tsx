@@ -38,7 +38,10 @@ export default function Code(
     trailingNewline = () => !!props.showTrailingNewline && props.code.endsWith("\n"),
     warnings = createWarnings(
       () => props.code,
-      () => props.warnings,
+      () => [
+        ...(props.warnings ?? []),
+        ...(props.infos ?? []).map((info) => ({ ...info, info: true })),
+      ],
     ),
     // a trailing newline adds no line to a pre
     currentLines = createMemo(

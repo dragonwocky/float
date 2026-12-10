@@ -4,12 +4,14 @@
 
 ### Added
 
+- Code, CodeEditor: `infos`, advice the same shape as `warnings`, underlined and listed in blue.
 - Tabs: a link's `#id` opens the tab with that id, on arriving and while the page is open; choosing a tab puts its id in the address, so a reload keeps it.
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
 - `withConflicts(before, after)` merges two versions of a file, leaving each change between bare conflict markers for CodeEditor to resolve, before's lines above `=======` and after's below; `conflictsIn(code)` finds those left.
 
 ### Changed
 
+- CodeEditor: a warning stops its form being submitted, as a change left to resolve does; an info doesn't. Warnings listed under the code end in full stops.
 - Inter and Lora are bundled rather than loaded from rsms.me and jsdelivr, so an app that can't reach the internet has them, and serves them itself. Inter is rsms's own variable font files, whole, as rsms.me served them; Lora is `@fontsource-variable/lora`.
 
 ### Fixed

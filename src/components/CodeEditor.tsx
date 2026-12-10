@@ -11,6 +11,7 @@ import {
   paintCode,
   SPACES,
   type CodeProps,
+  type Info,
   type Warning,
 } from "../code";
 import { conflictsIn, type Conflict } from "../diff";
@@ -46,6 +47,7 @@ export default function CodeEditor(
       () => props.value,
       () => [
         ...(props.warnings ?? []),
+        ...(props.infos ?? []).map((info) => ({ ...info, info: true })),
         ...conflicts().map((conflict): Warning => {
           const line = conflict.open >= 0 ? conflict.open : conflict.close,
             start = starts()[line];
@@ -106,11 +108,16 @@ export default function CodeEditor(
       setCaret(from);
     };
 
+  // a warning stops its form being submitted, as a change left to resolve does; an info doesn't
   createEffect(
-    () => conflicts().length,
-    (count) =>
+    () => [conflicts().length, props.warnings?.length ?? 0] as const,
+    ([changes, warned]) =>
       $textarea?.setCustomValidity(
-        count ? `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.` : "",
+        changes
+          ? `Resolve ${changes === 1 ? "the change" : `all ${changes} changes`} first.`
+          : warned
+            ? `Fix ${warned === 1 ? "the warning" : `all ${warned} warnings`} first.`
+            : "",
       ),
   );
 
@@ -268,4 +275,4 @@ export default function CodeEditor(
   );
 }
 
-export { type Mark, type Warning };
+export { type Info, type Mark, type Warning };

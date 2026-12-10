@@ -2,7 +2,12 @@ import { tokenize, type ShjLanguages, type ShjTheme, type ShjToken } from "rangi
 import { github } from "rangi/themes";
 
 // a stretch of code to colour as a token type, or as a warning or a run of spaces
-type Mark = { start: number; end: number; type: ShjToken | "warning" | "space"; priority?: number };
+type Mark = {
+  start: number;
+  end: number;
+  type: ShjToken | "warning" | "info" | "space";
+  priority?: number;
+};
 
 // github's light or dark colour, following the page's color-scheme
 const colour = (pick: (theme: ShjTheme) => string | undefined) =>
@@ -22,6 +27,7 @@ style.textContent = [
   `::highlight(fl-code-cmnt) { color: ${numbers}; }`,
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
   "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
+  "::highlight(fl-code-info) { text-decoration: underline solid var(--color-fl-info) 2px; }",
   `::highlight(fl-code-space) { color: ${dots}; }`,
 ].join("\n");
 document.head.append(style);
