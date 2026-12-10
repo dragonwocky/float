@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
 
+import { route } from "../router";
 import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 
@@ -15,9 +16,14 @@ type Tab = {
 export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class }) {
   let $list: HTMLDivElement | undefined;
   const uid = createUniqueId(),
-    [selected, setSelected] = createSignal<string>(),
+    // the one a link's #id names, e.g. /settings#billing
+    linked = () => {
+      const id = decodeURIComponent(route().hash.slice(1));
+      return props.tabs.some((tab) => tab.id === id) ? id : undefined;
+    },
+    [selected, setSelected] = createSignal(untrack(linked)),
     // panels are kept once opened, so switching back is instant and keeps what was typed
-    [opened, setOpened] = createSignal(new Set([untrack(() => props.tabs[0].id)])),
+    [opened, setOpened] = createSignal(new Set([untrack(() => linked() ?? props.tabs[0].id)])),
     open = (id: string) => {
       setSelected(id);
       // once the skeleton has been painted, as drawing a panel holds that up
@@ -32,6 +38,10 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
 
   createEffect(index, (i, prev) => slide($list, prev, i));
+  // and a link to another while it's open
+  createEffect(linked, (id) => {
+    if (id && id !== untrack(selected)) open(id);
+  });
 
   // arrow keys move between tabs, as in the aria tabs pattern, and each is reached with Tab too
   const onKeyDown = (event: KeyboardEvent, i: number) => {

@@ -7,13 +7,15 @@ export default {
     "One row, which scrolls when the tabs don't fit.",
     "Panels are kept once opened, so switching back is instant; a skeleton shows while one's first drawn.",
     "In forced colours mode the selected tab is underlined.",
+    "A link's #id opens the tab with that id, e.g. /settings#billing.",
   ],
   props: [
     { name: "label", type: "string", description: "What the tabs are views of." },
     {
       name: "tabs",
       type: "{ id, label, content, skeleton? }[]",
-      description: "Each tab, its panel's content, and what shows while that loads.",
+      description:
+        "Each tab, which a link opens with its #id, its panel's content, and what shows while that loads.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Tabs: a link's `#id` opens the tab with that id, on arriving and while the page is open.
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
 - `withConflicts(before, after)` merges two versions of a file, leaving each change between bare conflict markers for CodeEditor to resolve, before's lines above `=======` and after's below; `conflictsIn(code)` finds those left.
 
