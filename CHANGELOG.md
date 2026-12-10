@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-10)
+
+### Breaking
+
+- Code, CodeEditor: `warnings` are yellow, and no longer stop a CodeEditor's form being submitted; pass what should as `errors`, which do, as a change left to resolve does. What's listed under the code ends in a full stop.
 
 ### Added
 
-- Text and Action take every tone: Text's `info`, `success` and `warning`, and Action's `info`, `success` and `warning`, coloured on hover as `danger` is.
+- Text and Action take every tone: `info`, `success` and `warning`, which an Action is coloured on hover, as with `danger`.
+- `--fl-info-fill`, `--fl-success-fill`, `--fl-warning-fill` and `--fl-danger-fill`, for each status's dots and bars.
 - Code, CodeEditor: `errors`, in red, and `infos`, advice in blue, the same shape as `warnings`.
 - Tabs: a link's `#id` opens the tab with that id, on arriving and while the page is open; choosing a tab puts its id in the address, so a reload keeps it.
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.
@@ -12,17 +17,15 @@
 
 ### Changed
 
-- Code, CodeEditor: `warnings` are yellow, and no longer stop a CodeEditor's form being submitted; pass what should as `errors`, which do, as a change left to resolve does. What's listed under the code ends in a full stop.
 - Inter and Lora are bundled rather than loaded from rsms.me and jsdelivr, so an app that can't reach the internet has them, and serves them itself. Inter is rsms's own variable font files, whole, as rsms.me served them; Lora is `@fontsource-variable/lora`.
 
 ### Fixed
 
-- Success and warning colours read as text in light mode, at 4.5:1 or more on every surface, as danger and info do. Warning text is amber there, as yellow that dark looks brown; `--fl-warning-fill` (`bg-fl-warning-fill`) keeps dots, bars and code underlines a clear yellow, and `--fl-success-fill` dots and bars a clear green. Info and danger have `--fl-info-fill` and `--fl-danger-fill` to match, so every status's dots and bars use its fill and its text its own colour.
+- Success and warning colours read as text in light mode, at 4.5:1 or more on every surface, as danger and info do. Warning text is amber there, as yellow that dark looks brown, while dots, bars and code underlines use each status's fill, a clear 500 shade.
 - Select: a multiple select's list ends with Select all, or Clear all once everything's chosen, again.
 - Code, CodeEditor: warnings are listed inside the frame, within its focus outline and clear of a form's actions below it.
 - Canvas: opens with everything in view, zoomed out as far as that takes, rather than at 100% from the top left of items that don't fit. The reset button is now Zoom to fit, which returns there; 0 still zooms to 100%.
 - Code: its highlights are cleared as the code or diff changes, rather than left behind.
-
 - Button, Menu: an accent one's outline is drawn inside it, so it's as tall as the buttons beside it.
 - Table: cells don't wrap, as the table scrolls sideways instead.
 - TableEditor: no select-all checkbox when there are no rows to select.
