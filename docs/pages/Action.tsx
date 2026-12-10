@@ -12,10 +12,10 @@ export default {
     { name: "label", type: "string", description: 'What it does, e.g. "Delete".' },
     {
       name: "tone",
-      type: '"neutral" | "danger" | "confirm" | "discard"',
+      type: '"neutral" | "info" | "success" | "warning" | "danger" | "confirm" | "discard"',
       default: '"neutral"',
       description:
-        "`danger` for destructive actions; `confirm` and `discard` for a pair that saves or drops an edit in place.",
+        "A status tone colours it on hover, e.g. `danger` for destructive actions; `confirm` and `discard` are for a pair that saves or drops an edit in place.",
     },
     {
       name: "pressed",

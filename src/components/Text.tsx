@@ -4,8 +4,7 @@ import { textTones } from "../styles";
 import type { Class } from "../types";
 
 type TextProps = ParentProps<{
-  // info, success and warning are for icons only
-  tone?: Exclude<keyof typeof textTones, "info" | "success" | "warning">;
+  tone?: keyof typeof textTones;
   // small for metadata, not content; large for what a page is for, under its title
   size?: "small" | "large";
   // read out when it appears, e.g. an error after a failed save

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Text and Action take every tone: Text's `info`, `success` and `warning`, and Action's `info`, `success` and `warning`, coloured on hover as `danger` is.
 - Code, CodeEditor: `errors`, in red, and `infos`, advice in blue, the same shape as `warnings`.
 - Tabs: a link's `#id` opens the tab with that id, on arriving and while the page is open; choosing a tab puts its id in the address, so a reload keeps it.
 - CodeEditor: changes left between git's conflict markers are tinted by side and warned on, with buttons to keep one side of the change at the caret; the field is invalid until each is resolved, so its form can't be saved.

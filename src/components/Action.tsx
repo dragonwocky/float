@@ -7,6 +7,9 @@ import Tooltip from "./Tooltip";
 
 const tones = {
   neutral: "text-fl-muted hover:bg-fl-hover hover:text-fl-fg",
+  info: "text-fl-muted hover:bg-fl-hover hover:text-fl-info",
+  success: "text-fl-muted hover:bg-fl-hover hover:text-fl-success",
+  warning: "text-fl-muted hover:bg-fl-hover hover:text-fl-warning",
   danger: "text-fl-muted hover:bg-fl-hover hover:text-fl-danger",
   confirm:
     "bg-fl-success/5 text-fl-success ring-1 ring-inset ring-fl-success/15 hover:bg-fl-success/10",

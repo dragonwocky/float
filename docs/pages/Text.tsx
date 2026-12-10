@@ -12,7 +12,7 @@ export default {
   props: [
     {
       name: "tone",
-      type: '"muted" | "subtle" | "accent" | "danger"',
+      type: '"muted" | "subtle" | "accent" | "info" | "success" | "warning" | "danger"',
       description: "Its colour. Unset, it's the colour around it.",
     },
     {
