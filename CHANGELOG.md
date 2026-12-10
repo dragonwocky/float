@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- Success and warning colours are dark enough in light mode to read as text, at 4.5:1 or more on every surface, as danger and info are.
 - Select: a multiple select's list ends with Select all, or Clear all once everything's chosen, again.
 - Code, CodeEditor: warnings are listed inside the frame, within its focus outline and clear of a form's actions below it.
 - Canvas: opens with everything in view, zoomed out as far as that takes, rather than at 100% from the top left of items that don't fit. The reset button is now Zoom to fit, which returns there; 0 still zooms to 100%.
