@@ -27,7 +27,8 @@ type MenuItem =
 const native = "focusGroup" in HTMLElement.prototype;
 
 // a list of commands and links, and what the button that opens it needs: Menu's own, or another
-// component's, e.g. a Profile. made once, in that component
+// component's, e.g. a Profile. made once, in that component. it opens beside its anchor's style,
+// the button or what's seen of it, e.g. a Profile's card inside the Sidebar's padding
 const createMenu = (items: () => MenuItem[]) => {
   const id = createUniqueId();
   let $trigger: HTMLElement | undefined,
@@ -73,9 +74,12 @@ const createMenu = (items: () => MenuItem[]) => {
     },
   };
 
+  const anchor = { "anchor-name": `--${id}` };
+
   // straight after its trigger, so it's read next
   const list = (
     <div
+      style={{ "position-anchor": `--${id}` }}
       ref={(el) => {
         $menu = el;
         markSide(el, () => $trigger);
@@ -114,7 +118,7 @@ const createMenu = (items: () => MenuItem[]) => {
       </div>
     </div>
   );
-  return { trigger, list };
+  return { trigger, anchor, list };
 };
 
 // a button that opens a list of commands and links, moved through with arrow keys
@@ -128,11 +132,12 @@ export default function Menu(
     class?: Class;
   }>,
 ) {
-  const { trigger, list } = createMenu(() => props.items);
+  const { trigger, anchor, list } = createMenu(() => props.items);
   return (
     <>
       <button
         {...trigger}
+        style={anchor}
         aria-label={props.label}
         data-bone
         class={[buttonClass(props.accent), "aria-expanded:bg-fl-selected", props.class]}
