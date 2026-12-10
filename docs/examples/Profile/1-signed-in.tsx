@@ -8,7 +8,7 @@ export default function SignedIn() {
       name="Ada Lovelace"
       email="ada@example.com"
       picture={ada}
-      // e.g. href="#", or open a Menu of account actions
+      // or href="#"
       onClick={() => toast("Your account settings would open here.")}
       class="max-w-64"
     />

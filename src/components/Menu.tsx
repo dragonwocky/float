@@ -26,23 +26,15 @@ type MenuItem =
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
 
-// a button that opens a list of commands and links, moved through with arrow keys
-export default function Menu(
-  props: ParentProps<{
-    items: MenuItem[];
-    // labels a trigger that's only an icon
-    label?: string;
-    accent?: boolean;
-    // on its button
-    class?: Class;
-  }>,
-) {
+// a list of commands and links, and what the button that opens it needs: Menu's own, or another
+// component's, e.g. a Profile. made once, in that component
+const createMenu = (items: () => MenuItem[]) => {
   const id = createUniqueId();
-  let $trigger: HTMLButtonElement | undefined,
+  let $trigger: HTMLElement | undefined,
     $menu: HTMLDivElement | undefined,
     // only keyboard opens move focus into the menu
     byPointer = false;
-  const items = () =>
+  const entries = () =>
       [...($menu?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter(
         (item) => !item.hasAttribute("disabled"),
       ),
@@ -51,7 +43,7 @@ export default function Menu(
       $trigger?.focus({ focusVisible: false } as FocusOptions);
     },
     onKeyDown = (event: KeyboardEvent) => {
-      const all = items(),
+      const all = entries(),
         at = all.indexOf(document.activeElement as HTMLElement),
         last = all.length - 1,
         next = {
@@ -64,68 +56,90 @@ export default function Menu(
       all[next]?.focus();
     };
 
+  const trigger = {
+    ref: (el: HTMLElement) => ($trigger = el),
+    id: `${id}-trigger`,
+    type: "button" as const,
+    "aria-haspopup": "menu" as const,
+    "aria-expanded": "false" as const,
+    commandfor: `${id}-menu`,
+    command: "toggle-popover" as const,
+    onPointerDown: () => (byPointer = true),
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      if ($menu?.matches(":popover-open")) entries()[0]?.focus();
+      else $trigger?.click();
+    },
+  };
+
+  // straight after its trigger, so it's read next
+  const list = (
+    <div
+      ref={(el) => {
+        $menu = el;
+        markSide(el, () => $trigger);
+      }}
+      id={`${id}-menu`}
+      popover="auto"
+      onToggle={(event) => {
+        const open = (event as ToggleEvent).newState === "open";
+        $trigger?.setAttribute("aria-expanded", `${open}`);
+        if (open && !byPointer) entries()[0]?.focus();
+        byPointer = false;
+      }}
+      class={[
+        surfaceClass({ overlay: true, pad: "tight" }),
+        "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
+        "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+        popupMotion,
+      ]}
+    >
+      <div
+        focusgroup="menu nomemory"
+        role={native ? undefined : "menu"}
+        aria-labelledby={`${id}-trigger`}
+        onKeyDown={onKeyDown}
+        class="flex flex-col"
+      >
+        <For each={items()}>
+          {(item) =>
+            item === "separator" ? (
+              <hr class="my-1 -mx-1 border-fl-border" />
+            ) : (
+              <Entry item={item} onSelect={close} />
+            )
+          }
+        </For>
+      </div>
+    </div>
+  );
+  return { trigger, list };
+};
+
+// a button that opens a list of commands and links, moved through with arrow keys
+export default function Menu(
+  props: ParentProps<{
+    items: MenuItem[];
+    // labels a trigger that's only an icon
+    label?: string;
+    accent?: boolean;
+    // on its button
+    class?: Class;
+  }>,
+) {
+  const { trigger, list } = createMenu(() => props.items);
   return (
     <>
       <button
-        ref={(el) => ($trigger = el)}
-        id={`${id}-trigger`}
-        type="button"
+        {...trigger}
         aria-label={props.label}
-        aria-haspopup="menu"
-        aria-expanded="false"
-        commandfor={`${id}-menu`}
-        command="toggle-popover"
         data-bone
-        onPointerDown={() => (byPointer = true)}
-        onKeyDown={(event) => {
-          if (event.key !== "ArrowDown") return;
-          event.preventDefault();
-          if ($menu?.matches(":popover-open")) items()[0]?.focus();
-          else $trigger?.click();
-        }}
         class={[buttonClass(props.accent), "aria-expanded:bg-fl-selected", props.class]}
       >
         {props.children}
       </button>
-      {/* straight after its trigger, so it's read next */}
-      <div
-        ref={(el) => {
-          $menu = el;
-          markSide(el, () => $trigger);
-        }}
-        id={`${id}-menu`}
-        popover="auto"
-        onToggle={(event) => {
-          const open = (event as ToggleEvent).newState === "open";
-          $trigger?.setAttribute("aria-expanded", `${open}`);
-          if (open && !byPointer) items()[0]?.focus();
-          byPointer = false;
-        }}
-        class={[
-          surfaceClass({ overlay: true, pad: "tight" }),
-          "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
-          "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-          popupMotion,
-        ]}
-      >
-        <div
-          focusgroup="menu nomemory"
-          role={native ? undefined : "menu"}
-          aria-labelledby={`${id}-trigger`}
-          onKeyDown={onKeyDown}
-          class="flex flex-col"
-        >
-          <For each={props.items}>
-            {(item) =>
-              item === "separator" ? (
-                <hr class="my-1 -mx-1 border-fl-border" />
-              ) : (
-                <Entry item={item} onSelect={close} />
-              )
-            }
-          </For>
-        </div>
-      </div>
+      {list}
     </>
   );
 }
@@ -158,4 +172,4 @@ function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => vo
   );
 }
 
-export { type MenuItem };
+export { createMenu, type MenuItem };

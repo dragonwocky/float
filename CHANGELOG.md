@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Profile: `items`, a menu it opens, e.g. of their account's actions, with a Menu's keys and semantics.
+- `createMenu(items)`, a Menu's list and its trigger's props, for a button of another component's to open it.
+
 ## 0.3.0 (2026-12-10)
 
 ### Breaking
