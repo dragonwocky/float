@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Sidebar: `railed()`, true when it's collapsed to a rail beside the page, rather than to the bar above it on a phone, so what's beside the brand, e.g. a version, can be kept on the bar.
+
 ## 0.3.0 (2026-12-10)
 
 ### Breaking

@@ -3,7 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
-  imports: 'import { Sidebar, Group, Item, collapsed, toggleSidebar } from "@dragonwocky/float";',
+  imports:
+    'import { Sidebar, Group, Item, collapsed, railed, toggleSidebar } from "@dragonwocky/float";',
   design: [
     "Collapsing keeps each link's size and place; labels move into tooltips.",
     "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles, and opens over the page.",
@@ -49,5 +50,6 @@ export default {
   dos: [
     "Put the app's top-level sections first, with icons; group the rest under labels.",
     "Give groups an icon and an overview page, so they can be reached collapsed.",
+    "Hide what's beside the brand, e.g. a version, only when `railed()`: the rail has room for an icon, the bar above the page for more.",
   ],
 } satisfies Doc;

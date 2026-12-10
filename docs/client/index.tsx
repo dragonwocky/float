@@ -2,7 +2,7 @@ import {
   Palette,
   setPalette,
   Badge,
-  collapsed,
+  railed,
   Page,
   Route,
   Shell,
@@ -38,7 +38,7 @@ render(
         brand={
           <Stack direction="horizontal" gap="related" wrap={false} breakpoint="none">
             <img src={float} alt="float" class="size-4" />
-            <Show when={!collapsed()}>
+            <Show when={!railed()}>
               <Badge>v{version}</Badge>
             </Show>
           </Stack>

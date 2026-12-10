@@ -38,6 +38,8 @@ const RAIL = 56,
   ),
   // collapsed to a bar above the page, rather than a rail beside it
   bar = () => narrow() && collapsed(),
+  // collapsed to a rail beside the page, too narrow for more than an icon, e.g. a brand's version
+  railed = () => !narrow() && collapsed(),
   savedWidth = () => Number(stored.get("fl-sidebar-width")) || 224,
   [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
@@ -577,4 +579,4 @@ export default function Sidebar(
   );
 }
 
-export { collapsed, Group, InSidebar, Item, toggleSidebar };
+export { collapsed, Group, InSidebar, Item, railed, toggleSidebar };
