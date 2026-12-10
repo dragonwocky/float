@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-### Added
-
-- Sidebar: `railed()`, true when it's collapsed to a rail beside the page, rather than to the bar above it on a phone, so what's beside the brand, e.g. a version, can be kept on the bar.
-
 ## 0.3.0 (2026-12-10)
 
 ### Breaking
@@ -14,6 +8,7 @@
 
 ### Added
 
+- Sidebar: `railed()`, true when it's collapsed to a rail beside the page, rather than to the bar above it on a phone, so what's beside the brand, e.g. a version, can be kept on the bar.
 - Text and Action take every tone: `info`, `success` and `warning`, which an Action is coloured on hover, as with `danger`.
 - `--fl-info-fill`, `--fl-success-fill`, `--fl-warning-fill` and `--fl-danger-fill`, for each status's dots and bars.
 - Code, CodeEditor: `errors`, in red, and `infos`, advice in blue, the same shape as `warnings`.
