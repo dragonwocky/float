@@ -5,10 +5,10 @@ import Tooltip, { hint } from "./Tooltip";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-fl-subtle",
-  info: "bg-fl-info",
+  info: "bg-fl-info-fill",
   success: "bg-fl-success-fill",
   warning: "bg-fl-warning-fill",
-  danger: "bg-fl-danger",
+  danger: "bg-fl-danger-fill",
 };
 
 // without a label it's decorative, so pair it with visible text; with one, it's its tooltip

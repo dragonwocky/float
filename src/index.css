@@ -61,6 +61,8 @@
   --color-fl-warning: var(--fl-warning);
   --color-fl-warning-fill: var(--fl-warning-fill);
   --color-fl-success-fill: var(--fl-success-fill);
+  --color-fl-info-fill: var(--fl-info-fill);
+  --color-fl-danger-fill: var(--fl-danger-fill);
   --color-fl-scrim: var(--fl-scrim);
 }
 
@@ -118,6 +120,9 @@
   --fl-accent-legible: oklch(from var(--fl-accent) min(l, 0.55) c h);
   --fl-info: oklch(from var(--color-blue-500) min(l, 0.55) c h);
   --fl-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
+  /* each status's fill, for dots and bars, which aren't read: its clear 500 shade */
+  --fl-info-fill: var(--color-blue-500);
+  --fl-danger-fill: var(--color-red-500);
   /* text dark enough to read; fills, which aren't read, a clear green, as warning's are yellow */
   --fl-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
   --fl-success-fill: var(--color-green-500);
@@ -139,6 +144,8 @@
     --fl-accent-legible: oklch(from var(--fl-accent) max(l, 0.65) c h);
     --fl-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
     --fl-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
+    --fl-info-fill: var(--fl-info);
+    --fl-danger-fill: var(--fl-danger);
     --fl-success: var(--color-green-500);
     --fl-success-fill: var(--fl-success);
     --fl-warning: var(--color-yellow-400);

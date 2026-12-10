@@ -6,10 +6,10 @@ import Field from "./Field";
 const tones: Record<Tone | "accent", string> = {
   accent: "bg-fl-accent",
   neutral: "bg-fl-muted",
-  info: "bg-fl-info",
+  info: "bg-fl-info-fill",
   success: "bg-fl-success-fill",
   warning: "bg-fl-warning-fill",
-  danger: "bg-fl-danger",
+  danger: "bg-fl-danger-fill",
 };
 
 // how far along something is, e.g. an upload, drawn as a Slider's track, with its value
