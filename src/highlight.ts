@@ -27,7 +27,7 @@ style.textContent = [
   `::highlight(fl-code-cmnt) { color: ${numbers}; }`,
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
   "::highlight(fl-code-error) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
-  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-warning) 2px; }",
+  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-warning-fill) 2px; }",
   "::highlight(fl-code-info) { text-decoration: underline solid var(--color-fl-info) 2px; }",
   `::highlight(fl-code-space) { color: ${dots}; }`,
 ].join("\n");

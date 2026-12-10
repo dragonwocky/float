@@ -7,8 +7,8 @@ const tones: Record<Tone | "accent", string> = {
   accent: "bg-fl-accent",
   neutral: "bg-fl-muted",
   info: "bg-fl-info",
-  success: "bg-fl-success",
-  warning: "bg-fl-warning",
+  success: "bg-fl-success-fill",
+  warning: "bg-fl-warning-fill",
   danger: "bg-fl-danger",
 };
 

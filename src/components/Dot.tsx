@@ -6,8 +6,8 @@ import Tooltip, { hint } from "./Tooltip";
 const tones: Record<Tone, string> = {
   neutral: "bg-fl-subtle",
   info: "bg-fl-info",
-  success: "bg-fl-success",
-  warning: "bg-fl-warning",
+  success: "bg-fl-success-fill",
+  warning: "bg-fl-warning-fill",
   danger: "bg-fl-danger",
 };
 

@@ -17,7 +17,7 @@
 
 ### Fixed
 
-- Success and warning colours are dark enough in light mode to read as text, at 4.5:1 or more on every surface, as danger and info are.
+- Success and warning colours read as text in light mode, at 4.5:1 or more on every surface, as danger and info do. Warning text is amber there, as yellow that dark looks brown; `--fl-warning-fill` (`bg-fl-warning-fill`) keeps dots, bars and code underlines a clear yellow, and `--fl-success-fill` dots and bars a clear green.
 - Select: a multiple select's list ends with Select all, or Clear all once everything's chosen, again.
 - Code, CodeEditor: warnings are listed inside the frame, within its focus outline and clear of a form's actions below it.
 - Canvas: opens with everything in view, zoomed out as far as that takes, rather than at 100% from the top left of items that don't fit. The reset button is now Zoom to fit, which returns there; 0 still zooms to 100%.
