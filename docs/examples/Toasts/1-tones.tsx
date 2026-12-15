@@ -7,7 +7,11 @@ export default function Tones() {
       <Button onClick={() => toast("A new version is ready. Reload to use it.", "info")}>
         Info
       </Button>
-      <Button onClick={() => toast("Changes saved.", "success")}>Success</Button>
+      <Button
+        onClick={() => toast("Passkey added", "success", "You can now sign in with Touch ID.")}
+      >
+        Success
+      </Button>
       <Button onClick={() => toast("Saved, but 2 rows were skipped as duplicates.", "warning")}>
         Warning
       </Button>

@@ -39,7 +39,7 @@ export default function Notice(
   props: ParentProps<{ tone?: Tone; title?: string; bleed?: boolean; class?: Class }>,
 ) {
   const heading = () => (
-    <div class="flex items-start gap-2 min-w-0">
+    <div class="flex items-start gap-3 min-w-0">
       {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
       <Show when={props.title}>
         {(title) => (
@@ -58,7 +58,7 @@ export default function Notice(
         surfaceClass({}),
         props.bleed
           ? "flex flex-col gap-y-3 px-4 pt-3 pb-0 text-sm"
-          : "flex items-start gap-2 px-4 py-3 text-sm",
+          : "flex items-start gap-3 px-4 py-3 text-sm",
         props.class,
       ]}
     >
@@ -72,7 +72,7 @@ export default function Notice(
       ) : (
         <>
           {props.tone !== "neutral" && toneIcons[props.tone ?? "info"]()}
-          <div class="flex flex-col gap-y-1.5 flex-1 min-w-0">
+          <div class="flex flex-col gap-y-1 flex-1 min-w-0">
             <Show when={props.title}>
               <p class="font-medium" data-bone="text">
                 {props.title}

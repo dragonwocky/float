@@ -13,6 +13,7 @@
 
 ### Added
 
+- Toasts: `toast(message, tone, description)`, a description under the message, which is then its title, spaced and coloured as a Notice's.
 - Dialog: a form in a Modal, with its title, in the display font, a description, a close button that `closable={false}` hides, and actions on its panel, e.g. to rename or confirm a delete.
 
 - Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. Date and DateRange open one.
@@ -27,6 +28,8 @@
 
 ### Changed
 
+- Toasts: 360px wide, from 320px, in 13px text, from 14px.
+- Tabs: padded as a Button, 40px tall.
 - Palette: an item's `group` is a section, under a heading of its name, in the order each first appears, where it was a label at the end of its row. Name groups as headings, e.g. "Pages". `variant="compact"` keeps the label at the end of each row, in the order found.
 
 - Modal: the page behind it is blurred, as well as dimmed.

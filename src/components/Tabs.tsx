@@ -102,7 +102,8 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
               onKeyDown={(event) => onKeyDown(event, i())}
               style={{ "anchor-name": anchor(i()) }}
               class={[
-                "relative shrink-0 px-3 py-2.25 rounded-md text-sm font-medium cursor-pointer",
+                // padded as a Button
+                "relative shrink-0 inline-flex items-center px-4 py-3 rounded-md text-sm/4 font-medium cursor-pointer",
                 // inside it, as the row scrolls, so clips what's outside its padding
                 "focus-visible:-outline-offset-1",
                 // forced colours drop backgrounds, so the selected tab is underlined too
