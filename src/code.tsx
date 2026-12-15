@@ -5,7 +5,7 @@ import type { JSX } from "@solidjs/web";
 import type { ShjLanguages } from "rangi";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 
-import Action from "./components/Action";
+import Button from "./components/Button";
 import Icon from "./components/Icon";
 import { numbers, paint, type Mark } from "./highlight";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
@@ -233,7 +233,8 @@ function CodeFrame(
   let resetting: ReturnType<typeof setTimeout> | undefined;
   const header = () => !!(props.files || props.filename || props.onCompare || props.toolbar),
     copy = () => (
-      <Action
+      <Button
+        size="sm"
         label={copied() ?? (props.comparing ? "Copy diff" : "Copy")}
         onClick={async () => {
           // refused without permission, or outside https
@@ -251,7 +252,7 @@ function CodeFrame(
             <Check />
           </Show>
         </Icon>
-      </Action>
+      </Button>
     );
   return (
     // the code's lines share line boxes with its background, so none is trimmed
@@ -302,7 +303,8 @@ function CodeFrame(
             <div role="group" aria-label="Code actions" class="flex items-center gap-1">
               {props.toolbar}
               <Show when={props.onCompare}>
-                <Action
+                <Button
+                  size="sm"
                   label={props.comparing ? "Hide diff" : "Show diff"}
                   pressed={props.comparing}
                   onClick={props.onCompare}
@@ -310,7 +312,7 @@ function CodeFrame(
                   <Icon>
                     <GitCompare />
                   </Icon>
-                </Action>
+                </Button>
               </Show>
               {copy()}
             </div>

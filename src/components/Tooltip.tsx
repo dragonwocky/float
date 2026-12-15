@@ -51,6 +51,8 @@ export default function Tooltip(
         props.shortcut && "pr-1",
         surfaceClass({ overlay: true }),
         "open:flex items-center gap-2 px-2 py-1 text-xs font-medium text-fl-fg",
+        // not over what its trigger opened, e.g. a Menu
+        "[[aria-expanded=true]+&]:hidden!",
         props.class,
       ]}
     >

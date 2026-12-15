@@ -3,9 +3,9 @@ import { createUniqueId, For, type ParentProps } from "solid-js";
 
 import { markSide } from "../origin";
 import { relative } from "../router";
-import { buttonClass, popupMotion, surfaceClass } from "../styles";
-import type { Class } from "../types";
+import { menuItemClass, popupMotion, surfaceClass } from "../styles";
 import Icon from "./Icon";
+import InMenu, { InMenuList } from "./InMenu";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -16,12 +16,20 @@ declare module "@solidjs/web" {
   }
 }
 
-type MenuItem =
+type Entry =
   // a target of "_blank" opens a link elsewhere, e.g. another app, in a new tab
   | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string; target?: string }
-  | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void }
+  | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void };
+type MenuItem =
+  | Entry
   // between groups of items
-  | "separator";
+  | "separator"
+  // a Button, drawn as an item
+  | JSX.Element;
+
+// a plain object, rather than what a Button renders
+const isEntry = (item: MenuItem): item is Entry =>
+  typeof item === "object" && item?.constructor === Object && "label" in item;
 
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
@@ -93,8 +101,9 @@ const createMenu = (items: () => MenuItem[]) => {
         byPointer = false;
       }}
       class={[
-        surfaceClass({ overlay: true, pad: "tight" }),
-        "inset-auto m-0 my-1 min-w-48 max-w-[calc(100vw-1rem)]",
+        surfaceClass({ overlay: true }),
+        // padded as a Select's dropdown
+        "inset-auto m-0 my-1 p-1.75 min-w-48 max-w-[calc(100vw-1rem)]",
         "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
         popupMotion,
       ]}
@@ -106,50 +115,39 @@ const createMenu = (items: () => MenuItem[]) => {
         onKeyDown={onKeyDown}
         class="flex flex-col"
       >
-        <For each={items()}>
-          {(item) =>
-            item === "separator" ? (
-              <hr class="my-1 -mx-1 border-fl-border" />
-            ) : (
-              <Entry item={item} onSelect={close} />
-            )
-          }
-        </For>
+        <InMenuList
+          value={{ close: () => $menu?.hidePopover(), role: native ? undefined : "menuitem" }}
+        >
+          <For each={items()}>
+            {(item) =>
+              item === "separator" ? (
+                <hr class="my-1.5 -mx-1.75 border-fl-border" />
+              ) : isEntry(item) ? (
+                <Entry item={item} onSelect={close} />
+              ) : (
+                item
+              )
+            }
+          </For>
+        </InMenuList>
       </div>
     </div>
   );
   return { trigger, anchor, list };
 };
 
-// a button that opens a list of commands and links, moved through with arrow keys
-export default function Menu(
-  props: ParentProps<{
-    items: MenuItem[];
-    // labels a trigger that's only an icon
-    label?: string;
-    accent?: boolean;
-    // on its button
-    class?: Class;
-  }>,
-) {
+// a list of commands and links, opened by a Button, its child, and moved through with arrow keys
+export default function Menu(props: ParentProps<{ items: MenuItem[] }>) {
   const { trigger, anchor, list } = createMenu(() => props.items);
   return (
     <>
-      <button
-        {...trigger}
-        style={anchor}
-        aria-label={props.label}
-        data-bone
-        class={[buttonClass(props.accent), "aria-expanded:bg-fl-selected", props.class]}
-      >
-        {props.children}
-      </button>
+      <InMenu value={{ ...trigger, style: anchor }}>{props.children}</InMenu>
       {list}
     </>
   );
 }
 
-function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => void }) {
+function Entry(props: { item: Entry; onSelect: () => void }) {
   const El = dynamic(() => ("href" in props.item ? "a" : "button"));
   return (
     <El
@@ -164,11 +162,7 @@ function Entry(props: { item: Exclude<MenuItem, "separator">; onSelect: () => vo
         props.onSelect();
         if ("onSelect" in props.item) props.item.onSelect();
       }}
-      class={[
-        "flex items-center gap-2 px-2 py-1.5 rounded-(--fl-inner) text-sm text-left cursor-pointer",
-        "outline-none focus:bg-fl-hover",
-        props.item.danger && "text-fl-danger",
-      ]}
+      class={menuItemClass(props.item.danger)}
     >
       {/* as wide without an icon, so labels line up */}
       <Icon class="w-[1.15em]">{props.item.icon?.()}</Icon>

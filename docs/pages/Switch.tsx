@@ -3,9 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A setting that's on or off, and takes effect at once.",
-  design: [
-    "Drawn as a Checkbox: tinted when on, its knob as the tick, sliding unless reduced motion is preferred.",
-  ],
+  summary:
+    "Use it for a setting that takes effect at once, e.g. turning on notifications; use a Checkbox for a choice saved with a form.",
   props: [
     { name: "label", type: "string", description: "The setting." },
     {
@@ -33,8 +32,4 @@ export default {
     { name: "disabled", type: "boolean", description: "Fades it to half, with its label." },
     { name: "class", type: "Class", description: "On its label." },
   ],
-  semantics: [
-    'A checkbox with the `switch` attribute and `role="switch"`, announced as on or off.',
-  ],
-  donts: ["Don't use it in a form that's saved with a button: use a Checkbox."],
 } satisfies Doc;

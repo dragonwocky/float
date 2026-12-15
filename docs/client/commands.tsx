@@ -1,5 +1,5 @@
 import {
-  type Command,
+  type PaletteItem,
   ctrl,
   mod,
   toggleSidebar,
@@ -16,52 +16,47 @@ import Shapes from "@lucide/solid/icons/shapes";
 import Sun from "@lucide/solid/icons/sun";
 import SunMoon from "@lucide/solid/icons/sun-moon";
 
-import { docs, groups } from "./docs";
+import { docs } from "./docs";
 
 const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
-  commands: Command[] = [
+  commands: PaletteItem[] = [
     ...[
-      { label: "Getting started", href: "/", icon: () => <Rocket /> },
-      { label: "Theming", href: "/theming", icon: () => <PaletteIcon /> },
-      ...groups.map((group) => ({
-        label: group,
-        href: `/${slug(group)}`,
-        icon: () => <Shapes />,
-      })),
-    ].map(({ label, icon, href }) => ({ group: "Go to", label, icon, href })),
-    ...docs.map(({ name, group }) => ({
-      group: "Component",
+      { label: "Getting started", href: "/#getting-started", icon: () => <Rocket /> },
+      { label: "Theming", href: "/#theming", icon: () => <PaletteIcon /> },
+    ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
+    ...docs.map(({ name }) => ({
+      group: "Components",
       label: name,
       icon: () => <Shapes />,
-      href: `/${slug(group)}/${name}`,
+      href: `/#${slug(name)}`,
     })),
     {
-      group: "Action",
+      group: "Actions",
       label: "Toggle theme",
       icon: () => <Contrast />,
       run: toggleScheme,
       shortcut: [mod, "⇧", "L"],
     },
     {
-      group: "Action",
+      group: "Actions",
       label: "Use light theme",
       icon: () => <Sun />,
       run: () => setScheme("light"),
     },
     {
-      group: "Action",
+      group: "Actions",
       label: "Use dark theme",
       icon: () => <Moon />,
       run: () => setScheme("dark"),
     },
     {
-      group: "Action",
+      group: "Actions",
       label: "Use system theme",
       icon: () => <SunMoon />,
       run: () => setScheme("system"),
     },
     {
-      group: "Action",
+      group: "Actions",
       label: "Toggle sidebar",
       icon: () => <PanelLeft />,
       run: toggleSidebar,

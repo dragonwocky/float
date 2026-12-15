@@ -3,9 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Typography",
   description: "Steps in prose, to be done in order, set as Text is.",
-  design: [
-    "14px text, as Text's, with lines capped at a readable length and quieter numbers that line up.",
-  ],
+  summary:
+    "Use it in prose for steps to be done in order; use Bullets when the order doesn't matter. It spaces itself from the heading or paragraph above it, so keep it out of a Stack.",
   props: [
     {
       name: "children",
@@ -15,7 +14,4 @@ export default {
     },
     { name: "class", type: "Class", description: "For position only." },
   ],
-  semantics: ["An `<ol>`, so its count and each step's number are read."],
-  dos: ["Start each step with what to do."],
-  donts: ["Don't number points whose order doesn't matter; that's Bullets."],
 } satisfies Doc;

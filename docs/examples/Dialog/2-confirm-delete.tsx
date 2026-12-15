@@ -1,14 +1,4 @@
-import {
-  Button,
-  Form,
-  Heading,
-  Input,
-  Modal,
-  Notice,
-  Stack,
-  Text,
-  toast,
-} from "@dragonwocky/float";
+import { Button, Dialog, Input, Notice, toast } from "@dragonwocky/float";
 import { createSignal, Show } from "solid-js";
 
 // stands in for your api; fails now and then, to show the error
@@ -38,51 +28,45 @@ export default function ConfirmDelete() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Delete project</Button>
-      <Modal open={open()} label={`Delete ${name}`} onClose={close}>
-        <Form
-          actions={
-            <>
-              <Button type="reset">Cancel</Button>
-              <Button accent type="submit">
-                Delete
-              </Button>
-            </>
+      <Dialog
+        open={open()}
+        title={`Delete ${name}?`}
+        description="Its services and their data are deleted too, and can't be brought back."
+        onClose={close}
+        actions={
+          <>
+            <Button type="reset">Cancel</Button>
+            <Button variant="danger" type="submit">
+              Delete
+            </Button>
+          </>
+        }
+        onSubmit={async () => {
+          if (typed() !== name) return void setError(`Type ${name} to confirm.`);
+          try {
+            setFailed(undefined);
+            await remove(name);
+            close();
+            toast(`Deleted ${name}.`, "success");
+            return true;
+          } catch (failure) {
+            setFailed(`${(failure as Error).message} Try again in a moment.`);
           }
-          onSubmit={async () => {
-            if (typed() !== name) return void setError(`Type ${name} to confirm.`);
-            try {
-              setFailed(undefined);
-              await remove(name);
-              close();
-              toast(`Deleted ${name}.`, "success");
-              return true;
-            } catch (failure) {
-              setFailed(`${(failure as Error).message} Try again in a moment.`);
-            }
+        }}
+      >
+        <Show when={failed()}>{(message) => <Notice tone="danger">{message()}</Notice>}</Show>
+        <Input
+          label={`Type ${name} to confirm`}
+          value={typed()}
+          setValue={(value) => {
+            setTyped(value);
+            setError(undefined);
           }}
-        >
-          <Stack gap="group">
-            <Stack>
-              <Heading level={2}>Delete {name}?</Heading>
-              <Text tone="muted">
-                Its services and their data are deleted too, and can't be brought back.
-              </Text>
-            </Stack>
-            <Show when={failed()}>{(message) => <Notice tone="danger">{message()}</Notice>}</Show>
-            <Input
-              label={`Type ${name} to confirm`}
-              value={typed()}
-              setValue={(value) => {
-                setTyped(value);
-                setError(undefined);
-              }}
-              error={error()}
-              autocomplete="off"
-              spellcheck={false}
-            />
-          </Stack>
-        </Form>
-      </Modal>
+          error={error()}
+          autocomplete="off"
+          spellcheck={false}
+        />
+      </Dialog>
     </>
   );
 }

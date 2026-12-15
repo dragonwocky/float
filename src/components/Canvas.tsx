@@ -14,7 +14,7 @@ import {
 
 import { spread, type Box, type Point } from "../spread";
 import type { Class } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Icon from "./Icon";
 
 // between items
@@ -335,7 +335,8 @@ export default function Canvas(
       >
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
-          <Action
+          <Button
+            size="sm"
             label="Zoom to fit"
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => fit(untrack(bounds))}
@@ -343,13 +344,14 @@ export default function Canvas(
             <Icon>
               <Maximize />
             </Icon>
-          </Action>
+          </Button>
           <span
             role="separator"
             aria-orientation="vertical"
             class="mx-1 h-4 border-l border-fl-border"
           />
-          <Action
+          <Button
+            size="sm"
             label="Zoom out"
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
@@ -357,8 +359,9 @@ export default function Canvas(
             <Icon>
               <Minus />
             </Icon>
-          </Action>
-          <Action
+          </Button>
+          <Button
+            size="sm"
             label="Zoom in"
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() * ZOOM_STEP)}
@@ -366,7 +369,7 @@ export default function Canvas(
             <Icon>
               <Plus />
             </Icon>
-          </Action>
+          </Button>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@ import EyeOff from "@lucide/solid/icons/eye-off";
 import { createSignal, Show } from "solid-js";
 
 import type { Class } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Icon from "./Icon";
 import Input from "./Input";
 
@@ -62,7 +62,8 @@ export default function Secret(props: {
           {revealed() ? (props.value ?? "") : MASK}
         </span>
         <Show when={props.revealable !== false && canToggle()}>
-          <Action
+          <Button
+            size="sm"
             label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
             pressed={revealed()}
             onClick={toggle}
@@ -72,7 +73,7 @@ export default function Secret(props: {
                 <EyeOff />
               </Show>
             </Icon>
-          </Action>
+          </Button>
         </Show>
       </span>
     );
@@ -101,7 +102,8 @@ export default function Secret(props: {
         spellcheck={false}
         suffix={
           props.revealable === false || !canToggle() ? undefined : (
-            <Action
+            <Button
+              size="sm"
               label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
               pressed={revealed()}
               onClick={toggle}
@@ -112,7 +114,7 @@ export default function Secret(props: {
                   <EyeOff />
                 </Show>
               </Icon>
-            </Action>
+            </Button>
           )
         }
         class={[

@@ -26,6 +26,12 @@ const entry = () => ({ entry: Math.random() });
 
 // to a url as the browser knows it
 const go = (dest: URL) => {
+    // a #hash on this page, which the browser scrolls to, as it would a link to it, even if
+    // it's already the address
+    if (dest.hash && dest.href.split("#")[0] === location.href.split("#")[0]) {
+      if (dest.href !== location.href) return location.assign(dest);
+      return document.getElementById(decodeURIComponent(dest.hash.slice(1)))?.scrollIntoView();
+    }
     if (dest.href === location.href) return;
     if (dest.origin === location.origin) {
       history.pushState(entry(), "", dest);

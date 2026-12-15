@@ -1,4 +1,4 @@
-import { Code, Heading, Stack, Text, Title } from "@dragonwocky/float";
+import { Code, Heading, Stack, Text } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @lucide/solid
@@ -77,53 +77,46 @@ render(
 export default function GettingStarted() {
   const [filename, setFilename] = createSignal("vite.config.ts");
   return (
-    <Stack gap="group" class="max-w-4xl">
-      <Title
-        title="Getting started"
-        description="Float is a layered design system for apps and docs."
-      />
-      <Stack gap="section">
-        <section>
-          <Stack>
-            <Heading level={2}>Install</Heading>
-            <Stack gap="group">
-              <Text>
-                Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended
-                for icons.
-              </Text>
-              <Code lang="sh" code={install} lineNumbers={false} />
-            </Stack>
-          </Stack>
-        </section>
-        <section>
-          <Stack>
-            <Heading level={2}>Set up</Heading>
-            <Stack gap="group">
-              <Text>
-                Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
-                styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
-              </Text>
-              <Code
-                files={Object.keys(files)}
-                filename={filename()}
-                setFilename={setFilename}
-                lang={files[filename()].lang}
-                code={files[filename()].code}
-              />
-            </Stack>
-          </Stack>
-        </section>
-        <section>
-          <Stack>
-            <Heading level={2}>Build with it</Heading>
+    <Stack gap="section">
+      <section>
+        <Stack gap="group">
+          <Heading level={3}>Install</Heading>
+          <Stack gap="group">
             <Text>
-              Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
-              <code>class</code> to size and position. Wrap anything in a Skeleton to show it
-              loading.
+              Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
+              icons.
             </Text>
+            <Code lang="sh" code={install} lineNumbers={false} />
           </Stack>
-        </section>
-      </Stack>
+        </Stack>
+      </section>
+      <section>
+        <Stack gap="group">
+          <Heading level={3}>Set up</Heading>
+          <Stack gap="group">
+            <Text>
+              Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
+              styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
+            </Text>
+            <Code
+              files={Object.keys(files)}
+              filename={filename()}
+              setFilename={setFilename}
+              lang={files[filename()].lang}
+              code={files[filename()].code}
+            />
+          </Stack>
+        </Stack>
+      </section>
+      <section>
+        <Stack gap="group">
+          <Heading level={3}>Build with it</Heading>
+          <Text>
+            Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
+            <code>class</code> to size and position. Wrap anything in a Skeleton to show it loading.
+          </Text>
+        </Stack>
+      </section>
     </Stack>
   );
 }

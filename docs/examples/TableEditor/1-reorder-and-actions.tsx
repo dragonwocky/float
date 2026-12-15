@@ -1,4 +1,4 @@
-import { Action, Button, Icon, Input, TableEditor } from "@dragonwocky/float";
+import { Button, Icon, Input, TableEditor } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import { createSignal } from "solid-js";
 
@@ -20,11 +20,15 @@ export default function ReorderAndActions() {
       add="Add item"
       reorder
       actions={(item, i) => (
-        <Action label={`Duplicate item ${i + 1}`} onClick={() => setItems([...items(), item()])}>
+        <Button
+          size="sm"
+          label={`Duplicate item ${i + 1}`}
+          onClick={() => setItems([...items(), item()])}
+        >
           <Icon>
             <Copy />
           </Icon>
-        </Action>
+        </Button>
       )}
       bulk={(selected, clear) => (
         <Button

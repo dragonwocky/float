@@ -3,11 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "A card of rows, divided by lines.",
+  summary:
+    "Use it for things to open or act on, e.g. projects or members, one Row each; use a Table to compare values across rows.",
   imports: 'import { List, Empty, Row } from "@dragonwocky/float";',
-  design: [
-    "Rows are 44px tall, with corners concentric with the list's.",
-    "Too narrow for its rows, it scrolls sideways rather than squashing them.",
-  ],
   props: [
     {
       name: "children",
@@ -26,8 +24,5 @@ export default {
       type: "{ children }",
       description: "Stands in for its rows when there are none.",
     },
-  ],
-  semantics: [
-    'A `<ul role="list">`, read as a list without bullets; each Row is an `<li>` around an `<a>`, `<button>` or `<div>`.',
   ],
 } satisfies Doc;

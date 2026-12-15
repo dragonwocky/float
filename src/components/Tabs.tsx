@@ -46,7 +46,8 @@ export default function Tabs(props: { label: string; tabs: Tab[]; class?: Class 
     },
     current = () => props.tabs.find((tab) => tab.id === selected()) ?? props.tabs[0],
     index = () => props.tabs.indexOf(current()),
-    tabId = (tab: Tab) => `${uid}-tab-${tab.id}`,
+    // its #id, so a reload, or a link to it, scrolls to it as to any other
+    tabId = (tab: Tab) => tab.id,
     // each tab's own, so a new selection changes which the background follows, rather than moving a
     // name from one tab to the next, which only slid leftwards
     anchor = (i: number) => `--tab-${uid}-${i}`,

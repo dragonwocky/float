@@ -13,7 +13,7 @@ type Crumb = { label: string; href: string };
 
 // the document's own title, which each page's trail is put before
 const site = document.title,
-  crumbClass = "font-display font-semibold text-2xl";
+  crumbClass = "font-display font-bold text-3xl";
 
 // the top of every page: its heading, under the pages it's in, with its actions on the right
 export default function Title(
@@ -34,7 +34,9 @@ export default function Title(
     // once it's in the document, so it can tell if it's first
     (trail) =>
       void requestAnimationFrame(() => {
-        if (first()) document.title = [...trail, ...(site ? [site] : [])].join(" – ");
+        // once, e.g. on a home page titled as the site is
+        if (first())
+          document.title = [...trail, ...(site && site !== trail.at(-1) ? [site] : [])].join(" – ");
       }),
   );
   // after following a link, so screen readers start from the new page
@@ -103,7 +105,7 @@ export default function Title(
 function Chevron() {
   return (
     <span class={["flex items-center h-lh text-fl-subtle", crumbClass]}>
-      <span class="flex text-xl">
+      <span class="flex text-2xl">
         <Icon>
           <ChevronRight />
         </Icon>

@@ -1,0 +1,33 @@
+import { Button, Heading, Kbd, Modal, mod, Stack, Text } from "@dragonwocky/float";
+import { createSignal, For } from "solid-js";
+
+const shortcuts = [
+  { keys: [mod, "K"], does: "Open the command menu" },
+  { keys: ["/"], does: "Search" },
+  { keys: ["Esc"], does: "Close this" },
+];
+
+// as big as what's in it, which pads itself
+export default function Shortcuts() {
+  const [open, setOpen] = createSignal(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Keyboard shortcuts</Button>
+      <Modal open={open()} label="Keyboard shortcuts" onClose={() => setOpen(false)} class="p-6">
+        <Stack gap="group">
+          <Heading level={2}>Keyboard shortcuts</Heading>
+          <For each={shortcuts}>
+            {(shortcut) => (
+              <Stack direction="horizontal" justify="between" gap="section" wrap={false}>
+                <Text>{shortcut.does}</Text>
+                <Stack direction="horizontal" gap="related" wrap={false}>
+                  <For each={shortcut.keys}>{(key) => <Kbd>{key}</Kbd>}</For>
+                </Stack>
+              </Stack>
+            )}
+          </For>
+        </Stack>
+      </Modal>
+    </>
+  );
+}

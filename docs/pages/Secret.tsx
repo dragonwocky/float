@@ -4,12 +4,8 @@ export default {
   group: "Forms",
   description:
     "A field for a value kept out of sight, e.g. an API key: dots until it's revealed with its button, or focused to edit it.",
-  design: [
-    "Hidden, it's eight dots whatever its length, and the value isn't in the page.",
-    "Focused, it shows the value until it's left; its button keeps it shown.",
-    "Without `setValue` it's read, not edited: the value is text, kept to one line so revealing it moves nothing around it.",
-    "Its value is monospaced, so 0 and O are told apart.",
-  ],
+  summary:
+    "Use it for values that grant access, e.g. API keys and tokens stored for a service: it's hidden until it's revealed with its button or focused to edit, and without `setValue` it's read, not edited. Don't use it for the user's own password, which should be an Input with `type=\"password\"` and `autocomplete`, so password managers fill it.",
   props: [
     { name: "label", type: "string", description: 'What it is, e.g. "Stripe key".' },
     {
@@ -63,15 +59,5 @@ export default {
     { name: "minlength", type: "number", description: "The fewest characters it takes." },
     { name: "maxlength", type: "number", description: "The most characters it takes." },
     { name: "class", type: "Class", description: "On the box around the field and its button." },
-  ],
-  semantics: [
-    'Its button is named for the field, e.g. "Reveal stripe key", and `aria-pressed` while revealed.',
-    "Hidden, the field is empty, so no value is read.",
-  ],
-  dos: [
-    "Use it for values that grant access, e.g. keys, tokens and passwords stored for a service.",
-  ],
-  donts: [
-    "Don't use it for the user's own password, which should be an Input with `type=\"password\"` and `autocomplete`, so password managers fill it.",
   ],
 } satisfies Doc;

@@ -3,14 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A field for code, highlighted as it's typed, which can point out warnings.",
+  summary:
+    "Use it in place of a Textarea where people write code, e.g. a config or a query. It can point out warnings and hold actions under it. Changes left between git's conflict markers must each be resolved before its form can be saved; `withConflicts(before, after)` merges two versions this way.",
   imports: 'import { CodeEditor, type Warning, type Mark } from "@dragonwocky/float";',
-  design: [
-    "Its colours, and its filename, tabs and copy button, match Code's.",
-    "Indentation and runs of spaces show as dots, unless `spaces` is false.",
-    "Warnings are underlined in red and listed under it.",
-    "An actions bar can attach fields and buttons to the bottom of the editor.",
-    "Changes left between git's conflict markers are tinted by side and warned on, and the field is invalid until each is resolved, so its form can't be saved. Buttons keep one side of the change at the caret; `withConflicts(before, after)` merges two versions this way, before's lines above each `=======` and after's below.",
-  ],
   props: [
     { name: "label", type: "string", description: "What the code is, e.g. a file name." },
     { name: "value", type: "string", description: "The code." },
@@ -90,12 +85,5 @@ export default {
       description: "Called with the tab pressed.",
     },
     { name: "class", type: "Class", description: "For size and position." },
-  ],
-  semantics: [
-    "A `<textarea>` over a coloured copy, so typing, selection, undo and screen readers work as in any field.",
-    "Tab indents; Escape, then Tab, moves on, so it's never a keyboard trap.",
-    "Warnings describe the field; one under the caret or pointer opens with its detail.",
-    "Copying is announced.",
-    "Actions remain after the code field in the reading and tab order.",
   ],
 } satisfies Doc;

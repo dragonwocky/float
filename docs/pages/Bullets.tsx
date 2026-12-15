@@ -3,7 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Typography",
   description: "Points in prose, in no particular order, set as Text is.",
-  design: ["14px text, as Text's, with lines capped at a readable length and quieter bullets."],
+  summary:
+    "Use it in prose for points in no particular order; use Numbers for steps. It spaces itself from the heading or paragraph above it, so keep it out of a Stack.",
   props: [
     {
       name: "children",
@@ -13,7 +14,4 @@ export default {
     },
     { name: "class", type: "Class", description: "For position only." },
   ],
-  semantics: ["A `<ul>`, so its count is read."],
-  dos: ["Use Numbers instead for steps that have to be done in order."],
-  donts: ["Don't use it for rows of things to act on; that's a List."],
 } satisfies Doc;

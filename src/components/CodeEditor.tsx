@@ -18,7 +18,7 @@ import {
 } from "../code";
 import { conflictsIn, type Conflict } from "../diff";
 import type { Mark } from "../highlight";
-import Action from "./Action";
+import Button from "./Button";
 import Icon from "./Icon";
 
 export default function CodeEditor(
@@ -183,16 +183,16 @@ export default function CodeEditor(
         <>
           <Show when={current()}>
             <>
-              <Action label="Keep the lines above =======" onClick={() => keep("before")}>
+              <Button size="sm" label="Keep the lines above =======" onClick={() => keep("before")}>
                 <Icon>
                   <ChevronsUp />
                 </Icon>
-              </Action>
-              <Action label="Keep the lines below =======" onClick={() => keep("after")}>
+              </Button>
+              <Button size="sm" label="Keep the lines below =======" onClick={() => keep("after")}>
                 <Icon>
                   <ChevronsDown />
                 </Icon>
-              </Action>
+              </Button>
             </>
           </Show>
           {props.toolbar}

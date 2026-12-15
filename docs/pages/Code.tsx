@@ -3,14 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Typography",
   description: "A block of code, highlighted, with a button to copy it.",
+  summary:
+    "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines.",
   imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/float";',
-  design: [
-    "Its colours follow the page's theme, and match CodeEditor's.",
-    "Long lines scroll rather than wrap.",
-    "Warnings are underlined in red and listed under it.",
-    "When `diff` is given, an action toggles an inline, syntax-highlighted comparison.",
-    "In the diff, each line is numbered as it is in its own version, and copying copies the diff.",
-  ],
   props: [
     { name: "code", type: "string", description: "The code." },
     {
@@ -86,14 +81,5 @@ export default {
       description: "Indentation, trailing spaces and runs of them shown as dots.",
     },
     { name: "class", type: "Class", description: "For size and position." },
-  ],
-  semantics: [
-    "A `<pre><code>`, read as it is: colours are CSS highlights, which add no elements, and the code is plain where they're missing.",
-    "Focusable, so long lines scroll with the keyboard.",
-    "Line numbers and dots are hidden from screen readers and left out of selections and copies.",
-    "Warnings describe the code; one under the pointer opens with its detail.",
-    "The comparison action is available when `diff` is given and shows added and removed lines.",
-    "Copying is announced.",
-    "Each file's tab is a button, pressed while its file is shown.",
   ],
 } satisfies Doc;

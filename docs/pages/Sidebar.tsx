@@ -3,21 +3,16 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Shell",
   description: "The app's links down the left, which collapses to icons and can be resized.",
+  summary:
+    "Use it once, in the Shell, for the app's links: its top-level sections first, with icons, then the rest grouped under labels. Give each group an icon and an overview page, so it can be reached while the sidebar's collapsed. Show what's beside the brand, e.g. a version, only when not `railed()`: the rail has room for an icon, and the bar above the page for more.",
   imports:
     'import { Sidebar, Group, Item, collapsed, railed, toggleSidebar } from "@dragonwocky/float";',
-  design: [
-    "Collapsing keeps each link's size and place; labels move into tooltips.",
-    "On narrow windows it's a bar above the page, of the links marked `bar` and the toggles, and opens over the page.",
-    "Its links scroll, keeping the current page's in view, while the toggles stay put.",
-    "The current page's link is marked with an accent bar, which slides to the next as the page changes.",
-    "Collapsed, a group with an icon shows as it; a link without an icon shows only expanded.",
-  ],
   props: [
     {
       name: "children",
       type: "JSX.Element",
       description:
-        "`Item`s: `label`, an optional icon, an `href` or `onClick`, `shortcut` keys as on Button, and `bar` to keep it on the bar on narrow windows; and `Group`s of them.",
+        "`Item`s: `label`, an optional icon, an `href` or `onClick`, `shortcut` keys as on Button, and `bar` to keep it on the bar on narrow windows; and `Group`s of them. An `href` to a Section, e.g. `/#billing`, is current while that Section is the one in view, as this site's are.",
     },
     {
       name: "Group",
@@ -39,17 +34,5 @@ export default {
     },
     { name: "footer", type: "JSX.Element", description: "Below the toggles, e.g. a Profile." },
     { name: "class", type: "Class", description: "For position." },
-  ],
-  semantics: [
-    'Its links are in a `<nav>`; the current page\'s is `aria-current="page"`.',
-    'Each group is a `role="group"` named by its label.',
-    "Opened over the page, it's a modal dialog: and the page is inert.",
-    "Its edge is a separator: Arrow left and right, Home and End resize it, and Enter collapses it.",
-    "Its theme is a select of light, dark and system.",
-  ],
-  dos: [
-    "Put the app's top-level sections first, with icons; group the rest under labels.",
-    "Give groups an icon and an overview page, so they can be reached collapsed.",
-    "Hide what's beside the brand, e.g. a version, only when `railed()`: the rail has room for an icon, the bar above the page for more.",
   ],
 } satisfies Doc;

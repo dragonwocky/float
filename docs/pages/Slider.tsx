@@ -3,9 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Picks a number from a range by dragging, with its value beside its label.",
-  design: [
-    "Its track fills with the accent colour up to the thumb, and its value shows beside its label.",
-  ],
+  summary:
+    'Use it to pick a number where its place in a range matters more than its exact value, e.g. a volume; use an Input with `type="number"` for an exact one.',
   props: [
     { name: "label", type: "string", description: "What's being set." },
     {
@@ -41,7 +40,4 @@ export default {
     { name: "disabled", type: "boolean", description: "Fades it to half." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: ["A native range input; a formatted value is read as written, with `aria-valuetext`."],
-  dos: ["Use it where the value can be rough and seeing it change helps, e.g. volume."],
-  donts: ["Don't use it for an exact number: use an Input of type number."],
 } satisfies Doc;

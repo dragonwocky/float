@@ -29,7 +29,7 @@ export default function Animated() {
         hint={sent() === 100 ? "Uploaded." : undefined}
       />
       <Stack direction="horizontal" gap="related">
-        <Button accent disabled={running()} onClick={start}>
+        <Button variant="accent" disabled={running()} onClick={start}>
           {sent() === 0 ? "Upload" : sent() === 100 ? "Upload again" : "Resume"}
         </Button>
         <Button disabled={!running()} onClick={stop}>

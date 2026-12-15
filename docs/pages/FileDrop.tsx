@@ -3,10 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Files chosen by dropping them on it, or by clicking it to browse.",
-  design: [
-    "Dashed, turning the accent colour while files are dragged over it.",
-    "Chosen files are listed under it, with an image's thumbnail, the size and a remove button.",
-  ],
+  summary:
+    "Use it to choose files to upload, by dropping them on it or clicking it to browse. Chosen files are listed under it, each with a remove button.",
   props: [
     { name: "label", type: "string", description: "What to upload." },
     {
@@ -54,9 +52,4 @@ export default {
     },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: [
-    "A native file input behind the zone, which shows its focus, so it's reached with Tab and opened with Enter or Space.",
-    "Each remove button is named after its file.",
-  ],
-  dos: ["Say which types and sizes it takes in its hint.", "Check files where they're received."],
 } satisfies Doc;

@@ -3,7 +3,7 @@ import { createEffect, createSignal, For } from "solid-js";
 
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Icon from "./Icon";
 import { toneIcons } from "./Notice";
 
@@ -79,11 +79,11 @@ export default function Toasts(props: { class?: Class }) {
                 </div>
                 {/* centred on the message's first line */}
                 <span class="flex items-center box-content h-lh py-2.5">
-                  <Action label="Close" onClick={() => close(toast, $toast!)}>
+                  <Button size="sm" label="Close" onClick={() => close(toast, $toast!)}>
                     <Icon>
                       <X />
                     </Icon>
-                  </Action>
+                  </Button>
                 </span>
               </div>
             );

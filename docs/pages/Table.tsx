@@ -3,13 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "Rows of values under labelled columns.",
+  summary:
+    "Use it to compare values across rows; use a List for things to open. Put it in a section whose heading says what it shows, as it has no caption. When it shows one page of many, sort every page with `setSort`, as `sort(a, b)` sorts only the rows it has.",
   imports: 'import { Table, type Column } from "@dragonwocky/float";',
-  design: [
-    "Its header sticks as it scrolls.",
-    "Hovered rows are highlighted.",
-    "It scrolls sideways rather than squeezing columns.",
-    "Cells start at the top, so a row with more in one cell doesn't centre the rest.",
-  ],
   props: [
     {
       name: "columns",
@@ -31,15 +27,5 @@ export default {
       description: "Shown when there are no rows.",
     },
     { name: "class", type: "Class", description: "e.g. a max height, so the header sticks." },
-  ],
-  semantics: [
-    'A `<table>` with `<th scope="col">` headings and `<th scope="row">` row headers.',
-    "Focusable, so it scrolls with the keyboard.",
-    "A sorted column has `aria-sort`, and its button's name says which way.",
-  ],
-  dos: [
-    "Put it in a section whose heading says what it shows, as it has no caption.",
-    "Use it to compare values across rows; use a List for things to open.",
-    "Sort every page, with `setSort`, when it shows one page of many: `sort(a, b)` sorts only the rows it has.",
   ],
 } satisfies Doc;

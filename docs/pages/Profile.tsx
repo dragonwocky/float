@@ -4,9 +4,8 @@ export default {
   group: "Actions",
   description:
     "Who's signed in, as their Avatar, name and email, e.g. in the Sidebar's footer, opening a menu of their account's actions.",
-  design: [
-    "In the Sidebar's footer, it lines up with its links; on the collapsed rail only its Avatar shows, with their name in a tooltip.",
-  ],
+  summary:
+    "Use it in the Sidebar's footer for who's signed in. Give it `items` to open a menu of their account's actions, e.g. settings and signing out.",
   props: [
     { name: "name", type: "string", description: "Their name." },
     { name: "email", type: "string", description: "Under it." },
@@ -33,9 +32,5 @@ export default {
         "A menu it opens, as a Menu's `items`, e.g. to edit their profile or sign out. Without an `href` or `onClick`.",
     },
     { name: "class", type: "Class", description: "For position." },
-  ],
-  semantics: [
-    "A link with an `href`, or a button with an `onClick`, named by their name; without either it's text.",
-    "With `items`, it's a Menu's button: it says it opens a menu, and its keys are a Menu's.",
   ],
 } satisfies Doc;

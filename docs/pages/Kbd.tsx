@@ -3,14 +3,10 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Typography",
   description: "A key to press, one per key of a shortcut.",
-  design: ["⌘, ⇧, ⌥ and ⌃ are drawn as icons, the size of letters."],
+  summary:
+    "Use it to show a shortcut, one per key, with `mod` for ⌘ or Ctrl, so each platform sees its own; use Shortcut where it can be tried. Put the shortcut on the control it presses too, with `aria-keyshortcuts`.",
   props: [
     { name: "children", type: "string", description: 'The key, e.g. "K" or "⌘".' },
     { name: "class", type: "Class", description: "For position." },
-  ],
-  semantics: ['A `<kbd>`; symbol keys are read by name, e.g. "Command".'],
-  dos: [
-    "Put the shortcut on the control it presses too, with `aria-keyshortcuts`.",
-    "Use `mod`, from float, for ⌘ or Ctrl, so each platform sees its own key.",
   ],
 } satisfies Doc;

@@ -4,6 +4,8 @@ export default {
   group: "Utilities",
   description:
     "The colour scheme, light or dark: the one chosen, kept between visits, or the device's, on system.",
+  summary:
+    "Use `getScheme()` and `setScheme()` to read or choose light, dark or system, e.g. from a settings page. Importing it applies the choice kept.",
   imports: 'import { getScheme, scheme, setScheme, toggleScheme } from "@dragonwocky/float";',
   props: [
     {
@@ -28,9 +30,5 @@ export default {
       description:
         "Chooses the other of light and dark, from the one shown, even on system. The Sidebar has a select of all three.",
     },
-  ],
-  design: [
-    "Importing it applies the choice kept.",
-    "Light or dark is added to the root as a class; system removes it.",
   ],
 } satisfies Doc;

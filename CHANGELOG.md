@@ -1,10 +1,73 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- Palette is split in two. Command is the Modal, opened by mod K, or by its own `shortcut`, around a Palette as its child: render `<Command><Palette search={search} /></Command>` where `<Palette>` was, and call `setCommand` where you called `setPalette`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
+- Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `wide`. It's 512px wide, or 672px `wide`.
+- Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="sm"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
+- Button and Menu: `accent` is now `variant="accent"`, on the Button.
+- Menu: its trigger is a `<Button>`, its child, so `label`, `variant`, `size` and `class` are gone from Menu: set them on the Button. `<Menu items={items} label="More">…</Menu>` is now `<Menu items={items}><Button label="More">…</Button></Menu>`.
+- Corners are 2px rounder: float raises Tailwind's `--radius-xs` to `--radius-lg` to 4, 6, 8 and 10px, so controls are 8px and surfaces 10px. Your own `rounded-*` classes follow it.
+
+### Added
+
+- Dialog: a form in a Modal, with its title, in the display font, a description, a close button that `closable={false}` hides, and actions on its panel, e.g. to rename or confirm a delete.
+
+- Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. Date and DateRange open one.
+
+- `fl-on-accent`: black or white, whichever reads better on the accent, for marks on it, such as a checked box's tick.
+- Button: `variant`, one of `accent`, `secondary`, `ghost` (the default) or `danger`; `size="sm"`, 28px tall rather than 40px; `label`, for an icon alone; and `pressed`, which makes it a toggle.
+- ButtonGroup: Buttons joined into one, with only its outer corners rounded, named by its `label`.
+- Dot: children, which it marks on their bottom-right corner; hovering any of them shows its label.
+- Section: `natural`, to keep its own height and scroll freely, rather than being at least as tall as the Page and snapped to.
+- Surface: `title` and `description`, a header ruled off above what's in it, e.g. to frame a demo.
+- `seenSection()`, the `id` of the Page's Section across its middle, or the last at the bottom. A Sidebar `Item` whose `href` points to a Section, e.g. `/#billing`, is current while that Section is in view, and the sidebar keeps it scrolled into view.
+
+### Changed
+
+- Palette: an item's `group` is a section, under a heading of its name, in the order each first appears, where it was a label at the end of its row. Name groups as headings, e.g. "Pages". `variant="compact"` keeps the label at the end of each row, in the order found.
+
+- Modal: the page behind it is blurred, as well as dimmed.
+
+- Date, DateRange: today is filled as a secondary Button, where it had an accent ring.
+- `fl-on-tint` and `fl-on-accent` are white while white keeps 3:1, else black, as APCA has it, where WCAG 2's ratio, and `contrast-color()`, picked black on mid tones such as the light accent.
+
+- Select, Combobox: their dropdowns are drawn as a Palette is: options 36px tall, 12px in, with 9px corners, highlighted with `fl-selected`, in a dropdown padded 7px. A Select's filter is a Palette's field, without its search icon, and typed in the page's font, where it was monospaced.
+- Menu: its items are drawn as a Palette's rows too, in a dropdown padded as a Select's; a danger one is red, and tinted red, as a danger Button is, when hovered or focused.
+- Tooltip: hidden while its trigger has something open, e.g. a Menu's Button.
+- Select: where the browser can't style a select, e.g. Firefox, it's a button and a listbox drawn as the styled one, with its filter, ticks and Select all, where it was the browser's own list.
+
+- Field, and the controls that use it: a label, hint and error are 14px, as the field's text is, where they were 12px. A Radios option's description too.
+
+- Dark mode: `fl-raised` is closer to `fl-canvas`, 34% of the neutral rather than 38%, so cards and fields stand out a little less.
+- Input: a colour's swatch shows a pipette, so it reads as something to pick from, in black or white, whichever is clearer on it.
+- Button: 40px tall, as a field is, with 16px either side, and an accent one has no border.
+- Input, Select, Combobox, Date, Textarea: roomier, 40px tall, Textarea aside, and padded 16px either side. They're filled as a secondary Button is, with a faint border, where light mode filled them `fl-raised` and dark mode left them bare. TableEditor's rows are as tall, to fit them.
+- Checkbox, Radios, Switch: a little bigger: a box 18px, a radio 20px, as tall as a switch, which is 36 by 20px. Their label is 12px from them, not 8px. Off, they've no fill until hovered, where light mode filled them `fl-raised`; on, they're filled with the accent itself and have no border, where they had an accent ring. A checked radio has a 12px dot in its middle, 3px in from its edge, as a switch's 12px knob is.
+- TableEditor: its row delete is a `danger` Button.
+- Heading, Title: larger and heavier: a title and level 1 are 30px bold, level 2 20px and level 3 18px, both semibold.
+- Section: 24px between its heading and what's in it.
+
+### Fixed
+
+- Tabs: a reload, or a link to a tab's `#id`, scrolls to its tab, which has that id, where it had none to scroll to.
+- Date, DateRange: a chosen day's number is `fl-on-accent`, where it had the text's colour, which could read poorly on the accent.
+
+- TableEditor: filled buttons in its rows, e.g. save and discard, keep their fill, which its bare fields' styles took away.
+- Section: its arrows step only through the sections beside it, not those inside it, e.g. an example's.
+- `navigate()` scrolls to a `#hash` on the same page, even if it's already in the address.
+- Page: `restore` stays on the `#hash` it opened at while the content above it changes size.
+- Title: the tab's title doesn't repeat the site's name when the page's title is the same, e.g. "Float" rather than "Float – Float".
+- Sidebar: the current link is scrolled clear of the footer when the page loads.
+
 ## 0.3.1 (2026-12-10)
 
 ### Added
 
 - Profile: `items`, a menu it opens, e.g. of their account's actions, with a Menu's keys and semantics.
+- Menu: its `items` can be Buttons too, drawn as its items, which close it once clicked, e.g. a link, or a danger or disabled Button.
 - `createMenu(items)`, a Menu's list, its trigger's props, and the style of what it opens beside, for a button of another component's to open it.
 
 ## 0.3.0 (2026-12-10)

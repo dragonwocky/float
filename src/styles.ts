@@ -31,12 +31,30 @@ const buttonProps = (props: ButtonProps) => ({
   disabled: "disabled" in props ? props.disabled : undefined,
 });
 
-const buttonClass = (accent?: boolean) => [
-  "rounded-md px-3 py-2 cursor-pointer disabled:cursor-default disabled:opacity-50",
+type ButtonVariant = "accent" | "secondary" | "ghost" | "danger";
+// small is 28px, for tight spots, e.g. in a field or a row; the default is 40px, as a field
+type ButtonSize = "sm";
+
+// a secondary Button's fill, which fields share
+const neutralFill = "bg-fl-fg/8 not-disabled:hover:bg-fl-fg/12";
+
+// filled, from the accent's tint to none; danger is tinted red, as accent is tinted its colour
+const variants: Record<ButtonVariant, string> = {
+  accent: "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover",
+  secondary: neutralFill,
+  ghost: "not-disabled:hover:bg-fl-hover",
+  danger: "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18",
+};
+
+// an icon alone is square, as tall as one with text, and a ghost one's muted until hovered
+const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: ButtonSize) => [
+  "rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
-  accent
-    ? "inset-ring inset-ring-fl-accent/60 bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover"
-    : "text-current not-disabled:hover:bg-fl-hover",
+  size === "sm" ? (icon ? "p-1.5" : "px-3 py-1.5") : icon ? "p-3" : "px-4 py-3",
+  variants[variant],
+  icon && variant === "ghost" && "text-fl-muted not-disabled:hover:text-fl-fg",
+  // a toggle that's on, as the current of a set is
+  "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg",
 ];
 
 // an invalid field's edge: a red border with a ring inside it, as bold as a ring outside would be,
@@ -47,7 +65,9 @@ const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
   // the outline covers the border, rather than going around it
   "border focus-visible:-outline-offset-1",
-  "bg-fl-raised dark:bg-transparent",
+  // filled as a secondary Button, edged faintly; a box around a disabled one doesn't hover
+  neutralFill,
+  "has-disabled:hover:bg-fl-fg/8",
   error ? [dangerEdge, "outline-fl-danger"] : "border-fl-border",
   // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
   "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
@@ -118,6 +138,13 @@ const popupMotion = [
 // multiple one is a list a few rows tall, as one row tall it can't open
 const styledSelect = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
 
+// an item in a Menu: as a Palette's row, and a Select's option; a danger one tinted as a danger Button once hovered
+const menuItemClass = (danger?: boolean) => [
+  "flex items-center gap-3 min-h-9 px-3 rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none",
+  "disabled:opacity-50 disabled:cursor-default",
+  danger ? "text-fl-danger focus:bg-fl-danger/12" : "focus:bg-fl-selected",
+];
+
 // a select's dropdown, in the top layer: drawn and animated as a Menu is
 const pickerClass = [
   "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
@@ -128,24 +155,29 @@ const pickerClass = [
   "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
   "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
   // an overlay: a ring and a shadow, rather than a border
-  "[&::picker(select)]:p-1 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
+  // as a Palette: 7px in, as its list is from its card's edge
+  "[&::picker(select)]:p-1.75 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
   "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
   "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
 ];
 
 // a checkbox's, radio's or switch's box, drawn alike; it fills at once, so the new state shows
-// straight away
-const checkClass = (error?: string) => [
+// straight away. off, it's bare; on, filled with the accent, with no border, and a radio has a
+// dot, as it has no tick
+const checkClass = (error?: string, radio?: boolean) => [
   "shrink-0 m-0 appearance-none cursor-pointer disabled:cursor-default",
-  "border bg-fl-raised dark:not-checked:bg-transparent checked:bg-fl-tint",
+  "border not-checked:not-disabled:hover:bg-fl-hover",
+  // filled with the accent itself, so a checked one stands out in either scheme
+  "checked:bg-fl-accent checked:not-disabled:hover:bg-fl-accent/85",
+  radio && "checked:bg-[radial-gradient(circle,var(--color-fl-on-accent)_6px,transparent_6.5px)]",
   error
     ? dangerEdge
-    : "border-fl-border not-checked:not-disabled:hover:border-fl-subtle checked:border-fl-accent/60",
+    : "border-fl-border not-checked:not-disabled:hover:border-fl-subtle checked:border-transparent",
 ];
 
 // the label beside one, which toggles it too
 const checkLabelClass =
-  "items-start gap-2 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
+  "items-start gap-3 text-sm cursor-pointer has-disabled:cursor-default has-disabled:opacity-50";
 
 // Bullets' and Numbers': set as Text is, looser, and as far from a heading or paragraph above as
 // items are apart; less after a paragraph, whose line isn't trimmed to its letters
@@ -197,7 +229,10 @@ const slide = (row: HTMLElement | undefined, from: number | undefined, to: numbe
 };
 
 export {
+  neutralFill,
   buttonClass,
+  type ButtonSize,
+  type ButtonVariant,
   buttonProps,
   checkClass,
   checkLabelClass,
@@ -211,6 +246,7 @@ export {
   slide,
   bleedClass,
   dangerEdge,
+  menuItemClass,
   pickerClass,
   styledSelect,
   surfaceClass,

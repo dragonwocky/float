@@ -1,33 +1,81 @@
 import { dynamic } from "@solidjs/web";
-import { createUniqueId, Show } from "solid-js";
+import { createUniqueId, Show, useContext } from "solid-js";
 
 import { ariaKeys } from "../shortcuts";
-import { buttonClass, buttonProps, interestTrigger, type ButtonProps } from "../styles";
+import {
+  buttonClass,
+  buttonProps,
+  menuItemClass,
+  interestTrigger,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from "../styles";
+import InMenu, { InMenuList } from "./InMenu";
 import Tooltip from "./Tooltip";
 
+// with a label, it's only an icon, named by the label, which its tooltip shows so the two match
 export default function Button(
   props: ButtonProps<{
-    accent?: boolean;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    label?: string;
+    // makes it a toggle, announced as pressed or not
+    pressed?: boolean;
     // its keys, shown in a tooltip, e.g. [mod, "K"]
     shortcut?: string[];
   }>,
 ) {
   const Button = dynamic(() => ("href" in props ? "a" : "button")),
-    tip = createUniqueId();
+    tip = createUniqueId(),
+    menu = useContext(InMenu),
+    item = useContext(InMenuList),
+    tipped = () => props.label !== undefined || props.shortcut !== undefined;
   return (
     <>
       <Button
         {...buttonProps(props)}
+        // an icon's button is beside a form's fields, e.g. to clear one, so it doesn't submit it
+        type={"href" in props ? undefined : (props.type ?? (props.label ? "button" : undefined))}
         data-bone
+        aria-label={props.label}
+        aria-pressed={props.pressed === undefined ? undefined : props.pressed ? "true" : "false"}
         aria-keyshortcuts={props.shortcut && ariaKeys(props.shortcut)}
-        interestfor={props.shortcut ? tip : undefined}
-        class={[buttonClass(props.accent), props.shortcut && interestTrigger, props.class]}
+        interestfor={tipped() ? tip : undefined}
+        // in a Menu, it's what opens it
+        {...menu}
+        // among a Menu's items, it's one: hover and focus are one item, and a click closes it
+        role={item?.role}
+        onPointerMove={
+          item ? (event: PointerEvent) => (event.currentTarget as HTMLElement).focus() : undefined
+        }
+        onClick={
+          item
+            ? (event: MouseEvent) => {
+                item.close();
+                const onClick = buttonProps(props).onClick;
+                if (typeof onClick === "function") (onClick as (event: MouseEvent) => void)(event);
+              }
+            : buttonProps(props).onClick
+        }
+        class={[
+          item
+            ? menuItemClass(props.variant === "danger")
+            : buttonClass(props.variant, props.label !== undefined, props.size),
+          menu && "aria-expanded:bg-fl-selected",
+          tipped() && interestTrigger,
+          props.class,
+        ]}
       >
         {props.children}
       </Button>
-      <Show when={props.shortcut}>{(shortcut) => <Tooltip id={tip} shortcut={shortcut()} />}</Show>
+      <Show when={tipped()}>
+        <Tooltip id={tip} shortcut={props.shortcut}>
+          {props.label}
+        </Tooltip>
+      </Show>
     </>
   );
 }
 
-export { type ButtonProps };
+export { type ButtonProps, type ButtonSize, type ButtonVariant };

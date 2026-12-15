@@ -1,4 +1,4 @@
-import { Button, setPalette, Stack, Title, Icon } from "@dragonwocky/float";
+import { Button, setCommand, Stack, Title, Icon } from "@dragonwocky/float";
 import Rocket from "@lucide/solid/icons/rocket";
 import Search from "@lucide/solid/icons/search";
 
@@ -7,13 +7,13 @@ export default function NotFound() {
     <Stack gap="group">
       <Title title="Page not found" description="This page could not be found." />
       <Stack direction="horizontal" gap="related">
-        <Button href="/" accent>
+        <Button href="/" variant="accent">
           <Icon>
             <Rocket />
           </Icon>
           Getting started
         </Button>
-        <Button onClick={() => setPalette(true)}>
+        <Button onClick={() => setCommand(true)}>
           <Icon>
             <Search />
           </Icon>

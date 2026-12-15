@@ -1,21 +1,13 @@
 import type { JSX } from "@solidjs/web";
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  For,
-  onSettled,
-  Show,
-} from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, Show, useContext } from "solid-js";
 
 import { navigate } from "../router";
-import { isShortcut } from "../shortcuts";
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
+import InCommand from "./InCommand";
 import Kbd from "./Kbd";
-import Modal from "./Modal";
 
-type Command = {
+type PaletteItem = {
   group: string;
   label: string;
   icon: () => JSX.Element;
@@ -24,45 +16,57 @@ type Command = {
   shortcut?: string[];
 };
 
-// opens or closes it from elsewhere, e.g. a Search item in the Sidebar, as mod K does
-const [open, setPalette] = createSignal(false);
-
+// a search field over what it finds, grouped, which runs one or goes to it; a card in place, or
+// bare in a Command, which it closes once one's run
 export default function Palette(props: {
   // those to show for what's typed
-  search: (query: string) => Command[];
-  // e.g. to load what's searched, so new records show up
-  onOpen?: () => void;
-  // on its panel
+  search: (query: string) => PaletteItem[];
+  // called as one's chosen, before it runs, e.g. to close what it's in
+  onRun?: (item: PaletteItem) => void;
+  // names its field
+  label?: string;
+  placeholder?: string;
+  // focuses its field when it's drawn; in a Command, it does
+  autofocus?: boolean;
+  // compact: in the order found, each row ending in its group, rather than under headings
+  variant?: "compact";
   class?: Class;
 }) {
   const uid = createUniqueId(),
+    command = useContext(InCommand),
     [query, setQuery] = createSignal(""),
     [active, setActive] = createSignal(0),
-    results = createMemo(() => props.search(query().trim()));
-  let $input: HTMLInputElement | undefined;
-  createEffect(open, (open) => {
-    if (!open) return;
-    props.onOpen?.();
-    requestAnimationFrame(() => $input?.focus());
-  });
+    compact = () => props.variant === "compact",
+    // under their groups, in the order each first appears, or one unnamed section when compact;
+    // numbered in that order, which the arrow keys follow
+    sections = createMemo(() => {
+      const groups = new Map<string, { item: PaletteItem; at: number }[]>(),
+        found = props.search(query().trim());
+      if (compact())
+        groups.set(
+          "",
+          found.map((item) => ({ item, at: 0 })),
+        );
+      else
+        for (const item of found)
+          groups.set(item.group, [...(groups.get(item.group) ?? []), { item, at: 0 }]);
+      let at = 0;
+      return [...groups].map(([name, rows]) => ({
+        name,
+        rows: rows.map((row) => ({ ...row, at: at++ })),
+      }));
+    }),
+    results = createMemo(() => sections().flatMap(({ rows }) => rows.map(({ item }) => item)));
 
   const optionId = (i: number) => `${uid}-option-${i}`,
-    close = () => {
-      setPalette(false);
-      setQuery("");
-      setActive(0);
-    },
-    run = (command: Command | undefined) => {
-      if (!command) return;
-      close();
-      if (!command.href) return command.run?.();
-      const href = command.href;
-      // closing gives focus back to what opened it, whose tooltip would show
-      // until the new page takes focus, so it's let go of once it's closed
-      requestAnimationFrame(() => {
-        (document.activeElement as HTMLElement | null)?.blur();
-        navigate(href);
-      });
+    run = (item: PaletteItem | undefined) => {
+      if (!item) return;
+      props.onRun?.(item);
+      command?.(item);
+      if (!item.href) return item.run?.();
+      const href = item.href;
+      // after what onRun does, e.g. closing, so the new page takes focus
+      requestAnimationFrame(() => navigate(href));
     };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -79,81 +83,91 @@ export default function Palette(props: {
     }
   };
 
-  onSettled(() => {
-    const onGlobalKeydown = (event: KeyboardEvent) => {
-      if (!isShortcut(event, "k", { mod: true })) return;
-      event.preventDefault();
-      if (open()) close();
-      else setPalette(true);
-    };
-    addEventListener("keydown", onGlobalKeydown);
-    return () => removeEventListener("keydown", onGlobalKeydown);
-  });
-
   return (
-    <Modal palette open={open()} label="Command menu" onClose={close} class={props.class}>
+    <div class={[surfaceClass({}), "flex flex-col min-h-0 overflow-clip", props.class]}>
       <input
-        ref={(el) => ($input = el)}
         role="combobox"
-        aria-label="Search commands"
+        aria-label={props.label ?? "Search commands"}
         aria-expanded="true"
         aria-controls={`${uid}-list`}
         aria-activedescendant={results().length ? optionId(active()) : undefined}
         aria-autocomplete="list"
-        placeholder="Type a command or search..."
+        placeholder={props.placeholder ?? "Type a command or search..."}
         spellcheck="false"
+        // in a Command, it's drawn as it opens
+        autofocus={props.autofocus ?? !!command}
         value={query()}
         onInput={(event) => {
           setQuery(event.currentTarget.value);
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        class="w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-fl-border outline-none text-sm placeholder:text-fl-subtle"
+        class="shrink-0 w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-fl-border outline-none text-sm placeholder:text-fl-subtle"
       />
-      <ul
+      <div
         id={`${uid}-list`}
         role="listbox"
-        aria-label="Command palette"
-        class="max-h-96 overflow-auto p-1.5 [--fl-pad:--spacing(1.5)]"
+        aria-label={props.label ?? "Search commands"}
+        // relative, so what's positioned in a row, e.g. a hidden label, scrolls in it
+        class="relative min-h-0 max-h-96 overflow-auto p-1.5 [--fl-pad:--spacing(1.5)]"
       >
-        <For
-          each={results()}
-          // loading makes new objects: keep the rows, whose icons are slow to draw
-          keyed={(command) => `${command.group}\0${command.label}`}
-        >
-          {(command, i) => (
-            <li
-              id={optionId(i())}
-              role="option"
-              aria-selected={active() === i() ? "true" : "false"}
-              onPointerMove={() => setActive(i())}
-              onClick={() => run(command())}
-              class={[
-                "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
-                active() === i() && "bg-fl-selected",
-              ]}
+        <For each={sections()} keyed={(section) => section.name}>
+          {(section, i) => (
+            <div
+              role={compact() ? undefined : "group"}
+              aria-labelledby={compact() ? undefined : `${uid}-group-${i()}`}
             >
-              <span class="shrink-0 text-fl-muted [&>svg]:size-4">{command().icon()}</span>
-              <span class="grow truncate">{command().label}</span>
-              <Show when={command().shortcut}>
-                {(keys) => (
-                  <span class="flex gap-1">
-                    <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-                  </span>
-                )}
+              <Show when={!compact()}>
+                <div
+                  id={`${uid}-group-${i()}`}
+                  class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
+                >
+                  {section().name}
+                </div>
               </Show>
-              <span class="text-xs text-fl-muted">{command().group}</span>
-            </li>
+              <For
+                each={section().rows}
+                // loading makes new objects: keep the rows, whose icons are slow to draw
+                keyed={(row) => row.item.label}
+              >
+                {(row) => (
+                  <div
+                    id={optionId(row().at)}
+                    role="option"
+                    aria-selected={active() === row().at ? "true" : "false"}
+                    onPointerMove={() => setActive(row().at)}
+                    onClick={() => run(row().item)}
+                    class={[
+                      "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
+                      active() === row().at && "bg-fl-selected",
+                    ]}
+                  >
+                    <span class="shrink-0 text-fl-muted [&>svg]:size-4">{row().item.icon()}</span>
+                    <span class="grow truncate">{row().item.label}</span>
+                    <Show when={row().item.shortcut}>
+                      {(keys) => (
+                        <span class="flex gap-1">
+                          <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+                        </span>
+                      )}
+                    </Show>
+                    <Show when={compact()}>
+                      <span class="text-xs text-fl-muted">{row().item.group}</span>
+                    </Show>
+                  </div>
+                )}
+              </For>
+            </div>
           )}
         </For>
-      </ul>
+      </div>
       <Show when={!results().length}>
         <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
           No results
         </p>
       </Show>
-    </Modal>
+    </div>
   );
 }
 
-export { setPalette, type Command };
+export type { PaletteItem };

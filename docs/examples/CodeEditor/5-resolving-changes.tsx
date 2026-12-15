@@ -23,7 +23,7 @@ export default function ResolvingChanges() {
         value={code()}
         setValue={setCode}
         actions={
-          <Button accent type="submit">
+          <Button variant="accent" type="submit">
             Save
           </Button>
         }

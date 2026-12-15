@@ -5,10 +5,10 @@ import type { Class } from "../types";
 
 // with no margins: a Stack spaces them. a page's h1 is placed by Title
 const levels = {
-  1: "font-display font-semibold text-2xl",
-  // apart from 14px body text by size and colour, so medium is weight enough
-  2: "text-lg font-medium",
-  3: "text-base font-medium text-fl-muted",
+  1: "font-display font-bold text-3xl",
+  // apart from 14px body text by size and weight
+  2: "text-xl font-semibold",
+  3: "text-lg font-semibold text-fl-muted",
 };
 
 export default function Heading(

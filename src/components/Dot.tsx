@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show } from "solid-js";
 
 import type { Class, Tone } from "../types";
@@ -11,19 +12,41 @@ const tones: Record<Tone, string> = {
   danger: "bg-fl-danger-fill",
 };
 
-// without a label it's decorative, so pair it with visible text; with one, it's its tooltip
-export default function Dot(props: { tone: Tone; label?: string; class?: Class }) {
+// without a label it's decorative, so pair it with visible text; with one, it's its tooltip.
+// with children, it marks them, on their bottom-right corner
+export default function Dot(props: {
+  tone: Tone;
+  label?: string;
+  class?: Class;
+  children?: JSX.Element;
+}) {
   const tip = createUniqueId();
+  const dot = (
+    <span
+      data-bone
+      role={props.label ? "img" : undefined}
+      aria-label={props.label}
+      aria-hidden={props.label ? undefined : "true"}
+      {...(props.label && !props.children ? hint(tip) : {})}
+      class={[
+        "inline-block shrink-0 size-2 rounded-full",
+        tones[props.tone],
+        // centred on the corner, ringed in a surface's colour to stand clear of what it marks
+        props.children
+          && "absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2 size-2.5 ring-2 ring-fl-raised",
+        props.class,
+      ]}
+    />
+  );
   return (
     <>
-      <span
-        data-bone
-        role={props.label ? "img" : undefined}
-        aria-label={props.label}
-        aria-hidden={props.label ? undefined : "true"}
-        {...(props.label ? hint(tip) : {})}
-        class={["inline-block shrink-0 size-2 rounded-full", tones[props.tone], props.class]}
-      />
+      <Show when={props.children} fallback={dot}>
+        {/* the whole of what it marks opens its tooltip, as the dot's too small to aim for */}
+        <span {...(props.label ? hint(tip) : {})} class="relative inline-flex w-fit">
+          {props.children}
+          {dot}
+        </span>
+      </Show>
       <Show when={props.label}>
         <Tooltip id={tip} side="top">
           {props.label}

@@ -1,4 +1,4 @@
-import { setPalette, Profile, mod, Sidebar, Group, Item, relative } from "@dragonwocky/float";
+import { setCommand, Profile, mod, Sidebar, Group, Item, relative } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 import Inbox from "@lucide/solid/icons/inbox";
 import SearchIcon from "@lucide/solid/icons/search";
@@ -9,7 +9,7 @@ export default function LinksAndGroups() {
       brand={<img src={relative("/logo.svg")} alt="Acme" class="size-4" />}
       footer={<Profile name="Ada Lovelace" email="ada@example.com" />}
     >
-      <Item label="Search" shortcut={[mod, "K"]} onClick={() => setPalette(true)} bar>
+      <Item label="Search" shortcut={[mod, "K"]} onClick={() => setCommand(true)} bar>
         <SearchIcon />
       </Item>
       <Item label="Home" href="#">

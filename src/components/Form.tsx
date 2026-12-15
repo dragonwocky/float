@@ -19,7 +19,11 @@ export default function Form(
       // what a table in it runs edge to edge across
       data-bleed
       aria-busy={submitting() ? "true" : undefined}
-      class={["[--fl-bleed:--spacing(6)]", props.class]}
+      class={[
+        // roomier in a Dialog, which is its own panel
+        "[--fl-bleed:--spacing(6)] in-[dialog]:[--fl-bleed:--spacing(7)]",
+        props.class,
+      ]}
       ref={(el) => ($form = el)}
       onSubmit={async (event) => {
         setSubmitting(true);
@@ -57,6 +61,8 @@ export default function Form(
           class={[
             "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
             "bg-fl-surface border-fl-border",
+            // in a Dialog, they sit on its panel, under its fields
+            "in-[dialog]:bg-transparent in-[dialog]:border-t-0 in-[dialog]:px-(--fl-bleed) in-[dialog]:pt-0 in-[dialog]:pb-(--fl-bleed)",
             // the buttons pulse, rather than the footer behind them
             submitting() && "motion-safe:*:animate-pulse",
           ]}

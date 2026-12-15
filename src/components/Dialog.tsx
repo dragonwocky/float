@@ -1,0 +1,73 @@
+import X from "@lucide/solid/icons/x";
+import type { JSX } from "@solidjs/web";
+import { Show, type ParentProps } from "solid-js";
+
+import type { Class } from "../types";
+import Button from "./Button";
+import Form from "./Form";
+import Heading from "./Heading";
+import Icon from "./Icon";
+import Modal from "./Modal";
+import Stack from "./Stack";
+import Text from "./Text";
+
+// a Modal of a Form: its title, what it's for, its fields, and its actions
+export default function Dialog(
+  props: ParentProps<{
+    open: boolean;
+    title: string;
+    description?: JSX.Element;
+    onClose: JSX.EventHandler<HTMLDialogElement, Event>;
+    onSubmit?: (event: SubmitEvent) => unknown;
+    actions?: JSX.Element;
+    // for what's too wide for a form's width, e.g. a table
+    wide?: boolean;
+    // false hides its close button, e.g. where an action must be chosen; Escape still closes it
+    closable?: boolean;
+    // on its panel
+    class?: Class;
+  }>,
+) {
+  return (
+    <Modal
+      open={props.open}
+      label={props.title}
+      onClose={props.onClose}
+      class={[
+        // a container, so Stacks in it can break on its width, which it has from the window
+        "@container w-full",
+        props.wide ? "max-w-2xl" : "max-w-lg",
+        props.class,
+      ]}
+    >
+      <Form onSubmit={props.onSubmit} actions={props.actions}>
+        <Stack gap="default">
+          {/* clear of the close button */}
+          <Heading level={2} class={["font-display", props.closable !== false && "pr-10"]}>
+            {props.title}
+          </Heading>
+          <Show when={props.description}>
+            {(description) => <Text tone="muted">{description()}</Text>}
+          </Show>
+        </Stack>
+        {props.children}
+      </Form>
+      <Show when={props.closable !== false}>
+        {/* after the form, so opening focuses its first field. centred on the title, which Stack
+          trims to its capitals, so a cap of its font tall; at the form's edge. closing the
+          dialog calls onClose */}
+        <span class="absolute top-7 right-7 flex items-center h-[1cap] font-display text-xl">
+          <Button
+            size="sm"
+            label="Close"
+            onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+          >
+            <Icon>
+              <X />
+            </Icon>
+          </Button>
+        </span>
+      </Show>
+    </Modal>
+  );
+}

@@ -3,11 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Picks one of two to four short options, as a row of buttons.",
+  summary:
+    "Use it for a choice of two to four short options that changes a view at once, e.g. a chart's period. Use Radios for more options or longer labels, and Tabs to switch between panels of content.",
   imports: 'import { Segmented, type SegmentedOption } from "@dragonwocky/float";',
-  design: [
-    "One bordered row of options, a word or two each; the chosen one is filled, as a selected tab is.",
-    "In forced colours mode the chosen option is outlined.",
-  ],
   props: [
     { name: "label", type: "string", description: "What's being chosen." },
     {
@@ -47,13 +45,5 @@ export default {
       description: "Disables every option, fading each to half.",
     },
     { name: "class", type: "Class", description: "On its `<fieldset>`." },
-  ],
-  semantics: [
-    "Native radios in a `<fieldset>`: Tab reaches the chosen option, and arrow keys choose another.",
-  ],
-  dos: ["Use it for a choice that changes a view at once, e.g. a chart's period."],
-  donts: [
-    "Don't use it for more than four options, or long labels: use Radios.",
-    "Don't use it to switch between panels of content: that's Tabs.",
   ],
 } satisfies Doc;

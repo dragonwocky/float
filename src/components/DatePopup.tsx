@@ -4,7 +4,7 @@ import { createUniqueId, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
 import { markSide } from "../origin";
-import { popupMotion, surfaceClass } from "../styles";
+import { neutralFill, popupMotion, surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field from "./Field";
@@ -42,10 +42,11 @@ export default function DatePopup(
               command="toggle-popover"
               onClick={() => togglePopover($popover)}
               class={[
-                "flex items-center gap-2 w-full h-8 pl-3 rounded-md border border-fl-border",
-                props.onClear ? "pr-9" : "pr-3",
-                "bg-fl-raised dark:bg-transparent text-sm/5 text-left cursor-pointer",
-                "not-disabled:hover:bg-fl-hover focus-visible:-outline-offset-1 aria-expanded:bg-fl-selected",
+                "flex items-center gap-2 w-full h-10 pl-4 rounded-md border border-fl-border",
+                props.onClear ? "pr-9" : "pr-4",
+                "text-sm/5 text-left cursor-pointer",
+                neutralFill,
+                "focus-visible:-outline-offset-1 aria-expanded:bg-fl-selected",
               ]}
             >
               <Icon>

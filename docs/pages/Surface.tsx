@@ -3,12 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "A card on the page, or an overlay above it.",
+  summary:
+    "Use it as a card for a group of content on the page, or as an overlay above it, e.g. a popover. A card in a card drops its own border and background.",
   imports: 'import { Surface, Inner } from "@dragonwocky/float";',
-  design: [
-    "A card has a border; an overlay has a ring and a shadow; never both.",
-    "A card in a card drops its border and background.",
-    "An `Inner`'s corners are concentric with it.",
-  ],
   props: [
     {
       name: "overlay",
@@ -22,6 +19,17 @@ export default {
       default: '"none"',
       description: "Its padding, which the inner radius is worked out from.",
     },
+    {
+      name: "title",
+      type: "string",
+      description:
+        "A header above what's in it, ruled off, e.g. to frame a demo; `pad` then pads what's below it.",
+    },
+    {
+      name: "description",
+      type: "JSX.Element",
+      description: "A muted note beside the `title`.",
+    },
     { name: "class", type: "Class", description: "For size and position only." },
     {
       name: "Inner",
@@ -30,5 +38,4 @@ export default {
         "Content inside it, padded, with concentric corners; `selected` draws it as chosen.",
     },
   ],
-  donts: ["Don't put a card in a card: group with spacing or a heading instead."],
 } satisfies Doc;

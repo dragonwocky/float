@@ -1,34 +1,46 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Shell",
-  description: "Finds a page or runs a command by typing.",
-  imports: 'import { Palette, setPalette, type Command } from "@dragonwocky/float";',
-  design: ["Results update as you type, grouped, with each command's shortcut."],
+  group: "Navigation",
+  description: "Finds a page or runs a command by typing, in sections, wherever it's placed.",
+  summary:
+    "Use it in a page for what's found by typing, e.g. a help centre's topics; use a Command for the app's own, opened by a shortcut from anywhere. Each item's `group` is a section, under its name, in the order it first appears.",
+  imports: 'import { Palette, type PaletteItem } from "@dragonwocky/float";',
   props: [
     {
       name: "search",
-      type: "(query: string) => Command[]",
+      type: "(query: string) => PaletteItem[]",
       description:
         "What to show for what's typed: `{ group, label, icon, href?, run?, shortcut? }`. Rank them with psyche's `rank`.",
     },
     {
-      name: "onOpen",
-      type: "() => void",
-      description: "Called when it opens, e.g. to load what's searched.",
+      name: "onRun",
+      type: "(item: PaletteItem) => void",
+      description: "Called as one's chosen, before it runs, e.g. to close what it's in.",
     },
-    { name: "class", type: "Class", description: "On its panel." },
     {
-      name: "setPalette",
-      type: "(open: boolean) => void",
-      description:
-        "Opens it from your own code with `setPalette(true)`, e.g. from a Search item in the Sidebar; closes it with `setPalette(false)`, e.g. once something run from it has finished. A function rather than a prop, as an app has one.",
+      name: "label",
+      type: "string",
+      default: '"Search commands"',
+      description: "Names its field and list, for screen readers.",
     },
-  ],
-  semantics: [
-    "A combobox in a Modal: focus stays in the field, Arrow up and down move through the results, Enter runs one, and Escape closes it.",
-  ],
-  dos: [
-    "Open it from a visible control too, e.g. a Search link in the Sidebar calling `setPalette(true)`.",
+    {
+      name: "placeholder",
+      type: "string",
+      default: '"Type a command or search..."',
+      description: "Shown in its field while it's empty.",
+    },
+    {
+      name: "variant",
+      type: '"compact"',
+      description:
+        "In the order found, each row ending in its group, rather than in sections under headings.",
+    },
+    {
+      name: "autofocus",
+      type: "boolean",
+      description: "Focuses its field when it's drawn; in a Command, it does unless false.",
+    },
+    { name: "class", type: "Class", description: "For size and position." },
   ],
 } satisfies Doc;

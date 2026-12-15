@@ -5,6 +5,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Utilities",
   description: "The default shortcuts, the platform's modifiers, and a check for your own.",
+  summary:
+    "Use it to add shortcuts of your own without clashing with float's. Show each with Kbd, using `mod` for ⌘ or Ctrl, and leave keys typed into fields alone, as Search does with /.",
   imports: 'import { ctrl, isShortcut, mod } from "@dragonwocky/float";',
   props: [
     {
@@ -25,15 +27,10 @@ export default {
     },
   ],
   shortcuts: [
-    { keys: [mod, "K"], does: "Opens or closes the Palette." },
+    { keys: [mod, "K"], does: "Opens or closes the Command, unless it's given another shortcut." },
     { keys: [mod, "⇧", "L"], does: "Toggles light and dark, in the Shell." },
     { keys: [ctrl, "["], does: "Collapses or expands the Sidebar." },
     { keys: ["/"], does: "Focuses a Search, unless you're typing in a field." },
     { keys: ["Esc"], does: "Closes the Sidebar when it's open over the page." },
   ],
-  dos: [
-    "Show a shortcut with Kbd, one key each, using `mod` for ⌘ or Ctrl.",
-    "Leave keys typed into fields alone, as Search does with /.",
-  ],
-  donts: ["Take a key float uses by default, or the browser does, e.g. ⌘ [ goes back."],
 } satisfies Doc;

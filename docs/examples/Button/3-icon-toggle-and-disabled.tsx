@@ -1,29 +1,43 @@
-import { Action, Icon, Stack } from "@dragonwocky/float";
+import { Button, Icon, Stack } from "@dragonwocky/float";
+import Check from "@lucide/solid/icons/check";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import Pin from "@lucide/solid/icons/pin";
+import X from "@lucide/solid/icons/x";
 import { createSignal } from "solid-js";
 
-export default function ToggleAndDisabled() {
+// only icons, each named by its label, which its tooltip shows
+export default function IconToggleAndDisabled() {
   const [pinned, setPinned] = createSignal(false);
   return (
     <Stack direction="horizontal" gap="related">
-      <Action label="Pin" pressed={pinned()} onClick={() => setPinned(!pinned())}>
+      <Button label="Pin" pressed={pinned()} onClick={() => setPinned(!pinned())}>
         <Icon>
           <Pin />
         </Icon>
-      </Action>
+      </Button>
       {/* the first of them, with none before it */}
-      <Action label="Previous" disabled>
+      <Button label="Previous" disabled>
         <Icon>
           <ChevronLeft />
         </Icon>
-      </Action>
-      <Action label="Next">
+      </Button>
+      <Button label="Next">
         <Icon>
           <ChevronRight />
         </Icon>
-      </Action>
+      </Button>
+      {/* a pair that saves or drops an edit in place */}
+      <Button label="Save" variant="accent">
+        <Icon>
+          <Check />
+        </Icon>
+      </Button>
+      <Button label="Discard" variant="danger">
+        <Icon>
+          <X />
+        </Icon>
+      </Button>
     </Stack>
   );
 }

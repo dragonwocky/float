@@ -1,3 +1,4 @@
+import Pipette from "@lucide/solid/icons/pipette";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
@@ -101,17 +102,38 @@ export default function Input(
                     inputClass(valid.error()),
                     // a colour's swatch fills it, so it isn't padded, and every swatch is the same size
                     // as tall whatever the type, as some native pickers are a pixel taller
-                    "h-8",
+                    "h-10",
                     props.type === "color"
                       ? "w-16 cursor-pointer"
-                      : "w-full px-3 py-1.25 text-sm/5",
+                      : "w-full px-4 py-2.25 text-sm/5",
                     props.class,
                   ]
             }
           />
         );
         return (
-          <Show when={boxed()} fallback={input}>
+          <Show
+            when={boxed()}
+            fallback={
+              props.type === "color" ? (
+                // says it picks a colour: black or white, whichever is clearer on it
+                <span class="relative inline-flex w-fit">
+                  {input}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      color: `oklch(from ${props.value ?? "#000000"} clamp(0, (0.62 - l) * 1000, 1) 0 0)`,
+                    }}
+                    class="pointer-events-none absolute inset-0 flex items-center justify-center"
+                  >
+                    <Pipette class="size-4" />
+                  </span>
+                </span>
+              ) : (
+                input
+              )
+            }
+          >
             {/* the box drawn around the input and what's beside it; a click anywhere types */}
             <div
               data-bone
@@ -121,7 +143,7 @@ export default function Input(
               }
               class={[
                 inputClass(valid.error()),
-                "flex items-center gap-2 h-8 w-full px-3 text-sm/5 cursor-text",
+                "flex items-center gap-2 h-10 w-full px-4 text-sm/5 cursor-text",
                 "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
                 props.class,
               ]}

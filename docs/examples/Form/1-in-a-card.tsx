@@ -8,7 +8,7 @@ export default function InACard() {
         actions={
           <>
             <Button type="reset">Cancel</Button>
-            <Button accent type="submit">
+            <Button variant="accent" type="submit">
               Rename
             </Button>
           </>

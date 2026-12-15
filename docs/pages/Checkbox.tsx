@@ -3,10 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Turns one option on or off, or picks any number from a few.",
-  design: [
-    "Fills with the accent colour and a tick when checked, or without the tick when `mixed`.",
-    "Centres on its label's first line.",
-  ],
+  summary:
+    "Use it for choices saved with a form, alone or a few from a list; use Switch for a setting that applies at once, and Radios when only one can be picked. Set `mixed` on one whose options below it are only partly checked.",
   props: [
     { name: "label", type: "string", description: "What checking it means." },
     {
@@ -39,9 +37,5 @@ export default {
     },
     { name: "disabled", type: "boolean", description: "Fades it to half, with its label." },
     { name: "class", type: "Class", description: "On its label." },
-  ],
-  semantics: ["A native checkbox inside its `<label>`, so clicking the label toggles it."],
-  dos: [
-    "Use it for choices that are saved with a form; use Switch for a setting that applies at once.",
   ],
 } satisfies Doc;

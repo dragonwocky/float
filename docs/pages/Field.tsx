@@ -3,8 +3,9 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A label, hint and error around a control of your own.",
+  summary:
+    "Use it to give a control of your own the label, hint and error that float's fields have, by spreading the `control` it passes onto it. Set `group` for several controls, e.g. a set of checkboxes.",
   imports: 'import { Field, type Control } from "@dragonwocky/float";',
-  design: ["Its label is above the control, and its hint below, replaced by its error, in red."],
   props: [
     { name: "label", type: "string", description: "What the control is for." },
     { name: "hideLabel", type: "boolean", description: "For screen readers only." },
@@ -30,8 +31,4 @@ export default {
     { name: "disabled", type: "boolean", description: "A group's, disabling all its controls." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: [
-    "Spreading `control` onto the control ties it to its label, hint and error; an error marks it `aria-invalid` and is announced as it appears.",
-  ],
-  dos: ["Use the field components where one fits; Field is for controls they don't cover."],
 } satisfies Doc;

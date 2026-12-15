@@ -4,6 +4,8 @@ export default {
   group: "Utilities",
   description:
     "The URL as a signal. Same-site links are routed without a reload; Route and Page are built on it.",
+  summary:
+    "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on it. Under Vite's `base`, write paths from the app's root: float adds the base to links, and takes it off `route()`.",
   imports: 'import { navigate, redirect, route, relative } from "@dragonwocky/float";',
   props: [
     {
@@ -16,7 +18,7 @@ export default {
       name: "navigate",
       type: "(href: string) => void",
       description:
-        "Goes to a URL, adding to history; the current one does nothing, and another site loads as a link would.",
+        "Goes to a URL, adding to history; the current one does nothing, a `#hash` on this page is scrolled to, even if it's the current one, and another site loads as a link would.",
     },
     {
       name: "relative",
@@ -35,9 +37,4 @@ export default {
       description: "Whether the page has been navigated since it loaded, e.g. to move focus.",
     },
   ],
-  semantics: [
-    "Under Vite's `base`, paths are still written from the app's root: float adds the base to links, and takes it off `route()`.",
-    "Clicks with a modifier, a `target`, `download`, or a #hash on the same page are left to the browser.",
-  ],
-  dos: ["Use `<a href>`s, through Link, Button and Row, and `navigate` only after an action."],
 } satisfies Doc;

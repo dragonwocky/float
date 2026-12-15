@@ -1,4 +1,11 @@
-import { Palette, type Command, mod, setScheme, toggleScheme } from "@dragonwocky/float";
+import {
+  Command,
+  Palette,
+  type PaletteItem,
+  mod,
+  setScheme,
+  toggleScheme,
+} from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import Contrast from "@lucide/solid/icons/contrast";
 import Folder from "@lucide/solid/icons/folder";
@@ -7,18 +14,18 @@ import Inbox from "@lucide/solid/icons/inbox";
 import SunMoon from "@lucide/solid/icons/sun-moon";
 import { createSignal } from "solid-js";
 
-const commands: Command[] = [
-  { group: "Go to", label: "Home", icon: () => <House />, href: "#" },
-  { group: "Go to", label: "Inbox", icon: () => <Inbox />, href: "#" },
+const commands: PaletteItem[] = [
+  { group: "Pages", label: "Home", icon: () => <House />, href: "#" },
+  { group: "Pages", label: "Inbox", icon: () => <Inbox />, href: "#" },
   {
-    group: "Action",
+    group: "Actions",
     label: "Toggle theme",
     icon: () => <Contrast />,
     run: toggleScheme,
     shortcut: [mod, "⇧", "L"],
   },
   {
-    group: "Action",
+    group: "Actions",
     label: "Use system theme",
     icon: () => <SunMoon />,
     run: () => setScheme("system"),
@@ -26,7 +33,7 @@ const commands: Command[] = [
 ];
 
 // a stand-in for fetching them, when it's opened rather than on every page
-const [projects, setProjects] = createSignal<Command[]>([]),
+const [projects, setProjects] = createSignal<PaletteItem[]>([]),
   loadProjects = async () =>
     setProjects(
       ["Website", "Mobile app"].map((label) => ({
@@ -49,5 +56,9 @@ const search = (typed: string) =>
     : [...commands, ...projects()];
 
 export default function PagesAndActions() {
-  return <Palette search={search} onOpen={loadProjects} />;
+  return (
+    <Command onOpen={loadProjects}>
+      <Palette search={search} />
+    </Command>
+  );
 }

@@ -3,6 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Layout",
   description: "Spreads items over a surface that scrolls both ways, zooms, and can be dragged.",
+  summary:
+    "Use it for items placed freely in two dimensions, e.g. a board or a diagram: it scrolls, zooms, and opens with everything in view. It fills a flex column, so give its parent `flex flex-col` and a height.",
   imports: 'import { Canvas, Layer } from "@dragonwocky/float";',
   props: [
     { name: "label", type: "string", description: "What it shows." },
@@ -23,15 +25,5 @@ export default {
       description: "`Layer`s, one for each box, by `id`.",
     },
     { name: "class", type: "Class", description: "For size and position." },
-  ],
-  design: [
-    "It fills a flex column: give its parent `flex flex-col` and a height.",
-    "A dropped or moved item goes above the others.",
-    "It opens with everything in view, at 100% or zoomed out as far as that takes; Zoom to fit returns there, and 0 to 100%.",
-  ],
-  semantics: [
-    'A focusable `role="group"`, which scrolls with the keyboard, zooms with + and −, and resets with 0.',
-    "Its controls include a reset-to-100% button and zoom buttons.",
-    "Arrow keys move a focused item a dot at a time, or four with Shift; an item with nothing focusable in it is reached with Tab.",
   ],
 } satisfies Doc;

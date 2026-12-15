@@ -16,7 +16,7 @@ import {
 
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Checkbox from "./Checkbox";
 import Field from "./Field";
 import Icon from "./Icon";
@@ -236,12 +236,12 @@ export default function TableEditor<T>(props: {
       "relative col-span-full items-start gap-x-1 px-0.75 py-1.5",
       "grid grid-cols-subgrid",
       // a Switch or Checkbox as a field: centred on the fields' line, under its heading
-      "[&>label]:h-8 [&>label]:items-center [&>label]:pl-3.25",
+      "[&>label]:h-10 [&>label]:items-center [&>label]:pl-4.25",
       // the row's ring is its fields' focus and error, as they're drawn bare
       "ring-inset ring-fl-accent has-[input:focus,textarea:focus]:ring-2",
       "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
       // its fields' notes and its own, in line with the fields' text
-      "[&_[data-note]]:px-3.25",
+      "[&_[data-note]]:px-4.25",
     ],
     // its row is dragged only once its handle is pressed
     grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
@@ -256,7 +256,7 @@ export default function TableEditor<T>(props: {
         data-note
         aria-live="polite"
         style={{ "grid-column": `${lead() + 1} / -1` }}
-        class="empty:hidden text-xs text-fl-danger"
+        class="empty:hidden text-sm text-fl-danger"
       >
         {error}
       </p>
@@ -303,8 +303,8 @@ export default function TableEditor<T>(props: {
                 // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
                 "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
                 // fields are bare, so typed text lines up with the headings; the row draws the rest
-                "[&_[data-bone]:not(select,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,[type=checkbox])]:bg-transparent",
-                "[&_[data-bone]:not(select,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,[type=checkbox])]:outline-none",
+                "[&_[data-bone]:not(select,button,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,button,[type=checkbox])]:bg-transparent",
+                "[&_[data-bone]:not(select,button,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,button,[type=checkbox])]:outline-none",
               ]}
             >
               <Show when={props.headings?.length || (props.bulk && props.rows.length)}>
@@ -341,7 +341,7 @@ export default function TableEditor<T>(props: {
                           <Show
                             when={heading().sort}
                             fallback={
-                              <span aria-hidden="true" class="px-3.25">
+                              <span aria-hidden="true" class="px-4.25">
                                 <span data-bone="text">{heading().label}</span>
                               </span>
                             }
@@ -350,7 +350,7 @@ export default function TableEditor<T>(props: {
                               label={heading().label}
                               dir={sort()?.by === heading().label ? sort()?.dir : undefined}
                               onClick={() => setSort((now) => nextSort(now, heading().label))}
-                              class="px-3.25"
+                              class="px-4.25"
                             />
                           </Show>
                         )}
@@ -359,7 +359,7 @@ export default function TableEditor<T>(props: {
                   >
                     <div
                       style={{ "grid-column": `${lead() + 1} / -1` }}
-                      class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-3.25 pr-1 font-normal"
+                      class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-4.25 pr-1 font-normal"
                     >
                       <span aria-live="polite">{selected().length} selected</span>
                       <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -456,13 +456,13 @@ export default function TableEditor<T>(props: {
                                   $row.querySelector<HTMLElement>("[data-handle]"),
                                 );
                               }}
-                              class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-8 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
+                              class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
                             >
                               <GripVertical aria-hidden="true" class="size-4" />
                             </button>
                           </Show>
                           <Show when={props.bulk}>
-                            <span data-own class="flex items-center justify-center h-8 w-9">
+                            <span data-own class="flex items-center justify-center h-10 w-9">
                               <Checkbox
                                 label={`Select row ${shown + 1}`}
                                 hideLabel
@@ -483,43 +483,46 @@ export default function TableEditor<T>(props: {
                           <span
                             data-own
                             data-actions
-                            class="flex items-center justify-end gap-0.5 h-8"
+                            class="flex items-center justify-end gap-0.5 h-10"
                           >
                             <Show
                               when={edited(at())}
                               fallback={
                                 <span class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100">
                                   {props.actions?.(value, shown)}
-                                  <Action
+                                  <Button
+                                    size="sm"
+                                    variant="danger"
                                     label={`Remove row ${shown + 1}`}
-                                    tone="danger"
                                     onClick={() => remove(at())}
                                   >
                                     <Icon>
                                       <Trash />
                                     </Icon>
-                                  </Action>
+                                  </Button>
                                 </span>
                               }
                             >
-                              <Action
+                              <Button
+                                size="sm"
                                 label={`Save row ${shown + 1}`}
-                                tone="confirm"
+                                variant="accent"
                                 onClick={() => save(at())}
                               >
                                 <Icon>
                                   <Save />
                                 </Icon>
-                              </Action>
-                              <Action
+                              </Button>
+                              <Button
+                                size="sm"
                                 label={`Undo changes to row ${shown + 1}`}
-                                tone="discard"
+                                variant="danger"
                                 onClick={() => undo(at())}
                               >
                                 <Icon>
                                   <Undo />
                                 </Icon>
-                              </Action>
+                              </Button>
                             </Show>
                           </span>
                           {note(errorOf(at()))}
@@ -563,16 +566,17 @@ export default function TableEditor<T>(props: {
                       },
                       props.rows.length,
                     )}
-                    <span data-own data-actions class="flex items-center justify-end h-8">
-                      <Action
+                    <span data-own data-actions class="flex items-center justify-end h-10">
+                      <Button
+                        size="sm"
                         label={props.add ?? "Add"}
-                        tone={same(draft(), props.blank()) ? undefined : "confirm"}
+                        variant={same(draft(), props.blank()) ? undefined : "accent"}
                         onClick={() => void add()}
                       >
                         <Icon>
                           <Plus />
                         </Icon>
-                      </Action>
+                      </Button>
                     </span>
                     {note(addError())}
                   </div>

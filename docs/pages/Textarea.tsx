@@ -3,7 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A field for text that may run to several lines.",
-  design: ["Labelled as an Input.", "Grows as it's typed into, up to a limit, then scrolls."],
+  summary:
+    "Use it for text that may run to several lines, e.g. a description or a message; it grows as it's typed into, up to a limit. Use Input for one line, and CodeEditor for code.",
   props: [
     { name: "label", type: "string", description: "What to write." },
     {

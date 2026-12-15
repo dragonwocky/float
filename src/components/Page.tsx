@@ -18,10 +18,16 @@ const restoreScroll = (el: HTMLElement) => {
       if (target !== undefined) el.scrollTop = target;
       if (anchor) document.getElementById(anchor)?.scrollIntoView();
     },
-    loading = new MutationObserver(settle),
+    // and as what's in it resizes without changing, e.g. as fonts load
+    resizing = new ResizeObserver(settle),
+    loading = new MutationObserver(() => {
+      for (const child of el.children) resizing.observe(child);
+      settle();
+    }),
     // settles now, and again as what's in it loads
     follow = () => {
       loading.observe(el, { childList: true, subtree: true });
+      for (const child of el.children) resizing.observe(child);
       settle();
     },
     hashed = () => decodeURIComponent(location.hash.slice(1)),
@@ -29,6 +35,7 @@ const restoreScroll = (el: HTMLElement) => {
     stop = () => {
       target = anchor = undefined;
       loading.disconnect();
+      resizing.disconnect();
     },
     onScroll = () => {
       if (target === undefined) scrolls.set(current, el.scrollTop);

@@ -36,12 +36,12 @@ export default function Switch(props: {
           aria-describedby={described(id, props)}
           onChange={(event) => props.setChecked?.(event.currentTarget.checked)}
           class={[
-            "relative w-7 h-4 rounded-full forced-colors:appearance-auto",
+            "relative w-9 h-5 rounded-full forced-colors:appearance-auto",
             // drawn as a Checkbox is: off, an unchecked box; on, a checked one, its knob as the tick
             checkClass(props.error),
-            "before:absolute before:top-px before:left-px before:size-3 before:rounded-full",
-            "before:bg-fl-subtle checked:before:bg-fl-on-tint",
-            "checked:before:translate-x-3 motion-safe:before:transition-[translate,background-color]",
+            "before:absolute before:top-0.75 before:left-0.75 before:size-3 before:rounded-full",
+            "before:bg-fl-subtle checked:before:bg-fl-on-accent",
+            "checked:before:translate-x-4 motion-safe:before:transition-[translate,background-color]",
           ]}
         />
       </span>

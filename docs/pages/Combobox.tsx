@@ -3,13 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Short values, typed in or picked from suggestions, and shown as tags.",
-  design: [
-    "Enter or a comma adds what's typed; a pasted list is split on its commas.",
-    "A value already there isn't added or suggested again.",
-    "Suggestions are those containing what's typed, ignoring case, unless `match` says otherwise.",
-    "Strict, Enter adds the best match, and anything else is dropped.",
-    "With nothing typed or picked, Enter submits the form it's in.",
-  ],
+  summary:
+    "Use it for short values kept as tags, e.g. labels or email addresses, typed in or picked from `suggestions`; make it `strict` to allow only suggestions. Enter or a comma adds what's typed, and a pasted list is split on its commas.",
   props: [
     { name: "label", type: "string", description: "What to add." },
     { name: "values", type: "string[]", description: "The tags." },
@@ -71,9 +66,4 @@ export default {
     },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: [
-    'With suggestions, a `role="combobox"` input controlling a listbox: arrow keys move through them while focus stays in the field, and Escape closes them.',
-    "Backspace in the empty field removes the last tag; each tag's remove button is named after it.",
-  ],
-  dos: ["Say how to add one in its hint, e.g. “Press Enter after each.”"],
 } satisfies Doc;

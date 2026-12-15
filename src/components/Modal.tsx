@@ -7,14 +7,10 @@ import type { Class } from "../types";
 export default function Modal(
   props: ParentProps<{
     open: boolean;
-    // for the command menu: wide, at the top on mobile and a quarter down on desktop
-    palette?: boolean;
-    // for what's too wide for a form's width, e.g. a table
-    wide?: boolean;
     // what screen readers announce it as
     label: string;
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
-    // on its panel
+    // on its panel, which is as big as what's in it: e.g. a width, or padding
     class?: Class;
   }>,
 ) {
@@ -44,29 +40,20 @@ export default function Modal(
         "overscroll-contain backdrop:overflow-hidden backdrop:overscroll-contain",
         "open:flex items-center justify-center opacity-0 open:opacity-100 motion-safe:open:animate-pop",
         "transition-[opacity,display,overlay] transition-discrete backdrop:bg-fl-scrim backdrop:transition-opacity",
+        // the page behind is blurred, so what's on it doesn't compete
+        "backdrop:backdrop-blur-sm",
         "backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
       ]}
     >
       <div
         class={[
-          "grow relative flex flex-col max-h-[min(--spacing(192),100%)]",
-          props.palette
-            ? [
-                "max-w-2xl self-start",
-                // moved up on short windows so its list (about 30rem) still fits
-                "[--mt:max(0px,min(25dvh,100dvh_-_--spacing(120))_-_--spacing(12))]",
-                "md:mt-(--mt) md:max-h-[calc(100%_-_var(--mt))]",
-              ]
-            : props.wide
-              ? "max-w-2xl"
-              : "max-w-md",
+          surfaceClass({ overlay: true }),
+          // shrinks to the window, leaving max-width to its class; scrolls past its height
+          "relative min-w-0 max-h-full overflow-auto",
+          props.class,
         ]}
       >
-        <div
-          class={[surfaceClass({ overlay: true }), "@container min-h-0 overflow-auto", props.class]}
-        >
-          {props.children}
-        </div>
+        {props.children}
       </div>
     </dialog>
   );

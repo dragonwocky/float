@@ -4,14 +4,8 @@ export default {
   group: "Forms",
   description:
     "Rows of the same fields, edited in place as a table, with a last row to add another, e.g. an invoice's items.",
-  design: [
-    "Its fields are bare, so typed text lines up under the headings; the row being edited has a ring, red with an error.",
-    "Its header is a Table's.",
-    "Each row's buttons show on hover, focus or touch; with `drafts`, an edited row shows save and undo instead.",
-    "Enter in the add row adds it, once it's valid and passes `check`, and keeps focus there.",
-    "A dragged row shows a line where it'll be dropped; Escape cancels.",
-    "Narrower than 36rem, it scrolls sideways.",
-  ],
+  summary:
+    "Use it to edit rows of the same fields in place, e.g. an invoice's items, adding rows from its last one. Name each field after its row, so it's clear which is which out of context, and give the add row's fields placeholders. Use `drafts` where saving a row does something, e.g. sends it to a server, so `setRows` can refuse it.",
   props: [
     { name: "label", type: "string", description: 'What the rows are, e.g. "Items".' },
     {
@@ -103,17 +97,4 @@ export default {
     { name: "disabled", type: "boolean", description: "Every field in it, and its buttons." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: [
-    "A `<fieldset>` named by its label; its rows are a list.",
-    'Each button and checkbox names its row, e.g. "Remove row 2".',
-    "A row's error, and how many are selected, are announced.",
-    "Removing a row focuses the one in its place, or the add row; moving one keeps focus on its handle or field.",
-    "The add row's fields are outside any form, so they don't stop it being submitted.",
-  ],
-  dos: [
-    "Name each field after its row, so it's clear which is which out of context.",
-    "Give the add row's fields placeholders, so it reads as the place to add one.",
-    "Use `drafts` where saving a row does something, e.g. sends it to a server, and `setRows` can refuse it.",
-  ],
-  donts: ["Don't use it to show rows that aren't edited here; that's a Table."],
 } satisfies Doc;

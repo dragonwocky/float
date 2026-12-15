@@ -1,16 +1,19 @@
 import {
+  Command,
   Palette,
-  setPalette,
+  setCommand,
   Badge,
   railed,
   Page,
   Route,
+  Section,
   Shell,
   mod,
   Sidebar,
   Group,
   Item,
   Stack,
+  Title,
   Toasts,
 } from "@dragonwocky/float";
 import PaletteIcon from "@lucide/solid/icons/palette";
@@ -21,9 +24,8 @@ import { For, Show } from "solid-js";
 
 import { version } from "../../package.json";
 import { search, slug } from "./commands";
-import ComponentList from "./DocList";
-import ComponentPage from "./DocPage";
 import { docs, groups } from "./docs";
+import DocSection from "./DocSection";
 import float from "./float.svg";
 import GettingStarted from "./GettingStarted";
 import NotFound from "./NotFound";
@@ -32,7 +34,9 @@ import Theming from "./Theming";
 render(
   () => (
     <Shell>
-      <Palette search={search} />
+      <Command>
+        <Palette search={search} />
+      </Command>
       <Toasts />
       <Sidebar
         brand={
@@ -44,20 +48,20 @@ render(
           </Stack>
         }
       >
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommand(true)}>
           <SearchIcon />
         </Item>
-        <Item label="Getting started" href="/">
+        <Item label="Getting started" href="/#getting-started">
           <Rocket />
         </Item>
-        <Item label="Theming" href="/theming">
+        <Item label="Theming" href="/#theming">
           <PaletteIcon />
         </Item>
         <For each={groups}>
           {(group) => (
-            <Group label={group} href={`/${slug(group)}`}>
+            <Group label={group}>
               <For each={docs.filter((doc) => doc.group === group)}>
-                {(doc) => <Item label={doc.name} href={`/${slug(group)}/${doc.name}`} />}
+                {(doc) => <Item label={doc.name} href={`/#${slug(doc.name)}`} />}
               </For>
             </Group>
           )}
@@ -67,24 +71,29 @@ render(
         <Route pattern="*">
           <NotFound />
         </Route>
+        {/* every guide and component, one after another, in the sidebar's order */}
         <Route pattern={{ pathname: "/" }}>
-          <GettingStarted />
+          {/* twice a section's gap, so whole components stand apart more than their parts */}
+          <Stack gap="section" class="gap-y-20">
+            <Title
+              title="Float"
+              description="Float is a layered design system for apps and docs."
+            />
+            <Section title="Getting started" id="getting-started" natural>
+              <GettingStarted />
+            </Section>
+            <Section title="Theming" id="theming" natural>
+              <Theming />
+            </Section>
+            <For each={groups}>
+              {(group) => (
+                <For each={docs.filter((doc) => doc.group === group)}>
+                  {(doc) => <DocSection doc={doc} />}
+                </For>
+              )}
+            </For>
+          </Stack>
         </Route>
-        <Route pattern={{ pathname: "/theming{/}?" }}>
-          <Theming />
-        </Route>
-        <For each={groups}>
-          {(group) => (
-            <>
-              <Route pattern={{ pathname: `/${slug(group)}{/}?` }}>
-                <ComponentList group={group} />
-              </Route>
-              <Route pattern={{ pathname: `/${slug(group)}/:name{/}?` }}>
-                <ComponentPage group={group} />
-              </Route>
-            </>
-          )}
-        </For>
       </Page>
     </Shell>
   ),

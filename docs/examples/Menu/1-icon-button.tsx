@@ -1,23 +1,46 @@
-import { Icon, Menu } from "@dragonwocky/float";
+import { Button, Icon, Menu } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
+import FolderInput from "@lucide/solid/icons/folder-input";
 import Pencil from "@lucide/solid/icons/pencil";
 import Trash from "@lucide/solid/icons/trash";
 
 export default function IconButton() {
   return (
     <Menu
-      label="More actions"
       items={[
-        { label: "Rename", icon: () => <Pencil />, onSelect: () => {} },
-        { label: "Duplicate", icon: () => <Copy />, onSelect: () => {} },
+        <Button onClick={() => {}}>
+          <Icon>
+            <Pencil />
+          </Icon>
+          Rename
+        </Button>,
+        <Button onClick={() => {}}>
+          <Icon>
+            <Copy />
+          </Icon>
+          Duplicate
+        </Button>,
+        <Button disabled>
+          <Icon>
+            <FolderInput />
+          </Icon>
+          Move
+        </Button>,
         "separator",
-        { label: "Delete", icon: () => <Trash />, danger: true, onSelect: () => {} },
+        <Button variant="danger" onClick={() => {}}>
+          <Icon>
+            <Trash />
+          </Icon>
+          Delete
+        </Button>,
       ]}
     >
-      <Icon>
-        <Ellipsis />
-      </Icon>
+      <Button label="More actions">
+        <Icon>
+          <Ellipsis />
+        </Icon>
+      </Button>
     </Menu>
   );
 }

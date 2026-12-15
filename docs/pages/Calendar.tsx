@@ -1,0 +1,30 @@
+import type { Doc } from "../client/docs";
+
+export default {
+  group: "Forms",
+  description: "A month of days, in view, to pick one day or a range from.",
+  summary:
+    "Use it where the days themselves are worth seeing, e.g. beside a booking's details; use Date or DateRange for a field that opens one. Give it `setValue` to pick one day, or `setFrom` and `setTo` to pick a range: the first day pressed starts it, and the second ends it.",
+  props: [
+    { name: "label", type: "string", description: "What's being picked, for screen readers." },
+    { name: "value", type: "string", description: "The day picked, as YYYY-MM-DD." },
+    {
+      name: "setValue",
+      type: "(value: string) => void",
+      description: "Called with the day pressed.",
+    },
+    { name: "from", type: "string", description: "The range's first day, as YYYY-MM-DD." },
+    { name: "to", type: "string", description: "The range's last day, as YYYY-MM-DD." },
+    {
+      name: "setFrom",
+      type: "(from: string | undefined) => void",
+      description: "Given, it picks a range: called with the first day pressed.",
+    },
+    {
+      name: "setTo",
+      type: "(to: string | undefined) => void",
+      description: "Called with the second day pressed, or undefined as a new range starts.",
+    },
+    { name: "class", type: "Class", description: "For size and position; it's 256px wide." },
+  ],
+} satisfies Doc;

@@ -5,7 +5,7 @@ import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
 import { dangerEdge } from "../styles";
 import type { Class } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Field from "./Field";
 import Icon from "./Icon";
 
@@ -141,14 +141,15 @@ export default function FileDrop(props: {
                     <span class="shrink-0 text-xs tabular-nums text-fl-muted">{sizeOf(file)}</span>
                     {/* kept as chosen while it's disabled */}
                     <Show when={!props.disabled}>
-                      <Action
+                      <Button
+                        size="sm"
                         label={`Remove ${file.name}`}
                         onClick={() => props.setFiles(props.files.filter((one) => one !== file))}
                       >
                         <Icon>
                           <X />
                         </Icon>
-                      </Action>
+                      </Button>
                     </Show>
                   </li>
                 )}

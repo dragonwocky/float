@@ -3,6 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A search field, with a shortcut to focus it.",
+  summary:
+    "Use it for a search field, e.g. above a list it filters. Its shortcut focuses it from anywhere on the page.",
   props: [
     {
       name: "label",
@@ -17,9 +19,5 @@ export default {
     },
     { name: "placeholder", type: "string", description: "Shown when it's empty." },
     { name: "class", type: "Class", description: "On the `<input>`." },
-  ],
-  semantics: [
-    "In a `<search>` landmark, with a hidden label.",
-    "Its shortcut is announced with `aria-keyshortcuts`.",
   ],
 } satisfies Doc;

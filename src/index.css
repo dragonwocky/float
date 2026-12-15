@@ -55,6 +55,7 @@
   --color-fl-tint: var(--fl-tint);
   --color-fl-tint-hover: var(--fl-tint-hover);
   --color-fl-on-tint: var(--fl-on-tint);
+  --color-fl-on-accent: var(--fl-on-accent);
   --color-fl-info: var(--fl-info);
   --color-fl-danger: var(--fl-danger);
   --color-fl-success: var(--fl-success);
@@ -92,18 +93,18 @@
      it can be coloured to read on it */
   --fl-tint: color-mix(in oklab, var(--fl-accent-legible) 20%, var(--fl-canvas));
   --fl-tint-hover: color-mix(in oklab, var(--fl-accent-legible) 30%, var(--fl-canvas));
-  /* text and icons on the tint: black or white, whichever reads better. where contrast-color()
-     isn't supported, worked out from the tint's luminance, as WCAG does */
+  /* text and icons on the tint: white while it keeps 3:1, else black. WCAG 2's ratio, and so
+     contrast-color(), picks black on mid tones such as the accent, where white reads better, as
+     APCA has it; 0.3 is the luminance where white falls to 3:1 */
   --fl-on-tint: color(
-    from var(--fl-tint) xyz-d65 calc(max(0, sign(0.17913 - y)) * 0.9505) max(0, sign(0.17913 - y))
-      calc(max(0, sign(0.17913 - y)) * 1.089)
+    from var(--fl-tint) xyz-d65 calc(max(0, sign(0.3 - y)) * 0.9505) max(0, sign(0.3 - y))
+      calc(max(0, sign(0.3 - y)) * 1.089)
   );
-}
-
-@supports (color: contrast-color(red)) {
-  :root {
-    --fl-on-tint: contrast-color(var(--fl-tint));
-  }
+  /* marks and text on the accent itself, e.g. a checked box's tick, as on the tint */
+  --fl-on-accent: color(
+    from var(--fl-accent-legible) xyz-d65 calc(max(0, sign(0.3 - y)) * 0.9505) max(0, sign(0.3 - y))
+      calc(max(0, sign(0.3 - y)) * 1.089)
+  );
 }
 
 :root {
@@ -135,7 +136,7 @@
     color-scheme: dark;
     --fl-canvas: color-mix(in oklab, var(--fl-neutral) 25%, black);
     --fl-surface: color-mix(in oklab, var(--fl-neutral) 28%, black);
-    --fl-raised: color-mix(in oklab, var(--fl-neutral) 38%, black);
+    --fl-raised: color-mix(in oklab, var(--fl-neutral) 34%, black);
     --fl-border: --alpha(color-mix(in oklab, var(--fl-neutral) 67%, black) / 40%);
     --fl-fg: color-mix(in oklab, var(--fl-neutral) 3%, white);
     --fl-muted: color-mix(in oklab, var(--fl-neutral) 60%, white);
@@ -267,6 +268,11 @@
 }
 
 @theme {
+  /* each 2px rounder than tailwind's, so float's corners are softer */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
   --font-display: "Lora Variable", sans-serif;
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;

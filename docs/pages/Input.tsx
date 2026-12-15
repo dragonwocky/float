@@ -3,11 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "A field for a line of text, with its label and any error.",
-  design: [
-    "Its label is above it, closer to it than to the field before.",
-    "Its text is 14px, or 16px on touch screens, so phones don't zoom in.",
-    "An error shows under it in red, with a red ring.",
-  ],
+  summary:
+    "Use it for a line of text, or a number, a date or a colour; use Textarea for more than a line. Set `autocomplete` on personal details, so browsers can fill them, and check values with `validate` or the browser's own checks rather than computing `error` as it's typed. A prefix or suffix isn't read out, so put a unit that matters in the label too, e.g. \"Price (AUD)\". Give a colour `setValue`, so its swatch follows what's picked.",
   props: [
     {
       name: "label",
@@ -111,13 +108,4 @@ export default {
       description: "On the `<input>`, or the box around it with a prefix or suffix.",
     },
   ],
-  semantics: [
-    "Its `<label>` names it; an error marks it `aria-invalid`, describes it, and is announced as it appears.",
-    'A prefix or suffix isn\'t read: put a unit that matters in the label too, e.g. "Price (AUD)".',
-  ],
-  dos: [
-    "Set `autocomplete` on fields for personal details, so browsers can fill them.",
-    "Check values with `validate` or the browser's own checks, which wait until the field's been left or submitted, rather than computing `error` as it's typed.",
-  ],
-  donts: ["Don't rely on the placeholder as the label."],
 } satisfies Doc;

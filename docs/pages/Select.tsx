@@ -3,12 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Forms",
   description: "Picks one, or any number, of a list of options, filtered by typing.",
-  design: [
-    "Opens below unless there's no room.",
-    "Typing filters the options, rather than jumping to the first match; Arrow up from the first option goes back to the filter.",
-    "Clear returns a single select to its placeholder. In a multi-select, it restores `clearTo`.",
-    "Drawn by float where the browser supports `appearance: base-select`; elsewhere it's the browser's own, without the filter.",
-  ],
+  summary:
+    "Use it for six or more options, or to pick any number with `values`; show fewer as Radios. Typing filters its options, and a multi-select's `clearTo` sets what Clear restores.",
   props: [
     { name: "label", type: "string", description: "What's being chosen." },
     {
@@ -111,8 +107,4 @@ export default {
     { name: "name", type: "string", description: "The name submitted with a form." },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
-  semantics: [
-    "A native `<select>`, so the browser keeps its keyboard support and how screen readers announce it.",
-  ],
-  dos: ["Use it for six or more options; show fewer as Radios."],
 } satisfies Doc;

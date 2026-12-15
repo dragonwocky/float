@@ -1,19 +1,20 @@
-import { Icon, Menu } from "@dragonwocky/float";
+import { Button, Icon, Menu } from "@dragonwocky/float";
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 
-export default function AccentButton() {
+export default function WithAVariant() {
   return (
     <Menu
-      accent
       items={[
         { label: "Project", onSelect: () => {} },
         { label: "Team", onSelect: () => {} },
       ]}
     >
-      New
-      <Icon>
-        <ChevronDown />
-      </Icon>
+      <Button variant="accent">
+        New
+        <Icon>
+          <ChevronDown />
+        </Icon>
+      </Button>
     </Menu>
   );
 }

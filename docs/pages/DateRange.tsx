@@ -2,17 +2,10 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Forms",
-  description: "A field that opens a calendar to choose a range of days.",
+  description: "A field that opens a Calendar to choose a range of days.",
+  summary:
+    "Use it to choose a span of days, e.g. a booking or a report's period: the first day pressed starts it, and the second ends it.",
   imports: 'import { DateRange } from "@dragonwocky/float";',
-  design: [
-    "The first day pressed starts the range; the second ends it and closes the calendar.",
-    "A range needs both ends: closing the calendar before the second is picked clears its start.",
-    "A second range replaces the first, and its field's clear button removes it.",
-    "The two ends are accented, and the days between are tinted.",
-    "The range is one band: only its outer ends are rounded, and the days in between meet square.",
-    "While choosing the end, the days up to the one hovered, or focused, are tinted too.",
-    "It opens beside its field, flipping to stay on screen, as a Menu does.",
-  ],
   props: [
     { name: "label", type: "string", description: 'What the field is for, e.g. "Dates".' },
     {
@@ -39,9 +32,4 @@ export default {
     },
     { name: "class", type: "Class", description: "For position." },
   ],
-  semantics: [
-    "Its field has a dialog popup named by its label; each day is a button named by its full date.",
-    'The chosen ends are `aria-pressed`, and today is `aria-current="date"`.',
-  ],
-  dos: ["Keep both ends, so the range can be cleared back to nothing."],
 } satisfies Doc;

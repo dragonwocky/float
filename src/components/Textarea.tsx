@@ -44,7 +44,7 @@ export default function Textarea(props: {
           onInvalid={valid.onInvalid}
           class={[
             inputClass(valid.error()),
-            "block w-full px-3 py-2 text-sm/6 min-h-20 max-h-96 field-sizing-content resize-none",
+            "block w-full px-4 py-2.5 text-sm/6 min-h-20 max-h-96 field-sizing-content resize-none",
             props.class,
           ]}
         />

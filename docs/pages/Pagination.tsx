@@ -3,10 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Navigation",
   description: "Moves between the pages of a table or list.",
-  design: [
-    "The first, last and nearby pages are shown, with a gap where the rest are.",
-    "Nothing is shown while there's only one page.",
-  ],
+  summary:
+    "Use it under a table or list that shows one page of many. It shows nothing while there's only one page.",
   props: [
     {
       name: "label",
@@ -28,6 +26,4 @@ export default {
     },
     { name: "class", type: "Class", description: "For position." },
   ],
-  semantics: ["A `<nav>` named by its label.", 'The page shown has `aria-current="page"`.'],
-  dos: ["Start again from the first page when a filter or the page size changes."],
 } satisfies Doc;

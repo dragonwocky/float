@@ -2,17 +2,34 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Actions",
-  description: "Does something, or goes somewhere when given an `href`.",
-  design: [
-    "Its label is 14px, medium weight.",
-    "Hover colours change at once, so they never lag the pointer.",
-  ],
+  description:
+    "Does something, or goes somewhere when given an `href`; with a `label`, it's only an icon.",
+  summary:
+    "Use one `accent` button per view, for what people most often do there; `secondary` and `ghost` for the rest; and `danger` for what can't be undone. Label it with what happens, e.g. \"Save changes\" rather than \"OK\". Give it only an icon, with a `label`, where space is short and the icon is well known, but never for a view's main action. Use `sm` in tight spots, e.g. in a field or a table's row. Don't disable a submit button to show a form isn't valid: let it be pressed, and show what's wrong.",
   props: [
     {
-      name: "accent",
+      name: "variant",
+      type: '"accent" | "secondary" | "ghost" | "danger"',
+      default: '"ghost"',
+      description:
+        "`accent` for the main action of a view, `secondary` for others that stand out, `ghost` for the rest, and `danger` for one that destroys something.",
+    },
+    {
+      name: "size",
+      type: '"sm"',
+      description:
+        "28px tall rather than 40px, over the 24px minimum target, for tight spots, e.g. in a field or a table's row.",
+    },
+    {
+      name: "label",
+      type: "string",
+      description:
+        'Makes it only an icon, its children, named by this, e.g. "Delete", which its tooltip shows.',
+    },
+    {
+      name: "pressed",
       type: "boolean",
-      default: "false",
-      description: "The main action of a view.",
+      description: "Makes it a toggle, announced as pressed or not.",
     },
     {
       name: "href",
@@ -27,7 +44,7 @@ export default {
     {
       name: "type",
       type: '"button" | "submit" | "reset"',
-      default: '"submit" in a form',
+      default: '"submit" in a form, or "button" with a `label`',
       description: "Its role in a form. Without an `href`.",
     },
     { name: "onClick", type: "(event) => void", description: "What it does. Without an `href`." },
@@ -39,16 +56,5 @@ export default {
         'Its keys, shown in a tooltip and set as `aria-keyshortcuts`, e.g. `[mod, "K"]`.',
     },
     { name: "class", type: "Class", description: "For size and position." },
-  ],
-  semantics: [
-    "A `<button>`, or an `<a>` given an `href`.",
-    "Its text is its name; for an icon alone, use an Action, which has a label.",
-  ],
-  dos: [
-    "Use one accent button per view, for what people most often do there.",
-    'Label it with what happens, e.g. "Save changes" rather than "OK".',
-  ],
-  donts: [
-    "Don't disable a submit button to show a form isn't valid: let it be pressed, and show what's wrong.",
   ],
 } satisfies Doc;

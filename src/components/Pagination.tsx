@@ -3,7 +3,7 @@ import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { For, Show } from "solid-js";
 
 import type { Class } from "../types";
-import Action from "./Action";
+import Button from "./Button";
 import Icon from "./Icon";
 
 // the first, last and nearby pages, with a gap where the rest are
@@ -34,7 +34,8 @@ export default function Pagination(props: {
   return (
     <Show when={props.pages > 1}>
       <nav aria-label={props.label} class={["flex items-center justify-end gap-1", props.class]}>
-        <Action
+        <Button
+          size="sm"
           label={props.previous ?? "Previous page"}
           disabled={props.page <= 1}
           onClick={() => props.setPage(props.page - 1)}
@@ -43,7 +44,7 @@ export default function Pagination(props: {
           <Icon>
             <ChevronLeft />
           </Icon>
-        </Action>
+        </Button>
         <For each={pagesShown(props.page, props.pages)}>
           {(item) =>
             item === "…" ? (
@@ -68,7 +69,8 @@ export default function Pagination(props: {
             )
           }
         </For>
-        <Action
+        <Button
+          size="sm"
           label={props.next ?? "Next page"}
           disabled={props.page >= props.pages}
           onClick={() => props.setPage(props.page + 1)}
@@ -77,7 +79,7 @@ export default function Pagination(props: {
           <Icon>
             <ChevronRight />
           </Icon>
-        </Action>
+        </Button>
       </nav>
     </Show>
   );

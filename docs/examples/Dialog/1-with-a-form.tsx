@@ -1,4 +1,4 @@
-import { Button, Form, Heading, Input, Modal } from "@dragonwocky/float";
+import { Button, Dialog, Input } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function WithAForm() {
@@ -7,22 +7,23 @@ export default function WithAForm() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Rename</Button>
-      <Modal open={open()} label="Rename" onClose={() => setOpen(false)}>
-        <Form
-          onSubmit={() => true}
-          actions={
-            <>
-              <Button type="reset">Cancel</Button>
-              <Button accent type="submit">
-                Rename
-              </Button>
-            </>
-          }
-        >
-          <Heading level={2}>Rename document</Heading>
-          <Input label="Name" value={name()} setValue={setName} />
-        </Form>
-      </Modal>
+      <Dialog
+        open={open()}
+        title="Rename document"
+        description="Its new name shows wherever it's listed."
+        onClose={() => setOpen(false)}
+        onSubmit={() => true}
+        actions={
+          <>
+            <Button type="reset">Cancel</Button>
+            <Button variant="accent" type="submit">
+              Rename
+            </Button>
+          </>
+        }
+      >
+        <Input label="Name" value={name()} setValue={setName} />
+      </Dialog>
     </>
   );
 }

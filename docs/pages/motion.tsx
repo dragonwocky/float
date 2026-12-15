@@ -11,5 +11,4 @@ export default {
       description: "An animation's length, or 0 when reduced motion is asked for.",
     },
   ],
-  dos: ["Use Tailwind's `motion-reduce:` for animations written in CSS."],
 } satisfies Doc;

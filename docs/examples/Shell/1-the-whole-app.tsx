@@ -1,7 +1,8 @@
 import {
+  Command,
   Palette,
-  setPalette,
-  type Command,
+  setCommand,
+  type PaletteItem,
   Page,
   Profile,
   Route,
@@ -18,7 +19,7 @@ import House from "@lucide/solid/icons/house";
 import SearchIcon from "@lucide/solid/icons/search";
 import Settings from "@lucide/solid/icons/settings";
 
-const pages: Command[] = [
+const pages: PaletteItem[] = [
   { group: "Pages", label: "Home", href: "#", icon: () => <House /> },
   { group: "Pages", label: "Projects", href: "#", icon: () => <FolderKanban /> },
   { group: "Pages", label: "Settings", href: "#", icon: () => <Settings /> },
@@ -36,10 +37,12 @@ const search = (typed: string) =>
 export default function TheWholeApp() {
   return (
     <Shell>
-      <Palette search={search} />
+      <Command>
+        <Palette search={search} />
+      </Command>
       <Toasts />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setPalette(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommand(true)}>
           <SearchIcon />
         </Item>
         {pages.map((page) => (

@@ -125,7 +125,7 @@ export default function Combobox(props: {
           style={{ "anchor-name": `--${control.id}` }}
           class={[
             inputClass(props.error),
-            "flex flex-wrap items-center gap-1.5 min-h-8 px-1.5 py-1 cursor-text",
+            "flex flex-wrap items-center gap-1.5 min-h-10 px-2 py-1.75 cursor-text",
             "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
           ]}
         >
@@ -193,7 +193,7 @@ export default function Combobox(props: {
               setOpen(false);
               add(text());
             }}
-            class="grow w-0 min-w-24 h-6 px-1.5 bg-transparent text-sm/5 outline-none placeholder:text-fl-subtle"
+            class="grow w-0 min-w-24 h-6 px-2 bg-transparent text-sm/5 outline-none placeholder:text-fl-subtle"
           />
           <ul
             ref={(el) => {
@@ -208,7 +208,7 @@ export default function Combobox(props: {
             style={{ "position-anchor": `--${control.id}` }}
             class={[
               // as a Select's dropdown: an overlay, below unless there's no room
-              "inset-auto m-0 my-1 p-1 rounded-lg border-0 ring ring-fl-border bg-fl-raised text-fl-fg",
+              "inset-auto m-0 my-1 p-1.75 rounded-lg border-0 ring ring-fl-border bg-fl-raised text-fl-fg",
               "shadow-xs dark:shadow-md min-w-[anchor-size(width)] max-h-60 overflow-y-auto",
               "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]",
               popupMotion,
@@ -227,10 +227,10 @@ export default function Combobox(props: {
                   onClick={() => add(suggestion)}
                   onPointerMove={() => setActive(i())}
                   class={[
-                    // as a Select's options, with corners concentric with the dropdown's
-                    "flex items-center rounded-[calc(var(--radius-lg)-var(--spacing))] px-2 py-1.5 text-sm cursor-pointer",
-                    "hover:bg-fl-hover",
-                    active() === i() && "bg-fl-hover",
+                    // as a Select's options
+                    "flex items-center rounded-[calc(var(--radius-lg)-1px)] px-3 py-2 text-sm/5 cursor-pointer",
+                    "hover:bg-fl-selected",
+                    active() === i() && "bg-fl-selected",
                   ]}
                 >
                   {/* inside, as truncated text's clip is widened with margins, which would pull

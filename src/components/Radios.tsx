@@ -47,13 +47,13 @@ export default function Radios(props: {
                     checked={option.value === props.value}
                     disabled={option.disabled}
                     onChange={() => props.setValue?.(option.value)}
-                    class={["size-4 rounded-full", checkClass(props.error)]}
+                    class={["size-5 rounded-full", checkClass(props.error, true)]}
                   />
                 </span>
                 <span class="flex flex-col gap-y-1.5">
                   <span data-bone="text">{option.label}</span>
                   <Show when={option.description}>
-                    <span class="text-xs text-fl-muted">{option.description}</span>
+                    <span class="text-sm text-fl-muted">{option.description}</span>
                   </Show>
                 </span>
               </label>

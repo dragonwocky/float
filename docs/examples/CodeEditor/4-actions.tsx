@@ -1,4 +1,4 @@
-import { Action, Button, CodeEditor, Icon, Input, Stack } from "@dragonwocky/float";
+import { Button, CodeEditor, Icon, Input, Stack } from "@dragonwocky/float";
 import Braces from "@lucide/solid/icons/braces";
 import { createSignal } from "solid-js";
 
@@ -14,14 +14,15 @@ export default function Actions() {
       value={code()}
       setValue={setCode}
       toolbar={
-        <Action
+        <Button
+          size="sm"
           label="Format"
           onClick={() => setCode(`${JSON.stringify(JSON.parse(code()), null, 2)}\n`)}
         >
           <Icon>
             <Braces />
           </Icon>
-        </Action>
+        </Button>
       }
       actions={
         <Stack direction="horizontal" gap="related" align="end" class="w-full">
@@ -34,7 +35,7 @@ export default function Actions() {
               setValue={setVersion}
             />
           </div>
-          <Button accent>Save version</Button>
+          <Button variant="accent">Save version</Button>
         </Stack>
       }
     />

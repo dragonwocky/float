@@ -1,41 +1,48 @@
 import {
-  Badge,
   Button,
   Code,
   Heading,
-  Input,
   Link,
   Stack,
-  Table,
+  Surface,
   Text,
   getScheme,
-  Title,
+  Segmented,
+  setScheme,
+  type Scheme,
+  Dot,
+  Input,
 } from "@dragonwocky/float";
-import { createMemo, createSignal, For, onSettled } from "solid-js";
+import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 
 type RGB = [number, number, number];
 
-// full class names, so tailwind generates them
-const surfaces = {
-    canvas: "bg-fl-canvas",
-    surface: "bg-fl-surface",
-    raised: "bg-fl-raised",
-    border: "bg-fl-border",
-    hover: "bg-fl-hover",
-    selected: "bg-fl-selected",
-  },
-  texts = {
+// every colour token, as --fl-*, in the groups they're used in; not --color-fl-*, which tailwind
+// only emits when a class uses them
+const tokens = {
+  Surfaces: ["canvas", "surface", "raised", "header"],
+  Fills: ["hover", "selected", "tint", "tint-hover"],
+  Text: ["fg", "muted", "subtle", "on-tint", "on-accent"],
+  "Base, accent and lines": ["base", "accent", "accent-legible", "border", "scrim"],
+  "Info and success": ["info", "info-fill", "success", "success-fill"],
+  "Warning and danger": ["warning", "warning-fill", "danger", "danger-fill"],
+};
+
+// full class names, so tailwind generates them; keyed by token, as a swatch shows its contrast
+const texts = {
     fg: "text-fl-fg",
     muted: "text-fl-muted",
     subtle: "text-fl-subtle",
-    accent: "text-fl-accent",
+    "accent-legible": "text-fl-accent",
     info: "text-fl-info",
     success: "text-fl-success",
     warning: "text-fl-warning",
     danger: "text-fl-danger",
   },
   backgrounds = { canvas: "bg-fl-canvas", surface: "bg-fl-surface", raised: "bg-fl-raised" },
-  themed = ["--fl-base", "--fl-accent"];
+  themed = ["--fl-base", "--fl-accent"],
+  // the swatches that pick a colour: each one's index in themed
+  pickers: Record<string, number> = { base: 0, accent: 1 };
 
 // wcag's relative luminance of an srgb colour, 0 to 255 a channel
 const channel = (value: number) => {
@@ -58,9 +65,34 @@ const pixel = document.createElement("canvas").getContext("2d", { willReadFreque
     const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data;
     return [r, g, b];
   },
+  // with its opacity, read from a cleared pixel
+  rgbaOf = (colour: string) => {
+    pixel.clearRect(0, 0, 1, 1);
+    toRgb(colour);
+    return [...pixel.getImageData(0, 0, 1, 1).data];
+  },
   varRgb = (name: string) =>
     toRgb(getComputedStyle(document.documentElement).getPropertyValue(name)),
+  // as hex, with its opacity if it's see-through, e.g. "#ffffff at 2%"
   hexOf = (rgb: RGB) => `#${rgb.map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+
+// srgb, 0 to 255 a channel, as oklch, by björn ottosson's oklab: rounded for reading, e.g.
+// "oklch(0.62 0.214 260)", with its opacity if it's see-through. worked out here, as the
+// browser's own oklch(from …) loses a mixed colour's hue
+const oklchOf = ([r, g, b, alpha]: number[]) => {
+  const [lr, lg, lb] = [r, g, b].map(channel),
+    l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb),
+    m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb),
+    s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb),
+    lightness = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    chroma = +Math.hypot(a, bb).toFixed(3),
+    // a grey has none, as css writes it
+    hue = chroma ? Math.round(((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360) : "none",
+    see = alpha < 255 ? ` / ${Math.round((alpha / 255) * 100)}%` : "";
+  return `oklch(${+lightness.toFixed(2)} ${chroma} ${hue}${see})`;
+};
 
 // wcag's levels for 14px text
 const level = (ratio: number) =>
@@ -79,6 +111,20 @@ export default function Theming() {
     readValues = () => setValues(themed.map((name) => hexOf(varRgb(name)))),
     // drawn once, hidden, so every colour is read after one style recalc
     probes: Record<string, HTMLElement> = {},
+    swatches: Record<string, HTMLElement> = {},
+    // each token's value, read again as the colours or theme change
+    oklchs = createMemo(() => {
+      picked();
+      getScheme();
+      return Object.fromEntries([
+        ...Object.entries(swatches).map(([name, el]) => [
+          name,
+          oklchOf(rgbaOf(getComputedStyle(el).backgroundColor)),
+        ]),
+        // the pickers' own, as they're drawn as fields
+        ...Object.entries(pickers).map(([name, i]) => [name, oklchOf(rgbaOf(values()[i]))]),
+      ]) as Record<string, string>;
+    }),
     ratios = createMemo(() => {
       picked();
       getScheme();
@@ -94,6 +140,7 @@ export default function Theming() {
   // input fires many times a frame while dragging, but only the last colour is drawn
   let frame = 0;
   const pick = (name: string, value: string) => {
+    setValues((all) => all.with(themed.indexOf(name), value));
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       style.setProperty(name, value);
@@ -104,120 +151,130 @@ export default function Theming() {
     readValues();
     setPicked((n) => n + 1);
   });
-  return (
-    <Stack gap="group" class="max-w-4xl">
-      <Title
-        title="Theming"
-        description="Every colour is worked out from two: a base, which tints the neutrals, and an accent. Dark mode is worked out from the same two."
+  // a token's colour; base and accent's pick one
+  // a token's colour; base and accent's is float's colour Input, to pick one with
+  const swatch = (name: string) =>
+    pickers[name] === undefined ? (
+      <div
+        ref={(el) => (swatches[name] = el)}
+        style={{ background: `var(--fl-${name})` }}
+        class="size-8 shrink-0 rounded-md border border-fl-border"
       />
-      <Stack gap="section">
-        <section>
-          <Stack>
-            <Heading level={2}>Choose your colours</Heading>
-            <Stack gap="group">
-              <Text>
-                Set either in your CSS, after importing float. Any colour works: the base's
-                lightness is ignored, so the neutrals stay as readable.
-              </Text>
-              <Code
-                lang="css"
-                code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
-              />
-              <Text>Or try some here, on every page, until you reload.</Text>
-              <Stack direction="horizontal" gap="group" align="end">
-                <For each={["Base", "Accent"]}>
-                  {(label, i) => (
-                    <Input
-                      label={label}
-                      type="color"
-                      value={values()[i()]}
-                      setValue={(value) => pick(themed[i()], value)}
-                    />
-                  )}
-                </For>
-                <Button
-                  onClick={() => {
-                    cancelAnimationFrame(frame);
-                    themed.forEach((name) => style.removeProperty(name));
-                    readValues();
-                    setPicked((n) => n + 1);
-                  }}
-                >
-                  Reset
-                </Button>
-              </Stack>
-            </Stack>
-          </Stack>
-        </section>
-        <section>
-          <Stack>
-            <Heading level={2}>Surfaces</Heading>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-6">
-              <For each={Object.entries(surfaces)}>
-                {([name, bg]) => (
+    ) : (
+      <Input
+        type="color"
+        label={`Pick the ${name} colour`}
+        hideLabel
+        value={values()[pickers[name]]}
+        setValue={(value) => pick(themed[pickers[name]], value)}
+        // as small as the other swatches
+        class="size-8!"
+      />
+    );
+  return (
+    <Stack gap="section">
+      <Text tone="muted" size="large">
+        Every colour is worked out from two: a base, which tints the neutrals, and an accent.
+      </Text>
+      <section>
+        <Stack gap="group">
+          <Heading level={3}>Colours</Heading>
+          <Text>
+            Set a base and accent in your CSS, after importing float. Any colour works: the base's
+            lightness is ignored, so the neutrals stay as readable.
+          </Text>
+          <Code
+            lang="css"
+            code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
+          />
+          <Text>
+            Dark mode is worked out from the same two, and follows the device's scheme in the
+            stylesheet alone, so it's right before any script runs. Your own styles can use
+            Tailwind's <code>dark:</code> variant, which follows a chosen scheme too. To read or
+            choose one from code, see <Link href="/#scheme">scheme</Link>.
+          </Text>
+          <Text>
+            On each text colour's swatch, a dot for its lowest contrast on any background, as WCAG
+            measures it, with each on hover. 14px text needs 4.5.
+          </Text>
+          <Surface title="Tokens" description={<code>--fl-*</code>} pad="loose">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8">
+              <For each={Object.entries(tokens)}>
+                {([group, names]) => (
                   <Stack gap="related">
-                    <div class={["h-12 rounded-md border border-fl-border", bg]} />
                     <Text size="small" tone="muted">
-                      <code>fl-{name}</code>
+                      {group}
                     </Text>
+                    <For each={names}>
+                      {(name) => {
+                        // built once, so the swatch read for its value is the one on the page
+                        const el = swatch(name);
+                        return (
+                          <div class="flex items-center gap-x-3">
+                            {/* a text colour's worst contrast on any background, as a dot */}
+                            <Show when={ratios()[name]} fallback={el}>
+                              {(on) => (
+                                <Dot
+                                  tone={level(Math.min(...on())).tone}
+                                  label={Object.keys(backgrounds)
+                                    .map(
+                                      (bg, i) =>
+                                        `${on()[i].toFixed(1)} on fl-${bg}, ${level(on()[i]).label}`,
+                                    )
+                                    .join("; ")}
+                                >
+                                  {el}
+                                </Dot>
+                              )}
+                            </Show>
+                            <div class="min-w-0">
+                              <Text>{name}</Text>
+                              <Text size="small" tone="muted" class="font-mono">
+                                {oklchs()[name]}
+                              </Text>
+                            </div>
+                          </div>
+                        );
+                      }}
+                    </For>
                   </Stack>
                 )}
               </For>
             </div>
-          </Stack>
-        </section>
-        <section>
-          <Stack>
-            <Heading level={2}>Contrast</Heading>
-            <Stack gap="group">
-              <Text>
-                Each text colour on each background, as WCAG measures it, for the colours and theme
-                you're seeing. 14px text needs 4.5, which every colour meets with any base and
-                accent.
+            <Stack direction="horizontal" gap="group" justify="between" class="mt-8">
+              <Text tone="muted">
+                Pick a base or accent by its swatch to try it, until you reload.
               </Text>
-              <Table
-                // the same rows throughout, so only their numbers change
-                rows={Object.keys(texts) as (keyof typeof texts)[]}
-                columns={[
-                  {
-                    label: "Text",
-                    header: true,
-                    cell: (text) => <span class={texts[text]}>fl-{text}</span>,
-                  },
-                  ...Object.keys(backgrounds).map((bg, i) => ({
-                    label: `On fl-${bg}`,
-                    cell: (text: keyof typeof texts) => {
-                      const ratio = () => ratios()[text]?.[i] ?? 0;
-                      return (
-                        <Stack direction="horizontal" gap="related">
-                          <span class="tabular-nums">{ratio().toFixed(1)}</span>
-                          <Badge tone={level(ratio()).tone}>{level(ratio()).label}</Badge>
-                        </Stack>
-                      );
-                    },
-                  })),
+              {/* the page's scheme, as the sidebar's switch sets it: tokens are only on the root */}
+              <Segmented
+                label="Scheme"
+                value={getScheme()}
+                setValue={(to) => setScheme(to as Scheme)}
+                options={[
+                  { value: "light", label: "Light" },
+                  { value: "dark", label: "Dark" },
                 ]}
+                class="ml-auto"
               />
-              <div aria-hidden="true" class="hidden">
-                <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
-                  {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
-                </For>
-              </div>
+              <Button
+                onClick={() => {
+                  cancelAnimationFrame(frame);
+                  themed.forEach((name) => style.removeProperty(name));
+                  readValues();
+                  setPicked((n) => n + 1);
+                }}
+              >
+                Reset
+              </Button>
             </Stack>
-          </Stack>
-        </section>
-        <section>
-          <Stack>
-            <Heading level={2}>Dark mode</Heading>
-            <Text>
-              Dark mode follows the device's scheme in the stylesheet alone, so it's right before
-              any script runs. Your own styles can use Tailwind's <code>dark:</code> variant, which
-              follows a chosen scheme too. To read or choose one from code, see{" "}
-              <Link href="/utilities/scheme">scheme</Link>.
-            </Text>
-          </Stack>
-        </section>
-      </Stack>
+            <div aria-hidden="true" class="hidden">
+              <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
+                {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
+              </For>
+            </div>
+          </Surface>
+        </Stack>
+      </section>
     </Stack>
   );
 }

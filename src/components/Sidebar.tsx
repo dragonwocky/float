@@ -20,6 +20,7 @@ import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
+import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
 
@@ -74,6 +75,9 @@ function Item(
     active = () => {
       if (props.current) return true;
       if (!("href" in props)) return false;
+      // a link to a Section, e.g. /#billing, is while it's the one in view
+      const [page, hash] = props.href.split("#");
+      if (hash !== undefined) return (!page || route().pathname === page) && seenSection() === hash;
       // without trailing slashes, so the root's is "", which no other page is under
       const path = route().pathname.replace(/\/$/, ""),
         href = props.href.replace(/\/$/, "");
@@ -142,9 +146,12 @@ function Group(
     // whether one of its links is the page open, read once they've updated
     [inside, setInside] = createSignal(false);
   let $links: HTMLDivElement | undefined;
-  createEffect(route, () => {
-    requestAnimationFrame(() => setInside(!!$links?.querySelector("[aria-current=page]")));
-  });
+  createEffect(
+    () => [route(), seenSection()],
+    () => {
+      requestAnimationFrame(() => setInside(!!$links?.querySelector("[aria-current=page]")));
+    },
+  );
   return (
     <div
       role="group"
@@ -318,13 +325,15 @@ export default function Sidebar(
       pressed = grab = undefined;
     };
 
+  const showCurrent = () =>
+    $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" });
   // closes over the page it's opened, and keeps the link to it in view
   createEffect(route, () => {
     if (!wide.matches) setCollapsed(true);
-    requestAnimationFrame(() =>
-      $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" }),
-    );
+    requestAnimationFrame(showCurrent);
   });
+  // and to the section scrolled to
+  createEffect(seenSection, () => void requestAnimationFrame(showCurrent));
 
   // beside the current link, sliding there from the last as the page changes; groups' links can
   // all be current, e.g. a group's icon on the rail, so the first shown is. given the link
@@ -358,10 +367,14 @@ export default function Sidebar(
   };
   onSettled(() => {
     if (!$nav || !$foot) return;
+    let padded = false;
     const current = new MutationObserver(() => placeBar(true)),
       resized = new ResizeObserver(() => {
         // links scrolled to, e.g. by focus, stop above the actions rather than under them
         $foot!.parentElement!.style.scrollPaddingBottom = `${$foot!.offsetHeight}px`;
+        // again, as the first frame's was before there was room for them
+        if (!padded) showCurrent();
+        padded = true;
         placeBar(false);
       });
     // class too, as links are hidden and shown as it collapses

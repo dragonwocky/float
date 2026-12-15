@@ -1,18 +1,22 @@
 import { Code, Tabs, Text } from "@dragonwocky/float";
 import { dynamic } from "@solidjs/web";
-import { Show } from "solid-js";
+import { Show, untrack } from "solid-js";
 
+import { slug } from "./commands";
 import type { Example as ExampleType } from "./docs";
 
 // an example as it renders, and the code that renders it
 export default function Example(props: { example: ExampleType }) {
-  const Preview = dynamic(() => props.example.render);
+  const Preview = dynamic(() => props.example.render),
+    // its own, as a tab's id goes in the address, and every example is on the one page; read
+    // once, as tabs are told apart by identity, which a getter remaking them each read loses
+    id = untrack(() => `${slug(props.example.dir)}-${props.example.name}`);
   return (
     <Tabs
       label={props.example.title}
       tabs={[
         {
-          id: "preview",
+          id: `${id}-preview`,
           label: "Preview",
           content: () => (
             // stands for the page, not a Surface, so cards in examples keep their borders; a canvas
@@ -38,7 +42,7 @@ export default function Example(props: { example: ExampleType }) {
           ),
         },
         {
-          id: "code",
+          id: `${id}-code`,
           label: "Code",
           content: () => <Code code={props.example.source} lang="tsx" />,
         },

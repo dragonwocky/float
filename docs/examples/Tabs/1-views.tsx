@@ -1,5 +1,6 @@
 import {
   Badge,
+  Button,
   Icon,
   List,
   Row,
@@ -29,7 +30,6 @@ export default function Views() {
     <Stack gap="group">
       <Title title="Website" parents={[{ label: "Projects", href: "#" }]}>
         <Menu
-          label="Project actions"
           items={[
             { label: "Rename", icon: () => <Pencil />, onSelect: () => {} },
             { label: "Duplicate", icon: () => <Copy />, onSelect: () => {} },
@@ -37,9 +37,11 @@ export default function Views() {
             { label: "Delete", icon: () => <Trash />, danger: true, onSelect: () => {} },
           ]}
         >
-          <Icon>
-            <Ellipsis />
-          </Icon>
+          <Button label="Project actions">
+            <Icon>
+              <Ellipsis />
+            </Icon>
+          </Button>
         </Menu>
       </Title>
       <Tabs
