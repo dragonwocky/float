@@ -52,9 +52,31 @@ const nameOf = (path: string) =>
     return words.charAt(0).toUpperCase() + words.slice(1);
   };
 
+// each group's pages in reading order: what's used together, and a component's parts after it
+const order = [
+  ...["Shell", "Sidebar", "SidebarGroup", "SidebarItem", "Page", "Command"],
+  ...["Route", "Section", "Tabs", "Pagination", "Palette"],
+  ...["Stack", "Surface", "SurfaceInner", "Separator", "AspectRatio", "ScrollArea"],
+  ...["List", "ListRow", "ListEmpty", "Table", "Canvas", "CanvasLayer"],
+  ...["Heading", "Title", "Text", "Link", "Bullets", "Numbers", "Kbd", "Code", "Icon"],
+  ...["Avatar", "AvatarGroup"],
+  ...["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu", "Profile"],
+  ...["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "Search"],
+  ...["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
+  ...["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
+  ...["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
+  ...["Modal", "Dialog", "Popover", "Tooltip"],
+  ...["locale", "motion", "router", "scheme", "shortcuts"],
+];
+
 const docs = Object.entries(pages)
-    .map(([path, doc]) => ({ name: nameOf(path), ...doc }))
-    .sort((a, b) => a.name.localeCompare(b.name)),
+    .map(([path, doc]) => {
+      const name = nameOf(path);
+      // a new page is placed by hand, so it's never left at the end unnoticed
+      if (!order.includes(name)) throw new Error(`docs: add ${name} to the pages' order`);
+      return { name, ...doc };
+    })
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name)),
   examples = (dir: string): Example[] =>
     Object.keys(rendered)
       .filter((path) => path.split("/").at(-2) === dir)
