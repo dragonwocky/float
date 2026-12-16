@@ -1,4 +1,4 @@
-import { Code, Tabs, Text } from "@dragonwocky/float";
+import { Code, Tabs } from "@dragonwocky/float";
 import { dynamic } from "@solidjs/web";
 import { Show, untrack } from "solid-js";
 
@@ -12,41 +12,35 @@ export default function Example(props: { example: ExampleType }) {
     // once, as tabs are told apart by identity, which a getter remaking them each read loses
     id = untrack(() => `${slug(props.example.dir)}-${props.example.name}`);
   return (
-    <Tabs
-      label={props.example.title}
-      tabs={[
-        {
-          id: `${id}-preview`,
-          label: "Preview",
-          content: () => (
-            // stands for the page, not a Surface, so cards in examples keep their borders; a canvas
-            // fills it to its edges, as it would a page. clipped, not hidden, which would take the snapping
-            // of Sections in it away from the page
-            <div
-              class={[
-                "@container overflow-clip rounded-lg border border-fl-border bg-fl-canvas",
-                props.example.dir !== "Canvas" && "p-6 sm:p-10",
-              ]}
-            >
-              <Show
-                when={props.example.render}
-                fallback={
-                  <Text tone="muted">
-                    You're looking at it: this site's shell has one, and a second would clash.
-                  </Text>
-                }
+    // without a preview, e.g. the shell's own, its code alone
+    <Show when={props.example.render} fallback={<Code code={props.example.source} lang="tsx" />}>
+      <Tabs
+        label={props.example.title}
+        tabs={[
+          {
+            id: `${id}-preview`,
+            label: "Preview",
+            content: () => (
+              // stands for the page, not a Surface, so cards in examples keep their borders; a
+              // canvas fills it to its edges, as it would a page. clipped, not hidden, which would
+              // take the snapping of Sections in it away from the page
+              <div
+                class={[
+                  "@container overflow-clip rounded-lg border border-fl-border bg-fl-canvas",
+                  props.example.dir !== "Canvas" && "p-6 sm:p-10",
+                ]}
               >
                 <Preview />
-              </Show>
-            </div>
-          ),
-        },
-        {
-          id: `${id}-code`,
-          label: "Code",
-          content: () => <Code code={props.example.source} lang="tsx" />,
-        },
-      ]}
-    />
+              </div>
+            ),
+          },
+          {
+            id: `${id}-code`,
+            label: "Code",
+            content: () => <Code code={props.example.source} lang="tsx" />,
+          },
+        ]}
+      />
+    </Show>
   );
 }
