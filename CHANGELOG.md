@@ -21,6 +21,7 @@
 
 ### Added
 
+- Time: a field for a time of day, typed a part at a time in the reader's own 12 or 24 hour clock, or picked from the browser's list with its clock button; `value` as HH:MM, undefined when empty, and `min`, `max` and `step` in minutes.
 - Strings: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Strings value={{ ... }}>`; any left out are the ones around it, or English. `english` lists them all, and `useStrings` reads them for an app's own components.
 - Motion: lengths and easings as CSS variables, `--fl-duration-instant` (75ms), `-fast` (100ms), `-moderate` (150ms) and `-slow` (300ms), and `--fl-ease`, `-out`, `-in-out` and `-snap`, which float's transitions and animations use. `reduce-motion` on the root, for an in-app setting, zeroes them, and `motion-safe:`, `motion-reduce:` and `duration` follow it as they do `prefers-reduced-motion`.
 - EmptyState: what's shown where there's nothing yet, e.g. a page with no projects: an `icon` in a tile, its `title`, why, and `actions`, centred.

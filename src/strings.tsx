@@ -23,6 +23,8 @@ const english = {
   anyDate: "Any date",
   clearDate: "Clear date",
   clearDates: "Clear dates",
+  // Time
+  chooseTime: "Choose time",
   // Pagination
   previousPage: "Previous page",
   nextPage: "Next page",

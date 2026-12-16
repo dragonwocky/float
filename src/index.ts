@@ -116,6 +116,7 @@ export { default as Text } from "./components/Text";
 export * from "./components/Text";
 export { default as Textarea } from "./components/Textarea";
 export * from "./components/Textarea";
+export { default as Time } from "./components/Time";
 export { default as Title } from "./components/Title";
 export * from "./components/Title";
 export { default as Toaster } from "./components/Toaster";
