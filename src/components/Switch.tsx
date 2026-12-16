@@ -21,8 +21,17 @@ export default function Switch(props: {
 }) {
   const id = createUniqueId();
   return (
-    <label data-untrimmed class={["inline-flex", checkLabelClass, props.class]}>
-      <span class="flex items-center h-lh">
+    // across its field, with the switch at the end, so a column of them lines up on the right;
+    // alone where its label's hidden, e.g. in a table's cell, with no gap before it
+    <label
+      data-untrimmed
+      class={[
+        props.hideLabel ? "inline-flex" : "flex flex-row-reverse justify-between",
+        checkLabelClass,
+        props.class,
+      ]}
+    >
+      <span class="shrink-0 flex items-center h-lh">
         <input
           type="checkbox"
           // @ts-expect-error -- the switch attribute isn't typed yet
