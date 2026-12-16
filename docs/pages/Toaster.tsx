@@ -9,14 +9,20 @@ export default {
   props: [
     {
       name: "toast(message, options?)",
-      type: "(string, { description?, dismissable? }) => () => void",
+      type: "(string, { description?, dismissable?, action?, duration? }) => () => void",
       description:
-        "Shows a neutral toast, until it's closed; with a `description`, the message is its title. Returns what closes it, e.g. for one that's `dismissable: false`, with no close button, once what it's about has finished.",
+        "Shows a neutral toast, until it's closed; with a `description`, the message is its title. Returns what closes it, e.g. for one that's `dismissable: false`, with no close button, once what it's about has finished. An `action`, `{ label, onClick }`, is a button beside the message, e.g. Undo, which closes it once clicked. A `duration` in milliseconds closes it after that long, paused while it's hovered or focused; without one it stays, so it can be read at any pace.",
     },
     {
       name: "toast.info, .success, .warning, .danger",
-      type: "(string, { description?, dismissable? }) => () => void",
+      type: "(string, { description?, dismissable?, action?, duration? }) => () => void",
       description: "Shows one in that tone, with its icon.",
+    },
+    {
+      name: "toast.promise(promise, messages, options?)",
+      type: "(Promise<T>, { loading, success, error }, ToastOptions) => Promise<T>",
+      description:
+        "Shows `loading` with a Spinner while the promise is pending, then `success` or `error`, each a string or made from what it settled with, as a success or danger toast with `options`. Returns the promise.",
     },
     { name: "class", type: "Class", description: "On `<Toaster />`, its region, e.g. to move it." },
   ],
