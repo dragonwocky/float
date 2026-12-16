@@ -2,6 +2,7 @@ import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { For, Show } from "solid-js";
 
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -30,13 +31,14 @@ export default function Pagination(props: {
   next?: string;
   class?: Class;
 }) {
+  const words = useStrings();
   const arrow = "flex size-8 items-center justify-center p-0";
   return (
     <Show when={props.pages > 1}>
       <nav aria-label={props.label} class={["flex items-center justify-end gap-1", props.class]}>
         <Button
           size="sm"
-          label={props.previous ?? "Previous page"}
+          label={props.previous ?? words.previousPage}
           disabled={props.page <= 1}
           onClick={() => props.setPage(props.page - 1)}
           class={arrow}
@@ -54,7 +56,7 @@ export default function Pagination(props: {
             ) : (
               <button
                 type="button"
-                aria-label={`Page ${item}`}
+                aria-label={words.page(item)}
                 aria-current={props.page === item ? "page" : undefined}
                 onClick={() => props.setPage(item)}
                 class={[
@@ -71,7 +73,7 @@ export default function Pagination(props: {
         </For>
         <Button
           size="sm"
-          label={props.next ?? "Next page"}
+          label={props.next ?? words.nextPage}
           disabled={props.page >= props.pages}
           onClick={() => props.setPage(props.page + 1)}
           class={arrow}

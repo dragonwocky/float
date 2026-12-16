@@ -1,6 +1,7 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
+import { useStrings } from "../strings";
 import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
@@ -27,6 +28,7 @@ export default function Combobox(
     class?: Class;
   },
 ) {
+  const words = useStrings();
   const [text, setText] = createSignal(""),
     [open, setOpen] = createSignal(false),
     // the suggestion the arrow keys are on, which enter adds; none, so enter adds what's typed
@@ -131,7 +133,7 @@ export default function Combobox(
                 <button
                   type="button"
                   disabled={props.disabled}
-                  aria-label={`Remove ${value}`}
+                  aria-label={words.remove(value)}
                   // pressed, it leaves focus where it is, so the field keeps it and its list stays
                   // as it was
                   onMouseDown={(event) => event.preventDefault()}

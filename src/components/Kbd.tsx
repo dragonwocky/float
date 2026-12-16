@@ -5,17 +5,22 @@ import Option from "@lucide/solid/icons/option";
 import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 
 // symbol keys as icons, named for screen readers
-const icons: Record<string, { icon: () => JSX.Element; label: string }> = {
-  "⌘": { icon: () => <Command aria-hidden="true" class="size-3" />, label: "Command" },
-  "⇧": { icon: () => <ArrowBigUp aria-hidden="true" class="size-3" />, label: "Shift" },
-  "⌥": { icon: () => <Option aria-hidden="true" class="size-3" />, label: "Option" },
-  "⌃": { icon: () => <ChevronUp aria-hidden="true" class="size-3" />, label: "Control" },
+const icons: Record<
+  string,
+  { icon: () => JSX.Element; label: "command" | "shift" | "option" | "control" }
+> = {
+  "⌘": { icon: () => <Command aria-hidden="true" class="size-3" />, label: "command" },
+  "⇧": { icon: () => <ArrowBigUp aria-hidden="true" class="size-3" />, label: "shift" },
+  "⌥": { icon: () => <Option aria-hidden="true" class="size-3" />, label: "option" },
+  "⌃": { icon: () => <ChevronUp aria-hidden="true" class="size-3" />, label: "control" },
 };
 
 export default function Kbd(props: ParentProps<{ class?: Class }>) {
+  const words = useStrings();
   const symbol = () => (typeof props.children === "string" ? icons[props.children] : undefined);
   return (
     <kbd
@@ -32,7 +37,7 @@ export default function Kbd(props: ParentProps<{ class?: Class }>) {
             {/* text, so it has a baseline to sit on as letter keys do, rather than its bottom edge */}
             <span aria-hidden="true">{"​"}</span>
             {key().icon()}
-            <span class="sr-only">{key().label}</span>
+            <span class="sr-only">{words[key().label]}</span>
           </>
         )}
       </Show>

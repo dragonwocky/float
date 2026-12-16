@@ -1,6 +1,7 @@
 import { createSignal, For } from "solid-js";
 
 import { label, parse } from "../calendar";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
@@ -17,14 +18,15 @@ export default function DateField(
     class?: Class;
   },
 ) {
+  const words = useStrings();
   // counts openings, so each draws a new Calendar, at the chosen day's month
   const [opened, setOpened] = createSignal(0);
   let $popover: HTMLElement | undefined;
   return (
     <DatePopup
       {...props}
-      text={props.value ? label.format(parse(props.value)) : "Any date"}
-      clearLabel="Clear date"
+      text={props.value ? label.format(parse(props.value)) : words.anyDate}
+      clearLabel={words.clearDate}
       onClear={props.value ? () => props.setValue(undefined) : undefined}
       onToggle={(open) => open && setOpened((n) => n + 1)}
       popover={(el) => ($popover = el)}

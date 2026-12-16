@@ -3,6 +3,7 @@ import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { createSignal, createUniqueId, onSettled, type ParentProps } from "solid-js";
 
 import { duration } from "../motion";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Heading from "./Heading";
@@ -50,8 +51,6 @@ const [seenSection, setSeenSection] = createSignal<string>(),
     read();
   };
 
-const labels = { [-1]: "Previous section", 1: "Next section" };
-
 // a part of a page, with its title, at least as tall as the Page unless natural, which snaps to
 // it as it's scrolled; its arrows go to the section before and after it
 export default function Section(
@@ -65,6 +64,7 @@ export default function Section(
     class?: Class;
   }>,
 ) {
+  const words = useStrings();
   let $section: HTMLElement | undefined;
   const heading = createUniqueId(),
     [first, setFirst] = createSignal(true),
@@ -75,9 +75,7 @@ export default function Section(
       if (!to) return;
       to.scrollIntoView({ behavior: duration(1) ? "smooth" : "instant", block: "start" });
       // on to its arrow the same way, so pressing again keeps going; or it, at the end
-      const arrow = to.querySelector<HTMLButtonElement>(
-        `button[aria-label="${labels[by]}"]:not(:disabled)`,
-      );
+      const arrow = to.querySelector<HTMLButtonElement>(`button[data-go="${by}"]:not(:disabled)`);
       (arrow ?? to).focus({ preventScroll: true });
     };
   // once the sections around it are in the page
@@ -111,12 +109,24 @@ export default function Section(
             {props.title}
           </Heading>
           <Stack direction="horizontal" gap="related">
-            <Button size="sm" label={labels[-1]} disabled={first()} onClick={() => go(-1)}>
+            <Button
+              size="sm"
+              label={words.previousSection}
+              data-go="-1"
+              disabled={first()}
+              onClick={() => go(-1)}
+            >
               <Icon>
                 <ArrowUp />
               </Icon>
             </Button>
-            <Button size="sm" label={labels[1]} disabled={last()} onClick={() => go(1)}>
+            <Button
+              size="sm"
+              label={words.nextSection}
+              data-go="1"
+              disabled={last()}
+              onClick={() => go(1)}
+            >
               <Icon>
                 <ArrowDown />
               </Icon>

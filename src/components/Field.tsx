@@ -2,6 +2,7 @@ import CircleExclamationPoint from "@lucide/solid/icons/circle-exclamation-point
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, Show, type ParentProps } from "solid-js";
 
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 
 // what ties a control to its label, hint and error, spread onto it. a group's controls are
@@ -148,7 +149,8 @@ function Label(
 
 // after a label, quieter than it; read with it, so it's said too
 function Optional() {
-  return <span class="ml-1.5 font-normal text-fl-subtle">Optional</span>;
+  const words = useStrings();
+  return <span class="ml-1.5 font-normal text-fl-subtle">{words.optional}</span>;
 }
 
 // a field's error, marked with an icon so it isn't told by its colour alone

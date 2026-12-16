@@ -2,6 +2,7 @@ import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show, type ParentProps } from "solid-js";
 
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Form from "./Form";
@@ -31,6 +32,7 @@ export default function Dialog(
     class?: Class;
   }>,
 ) {
+  const words = useStrings();
   const id = createUniqueId();
   return (
     <Modal
@@ -71,7 +73,7 @@ export default function Dialog(
         <span class="absolute top-6 right-6 flex items-center h-[1cap] font-display text-xl">
           <Button
             size="sm"
-            label="Close"
+            label={words.close}
             onClick={(event) => event.currentTarget.closest("dialog")?.close()}
           >
             <Icon>

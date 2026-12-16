@@ -1,5 +1,6 @@
 import LoaderCircle from "@lucide/solid/icons/loader-circle";
 
+import { useStrings } from "../strings";
 import type { textTones } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
@@ -12,9 +13,10 @@ export default function Spinner(props: {
   tone?: keyof typeof textTones;
   class?: Class;
 }) {
+  const words = useStrings();
   return (
     <Icon
-      label={props.label ?? "Loading"}
+      label={props.label ?? words.loading}
       tone={props.tone}
       class={["[&>svg]:animate-spin motion-reduce:[&>svg]:[animation-duration:3s]", props.class]}
     >

@@ -18,6 +18,7 @@ import { route, relative } from "../router";
 import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
+import { useStrings } from "../strings";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
 import { seenSection } from "./Section";
@@ -203,17 +204,18 @@ function Group(
   );
 }
 
-const themes: { value: SchemeChoice; label: string; icon: () => JSX.Element }[] = [
-  { value: "light", label: "Light theme", icon: () => <Sun /> },
-  { value: "dark", label: "Dark theme", icon: () => <Moon /> },
-  { value: "system", label: "System theme", icon: () => <SunMoon /> },
-];
+const themes = [
+  { value: "light", label: "lightTheme", icon: () => <Sun /> },
+  { value: "dark", label: "darkTheme", icon: () => <Moon /> },
+  { value: "system", label: "systemTheme", icon: () => <SunMoon /> },
+] as const;
 
 // a Select drawn as an Item: the chosen theme's icon, and its label unless collapsed
 function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined }) {
+  const words = useStrings();
   return (
     <Select
-      label="Theme"
+      label={words.theme}
       hideLabel
       aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
       value={scheme()}
@@ -227,7 +229,7 @@ function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined 
           });
         }
       }}
-      options={themes}
+      options={themes.map((theme) => ({ ...theme, label: words[theme.label] }))}
       searchable={false}
       trigger={(theme) => (
         <>
@@ -264,6 +266,7 @@ export default function Sidebar(
     class?: Class;
   }>,
 ) {
+  const words = useStrings();
   const // open over the page, which it makes inert, as a dialog would
     over = () => narrow() && !collapsed(),
     id = createUniqueId(),
@@ -433,7 +436,7 @@ export default function Sidebar(
         style={{ width: bar() ? undefined : edge(), "--edge": edge() }}
         role={over() ? "dialog" : undefined}
         aria-modal={over() ? "true" : undefined}
-        aria-label={over() ? "Sidebar" : undefined}
+        aria-label={over() ? words.sidebar : undefined}
       >
         {/* all of it scrolls, so the scrollbar runs its full height; on the bar, only links do */}
         <div
@@ -487,7 +490,7 @@ export default function Sidebar(
               )
                 placeBar(true, link);
             }}
-            aria-label={props.label ?? "Main"}
+            aria-label={props.label ?? words.main}
             class={[
               "relative flex gap-1",
               // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
@@ -516,7 +519,7 @@ export default function Sidebar(
           >
             <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
             <Item
-              label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
+              label={collapsed() ? words.expandSidebar : words.collapseSidebar}
               shortcut={[ctrl, "["]}
               onClick={toggleSidebar}
               bar
@@ -534,7 +537,7 @@ export default function Sidebar(
           <button
             type="button"
             role="separator"
-            aria-label="Resize sidebar"
+            aria-label={words.resizeSidebar}
             aria-orientation="vertical"
             aria-controls={id}
             interestfor={tip}
@@ -582,8 +585,8 @@ export default function Sidebar(
             ]}
           >
             <div>
-              <div>Drag to resize</div>
-              <div>Click to {collapsed() ? "expand" : "collapse"}</div>
+              <div>{words.dragToResize}</div>
+              <div>{collapsed() ? words.clickToExpand : words.clickToCollapse}</div>
             </div>
           </Tooltip>
         </div>

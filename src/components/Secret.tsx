@@ -2,6 +2,7 @@ import Eye from "@lucide/solid/icons/eye";
 import EyeOff from "@lucide/solid/icons/eye-off";
 import { createSignal, Show } from "solid-js";
 
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -34,6 +35,7 @@ export default function Secret(props: {
   maxlength?: number;
   class?: Class;
 }) {
+  const words = useStrings();
   const [own, setOwn] = createSignal(false),
     [focused, setFocused] = createSignal(false),
     revealed = () => props.revealed ?? own(),
@@ -64,7 +66,7 @@ export default function Secret(props: {
         <Show when={props.revealable !== false && canToggle()}>
           <Button
             size="sm"
-            label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
+            label={(revealed() ? words.hide : words.reveal)(props.label)}
             pressed={revealed()}
             onClick={toggle}
           >
@@ -104,7 +106,7 @@ export default function Secret(props: {
           props.revealable === false || !canToggle() ? undefined : (
             <Button
               size="sm"
-              label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
+              label={(revealed() ? words.hide : words.reveal)(props.label)}
               pressed={revealed()}
               onClick={toggle}
             >

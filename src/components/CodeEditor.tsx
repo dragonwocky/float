@@ -18,6 +18,7 @@ import {
 } from "../code";
 import { conflictsIn, type Conflict } from "../diff";
 import type { Mark } from "../highlight";
+import { useStrings } from "../strings";
 import Button from "./Button";
 import Icon from "./Icon";
 
@@ -32,6 +33,7 @@ export default function CodeEditor(
     renderSpaces?: boolean;
   },
 ) {
+  const words = useStrings();
   let $pre: HTMLPreElement | undefined,
     $gutter: HTMLDivElement | undefined,
     $marks: HTMLDivElement | undefined,
@@ -56,9 +58,8 @@ export default function CodeEditor(
             start,
             end: start + props.value.split("\n")[line].length,
             level: "error",
-            title: "Resolve changes",
-            detail:
-              "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
+            title: words.resolveChanges,
+            detail: words.resolveChangesDetail,
           };
         }),
       ],
@@ -183,12 +184,12 @@ export default function CodeEditor(
         <>
           <Show when={current()}>
             <>
-              <Button size="sm" label="Keep the lines above =======" onClick={() => keep("before")}>
+              <Button size="sm" label={words.keepAbove} onClick={() => keep("before")}>
                 <Icon>
                   <ChevronsUp />
                 </Icon>
               </Button>
-              <Button size="sm" label="Keep the lines below =======" onClick={() => keep("after")}>
+              <Button size="sm" label={words.keepBelow} onClick={() => keep("after")}>
                 <Icon>
                   <ChevronsDown />
                 </Icon>

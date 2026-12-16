@@ -12,6 +12,7 @@ import {
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
 import { dots } from "../highlight";
+import { useStrings } from "../strings";
 
 // the code blanked, but for dots on its runs of spaces; tabs and newlines kept, to line up
 const underlay = (code: string) => {
@@ -34,6 +35,7 @@ export default function Code(
     renderSpaces?: boolean;
   },
 ) {
+  const words = useStrings();
   let $code: HTMLElement | undefined;
   const [comparing, setComparing] = createSignal(false),
     trailingNewline = () => !!props.showTrailingNewline && props.code.endsWith("\n"),
@@ -111,7 +113,7 @@ export default function Code(
           >
             <For
               each={shown.rows()}
-              fallback={<span class="text-fl-muted">Too much changed to compare.</span>}
+              fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
             >
               {(row) => (
                 <DiffLineView

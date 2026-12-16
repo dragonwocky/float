@@ -14,6 +14,7 @@ import {
   type Accessor,
 } from "solid-js";
 
+import { useStrings } from "../strings";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -84,6 +85,7 @@ export default function TableEditor<T>(props: {
   disabled?: boolean;
   class?: Class;
 }) {
+  const words = useStrings();
   // the add row's fields belong to no form, so a form isn't submitted with them, or stopped by them
   const detached = createUniqueId(),
     [draft, setDraft] = createSignal<T>(() => props.blank()),
@@ -322,7 +324,7 @@ export default function TableEditor<T>(props: {
                     <span class="flex items-center justify-center w-9">
                       <Show when={props.rows.length}>
                         <Checkbox
-                          label="Select all rows"
+                          label={words.selectAllRows}
                           hideLabel
                           checked={selected().length === props.rows.length}
                           mixed={selected().length > 0 && selected().length < props.rows.length}
@@ -569,7 +571,7 @@ export default function TableEditor<T>(props: {
                     <span data-own data-actions class="flex items-center justify-end h-10">
                       <Button
                         size="sm"
-                        label={props.add ?? "Add"}
+                        label={props.add ?? words.add}
                         variant={same(draft(), props.blank()) ? undefined : "accent"}
                         onClick={() => void add()}
                       >

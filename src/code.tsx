@@ -8,6 +8,7 @@ import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import Button from "./components/Button";
 import Icon from "./components/Icon";
 import { numbers, paint, type Mark } from "./highlight";
+import { useStrings } from "./strings";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
 import type { Class } from "./types";
 
@@ -228,27 +229,36 @@ function CodeFrame(
     children: JSX.Element;
   },
 ) {
-  // what copying did, until it's shown long enough to read
-  const [copied, setCopied] = createSignal<"Copied" | "Couldn't copy">();
+  const words = useStrings();
+  // whether copying worked, until it's shown long enough to read
+  const [copied, setCopied] = createSignal<boolean>();
   let resetting: ReturnType<typeof setTimeout> | undefined;
   const header = () => !!(props.files || props.filename || props.onCompare || props.toolbar),
     copy = () => (
       <Button
         size="sm"
-        label={copied() ?? (props.comparing ? "Copy diff" : "Copy")}
+        label={
+          copied() === undefined
+            ? props.comparing
+              ? words.copyDiff
+              : words.copy
+            : copied()
+              ? words.copied
+              : words.copyFailed
+        }
         onClick={async () => {
           // refused without permission, or outside https
           const done = await navigator.clipboard.writeText(props.copyText ?? props.code).then(
             () => true,
             () => false,
           );
-          setCopied(done ? "Copied" : "Couldn't copy");
+          setCopied(done);
           clearTimeout(resetting);
           resetting = setTimeout(() => setCopied(undefined), 2000);
         }}
       >
         <Icon>
-          <Show when={copied() === "Copied"} fallback={<Copy />}>
+          <Show when={copied()} fallback={<Copy />}>
             <Check />
           </Show>
         </Icon>
@@ -300,12 +310,12 @@ function CodeFrame(
                 </div>
               )}
             </Show>
-            <div role="group" aria-label="Code actions" class="flex items-center gap-1">
+            <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
               {props.toolbar}
               <Show when={props.onCompare}>
                 <Button
                   size="sm"
-                  label={props.comparing ? "Hide diff" : "Show diff"}
+                  label={props.comparing ? words.hideDiff : words.showDiff}
                   pressed={props.comparing}
                   onClick={props.onCompare}
                 >
@@ -354,7 +364,7 @@ function CodeFrame(
           </div>
         )}
         <span aria-live="polite" class="sr-only">
-          {copied() ?? ""}
+          {copied() === undefined ? "" : copied() ? words.copied : words.copyFailed}
         </span>
       </div>
     </div>

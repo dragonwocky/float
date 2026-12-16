@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
 import { navigated, route, relative } from "../router";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Heading from "./Heading";
 import Icon from "./Icon";
@@ -26,6 +27,7 @@ export default function Title(
     class?: Class;
   }>,
 ) {
+  const words = useStrings();
   let $title: HTMLDivElement | undefined;
   // the first on the page names it, so a Title further down, e.g. in an example, doesn't
   const first = () => !!$title && document.querySelector("main h1") === $title.querySelector("h1");
@@ -50,7 +52,7 @@ export default function Title(
         <div ref={(el) => ($title = el)} class="min-w-0">
           <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
             {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
-            <nav aria-label="Breadcrumbs" data-untrimmed>
+            <nav aria-label={words.breadcrumbs} data-untrimmed>
               {/* wraps whole steps onto more lines, rather than squeezing them */}
               <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <For each={props.parents}>

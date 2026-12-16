@@ -3,6 +3,7 @@ import Upload from "@lucide/solid/icons/upload";
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
+import { useStrings } from "../strings";
 import { dangerEdge } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -43,6 +44,7 @@ export default function FileDrop(
     class?: Class;
   },
 ) {
+  const words = useStrings();
   const [over, setOver] = createSignal(false),
     add = (files: Iterable<File>) => {
       const kept = [...files].filter((file) => accepts(props.accept, file));
@@ -101,13 +103,13 @@ export default function FileDrop(
             />
             <Show
               when={!props.compact}
-              fallback={
-                <span class="text-fl-fg">Choose {props.multiple ? "files" : "a file"}</span>
-              }
+              fallback={<span class="text-fl-fg">{words.chooseFiles(!!props.multiple)}</span>}
             >
               <span>
-                Drop {props.multiple ? "files" : "a file"} here, or{" "}
-                <span class="font-medium text-fl-fg underline underline-offset-2">browse</span>
+                {words.dropFiles(!!props.multiple)}{" "}
+                <span class="font-medium text-fl-fg underline underline-offset-2">
+                  {words.browse}
+                </span>
               </span>
             </Show>
             <input
@@ -135,7 +137,7 @@ export default function FileDrop(
                     <Show when={!props.disabled}>
                       <Button
                         size="sm"
-                        label={`Remove ${file.name}`}
+                        label={words.remove(file.name)}
                         onClick={() => props.setFiles(props.files.filter((one) => one !== file))}
                       >
                         <Icon>

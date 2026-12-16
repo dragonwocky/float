@@ -13,6 +13,7 @@ import {
 } from "solid-js";
 
 import { spread, type Box, type Point } from "../spread";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -85,6 +86,7 @@ export default function Canvas(
     class?: Class;
   }>,
 ) {
+  const words = useStrings();
   let $canvas: HTMLDivElement | undefined,
     from = { left: 0, top: 0 };
   // placed again when what's shown changes, but not when one's dragged
@@ -330,14 +332,14 @@ export default function Canvas(
       </div>
       <div
         role="group"
-        aria-label="Zoom"
+        aria-label={words.zoom}
         class="absolute bottom-4 right-4 z-20 rounded-md border border-fl-border bg-fl-raised text-xs"
       >
         {/* a border, as padding rounds unevenly at fractional scales */}
         <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
           <Button
             size="sm"
-            label="Zoom to fit"
+            label={words.zoomToFit}
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => fit(untrack(bounds))}
           >
@@ -352,7 +354,7 @@ export default function Canvas(
           />
           <Button
             size="sm"
-            label="Zoom out"
+            label={words.zoomOut}
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() / ZOOM_STEP)}
           >
@@ -362,7 +364,7 @@ export default function Canvas(
           </Button>
           <Button
             size="sm"
-            label="Zoom in"
+            label={words.zoomIn}
             class="text-fl-subtle! rounded-[inherit]!"
             onClick={() => zoomTo(zoom() * ZOOM_STEP)}
           >

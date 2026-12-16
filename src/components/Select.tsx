@@ -12,6 +12,7 @@ import {
 } from "solid-js";
 
 import { togglePopover } from "../calendar";
+import { useStrings } from "../strings";
 import {
   dangerEdge,
   neutralFill,
@@ -87,6 +88,7 @@ export default function Select(
     class?: Class;
   },
 ) {
+  const words = useStrings();
   const id = createUniqueId(),
     [query, setQuery] = createSignal(""),
     searchable = () => props.searchable !== false,
@@ -205,8 +207,8 @@ export default function Select(
   const filter = () => (
     <input
       ref={(el) => ($filter = el)}
-      aria-label="Filter options"
-      placeholder="Type to filter..."
+      aria-label={words.filterOptions}
+      placeholder={words.typeToFilter}
       spellcheck="false"
       autocomplete="off"
       autofocus
@@ -242,7 +244,7 @@ export default function Select(
       </Show>
       <span class="grow truncate text-left">
         {/* all of them is no choice */}
-        {allChosen() ? props.placeholder : (chosen()[0]?.label ?? "None")}
+        {allChosen() ? props.placeholder : (chosen()[0]?.label ?? words.none)}
       </span>
       <Show when={chosen().length > 1 && !allChosen()}>
         <span class="shrink-0 text-fl-muted">+{chosen().length - 1}</span>
@@ -409,11 +411,11 @@ export default function Select(
             <input
               ref={(el) => ($filter = el)}
               role="combobox"
-              aria-label="Filter options"
+              aria-label={words.filterOptions}
               aria-expanded="true"
               aria-controls={`${id}-list`}
               aria-activedescendant={active() ? optionId(active()!) : undefined}
-              placeholder="Type to filter..."
+              placeholder={words.typeToFilter}
               spellcheck="false"
               autocomplete="off"
               value={query()}
@@ -534,7 +536,7 @@ export default function Select(
             }
             class="sticky -bottom-1.75 -mx-1.75 -mb-1.75 mt-1.5 w-[calc(100%+--spacing(3.5))] text-left px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium"
           >
-            {allChosen() ? "Clear all" : "Select all"}
+            {allChosen() ? words.clearAll : words.selectAll}
           </button>
         </Show>
       </Panel>
@@ -760,7 +762,7 @@ export default function Select(
                   hidden={!!query()}
                   class="sticky -bottom-1.75 -mx-1.75 -mb-1.75 mt-1.5 px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
                 >
-                  {allChosen() ? "Clear all" : "Select all"}
+                  {allChosen() ? words.clearAll : words.selectAll}
                 </option>
               </Show>
             </select>
@@ -779,7 +781,7 @@ export default function Select(
             </Show>
           </Show>
           <Show when={clearable()}>
-            <Clear label={`Clear ${props.label.toLowerCase()}`} onClick={clear} />
+            <Clear label={words.clear(props.label)} onClick={clear} />
           </Show>
         </div>
       )}

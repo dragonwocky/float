@@ -1,6 +1,7 @@
 import { createSignal, For } from "solid-js";
 
 import { label, parse } from "../calendar";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
@@ -20,6 +21,7 @@ export default function DateRange(
     class?: Class;
   },
 ) {
+  const words = useStrings();
   // counts openings, so each draws a new Calendar, at the range's month
   const [opened, setOpened] = createSignal(0),
     has = () => !!(props.from || props.to),
@@ -29,7 +31,7 @@ export default function DateRange(
     },
     range = () => {
       const { from, to } = props;
-      if (!from && !to) return "Any date";
+      if (!from && !to) return words.anyDate;
       if (from && !to) return label.format(parse(from));
       if (!from && to) return label.format(parse(to));
       if (from === to) return label.format(parse(from!));
@@ -40,7 +42,7 @@ export default function DateRange(
     <DatePopup
       {...props}
       text={range()}
-      clearLabel="Clear dates"
+      clearLabel={words.clearDates}
       onClear={has() ? clear : undefined}
       onToggle={(open) => {
         // a start without an end isn't a range: closing before the end is picked clears it

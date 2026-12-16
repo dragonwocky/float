@@ -21,6 +21,7 @@
 
 ### Added
 
+- Strings: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Strings value={{ ... }}>`; any left out are the ones around it, or English. `english` lists them all, and `useStrings` reads them for an app's own components.
 - Motion: lengths and easings as CSS variables, `--fl-duration-instant` (75ms), `-fast` (100ms), `-moderate` (150ms) and `-slow` (300ms), and `--fl-ease`, `-out`, `-in-out` and `-snap`, which float's transitions and animations use. `reduce-motion` on the root, for an in-app setting, zeroes them, and `motion-safe:`, `motion-reduce:` and `duration` follow it as they do `prefers-reduced-motion`.
 - EmptyState: what's shown where there's nothing yet, e.g. a page with no projects: an `icon` in a tile, its `title`, why, and `actions`, centred.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.

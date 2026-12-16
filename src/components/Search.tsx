@@ -1,6 +1,7 @@
 import { onSettled, Show } from "solid-js";
 
 import { isShortcut } from "../shortcuts";
+import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Input from "./Input";
@@ -13,6 +14,7 @@ export default function Search(props: {
   value?: string;
   setValue?: (value: string) => void;
 }) {
+  const words = useStrings();
   let $search: HTMLInputElement | undefined;
   const onKeydown = (event: KeyboardEvent) => {
     // don't steal a typed "/" from other fields
@@ -50,7 +52,7 @@ export default function Search(props: {
         />
         <Show when={props.value && props.setValue}>
           <Clear
-            label="Clear search"
+            label={words.clearSearch}
             onClick={() => {
               props.setValue?.("");
               $search?.focus();

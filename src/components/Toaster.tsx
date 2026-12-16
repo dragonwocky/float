@@ -1,6 +1,7 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
+import { useStrings } from "../strings";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Button from "./Button";
@@ -97,6 +98,7 @@ const toast = Object.assign(
 
 // where toasts appear: render once, in the app's shell
 export default function Toaster(props: { class?: Class }) {
+  const words = useStrings();
   let $region: HTMLDivElement | undefined;
   createEffect(
     () => toasts().length > 0,
@@ -120,7 +122,7 @@ export default function Toaster(props: { class?: Class }) {
         ref={(el) => ($region = el)}
         popover="manual"
         role="region"
-        aria-label="Notifications"
+        aria-label={words.notifications}
         class={[
           "inset-auto right-4 bottom-4 m-0 p-0 bg-transparent overflow-visible flex-col gap-2 open:flex w-90 max-w-[calc(100vw-2rem)]",
           props.class,
@@ -213,7 +215,7 @@ export default function Toaster(props: { class?: Class }) {
                 {/* centred on the message's first line */}
                 <Show when={toast.dismissable}>
                   <span class="flex items-center box-content h-lh py-2.5">
-                    <Button size="sm" label="Close" onClick={() => close(toast, $toast!)}>
+                    <Button size="sm" label={words.close} onClick={() => close(toast, $toast!)}>
                       <Icon>
                         <X />
                       </Icon>

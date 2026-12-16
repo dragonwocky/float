@@ -4,6 +4,7 @@ import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
 import { relative } from "../router";
+import { useStrings } from "../strings";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
@@ -58,6 +59,7 @@ export default function Table<T>(props: {
   setSort?: (sort: Sort | undefined) => void;
   class?: Class;
 }) {
+  const words = useStrings();
   const [ownSort, setOwnSort] = createSignal<Sort>(),
     sort = () => (props.setSort ? props.sort : ownSort()),
     setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),
@@ -148,7 +150,7 @@ export default function Table<T>(props: {
             fallback={
               <tr>
                 <td colspan={props.columns.length} class={tableClass.empty}>
-                  {props.empty ?? "Nothing to show."}
+                  {props.empty ?? words.nothingToShow}
                 </td>
               </tr>
             }

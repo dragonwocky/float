@@ -2,6 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show, useContext } from "solid-js";
 
 import { navigate } from "../router";
+import { useStrings } from "../strings";
 import { surfaceClass } from "../styles";
 import type { Class } from "../types";
 import InCommand from "./InCommand";
@@ -32,6 +33,7 @@ export default function Palette(props: {
   variant?: "compact";
   class?: Class;
 }) {
+  const words = useStrings();
   const uid = createUniqueId(),
     command = useContext(InCommand),
     [query, setQuery] = createSignal(""),
@@ -87,12 +89,12 @@ export default function Palette(props: {
     <div class={[surfaceClass({}), "flex flex-col min-h-0 overflow-clip", props.class]}>
       <input
         role="combobox"
-        aria-label={props.label ?? "Search commands"}
+        aria-label={props.label ?? words.searchCommands}
         aria-expanded="true"
         aria-controls={`${uid}-list`}
         aria-activedescendant={results().length ? optionId(active()) : undefined}
         aria-autocomplete="list"
-        placeholder={props.placeholder ?? "Type a command or search..."}
+        placeholder={props.placeholder ?? words.typeACommand}
         spellcheck="false"
         // in a Command, it's drawn as it opens
         autofocus={props.autofocus ?? !!command}
@@ -107,7 +109,7 @@ export default function Palette(props: {
       <div
         id={`${uid}-list`}
         role="listbox"
-        aria-label={props.label ?? "Search commands"}
+        aria-label={props.label ?? words.searchCommands}
         // relative, so what's positioned in a row, e.g. a hidden label, scrolls in it
         class="relative min-h-0 max-h-96 overflow-auto p-1.5 [--fl-pad:--spacing(1.5)]"
       >
@@ -164,7 +166,7 @@ export default function Palette(props: {
       </div>
       <Show when={!results().length}>
         <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
-          No results
+          {words.noResults}
         </p>
       </Show>
     </div>

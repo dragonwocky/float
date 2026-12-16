@@ -15,6 +15,7 @@ import {
   weekdays,
   weekStart,
 } from "../calendar";
+import { useStrings } from "../strings";
 import { neutralFill } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -38,6 +39,7 @@ export default function Calendar(props: {
   max?: string;
   class?: Class;
 }) {
+  const words = useStrings();
   const uid = createUniqueId(),
     ranged = () => !!props.setFrom,
     start = props.from ?? props.value,
@@ -154,7 +156,7 @@ export default function Calendar(props: {
           {/* pulled out by its buttons' padding, so the month lines up with the days below */}
           <div class="flex items-center -ml-2">
             <Select
-              label="Month"
+              label={words.month}
               hideLabel
               searchable={false}
               value={String(month().getMonth())}
@@ -173,7 +175,7 @@ export default function Calendar(props: {
               triggerClass={pickerTriggerClass}
             />
             <Select
-              label="Year"
+              label={words.year}
               hideLabel
               value={String(month().getFullYear())}
               setValue={(year) => show(Number(year), month().getMonth())}
@@ -185,7 +187,7 @@ export default function Calendar(props: {
           <div class="flex items-center -mr-1.5">
             <Button
               size="sm"
-              label="Previous month"
+              label={words.previousMonth}
               disabled={!!first() && month() <= first()!}
               onClick={() => shift(-1)}
             >
@@ -195,7 +197,7 @@ export default function Calendar(props: {
             </Button>
             <Button
               size="sm"
-              label="Next month"
+              label={words.nextMonth}
               disabled={!!last() && month() >= last()!}
               onClick={() => shift(1)}
             >
