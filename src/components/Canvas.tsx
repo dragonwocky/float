@@ -385,7 +385,7 @@ const arrows: Record<string, Point> = {
 
 // dragged around the canvas by any part of it, or moved by the arrow keys while it, or anything
 // in it, is focused: a dot at a time, or four with shift
-function Layer(props: ParentProps<{ id: string; class?: Class }>) {
+function CanvasLayer(props: ParentProps<{ id: string; class?: Class }>) {
   const { zoom, selected, grab, drop, z, at, limit, move } = useContext(Place),
     place = () => at(props.id),
     onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {
@@ -448,4 +448,4 @@ function Layer(props: ParentProps<{ id: string; class?: Class }>) {
   );
 }
 
-export { Layer };
+export { CanvasLayer };

@@ -20,12 +20,12 @@ export default function List(props: ParentProps<{ class?: Class }>) {
 }
 
 // stands in for its rows when there are none
-function Empty(props: ParentProps) {
+function ListEmpty(props: ParentProps) {
   return <li class={tableClass.empty}>{props.children}</li>;
 }
 
 // a row of it: a link, a button, or static when given neither href nor onClick
-function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
+function ListRow(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
   const El = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
     // drawn once, though read twice
     meta = children(() => props.meta),
@@ -60,4 +60,4 @@ function Row(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
   );
 }
 
-export { Empty, Row };
+export { ListEmpty, ListRow };

@@ -3,7 +3,7 @@ import {
   Button,
   Icon,
   List,
-  Row,
+  ListRow,
   Menu,
   Separator,
   Skeleton,
@@ -90,7 +90,7 @@ export default function Views() {
             content: () => (
               <List>
                 {activity.map((event) => (
-                  <Row>{event}</Row>
+                  <ListRow>{event}</ListRow>
                 ))}
               </List>
             ),
@@ -98,8 +98,8 @@ export default function Views() {
             skeleton: () => (
               <Skeleton>
                 <List>
-                  <Row>Loading activity</Row>
-                  <Row>Loading</Row>
+                  <ListRow>Loading activity</ListRow>
+                  <ListRow>Loading</ListRow>
                 </List>
               </Skeleton>
             ),

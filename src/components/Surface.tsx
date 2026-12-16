@@ -54,7 +54,7 @@ export default function Surface(
 }
 
 // inside a surface, with corners concentric with its, e.g. an item of a menu
-function Inner(
+function SurfaceInner(
   props: ParentProps<{
     // drawn as chosen, e.g. the option that's picked
     selected?: boolean;
@@ -70,4 +70,4 @@ function Inner(
   );
 }
 
-export { Inner };
+export { SurfaceInner };

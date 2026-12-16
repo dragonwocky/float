@@ -50,7 +50,7 @@ export default defineConfig({ plugins: [tailwindcss(), solid()] });`,
   },
   "src/index.tsx": {
     lang: "tsx",
-    code: `import { Item, Page, Route, Shell, Sidebar, Title } from "@dragonwocky/float";
+    code: `import { Page, Route, Shell, Sidebar, SidebarItem, Title } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 import { render } from "@solidjs/web";
 
@@ -58,9 +58,9 @@ render(
   () => (
     <Shell>
       <Sidebar>
-        <Item label="Home" href="/">
+        <SidebarItem label="Home" href="/">
           <House />
-        </Item>
+        </SidebarItem>
       </Sidebar>
       <Page>
         <Route pattern={{ pathname: "/" }}>

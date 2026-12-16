@@ -17,6 +17,7 @@
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
 - Select: its options scroll between its filter and select all, which stay put, rather than under them.
 - Variants are named alike: a look is a `variant`, a size is `size="small"` or `"large"`, and a direction is `orientation`. Stack's `direction` is now `orientation`; Surface's `overlay` and `inverse` are `variant="overlay"` and `variant="inverse"`; FileDrop's `compact` is `variant="compact"`, as Palette's is; Button's `size="sm"` is `size="small"`; and Dialog's `wide` is `size="large"`.
+- A component's parts are named for it, and documented on pages of their own: List's `Row` and `Empty` are `ListRow` and `ListEmpty`, Sidebar's `Group` and `Item` are `SidebarGroup` and `SidebarItem`, Canvas's `Layer` is `CanvasLayer`, and Surface's `Inner` is `SurfaceInner`, as AvatarGroup and MenuGroup are already. Each is importable from its own path too, e.g. `@dragonwocky/float/ListRow`, where it was `@dragonwocky/float/List/Row`.
 - Progress: `tone` is gone; it's always the accent. Say how a task went beside it, e.g. in a Notice or a toast.
 - Field: `group` and `disabled` are gone. For several controls under one name, use a Fieldset, whose legend is a heading, apart from its fields' labels: `<Field group label="Notify me by">{() => …}</Field>` is now `<Fieldset label="Notify me by">…</Fieldset>`, with its controls as children, which no longer get a `control` to spread. Its hint is under its legend.
 

@@ -1,4 +1,4 @@
-import { Page, Route, route, Shell, Sidebar, Item, Title } from "@dragonwocky/float";
+import { Page, Route, route, Shell, Sidebar, SidebarItem, Title } from "@dragonwocky/float";
 import House from "@lucide/solid/icons/house";
 import MapIcon from "@lucide/solid/icons/map";
 
@@ -6,12 +6,12 @@ export default function BesideTheSidebar() {
   return (
     <Shell>
       <Sidebar>
-        <Item label="Home" href="#">
+        <SidebarItem label="Home" href="#">
           <House />
-        </Item>
-        <Item label="Map" href="#">
+        </SidebarItem>
+        <SidebarItem label="Map" href="#">
           <MapIcon />
-        </Item>
+        </SidebarItem>
       </Sidebar>
       {/* the map fills the page to its edges */}
       <Page restore fill={route().pathname === "/map"}>

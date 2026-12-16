@@ -1,14 +1,14 @@
 import {
   Command,
+  mod,
+  Page,
   Palette,
   type PaletteItem,
-  Page,
   Profile,
   Route,
   Shell,
-  mod,
   Sidebar,
-  Item,
+  SidebarItem,
   Title,
   Toaster,
 } from "@dragonwocky/float";
@@ -44,13 +44,13 @@ export default function TheWholeApp() {
       </Command>
       <Toaster />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
+        <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
-        </Item>
+        </SidebarItem>
         {pages.map((page) => (
-          <Item label={page.label} href={page.href!}>
+          <SidebarItem label={page.label} href={page.href!}>
             {page.icon()}
-          </Item>
+          </SidebarItem>
         ))}
       </Sidebar>
       <Page restore>

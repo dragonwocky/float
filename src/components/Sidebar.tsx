@@ -61,7 +61,7 @@ const RAIL = 56,
 const InSidebar = createContext<(() => boolean) | null>(null);
 
 // an icon with its label, which moves to the tooltip when the sidebar is collapsed
-function Item(
+function SidebarItem(
   props: ButtonProps<{
     label: string;
     shortcut?: string[];
@@ -134,7 +134,7 @@ function Item(
 }
 
 // links under a label; collapsed, it shows only as its icon, linking to an overview of them
-function Group(
+function SidebarGroup(
   props: ParentProps<{
     label: string;
     // what it shows as when collapsed; without them, only its links with icons show
@@ -191,9 +191,9 @@ function Group(
           </p>
         }
       >
-        <Item label={props.label} href={props.href!} current={inside()}>
+        <SidebarItem label={props.label} href={props.href!} current={inside()}>
           {props.icon}
-        </Item>
+        </SidebarItem>
         <span id={id} hidden>
           {props.label}
         </span>
@@ -521,7 +521,7 @@ export default function Sidebar(
             }
           >
             <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
-            <Item
+            <SidebarItem
               label={collapsed() ? words.expandSidebar : words.collapseSidebar}
               shortcut={[ctrl, "["]}
               onClick={toggleSidebar}
@@ -529,7 +529,7 @@ export default function Sidebar(
               class={bar() && "order-first"}
             >
               <PanelLeft />
-            </Item>
+            </SidebarItem>
             <Show when={!bar()}>
               <InSidebar value={collapsed}>{props.footer}</InSidebar>
             </Show>
@@ -598,4 +598,4 @@ export default function Sidebar(
   );
 }
 
-export { collapsed, Group, InSidebar, Item, railed, toggleSidebar };
+export { collapsed, InSidebar, toggleSidebar, railed, SidebarGroup, SidebarItem };

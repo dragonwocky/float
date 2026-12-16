@@ -5,7 +5,7 @@ export default {
   description: "A card on the page, or an overlay above it.",
   summary:
     "Use it as a card for a group of content on the page, or as an overlay above it, e.g. a popover. A card in a card drops its own border and background.",
-  imports: 'import { Surface, Inner } from "@dragonwocky/float";',
+  imports: 'import { Surface } from "@dragonwocky/float";',
   props: [
     {
       name: "variant",
@@ -36,11 +36,5 @@ export default {
       description: "At the end of the `title`'s header, e.g. small Buttons for what's in it.",
     },
     { name: "class", type: "Class", description: "For size and position only." },
-    {
-      name: "Inner",
-      type: "{ selected?, class? }",
-      description:
-        "Content inside it, padded, with concentric corners; `selected` draws it as chosen.",
-    },
   ],
 } satisfies Doc;

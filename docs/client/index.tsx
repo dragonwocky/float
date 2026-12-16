@@ -1,16 +1,16 @@
 import {
-  Command,
-  Palette,
   Badge,
-  railed,
+  Command,
+  mod,
   Page,
+  Palette,
+  railed,
   Route,
   Section,
   Shell,
-  mod,
   Sidebar,
-  Group,
-  Item,
+  SidebarGroup,
+  SidebarItem,
   Stack,
   Title,
   Toaster,
@@ -52,22 +52,22 @@ render(
           </Stack>
         }
       >
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
+        <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
-        </Item>
-        <Item label="Getting started" href="/#getting-started">
+        </SidebarItem>
+        <SidebarItem label="Getting started" href="/#getting-started">
           <Rocket />
-        </Item>
-        <Item label="Theming" href="/#theming">
+        </SidebarItem>
+        <SidebarItem label="Theming" href="/#theming">
           <PaletteIcon />
-        </Item>
+        </SidebarItem>
         <For each={groups}>
           {(group) => (
-            <Group label={group}>
+            <SidebarGroup label={group}>
               <For each={docs.filter((doc) => doc.group === group)}>
-                {(doc) => <Item label={doc.name} href={`/#${slug(doc.name)}`} />}
+                {(doc) => <SidebarItem label={doc.name} href={`/#${slug(doc.name)}`} />}
               </For>
-            </Group>
+            </SidebarGroup>
           )}
         </For>
       </Sidebar>
