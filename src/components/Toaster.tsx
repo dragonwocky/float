@@ -164,7 +164,7 @@ export default function Toaster(props: { class?: Class }) {
                   surfaceClass({ overlay: true, pad: "tight" }),
                   // the close button in the corner, its padding around the message
                   "flex items-start gap-1 text-[0.8125rem]/5",
-                  "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-150",
+                  "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-(--fl-duration-moderate)",
                 ]}
               >
                 <div

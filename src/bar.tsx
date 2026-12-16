@@ -46,7 +46,7 @@ function Bar(props: { fraction?: number; fill: Fill; children: JSX.Element }) {
           props.fraction === undefined
             ? "w-2/5 animate-indeterminate motion-reduce:animate-none motion-reduce:w-full motion-reduce:opacity-40"
             : rising().up
-              && "transition-[width] duration-300 ease-out motion-reduce:transition-none",
+              && "transition-[width] duration-(--fl-duration-slow) ease-(--fl-ease-out) motion-reduce:transition-none",
           "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
         ]}
       />

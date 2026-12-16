@@ -59,7 +59,7 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
     ? "aria-pressed:bg-fl-fg/16 not-disabled:aria-pressed:hover:bg-fl-fg/20"
     : "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg",
   // pressed in while held; scale, not a nudge, so it doesn't shift what's beside it
-  "transition-transform duration-75 not-disabled:active:scale-[0.97] motion-reduce:transition-none",
+  "transition-transform duration-(--fl-duration-instant) not-disabled:active:scale-[0.97] motion-reduce:transition-none",
 ];
 
 // an invalid field's edge: its border in red, no bolder, as its error says what's wrong
@@ -141,9 +141,9 @@ const textTones = {
 // markSide says; out to 95%, faded, kept drawn while it fades. quick, so suggestions opened by
 // typing keep up
 const popupMotion = [
-  "open:animate-menu-in duration-100 data-[side=top]:[--fl-slide:0.5rem]",
+  "open:animate-menu-in duration-(--fl-duration-fast) data-[side=top]:[--fl-slide:0.5rem]",
   "opacity-0 scale-95 open:opacity-100 open:scale-100",
-  "transition-[opacity,scale,display,overlay] transition-discrete ease-[ease]",
+  "transition-[opacity,scale,display,overlay] transition-discrete ease-(--fl-ease)",
   "motion-reduce:animate-none motion-reduce:transition-none",
 ];
 
@@ -167,7 +167,7 @@ const pickerClass = [
   "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
   "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
   "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
-  "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
+  "[&::picker(select)]:duration-(--fl-duration-fast) [&::picker(select)]:ease-(--fl-ease)",
   "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
   // an overlay: a ring and a shadow, rather than a border
   // as a Palette: 7px in, as its list is from its card's edge

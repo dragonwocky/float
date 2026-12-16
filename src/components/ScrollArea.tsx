@@ -149,7 +149,7 @@ export default function ScrollArea(
               props.show === "always" || scrolling()
                 ? "opacity-100"
                 : "opacity-0 group-hover/scroll:opacity-100 group-focus-within/scroll:opacity-100",
-              "transition-opacity duration-150 motion-reduce:transition-none",
+              "transition-opacity duration-(--fl-duration-moderate) motion-reduce:transition-none",
             ]}
           >
             <div
