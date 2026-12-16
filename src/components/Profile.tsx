@@ -16,8 +16,13 @@ export default function Profile(props: {
   const collapsed = () => !!useContext(InSidebar)?.();
   return (
     <span class={["flex min-w-0 items-start gap-3 text-left text-sm/5", props.class]}>
-      <Avatar name={props.name} picture={props.picture} />
-      <span class={["min-w-0", collapsed() && "sr-only"]}>
+      {/* sized as a link's icon is, so it lines up with the Sidebar's, on the name's line */}
+      <Avatar
+        name={props.name}
+        picture={props.picture}
+        class="[&>span]:size-4 [&>span]:text-[0.625rem]"
+      />
+      <span class={["flex min-w-0 flex-col gap-1", collapsed() && "sr-only"]}>
         <span class="block truncate font-medium text-fl-fg">
           <span data-bone="text">{props.name}</span>
         </span>
