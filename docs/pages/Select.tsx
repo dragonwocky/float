@@ -98,7 +98,7 @@ export default {
     {
       name: "error",
       type: "string",
-      description: "What's wrong with it and how to fix it, in place of its hint.",
+      description: "What's wrong with it and how to fix it, under its hint.",
     },
     {
       name: "disabled",

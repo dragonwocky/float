@@ -26,7 +26,7 @@ export default {
       type: "string",
       description: "How to choose, under it, kept with an error.",
     },
-    { name: "error", type: "string", description: "What's wrong, under it in place of the hint." },
+    { name: "error", type: "string", description: "What's wrong, under its hint." },
     {
       name: "from",
       type: "string",
