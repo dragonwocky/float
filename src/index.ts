@@ -89,6 +89,8 @@ export { default as Skeleton } from "./components/Skeleton";
 export * from "./components/Skeleton";
 export { default as Slider } from "./components/Slider";
 export * from "./components/Slider";
+export { default as Spinner } from "./components/Spinner";
+export * from "./components/Spinner";
 export { default as Stack } from "./components/Stack";
 export * from "./components/Stack";
 export { default as Surface } from "./components/Surface";
