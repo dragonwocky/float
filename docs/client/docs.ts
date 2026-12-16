@@ -54,20 +54,20 @@ const nameOf = (path: string) =>
 
 // each group's pages in reading order: what's used together, and a component's parts after it
 const order = [
-  ...["Shell", "Sidebar", "SidebarGroup", "SidebarItem", "Page", "Command"],
-  ...["Route", "Section", "Tabs", "Pagination", "Palette"],
-  ...["Stack", "Surface", "SurfaceInner", "Separator", "AspectRatio", "ScrollArea"],
-  ...["List", "ListRow", "ListEmpty", "Table", "Canvas", "CanvasLayer"],
-  ...["Heading", "Title", "Text", "Link", "Bullets", "Numbers", "Kbd", "Code", "Icon"],
-  ...["Avatar", "AvatarGroup"],
-  ...["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu", "Profile"],
-  ...["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "Search"],
-  ...["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
-  ...["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
-  ...["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
-  ...["Modal", "Dialog", "Popover", "Tooltip"],
-  ...["locale", "motion", "router", "scheme", "shortcuts"],
-];
+  ["Shell", "Sidebar", "SidebarGroup", "SidebarItem", "Page", "Command"],
+  ["Route", "Section", "Tabs", "Pagination", "Palette"],
+  ["Stack", "Surface", "SurfaceInner", "Separator", "AspectRatio", "ScrollArea"],
+  ["List", "ListRow", "ListEmpty", "Table", "Canvas", "CanvasLayer"],
+  ["Heading", "Title", "Text", "Link", "Bullets", "Numbers", "Kbd", "Code", "Icon"],
+  ["Avatar", "AvatarGroup"],
+  ["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu", "Profile"],
+  ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "Search"],
+  ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
+  ["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
+  ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
+  ["Modal", "Dialog", "Popover", "Tooltip"],
+  ["locale", "motion", "router", "scheme", "shortcuts"],
+].flat();
 
 const docs = Object.entries(pages)
     .map(([path, doc]) => {

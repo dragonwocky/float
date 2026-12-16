@@ -1,4 +1,5 @@
 import {
+  Button,
   Command,
   mod,
   Page,
@@ -43,7 +44,13 @@ export default function TheWholeApp() {
         <Palette search={search} />
       </Command>
       <Toaster />
-      <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
+      <Sidebar
+        footer={
+          <Button href="#" class="w-full">
+            <Profile name="Ada Lovelace" email="ada@example.com" />
+          </Button>
+        }
+      >
         <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
         </SidebarItem>

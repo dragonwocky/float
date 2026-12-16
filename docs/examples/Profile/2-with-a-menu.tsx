@@ -1,4 +1,4 @@
-import { Button, Icon, Profile, Separator, toast } from "@dragonwocky/float";
+import { Button, Icon, Menu, Profile, Separator, toast } from "@dragonwocky/float";
 import LogOut from "@lucide/solid/icons/log-out";
 import UserPen from "@lucide/solid/icons/user-pen";
 
@@ -6,7 +6,13 @@ import ada from "../ada-lovelace.jpg";
 
 export default function WithAMenu() {
   return (
-    <Profile name="Ada Lovelace" email="ada@example.com" picture={ada} class="max-w-64">
+    <Menu
+      trigger={
+        <Button class="w-64">
+          <Profile name="Ada Lovelace" email="ada@example.com" picture={ada} />
+        </Button>
+      }
+    >
       <Button href="#" target="_blank">
         <Icon>
           <UserPen />
@@ -20,6 +26,6 @@ export default function WithAMenu() {
         </Icon>
         Sign out
       </Button>
-    </Profile>
+    </Menu>
   );
 }
