@@ -5,7 +5,10 @@ const iso = (date: Date) =>
       .join("-"),
   parse = (value: string) => new Date(`${value}T00:00:00`),
   label = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }),
-  monthLabel = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }),
+  // each month's name, from january, for a Calendar's month picker
+  months = Array.from({ length: 12 }, (_, i) =>
+    new Intl.DateTimeFormat(undefined, { month: "long" }).format(new Date(2021, i, 1)),
+  ),
   fullDate = new Intl.DateTimeFormat(undefined, { dateStyle: "full" }),
   // a week from sunday
   weekday = new Intl.DateTimeFormat(undefined, { weekday: "narrow" }),
@@ -37,7 +40,7 @@ export {
   iso,
   label,
   monthDays,
-  monthLabel,
+  months,
   monthStart,
   parse,
   today,

@@ -8,6 +8,24 @@ export default {
   props: [
     { name: "label", type: "string", description: 'What the field is for, e.g. "Due".' },
     {
+      name: "hideLabel",
+      type: "boolean",
+      description: "For screen readers only, when where it sits says what it is.",
+    },
+    {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
+    {
+      name: "hint",
+      type: "string",
+      description: "How to choose, under it until there's an error.",
+    },
+    { name: "error", type: "string", description: "What's wrong, under it in place of the hint." },
+    {
       name: "value",
       type: "string",
       description: "The day, as YYYY-MM-DD.",
@@ -16,6 +34,16 @@ export default {
       name: "setValue",
       type: "(value: string | undefined) => void",
       description: "Called with the day picked, or undefined when cleared.",
+    },
+    {
+      name: "min",
+      type: "string",
+      description: "The first day that can be picked, as YYYY-MM-DD; days before it are disabled.",
+    },
+    {
+      name: "max",
+      type: "string",
+      description: "The last day that can be picked, as YYYY-MM-DD; days after it are disabled.",
     },
     { name: "class", type: "Class", description: "For position." },
   ],

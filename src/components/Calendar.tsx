@@ -1,21 +1,14 @@
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { createMemo, createSignal, For } from "solid-js";
 
-import {
-  fullDate,
-  iso,
-  monthDays,
-  monthLabel,
-  monthStart,
-  parse,
-  today,
-  weekdays,
-} from "../calendar";
+import { fullDate, iso, monthDays, months, monthStart, parse, today, weekdays } from "../calendar";
 import { neutralFill } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
+import Select from "./Select";
 import Stack from "./Stack";
 
 // a month's days, to pick one from, or a range, by setFrom and setTo: the first day pressed, then
@@ -28,6 +21,9 @@ export default function Calendar(props: {
   to?: string;
   setFrom?: (from: string | undefined) => void;
   setTo?: (to: string | undefined) => void;
+  // the first and last days that can be picked, as YYYY-MM-DD; those outside are disabled
+  min?: string;
+  max?: string;
   class?: Class;
 }) {
   const ranged = () => !!props.setFrom,
@@ -35,7 +31,26 @@ export default function Calendar(props: {
     [month, setMonth] = createSignal(monthStart(start ? parse(start) : new Date())),
     [hovered, setHovered] = createSignal<string>(),
     days = createMemo(() => monthDays(month())),
-    shift = (by: number) => setMonth(new Date(month().getFullYear(), month().getMonth() + by, 1)),
+    // the first and last months with a day that can be picked
+    first = () => (props.min ? monthStart(parse(props.min)) : undefined),
+    last = () => (props.max ? monthStart(parse(props.max)) : undefined),
+    // a month, kept within them
+    show = (year: number, at: number) => {
+      const to = new Date(year, at, 1),
+        low = first(),
+        high = last();
+      setMonth(low && to < low ? low : high && to > high ? high : to);
+    },
+    shift = (by: number) => show(month().getFullYear(), month().getMonth() + by),
+    outside = (date: Date) =>
+      (!!props.min && iso(date) < props.min) || (!!props.max && iso(date) > props.max),
+    // a hundred years either side of this one, unless min or max say otherwise
+    years = createMemo(() => {
+      const now = new Date().getFullYear(),
+        from = first()?.getFullYear() ?? Math.min(now - 100, month().getFullYear()),
+        to = last()?.getFullYear() ?? Math.max(now + 100, month().getFullYear());
+      return Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+    }),
     selected = (date: Date) =>
       ranged() ? iso(date) === props.from || iso(date) === props.to : iso(date) === props.value,
     // the end the pointer would pick, before it's pressed
@@ -83,21 +98,63 @@ export default function Calendar(props: {
       class={["w-64 max-w-full", props.class]}
     >
       <Stack gap="group">
-        <Stack direction="horizontal" justify="between" align="center">
-          <span class="text-sm font-medium">{monthLabel.format(month())}</span>
-          <Stack direction="horizontal" gap="related" align="center">
-            <Button size="sm" label="Previous month" onClick={() => shift(-1)}>
+        {/* one row, as narrow as a calendar is: the pickers and arrows pulled to its edges */}
+        <div class="flex items-center justify-between">
+          {/* the month and year, each chosen from a list */}
+          {/* pulled out by its buttons' padding, so the month lines up with the days below */}
+          <div class="flex items-center -ml-2">
+            <Select
+              label="Month"
+              hideLabel
+              searchable={false}
+              value={String(month().getMonth())}
+              setValue={(at) => show(month().getFullYear(), Number(at))}
+              options={months.map((name, at) => {
+                const start = new Date(month().getFullYear(), at, 1),
+                  low = first(),
+                  high = last();
+                return {
+                  value: String(at),
+                  label: name,
+                  disabled: (!!low && start < low) || (!!high && start > high),
+                };
+              })}
+              trigger={(chosen) => pickerTrigger(chosen?.label)}
+              triggerClass={pickerTriggerClass}
+            />
+            <Select
+              label="Year"
+              hideLabel
+              value={String(month().getFullYear())}
+              setValue={(year) => show(Number(year), month().getMonth())}
+              options={years().map((year) => ({ value: year, label: year }))}
+              trigger={(chosen) => pickerTrigger(chosen?.label)}
+              triggerClass={pickerTriggerClass}
+            />
+          </div>
+          <div class="flex items-center -mr-1.5">
+            <Button
+              size="sm"
+              label="Previous month"
+              disabled={!!first() && month() <= first()!}
+              onClick={() => shift(-1)}
+            >
               <Icon>
                 <ChevronLeft />
               </Icon>
             </Button>
-            <Button size="sm" label="Next month" onClick={() => shift(1)}>
+            <Button
+              size="sm"
+              label="Next month"
+              disabled={!!last() && month() >= last()!}
+              onClick={() => shift(1)}
+            >
               <Icon>
                 <ChevronRight />
               </Icon>
             </Button>
-          </Stack>
-        </Stack>
+          </div>
+        </div>
         <Stack gap="default">
           <div class="grid grid-cols-7 text-xs text-fl-muted text-center">
             <For each={weekdays}>{(name) => <span aria-hidden="true">{name}</span>}</For>
@@ -113,10 +170,13 @@ export default function Calendar(props: {
                     aria-current={iso(date) === today ? "date" : undefined}
                     onPointerEnter={() => setHovered(iso(date))}
                     onFocus={() => setHovered(iso(date))}
+                    disabled={outside(date)}
                     onClick={() => pick(date)}
                     class={[
                       "flex items-center justify-center aspect-square text-sm tabular-nums cursor-pointer",
                       "focus-visible:-outline-offset-2",
+                      // faded, as a disabled control is, and inert
+                      "disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none",
                       selected(date) || preview(date)
                         ? ["bg-fl-accent text-fl-on-accent font-medium", edges(at())]
                         : between(date)
@@ -138,3 +198,13 @@ export default function Calendar(props: {
     </div>
   );
 }
+
+// a month or year picker's button: its text in the header's weight, with a small chevron
+const pickerTrigger = (label?: string) => (
+    <>
+      <span>{label}</span>
+      <ChevronDown aria-hidden="true" class="size-3.5 shrink-0 text-fl-subtle" />
+    </>
+  ),
+  pickerTriggerClass =
+    "flex items-center gap-1 h-7 px-2 rounded-md text-sm font-medium tabular-nums cursor-pointer not-disabled:hover:bg-fl-hover";

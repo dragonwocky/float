@@ -4,21 +4,25 @@ import { label, parse } from "../calendar";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
+import { type FieldProps } from "./Field";
 
 // a field that opens a Calendar to choose one day
-export default function DateField(props: {
-  label: string;
-  value?: string;
-  setValue: (value: string | undefined) => void;
-  class?: Class;
-}) {
+export default function DateField(
+  props: FieldProps & {
+    value?: string;
+    setValue: (value: string | undefined) => void;
+    // the first and last days that can be picked, as YYYY-MM-DD
+    min?: string;
+    max?: string;
+    class?: Class;
+  },
+) {
   // counts openings, so each draws a new Calendar, at the chosen day's month
   const [opened, setOpened] = createSignal(0);
   let $popover: HTMLDivElement | undefined;
   return (
     <DatePopup
-      label={props.label}
-      class={props.class}
+      {...props}
       text={props.value ? label.format(parse(props.value)) : "Any date"}
       clearLabel="Clear date"
       onClear={props.value ? () => props.setValue(undefined) : undefined}
@@ -29,6 +33,8 @@ export default function DateField(props: {
         {() => (
           <Calendar
             value={props.value}
+            min={props.min}
+            max={props.max}
             setValue={(value) => {
               props.setValue(value);
               $popover?.hidePopover();

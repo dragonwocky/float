@@ -4,18 +4,22 @@ import { label, parse } from "../calendar";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
+import { type FieldProps } from "./Field";
 
 // a field that opens a Calendar to choose a range: the first day, then the last
-export default function DateRange(props: {
-  label: string;
-  hideLabel?: boolean;
-  from?: string;
-  to?: string;
-  // both are given, so the range is kept by the caller
-  setFrom: (from: string | undefined) => void;
-  setTo: (to: string | undefined) => void;
-  class?: Class;
-}) {
+export default function DateRange(
+  props: FieldProps & {
+    from?: string;
+    to?: string;
+    // both are given, so the range is kept by the caller
+    setFrom: (from: string | undefined) => void;
+    setTo: (to: string | undefined) => void;
+    // the first and last days that can be picked, as YYYY-MM-DD
+    min?: string;
+    max?: string;
+    class?: Class;
+  },
+) {
   // counts openings, so each draws a new Calendar, at the range's month
   const [opened, setOpened] = createSignal(0),
     has = () => !!(props.from || props.to),
@@ -34,9 +38,7 @@ export default function DateRange(props: {
   let $popover: HTMLDivElement | undefined;
   return (
     <DatePopup
-      label={props.label}
-      hideLabel={props.hideLabel}
-      class={props.class}
+      {...props}
       text={range()}
       clearLabel="Clear dates"
       onClear={has() ? clear : undefined}
@@ -51,6 +53,8 @@ export default function DateRange(props: {
         {() => (
           <Calendar
             from={props.from}
+            min={props.min}
+            max={props.max}
             to={props.to}
             setFrom={props.setFrom}
             setTo={(to) => {

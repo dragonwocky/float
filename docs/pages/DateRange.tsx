@@ -15,6 +15,19 @@ export default {
       description: "Visually hide the label when the field's purpose is clear from its context.",
     },
     {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
+    {
+      name: "hint",
+      type: "string",
+      description: "How to choose, under it until there's an error.",
+    },
+    { name: "error", type: "string", description: "What's wrong, under it in place of the hint." },
+    {
       name: "from",
       type: "string",
       description: "The first day, as YYYY-MM-DD.",
@@ -29,6 +42,16 @@ export default {
       name: "setTo",
       type: "(to: string | undefined) => void",
       description: "Called with the day picked, or undefined when cleared.",
+    },
+    {
+      name: "min",
+      type: "string",
+      description: "The first day that can be picked, as YYYY-MM-DD; days before it are disabled.",
+    },
+    {
+      name: "max",
+      type: "string",
+      description: "The last day that can be picked, as YYYY-MM-DD; days after it are disabled.",
     },
     { name: "class", type: "Class", description: "For position." },
   ],

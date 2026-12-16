@@ -1,35 +1,35 @@
 import CalendarDays from "@lucide/solid/icons/calendar-days";
 import ChevronDown from "@lucide/solid/icons/chevron-down";
-import { createUniqueId, type ParentProps, Show } from "solid-js";
+import { createUniqueId, omit, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
 import { markSide } from "../origin";
-import { neutralFill, popupMotion, surfaceClass } from "../styles";
+import { dangerEdge, neutralFill, popupMotion, surfaceClass } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 import Icon from "./Icon";
 
 // Date and DateRange's field: a button showing what's chosen, which opens the calendar below it
 export default function DatePopup(
-  props: ParentProps<{
-    label: string;
-    hideLabel?: boolean;
-    class?: Class;
-    // what's chosen, as words
-    text: string;
-    clearLabel: string;
-    // given when something's chosen
-    onClear?: () => void;
-    onToggle?: (open: boolean) => void;
-    popover: (el: HTMLDivElement) => void;
-  }>,
+  props: ParentProps<
+    FieldProps & {
+      class?: Class;
+      // what's chosen, as words
+      text: string;
+      clearLabel: string;
+      // given when something's chosen
+      onClear?: () => void;
+      onToggle?: (open: boolean) => void;
+      popover: (el: HTMLDivElement) => void;
+    }
+  >,
 ) {
   const id = createUniqueId();
   let $trigger: HTMLButtonElement | undefined, $popover: HTMLDivElement | undefined;
   return (
     <>
-      <Field label={props.label} hideLabel={props.hideLabel} class={props.class}>
+      <Field {...omit(props, "children")}>
         {(control) => (
           <div class="relative">
             <button
@@ -42,7 +42,8 @@ export default function DatePopup(
               command="toggle-popover"
               onClick={() => togglePopover($popover)}
               class={[
-                "flex items-center gap-2 w-full h-10 pl-4 rounded-md border border-fl-border",
+                "flex items-center gap-2 w-full h-10 pl-4 rounded-md border",
+                props.error ? dangerEdge : "border-fl-border",
                 props.onClear ? "pr-9" : "pr-4",
                 "text-sm/5 text-left cursor-pointer",
                 neutralFill,

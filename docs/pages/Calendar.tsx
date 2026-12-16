@@ -25,6 +25,16 @@ export default {
       type: "(to: string | undefined) => void",
       description: "Called with the second day pressed, or undefined as a new range starts.",
     },
+    {
+      name: "min",
+      type: "string",
+      description: "The first day that can be picked, as YYYY-MM-DD; days before it are disabled.",
+    },
+    {
+      name: "max",
+      type: "string",
+      description: "The last day that can be picked, as YYYY-MM-DD; days after it are disabled.",
+    },
     { name: "class", type: "Class", description: "For size and position; it's 256px wide." },
   ],
 } satisfies Doc;
