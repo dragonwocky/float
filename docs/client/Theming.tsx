@@ -199,7 +199,8 @@ export default function Theming() {
           </Text>
           <Text>
             On each text colour's swatch, a dot for its lowest contrast on any background, as WCAG
-            measures it, with each on hover. 14px text needs 4.5.
+            measures it, with each on hover. 14px text needs 4.5. Pick a base or accent by its
+            swatch to try it, until you reload.
           </Text>
           <Surface
             title="Tokens"
