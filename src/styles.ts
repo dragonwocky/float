@@ -94,17 +94,18 @@ const surfaceClass = (props: {
   pad?: keyof typeof pads;
 }) => [
   "surface rounded-lg bg-fl-raised [--fl-radius:var(--radius-lg)]",
-  "[--fl-inner:max(0px,calc(var(--fl-radius)-var(--fl-pad)-var(--fl-edge)))]",
-  pads[props.pad ?? "none"],
   // in the other colour scheme, with its own text colour as what's inherited is the page's
   props.inverse && "inverse text-fl-fg",
+  "[--fl-inner:max(0px,calc(var(--fl-radius)-var(--fl-pad)-var(--fl-edge)))]",
+  pads[props.pad ?? "none"],
   // a border on the page, or a ring with a shadow above it, never both
   props.overlay
     ? "ring ring-fl-border shadow-xs dark:shadow-md [--fl-edge:0px]"
     : [
         "border border-fl-border [--fl-edge:1px]",
-        // a card in a card is just its contents; a table in a modal keeps its lines, and in a
-        // modal's form runs edge to edge, so has none at its sides
+        // a card in a card is just its contents; a table in a modal or a form keeps its lines, so
+        // a form's the same in a Dialog as on a card, and in a form runs edge to edge, so has
+        // none at its sides
         props.table
           ? [
               "in-[.surface]:not-in-[:is(dialog,form)]:border-transparent in-[.surface]:not-in-[:is(dialog,form)]:bg-transparent",
