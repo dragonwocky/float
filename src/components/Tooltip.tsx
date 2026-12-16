@@ -39,7 +39,8 @@ export default function Tooltip(
       id={props.id}
       class={[
         // the trigger is the implicit anchor; the margin keeps it from the window's edges
-        "inset-auto m-2 w-max whitespace-nowrap open:animate-fade-in",
+        // wrapped past 240px, so a long one stays on a narrow screen
+        "inset-auto m-2 w-max max-w-60 text-pretty open:animate-fade-in",
         // open: only, so closed popovers keep the browser's display: none, and aren't
         // positioned again each time the page's layout changes
         {
@@ -84,7 +85,13 @@ const hint = (id: string) => {
   return {
     onPointerEnter: (event: PointerEvent) => {
       const source = event.currentTarget as HTMLElement;
-      after(400, (tip) => !tip.matches(":popover-open") && tip.showPopover({ source }));
+      after(400, (tip) => {
+        if (tip.matches(":popover-open")) return;
+        tip.showPopover({ source });
+        // kept open while it's hovered, so the pointer can move onto it, e.g. to read it zoomed in
+        tip.onpointerenter = () => clearTimeout(timer);
+        tip.onpointerleave = () => after(100, (tip) => tip.hidePopover());
+      });
     },
     onPointerLeave: () => after(100, (tip) => tip.hidePopover()),
   };
