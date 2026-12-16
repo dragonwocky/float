@@ -41,7 +41,8 @@ const neutralFill = "bg-fl-fg/8 not-disabled:hover:bg-fl-fg/12";
 // filled, from the accent's tint to none; danger is tinted red, as accent is tinted its colour
 const variants: Record<ButtonVariant, string> = {
   accent: "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover",
-  secondary: neutralFill,
+  // its own text colour, as filled, not the muted of a field's suffix it can sit in
+  secondary: `${neutralFill} text-fl-fg`,
   ghost: "not-disabled:hover:bg-fl-hover",
   danger: "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18",
 };
@@ -55,6 +56,8 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
   icon && variant === "ghost" && "text-fl-muted not-disabled:hover:text-fl-fg",
   // a toggle that's on, as the current of a set is
   "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg",
+  // pressed in while held; scale, not a nudge, so it doesn't shift what's beside it
+  "transition-transform duration-75 not-disabled:active:scale-[0.97] motion-reduce:transition-none",
 ];
 
 // an invalid field's edge: a red border with a ring inside it, as bold as a ring outside would be,
