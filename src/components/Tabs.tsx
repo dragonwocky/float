@@ -82,8 +82,8 @@ export default function Tabs(props: {
     return () => removeEventListener("hashchange", onHash);
   });
 
-  // arrow keys along the row or column move between tabs, as in the aria tabs pattern, past
-  // disabled ones, and each is reached with Tab too
+  // only the chosen tab is a stop for Tab, so a long row is quick to pass; arrow keys along the
+  // row or column move between tabs, as in the aria tabs pattern, past disabled ones
   const onKeyDown = (event: KeyboardEvent, id: string) => {
     const enabled = props.tabs.filter((tab) => !tab.disabled),
       at = enabled.findIndex((tab) => tab.id === id),
@@ -120,6 +120,7 @@ export default function Tabs(props: {
               data-bone
               type="button"
               aria-selected={chosen(tab) ? "true" : "false"}
+              tabindex={chosen(tab) ? 0 : -1}
               disabled={tab.disabled}
               onClick={() => choose(tab.id)}
               onKeyDown={(event) => onKeyDown(event, tab.id)}
