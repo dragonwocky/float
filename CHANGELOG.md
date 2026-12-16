@@ -20,6 +20,7 @@
 
 ### Added
 
+- Badge: `href`, making it a link, e.g. to everything with that label.
 - ButtonGroup: `orientation="vertical"`, a column, e.g. a toolbar down a canvas's side.
 - Select: an option's `group`, listing it under that heading with the rest of its group, as a Menu's groups are.
 - Toaster: a toast's `action`, a button beside its message, e.g. Undo, which closes it once clicked; `duration`, closing it after that long, paused while it's hovered or focused; and `toast.promise(promise, { loading, success, error })`, with a Spinner until it's settled, then what came of it.
