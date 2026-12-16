@@ -31,9 +31,9 @@ export default function Dot(props: {
       class={[
         "inline-block shrink-0 size-2 rounded-full",
         tones[props.tone],
-        // centred on the corner, ringed in a surface's colour to stand clear of what it marks
-        props.children
-          && "absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2 size-2.5 ring-2 ring-fl-raised",
+        // in the corner, so it's on the edge of a round Avatar too, ringed in a surface's colour
+        // to stand clear of what it marks
+        props.children && "absolute right-0 bottom-0 size-2.5 ring-2 ring-fl-raised",
         props.class,
       ]}
     />

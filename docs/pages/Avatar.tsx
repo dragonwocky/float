@@ -21,12 +21,18 @@ export default {
       default: "false",
       description: "Read out by their name, for when it isn't beside it, e.g. alone in a cell.",
     },
+    {
+      name: "size",
+      type: '"large"',
+      description:
+        "40px, beside a name and a line under it, e.g. a comment's author; a line tall otherwise.",
+    },
     { name: "class", type: "Class", description: "For position." },
     {
       name: "AvatarGroup",
       type: "{ label: string; max?: number; children; class? }",
       description:
-        'Avatars overlapping in a row, e.g. a project\'s members, each cut away where the next overlaps it, so it reads on any background. Only `max` are shown, then how many more there are; `label` is read out in place of them all, e.g. "Ada, Grace and 3 others".',
+        'Avatars overlapping in a row, e.g. a project\'s members, each cut away where the next overlaps it, so it reads on any background. Their Avatars are a line tall. Only `max` are shown, then how many more there are; `label` is read out in place of them all, e.g. "Ada, Grace and 3 others".',
     },
   ],
 } satisfies Doc;

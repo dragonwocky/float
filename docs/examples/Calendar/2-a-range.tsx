@@ -1,4 +1,4 @@
-import { Calendar, Stack, Surface, Text } from "@dragonwocky/float";
+import { Calendar, Surface } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function ARange() {
@@ -6,12 +6,7 @@ export default function ARange() {
     [to, setTo] = createSignal<string>();
   return (
     <Surface pad="normal" class="w-fit">
-      <Stack gap="group">
-        <Calendar label="Stay" from={from()} to={to()} setFrom={setFrom} setTo={setTo} />
-        <Text size="small" tone="muted">
-          {from() ? `${from()} to ${to() ?? "…"}` : "Pick your first night"}
-        </Text>
-      </Stack>
+      <Calendar label="Stay" from={from()} to={to()} setFrom={setFrom} setTo={setTo} />
     </Surface>
   );
 }

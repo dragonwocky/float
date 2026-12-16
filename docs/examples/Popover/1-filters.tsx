@@ -18,7 +18,7 @@ export default function Filters() {
         </Button>
       }
     >
-      <Stack gap="related">
+      <Stack>
         <Checkbox label="Open" checked={open()} setChecked={setOpen} />
         <Checkbox label="Assigned to me" checked={mine()} setChecked={setMine} />
       </Stack>

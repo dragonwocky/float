@@ -28,6 +28,7 @@
 
 ### Added
 
+- Avatar: `size="large"`, 40px, beside a name and a line under it, e.g. a comment's author.
 - Palette: `empty`, shown when nothing matches what's typed, in place of "No results".
 - Button: `current`, for the current of a set, e.g. a page's number, drawn as a pressed one is and announced as current.
 - Fieldset: several fields under one name, e.g. an address's or a set of checkboxes, named by a legend drawn as a heading; its `hint`, under the legend, and `error` describe them all, and `disabled` disables them.
@@ -78,6 +79,7 @@
 
 ### Changed
 
+- Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
 - Table: `empty` can be anything, e.g. why there are no rows and a Button that adds the first, where it was a string.
 - Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.

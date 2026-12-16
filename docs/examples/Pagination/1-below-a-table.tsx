@@ -7,7 +7,7 @@ const releases = Array.from({ length: 42 }, (_, i) => ({ version: `1.${42 - i}.0
 export default function BelowATable() {
   const [page, setPage] = createSignal(1);
   return (
-    <Stack gap="related">
+    <Stack>
       <Table
         rows={releases.slice((page() - 1) * perPage, page() * perPage)}
         minRows={perPage}

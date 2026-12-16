@@ -16,12 +16,14 @@ const hue = (name: string) => {
 };
 
 // someone's picture, or their initials, on a colour of their own, until it loads or if it fails; a
-// line tall, so it centres on the first line beside it, as an Icon does
+// line tall, so it centres on the first line beside it, as an Icon does, or large, 40px, beside a
+// name and a line under it, e.g. a comment's author
 export default function Avatar(props: {
   name: string;
   picture?: string;
   // read out by their name, when it isn't beside it, e.g. alone in a table's cell
   labelled?: boolean;
+  size?: "large";
   class?: Class;
 }) {
   return (
@@ -29,14 +31,18 @@ export default function Avatar(props: {
       role={props.labelled ? "img" : undefined}
       aria-label={props.labelled ? props.name : undefined}
       aria-hidden={props.labelled ? undefined : "true"}
-      class={["inline-flex items-center shrink-0 h-lh align-top", props.class]}
+      class={[
+        "inline-flex items-center shrink-0 align-top",
+        props.size !== "large" && "h-lh",
+        props.class,
+      ]}
     >
       <span
         data-bone
         style={{ "--fl-avatar-hue": hue(props.name) }}
         class={[
-          "relative flex items-center justify-center size-5 rounded-full overflow-clip",
-          "text-[0.5625rem] font-semibold tracking-tight",
+          "relative flex items-center justify-center rounded-full overflow-clip font-semibold",
+          props.size === "large" ? "size-10 text-sm" : "size-5 text-[0.5625rem] tracking-tight",
           // pale with dark text, or deep with light text, in the scheme's own contrast
           "bg-[oklch(0.88_0.07_var(--fl-avatar-hue))] text-[oklch(0.35_0.1_var(--fl-avatar-hue))]",
           "dark:bg-[oklch(0.42_0.09_var(--fl-avatar-hue))] dark:text-[oklch(0.93_0.04_var(--fl-avatar-hue))]",

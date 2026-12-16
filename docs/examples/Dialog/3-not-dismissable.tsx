@@ -1,14 +1,12 @@
-import { Button, Dialog, Text } from "@dragonwocky/float";
+import { Button, Dialog } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // a choice that has to be made: no close button, and a click outside or Escape leaves it open
 export default function NotDismissable() {
-  const [open, setOpen] = createSignal(false),
-    [answer, setAnswer] = createSignal<string>();
+  const [open, setOpen] = createSignal(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Review terms</Button>
-      <Text tone="muted">{answer() ?? "Not answered yet."}</Text>
       <Dialog
         open={open()}
         dismissable={false}
@@ -17,13 +15,7 @@ export default function NotDismissable() {
         onClose={() => setOpen(false)}
         actions={
           <>
-            <Button
-              type="button"
-              onClick={() => {
-                setAnswer("Declined.");
-                setOpen(false);
-              }}
-            >
+            <Button type="button" onClick={() => setOpen(false)}>
               Decline
             </Button>
             <Button variant="accent" type="submit">
@@ -31,10 +23,7 @@ export default function NotDismissable() {
             </Button>
           </>
         }
-        onSubmit={() => {
-          setAnswer("Accepted.");
-          return true;
-        }}
+        onSubmit={() => true}
       />
     </>
   );
