@@ -3,12 +3,12 @@ import ChevronDown from "@lucide/solid/icons/chevron-down";
 import { createUniqueId, omit, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
-import { markSide } from "../origin";
-import { dangerEdge, neutralFill, popupMotion, surfaceClass } from "../styles";
+import { dangerEdge, neutralFill } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { type FieldProps } from "./Field";
 import Icon from "./Icon";
+import { Panel } from "./Popover";
 
 // Date and DateRange's field: a button showing what's chosen, which opens the calendar below it
 export default function DatePopup(
@@ -21,12 +21,12 @@ export default function DatePopup(
       // given when something's chosen
       onClear?: () => void;
       onToggle?: (open: boolean) => void;
-      popover: (el: HTMLDivElement) => void;
+      popover: (el: HTMLElement) => void;
     }
   >,
 ) {
   const id = createUniqueId();
-  let $trigger: HTMLButtonElement | undefined, $popover: HTMLDivElement | undefined;
+  let $trigger: HTMLButtonElement | undefined, $popover: HTMLElement | undefined;
   return (
     <>
       <Field {...omit(props, "children")}>
@@ -65,30 +65,20 @@ export default function DatePopup(
         )}
       </Field>
       {/* straight after its trigger, so it's read next */}
-      <div
+      <Panel
         ref={(el) => {
           $popover = el;
           props.popover(el);
-          markSide(el, () => $trigger);
         }}
         id={`${id}-calendar`}
-        popover="auto"
+        trigger={() => $trigger}
         role="dialog"
         aria-label={props.label}
-        onToggle={(event) => {
-          const open = (event as ToggleEvent).newState === "open";
-          $trigger?.setAttribute("aria-expanded", `${open}`);
-          props.onToggle?.(open);
-        }}
-        class={[
-          surfaceClass({ overlay: true }),
-          "inset-auto m-0 my-1 w-72 p-4",
-          "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-          popupMotion,
-        ]}
+        onToggle={props.onToggle}
+        class="w-72 p-4"
       >
         {props.children}
-      </div>
+      </Panel>
     </>
   );
 }

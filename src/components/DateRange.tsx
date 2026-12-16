@@ -35,7 +35,7 @@ export default function DateRange(
       if (from === to) return label.format(parse(from!));
       return `${label.format(parse(from!))} – ${label.format(parse(to!))}`;
     };
-  let $popover: HTMLDivElement | undefined;
+  let $popover: HTMLElement | undefined;
   return (
     <DatePopup
       {...props}

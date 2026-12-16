@@ -1,10 +1,10 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
-import { markSide } from "../origin";
-import { inputClass, popupMotion } from "../styles";
+import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
+import { Panel } from "./Popover";
 
 // short values, typed in and shown as tags, e.g. labels or email addresses; each is added with
 // enter or a comma, or picked from suggestions that match what's typed
@@ -68,7 +68,7 @@ export default function Combobox(
     },
     remove = (value: string) => props.setValues(props.values.filter((one) => one !== value));
   let $input: HTMLInputElement | undefined,
-    $list: HTMLUListElement | undefined,
+    $list: HTMLElement | undefined,
     // the next focus is the field's own doing, so it doesn't open the list
     quiet = false;
 
@@ -187,24 +187,18 @@ export default function Combobox(
             }}
             class="grow w-0 min-w-24 h-6 px-2 bg-transparent text-sm/5 outline-none placeholder:text-fl-subtle"
           />
-          <ul
-            ref={(el) => {
-              $list = el;
-              // the field around the input and the chosen values, which it's anchored to
-              markSide(el, () => el.parentElement ?? undefined);
-            }}
+          <Panel
+            as="ul"
+            ref={(el) => ($list = el)}
             id={`${control.id}-list`}
+            // the field around the input and the chosen values, which it's anchored to
+            anchor={`--${control.id}`}
+            trigger={() => $list?.parentElement ?? undefined}
+            manual
+            dropdown
             role="listbox"
             aria-label={props.label}
-            popover="manual"
-            style={{ "position-anchor": `--${control.id}` }}
-            class={[
-              // as a Select's dropdown: an overlay, below unless there's no room
-              "inset-auto m-0 my-1 p-1.75 rounded-lg border-0 ring ring-fl-border bg-fl-raised text-fl-fg",
-              "shadow-xs dark:shadow-md min-w-[anchor-size(width)] max-h-60 overflow-y-auto",
-              "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]",
-              popupMotion,
-            ]}
+            class="p-1.75 max-h-60 overflow-y-auto"
           >
             <For each={matches()}>
               {(suggestion, i) => (
@@ -231,7 +225,7 @@ export default function Combobox(
                 </li>
               )}
             </For>
-          </ul>
+          </Panel>
         </div>
       )}
     </Field>

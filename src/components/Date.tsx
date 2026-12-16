@@ -19,7 +19,7 @@ export default function DateField(
 ) {
   // counts openings, so each draws a new Calendar, at the chosen day's month
   const [opened, setOpened] = createSignal(0);
-  let $popover: HTMLDivElement | undefined;
+  let $popover: HTMLElement | undefined;
   return (
     <DatePopup
       {...props}

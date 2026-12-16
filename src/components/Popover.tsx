@@ -1,0 +1,109 @@
+import { dynamic, type JSX } from "@solidjs/web";
+import { createUniqueId, type ParentProps } from "solid-js";
+
+import { markSide } from "../origin";
+import { popupMotion, surfaceClass } from "../styles";
+import type { Class } from "../types";
+import InMenu from "./InMenu";
+
+// a popup beside its anchor, on the top layer: below it, or flipped where there's no room, and
+// sliding in from it. a Menu's, a Select's, a date field's and a Combobox's, and a Popover's
+function Panel(
+  props: ParentProps<{
+    id: string;
+    // the anchor-name of what it opens beside, e.g. `--${id}`; else the button that opens it
+    anchor?: string;
+    // what it slides in from; one with aria-expanded has it kept in step
+    trigger: () => HTMLElement | undefined;
+    // opened and closed by its owner alone, not by a click outside or escape
+    manual?: boolean;
+    // a field's: at least as wide as it, and only ever above or below it
+    dropdown?: boolean;
+    onToggle?: (open: boolean) => void;
+    ref?: (el: HTMLElement) => void;
+    as?: "div" | "ul";
+    role?: "dialog" | "listbox";
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    // its size and padding
+    class?: Class;
+  }>,
+) {
+  const El = dynamic(() => props.as ?? "div");
+  return (
+    <El
+      ref={(el: HTMLElement) => {
+        props.ref?.(el);
+        markSide(el, props.trigger);
+      }}
+      id={props.id}
+      popover={props.manual ? "manual" : "auto"}
+      role={props.role}
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      onToggle={(event: ToggleEvent) => {
+        const open = event.newState === "open",
+          $trigger = props.trigger();
+        if ($trigger?.hasAttribute("aria-expanded"))
+          $trigger.setAttribute("aria-expanded", `${open}`);
+        props.onToggle?.(open);
+      }}
+      style={props.anchor ? { "position-anchor": props.anchor } : undefined}
+      class={[
+        surfaceClass({ overlay: true }),
+        "inset-auto m-0 my-1 text-fl-fg",
+        props.dropdown
+          ? "min-w-[anchor-size(width)] [position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]"
+          : "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+        popupMotion,
+        props.class,
+      ]}
+    >
+      {props.children}
+    </El>
+  );
+}
+
+// anything, e.g. filters or a short form, opened beside a Button, its child
+export default function Popover(
+  props: ParentProps<{
+    // names it, for screen readers
+    label: string;
+    content: JSX.Element;
+    // its size, e.g. w-72; it's padded 16px
+    class?: Class;
+  }>,
+) {
+  const id = createUniqueId();
+  let $trigger: HTMLElement | undefined;
+  return (
+    <>
+      <InMenu
+        value={{
+          ref: (el: HTMLElement) => ($trigger = el),
+          type: "button",
+          "aria-haspopup": "dialog",
+          "aria-expanded": "false",
+          commandfor: `${id}-popover`,
+          command: "toggle-popover",
+          style: { "anchor-name": `--${id}` },
+        }}
+      >
+        {props.children}
+      </InMenu>
+      {/* straight after its trigger, so it's read next */}
+      <Panel
+        id={`${id}-popover`}
+        anchor={`--${id}`}
+        trigger={() => $trigger}
+        role="dialog"
+        aria-label={props.label}
+        class={["p-4", props.class]}
+      >
+        {props.content}
+      </Panel>
+    </>
+  );
+}
+
+export { Panel };

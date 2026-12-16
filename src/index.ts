@@ -61,6 +61,8 @@ export { default as Numbers } from "./components/Numbers";
 export * from "./components/Numbers";
 export { default as Page } from "./components/Page";
 export * from "./components/Page";
+export { default as Popover } from "./components/Popover";
+export * from "./components/Popover";
 export { default as Profile } from "./components/Profile";
 export * from "./components/Profile";
 export { default as Progress } from "./components/Progress";

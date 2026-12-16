@@ -1,13 +1,13 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createUniqueId, For, type ParentProps, Show } from "solid-js";
 
-import { markSide } from "../origin";
 import { relative } from "../router";
 import { ariaKeys } from "../shortcuts";
-import { menuItemClass, popupMotion, surfaceClass } from "../styles";
+import { menuItemClass } from "../styles";
 import Icon from "./Icon";
 import InMenu, { InMenuList } from "./InMenu";
 import Kbd from "./Kbd";
+import { Panel } from "./Popover";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -51,7 +51,7 @@ const native = "focusGroup" in HTMLElement.prototype;
 const createMenu = (items: () => MenuItem[]) => {
   const id = createUniqueId();
   let $trigger: HTMLElement | undefined,
-    $menu: HTMLDivElement | undefined,
+    $menu: HTMLElement | undefined,
     // only keyboard opens move focus into the menu
     byPointer = false;
   const entries = () =>
@@ -118,27 +118,17 @@ const createMenu = (items: () => MenuItem[]) => {
 
   // straight after its trigger, so it's read next
   const list = (
-    <div
-      style={{ "position-anchor": `--${id}` }}
-      ref={(el) => {
-        $menu = el;
-        markSide(el, () => $trigger);
-      }}
+    <Panel
+      ref={(el) => ($menu = el)}
       id={`${id}-menu`}
-      popover="auto"
-      onToggle={(event) => {
-        const open = (event as ToggleEvent).newState === "open";
-        $trigger?.setAttribute("aria-expanded", `${open}`);
+      anchor={`--${id}`}
+      trigger={() => $trigger}
+      onToggle={(open) => {
         if (open && !byPointer) entries()[0]?.focus();
         byPointer = false;
       }}
-      class={[
-        surfaceClass({ overlay: true }),
-        // padded as a Select's dropdown
-        "inset-auto m-0 my-1 p-1.75 min-w-48 max-w-[calc(100vw-1rem)]",
-        "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-        popupMotion,
-      ]}
+      // padded as a Select's dropdown
+      class="p-1.75 min-w-48 max-w-[calc(100vw-1rem)]"
     >
       <div
         focusgroup="menu nomemory"
@@ -170,7 +160,7 @@ const createMenu = (items: () => MenuItem[]) => {
           </For>
         </InMenuList>
       </div>
-    </div>
+    </Panel>
   );
   return { trigger, anchor, list };
 };

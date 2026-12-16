@@ -22,6 +22,7 @@
 
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
 - Surface: `actions`, at the end of its title's header.
+- Popover: anything, e.g. filters or a short form, opened beside a Button, its child. Menu, Select, Combobox and the date fields open in the same popup, so they look and move alike.
 - Spinner: an icon that spins while something loads, e.g. in a Button or an Input's suffix.
 - Input: components as a `prefix` or `suffix`, e.g. a Spinner or a small Button, 6px from the box's edge.
 - Fields: `optional`, with "Optional" after the label; an error is marked with an icon.

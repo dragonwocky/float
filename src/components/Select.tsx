@@ -12,18 +12,16 @@ import {
 } from "solid-js";
 
 import { togglePopover } from "../calendar";
-import { markSide } from "../origin";
 import {
   dangerEdge,
   neutralFill,
   pickerClass as defaultPickerClass,
-  popupMotion,
   styledSelect as styled,
-  surfaceClass,
 } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps } from "./Field";
+import { Panel } from "./Popover";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -253,7 +251,7 @@ export default function Select(
   // where the browser can't style a select: a button over a listbox, chosen from as a styled one
   // is, with its filter, ticks and select all
   const [active, setActive] = createSignal<Option>();
-  let $button: HTMLButtonElement | undefined, $popover: HTMLDivElement | undefined;
+  let $button: HTMLButtonElement | undefined, $popover: HTMLElement | undefined;
   const listed = createMemo(() => options().filter((option) => matches(option))),
     optionId = (option: Option) => `${id}-option-${options().indexOf(option)}`,
     isChosen = (option: Option) =>
@@ -361,16 +359,13 @@ export default function Select(
           {(value) => <input type="hidden" name={props.name} value={value} />}
         </For>
       </Show>
-      <div
-        ref={(el) => {
-          $popover = el;
-          markSide(el, () => $button);
-        }}
+      <Panel
+        ref={(el) => ($popover = el)}
         id={`${id}-popover`}
-        popover="auto"
-        onToggle={(event) => {
-          const open = (event as ToggleEvent).newState === "open";
-          $button?.setAttribute("aria-expanded", `${open}`);
+        anchor={`--${id}`}
+        trigger={() => $button}
+        dropdown
+        onToggle={(open) => {
           if (open) {
             show(
               options().find((option) => isChosen(option) && matches(option)) ?? first(),
@@ -391,13 +386,7 @@ export default function Select(
           )
             $button?.focus();
         }}
-        style={{ "position-anchor": `--${id}` }}
-        class={[
-          surfaceClass({ overlay: true }),
-          "inset-auto m-0 my-1 p-1.75 min-w-[anchor-size(width)] max-h-80 overflow-y-auto text-fl-fg",
-          "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]",
-          popupMotion,
-        ]}
+        class="p-1.75 max-h-80 overflow-y-auto"
       >
         <Show when={searchable()}>
           {/* as a Palette's field */}
@@ -482,7 +471,7 @@ export default function Select(
             {allChosen() ? "Clear all" : "Select all"}
           </button>
         </Show>
-      </div>
+      </Panel>
     </>
   );
 
