@@ -286,9 +286,6 @@ export default function Theming() {
                 )}
               </For>
             </div>
-            <Text tone="muted" class="mt-8">
-              Pick a base or accent by its swatch to try it, until you reload.
-            </Text>
             <div aria-hidden="true" class="hidden">
               <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
                 {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}
