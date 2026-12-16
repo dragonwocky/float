@@ -1,20 +1,19 @@
-import { Button, Spinner } from "@dragonwocky/float";
+import { Button } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
-// disabled while it saves, with a spinner beside its label; decorative, as the label says it
+// a spinner over its label while it saves, as wide as it was, and focus stays on it
 export default function Loading() {
   const [saving, setSaving] = createSignal(false);
   return (
     <Button
       variant="accent"
-      disabled={saving()}
+      loading={saving()}
       onClick={() => {
         setSaving(true);
         setTimeout(() => setSaving(false), 2000);
       }}
     >
-      {saving() && <Spinner label="" />}
-      {saving() ? "Saving" : "Save"}
+      Save changes
     </Button>
   );
 }

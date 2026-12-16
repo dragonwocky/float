@@ -50,6 +50,12 @@ export default {
     { name: "onClick", type: "(event) => void", description: "What it does. Without an `href`." },
     { name: "disabled", type: "boolean", description: "Can't be pressed. Without an `href`." },
     {
+      name: "loading",
+      type: "boolean",
+      description:
+        "Busy, e.g. while what it started saves: a Spinner over what's in it, which keeps its width, read out as busy, and clicks do nothing while it keeps focus.",
+    },
+    {
       name: "shortcut",
       type: "string[]",
       description:

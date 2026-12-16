@@ -20,6 +20,7 @@
 
 ### Added
 
+- Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
 - AvatarGroup: Avatars overlapping in a row, each cut away where the next overlaps it, with how many more than `max` there are, read out as its `label`.
 - Badge: `href`, making it a link, e.g. to everything with that label.
 - ButtonGroup: `orientation="vertical"`, a column, e.g. a toolbar down a canvas's side.

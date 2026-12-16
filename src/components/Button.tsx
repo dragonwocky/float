@@ -15,6 +15,7 @@ import {
 } from "../styles";
 import InMenu, { InMenuList } from "./InMenu";
 import Kbd from "./Kbd";
+import Spinner from "./Spinner";
 import Tooltip from "./Tooltip";
 
 // with a label, it's only an icon, named by the label, which its tooltip shows so the two match
@@ -27,6 +28,9 @@ export default function Button(
     pressed?: boolean;
     // its keys, shown in a tooltip, e.g. [mod, "K"]
     shortcut?: string[];
+    // busy, e.g. while what it started saves: a Spinner over what's in it, which keeps its
+    // width, and clicks do nothing, while it keeps focus
+    loading?: boolean;
   }>,
 ) {
   const Button = dynamic(() => ("href" in props ? "a" : "button")),
@@ -53,6 +57,8 @@ export default function Button(
         }
         aria-checked={checkable() ? (props.pressed ? "true" : "false") : undefined}
         aria-keyshortcuts={props.shortcut && ariaKeys(props.shortcut)}
+        aria-busy={props.loading ? "true" : undefined}
+        aria-disabled={props.loading ? "true" : undefined}
         interestfor={tipped() ? tip : undefined}
         // in a Menu, it's what opens it
         {...menu}
@@ -68,7 +74,9 @@ export default function Button(
                 const onClick = buttonProps(props).onClick;
                 if (typeof onClick === "function") (onClick as (event: MouseEvent) => void)(event);
               }
-            : buttonProps(props).onClick
+            : props.loading
+              ? (event: MouseEvent) => event.preventDefault()
+              : buttonProps(props).onClick
         }
         class={[
           item
@@ -76,6 +84,7 @@ export default function Button(
             : buttonClass(props.variant, props.label !== undefined, props.size),
           menu && "aria-expanded:bg-fl-selected",
           tipped() && interestTrigger,
+          props.loading && "relative cursor-default",
           props.class,
         ]}
       >
@@ -87,7 +96,13 @@ export default function Button(
             </Show>
           </span>
         </Show>
-        {props.children}
+        {/* hidden, not removed, while it's loading, so it keeps its width */}
+        <span class={["contents", props.loading && "invisible"]}>{props.children}</span>
+        <Show when={props.loading}>
+          <span class="absolute inset-0 flex items-center justify-center">
+            <Spinner />
+          </span>
+        </Show>
         <Show when={submenu()}>
           <ChevronRight aria-hidden="true" class="ml-auto size-4 shrink-0 text-fl-muted" />
         </Show>
