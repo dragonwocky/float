@@ -81,6 +81,7 @@
 
 ### Changed
 
+- `--fl-control`, a field's or an unchecked box's edge, is softer: about 2:1 on any surface, from 3:1. With `prefers-contrast: more` it's stronger still, as before.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
 - Table: `empty` can be anything, e.g. why there are no rows and a Button that adds the first, where it was a string.
 - Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.

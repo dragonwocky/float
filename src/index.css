@@ -142,9 +142,9 @@
   --fl-surface: color-mix(in oklab, var(--fl-neutral) 7%, white);
   --fl-raised: var(--fl-canvas);
   --fl-border: color-mix(in oklab, var(--fl-neutral) 18%, white);
-  /* a control's edge, e.g. a field's or an unchecked box's: 3:1 on any surface, as WCAG has
-     it, where a card's border is soft */
-  --fl-control: color-mix(in oklab, var(--fl-neutral) 80%, white);
+  /* a control's edge, e.g. a field's or an unchecked box's: firmer than a card's border, and
+     3:1 with prefers-contrast: more */
+  --fl-control: color-mix(in oklab, var(--fl-neutral) 55%, white);
   --fl-fg: color-mix(in oklab, var(--fl-neutral) 25%, black);
   /* fg, muted then subtle, each readable as 14px text on any surface */
   --fl-muted: color-mix(in oklab, var(--fl-neutral) 80%, black);
@@ -170,7 +170,7 @@
     --fl-surface: color-mix(in oklab, var(--fl-neutral) 28%, black);
     --fl-raised: color-mix(in oklab, var(--fl-neutral) 34%, black);
     --fl-border: --alpha(color-mix(in oklab, var(--fl-neutral) 67%, black) / 40%);
-    --fl-control: color-mix(in oklab, var(--fl-neutral) 92%, black);
+    --fl-control: color-mix(in oklab, var(--fl-neutral) 72%, black);
     --fl-fg: color-mix(in oklab, var(--fl-neutral) 3%, white);
     --fl-muted: color-mix(in oklab, var(--fl-neutral) 60%, white);
     --fl-subtle: color-mix(in oklab, var(--fl-neutral) 85%, white);
