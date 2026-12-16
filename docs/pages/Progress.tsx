@@ -4,7 +4,7 @@ export default {
   group: "Status",
   description: "Shows how far along something is, e.g. an upload, with its value beside its label.",
   summary:
-    "Use it for how far along something is, e.g. an upload or a setup's steps, with a `tone` for a state such as an error.",
+    "Use it for how far along a task is, e.g. an upload or a setup's steps, leaving `value` out while that's unknown. It's always the accent: say how the task went beside it, e.g. in a Notice or a toast. For how much of something is used, e.g. storage, use a Meter; to set a number, a Slider.",
   props: [
     { name: "label", type: "string", description: "What's in progress." },
     {
@@ -23,12 +23,6 @@ export default {
       name: "format",
       type: "(value: number) => string",
       description: 'How its value is written, e.g. "3 of 8".',
-    },
-    {
-      name: "tone",
-      type: '"accent" | "neutral" | "info" | "success" | "warning" | "danger"',
-      default: '"accent"',
-      description: "Its fill's colour. Say what a status means in its label, hint or value too.",
     },
     { name: "hint", type: "string", description: "More about it, under it." },
     { name: "class", type: "Class", description: "On its wrapper." },

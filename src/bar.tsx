@@ -1,11 +1,9 @@
 import type { JSX } from "@solidjs/web";
 import { createMemo } from "solid-js";
 
-// each fill's colour: the accent, or a status's
+// each fill's colour: the accent, or how good a Meter's measure is
 const fills = {
   accent: "bg-fl-accent",
-  neutral: "bg-fl-muted",
-  info: "bg-fl-info-fill",
   success: "bg-fl-success-fill",
   warning: "bg-fl-warning-fill",
   danger: "bg-fl-danger-fill",
@@ -17,7 +15,7 @@ type Fill = keyof typeof fills;
 // its children, unseen for screen readers, as only some browsers can animate a native bar's fill.
 // without a fraction, it's unknown: a short bar slides across, or the track is faintly filled
 // for reduced motion
-function Bar(props: { fraction?: number; fill: Fill; children: JSX.Element }) {
+function Bar(props: { fraction?: number; fill?: Fill; children: JSX.Element }) {
   // whether it went up since it was last drawn: it glides forward, and snaps back, e.g. reset
   const rising = createMemo<{ value: number; up: boolean }>((last) => ({
     value: props.fraction ?? 0,
@@ -42,7 +40,7 @@ function Bar(props: { fraction?: number; fill: Fill; children: JSX.Element }) {
         }
         class={[
           "h-full rounded-full",
-          fills[props.fill],
+          fills[props.fill ?? "accent"],
           props.fraction === undefined
             ? "w-2/5 animate-indeterminate motion-reduce:animate-none motion-reduce:w-full motion-reduce:opacity-40"
             : rising().up

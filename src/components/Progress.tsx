@@ -1,4 +1,4 @@
-import { Bar, type Fill } from "../bar";
+import { Bar } from "../bar";
 import type { Class } from "../types";
 import Field from "./Field";
 
@@ -13,8 +13,6 @@ export default function Progress(props: {
   // how its value is written; a percentage otherwise
   format?: (value: number) => string;
   hint?: string;
-  // its fill: a status's colour, or the accent otherwise
-  tone?: Fill;
   class?: Class;
 }) {
   const max = () => props.max ?? 100,
@@ -31,10 +29,7 @@ export default function Progress(props: {
       aside={<span class="text-xs font-medium tabular-nums text-fl-fg">{text()}</span>}
     >
       {(control) => (
-        <Bar
-          fraction={props.value === undefined ? undefined : props.value / max()}
-          fill={props.tone ?? "accent"}
-        >
+        <Bar fraction={props.value === undefined ? undefined : props.value / max()}>
           <progress
             {...control}
             value={props.value}

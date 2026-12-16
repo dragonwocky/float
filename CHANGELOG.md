@@ -16,6 +16,7 @@
 - Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
 - Select: its options scroll between its filter and select all, which stay put, rather than under them.
+- Progress: `tone` is gone; it's always the accent. Say how a task went beside it, e.g. in a Notice or a toast.
 - Field: `group` and `disabled` are gone. For several controls under one name, use a Fieldset, whose legend is a heading, apart from its fields' labels: `<Field group label="Notify me by">{() => …}</Field>` is now `<Fieldset label="Notify me by">…</Fieldset>`, with its controls as children, which no longer get a `control` to spread. Its hint is under its legend.
 
 - Palette is split in two. Command is a Modal opened by its `shortcut`, around a Palette as its child: render `<Command label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Command>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
