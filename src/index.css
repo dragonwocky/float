@@ -46,7 +46,6 @@
   }
 }
 
-/* semantic colours, swapped in the dark scheme so components don't need dark: pairs */
 /* prefers-reduced-motion, or .reduce-motion on the root, e.g. for an in-app setting */
 @custom-variant motion-reduce {
   @media (prefers-reduced-motion: reduce) {
@@ -64,6 +63,7 @@
   }
 }
 
+/* semantic colours, swapped in the dark scheme so components don't need dark: pairs */
 @theme inline {
   --color-fl-canvas: var(--fl-canvas);
   --color-fl-surface: var(--fl-surface);
@@ -96,24 +96,6 @@
   /* every other neutral is mixed from the base: override either to retheme */
   --fl-base: var(--color-mist-500);
   --fl-accent: #0de0af;
-  /* how long things take to move, from a press to a bar filling, and how they ease */
-  --fl-duration-instant: 75ms;
-  --fl-duration-fast: 100ms;
-  --fl-duration-moderate: 150ms;
-  --fl-duration-slow: 300ms;
-  --fl-ease: ease;
-  --fl-ease-out: ease-out;
-  --fl-ease-in-out: ease-in-out;
-  /* quick in the middle, for a mark that pops in, e.g. a tick */
-  --fl-ease-snap: cubic-bezier(0.45, 0, 0.4, 1);
-}
-
-/* an in-app setting for reduced motion: nothing moves, as with prefers-reduced-motion */
-.reduce-motion {
-  --fl-duration-instant: 0s;
-  --fl-duration-fast: 0s;
-  --fl-duration-moderate: 0s;
-  --fl-duration-slow: 0s;
 }
 
 :root,
@@ -306,12 +288,10 @@
   --font-display: "Lora Variable", sans-serif;
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: "liga" 1, "calt" 1;
-  /* tailwind's transition classes, e.g. transition-opacity, take as long as float's */
-  --default-transition-duration: var(--fl-duration-moderate);
-  --animate-pop: pop var(--fl-duration-moderate) var(--fl-ease);
-  --animate-menu-in: menu-in var(--fl-duration-fast) var(--fl-ease);
+  --animate-pop: pop 150ms ease;
+  --animate-menu-in: menu-in 100ms ease;
 
-  --animate-fade-in: fade-in var(--fl-duration-fast) var(--fl-ease-out) both;
+  --animate-fade-in: fade-in 100ms ease-out both;
   --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
 
   @keyframes fade-in {
@@ -373,13 +353,10 @@
   & [data-bone] * {
     visibility: hidden;
   }
-  @media (prefers-reduced-motion: reduce) {
+  @variant motion-reduce {
     & [data-bone] {
       animation: none;
     }
-  }
-  :where(.reduce-motion) & [data-bone] {
-    animation: none;
   }
   @media (forced-colors: active) {
     & [data-bone] {

@@ -53,7 +53,7 @@ export default function Checkbox(props: {
           class={[
             "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
             "opacity-0 scale-0 peer-checked:opacity-100 peer-checked:scale-100 motion-reduce:scale-100",
-            "peer-indeterminate:opacity-0 transition-[opacity,scale] duration-(--fl-duration-moderate) ease-(--fl-ease-snap)",
+            "peer-indeterminate:opacity-0 transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)] motion-reduce:transition-none",
             // the browser's own box draws its state in forced colours
             "forced-colors:hidden",
           ].join(" ")}
@@ -65,7 +65,7 @@ export default function Checkbox(props: {
           class={[
             "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
             "opacity-0 scale-0 peer-indeterminate:opacity-100 peer-indeterminate:scale-100 motion-reduce:scale-100",
-            "transition-[opacity,scale] duration-(--fl-duration-moderate) ease-(--fl-ease-snap) forced-colors:hidden",
+            "transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)] motion-reduce:transition-none forced-colors:hidden",
           ].join(" ")}
         />
       </span>

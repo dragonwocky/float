@@ -28,7 +28,7 @@
 
 - Time: a field for a time of day, typed a part at a time in the reader's own 12 or 24 hour clock, or picked from the browser's list with its clock button; `value` as HH:MM, undefined when empty, and `min`, `max` and `step` in minutes.
 - Strings: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Strings value={{ ... }}>`; any left out are the ones around it, or English. `english` lists them all, and `useStrings` reads them for an app's own components.
-- Motion: lengths and easings as CSS variables, `--fl-duration-instant` (75ms), `-fast` (100ms), `-moderate` (150ms) and `-slow` (300ms), and `--fl-ease`, `-out`, `-in-out` and `-snap`, which float's transitions and animations use. `reduce-motion` on the root, for an in-app setting, zeroes them, and `motion-safe:`, `motion-reduce:` and `duration` follow it as they do `prefers-reduced-motion`.
+- Motion: `reduce-motion` on the root, for an in-app setting, turns float's movement off as `prefers-reduced-motion` does, and `motion-safe:`, `motion-reduce:` and `duration` follow it.
 - EmptyState: what's shown where there's nothing yet, e.g. a page with no projects: an `icon` in a tile, its `title`, why, and `actions`, centred.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
 - Modal: `labelledBy` and `describedBy`, the ids of what in it names and describes it, and `role="alertdialog"`.
@@ -74,7 +74,6 @@
 
 ### Changed
 
-- Tailwind's `transition` classes default to `--fl-duration-moderate`, 150ms, as before, so `reduce-motion` stills them too; a Checkbox's tick takes 150ms, where it took 160ms.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
 - Theme: a new `--fl-control`, at 3:1 on any surface, edges fields, Select, Date, Segmented, FileDrop, and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
 - Avatar: without a picture, the initials of someone's first and last names, on a colour from their name, so people are told apart, where it was one initial on the same grey for everyone. AvatarGroup overlaps them by 3px, clear of their initials.

@@ -658,7 +658,7 @@ export default function Select(
                     <Show when={!clearable()}>
                       <ChevronDown
                         aria-hidden="true"
-                        class="size-4 shrink-0 text-fl-subtle transition group-open:rotate-180"
+                        class="size-4 shrink-0 text-fl-subtle transition motion-reduce:transition-none group-open:rotate-180"
                       />
                     </Show>
                   </>
