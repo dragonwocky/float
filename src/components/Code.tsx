@@ -83,6 +83,8 @@ export default function Code(
   );
   return (
     <CodeFrame
+      // the code's focus outlines the whole card, not its file tabs' or copy button's
+      frameClass="has-[[data-code]:focus-visible]:outline-2 -outline-offset-1 outline-fl-accent"
       {...props}
       bleed
       lines={lines()}
@@ -108,7 +110,8 @@ export default function Code(
             orientation="horizontal"
             tabindex="0"
             class="rounded-[inherit]"
-            viewport="focus-visible:-outline-offset-2"
+            data-code
+            viewport="focus-visible:outline-none"
           >
             <pre class={[mono, codePadding(props)]}>
               <For
@@ -135,7 +138,8 @@ export default function Code(
           aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
           onScroll={warnings.hide}
           class="rounded-[inherit]"
-          viewport="focus-visible:-outline-offset-2"
+          data-code
+          viewport="focus-visible:outline-none"
         >
           <pre
             onPointerMove={(event) =>

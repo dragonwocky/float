@@ -127,6 +127,7 @@
 
 ### Fixed
 
+- Code: focused, its whole card is outlined, rather than only its lines.
 - Calendar, Date, DateRange: today is worked out as they're drawn, so a page left open past midnight moves on.
 - Dot: a label's tooltip stays open while it's hovered, so the pointer can move onto it.
 - Tabs: a reload, or a link to a tab's `#id`, scrolls to its tab, which has that id, where it had none to scroll to.
