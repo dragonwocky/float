@@ -12,7 +12,11 @@ export default {
       type: "string",
       description: 'What its buttons are for, e.g. "Alignment", read out as the group\'s name.',
     },
-    { name: "children", type: "JSX.Element", description: "Its Buttons, or Menus." },
+    {
+      name: "children",
+      type: "JSX.Element",
+      description: "Its Buttons, Menus, Inputs or Selects; give a field `hideLabel`.",
+    },
     { name: "class", type: "Class", description: "For position." },
   ],
 } satisfies Doc;
