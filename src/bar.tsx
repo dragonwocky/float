@@ -14,12 +14,14 @@ const fills = {
 type Fill = keyof typeof fills;
 
 // Progress's and Meter's bar: a Slider's track, filled to a fraction, with the native element,
-// its children, unseen for screen readers, as only some browsers can animate a native bar's fill
-function Bar(props: { fraction: number; fill: Fill; children: JSX.Element }) {
+// its children, unseen for screen readers, as only some browsers can animate a native bar's fill.
+// without a fraction, it's unknown: a short bar slides across, or the track is faintly filled
+// for reduced motion
+function Bar(props: { fraction?: number; fill: Fill; children: JSX.Element }) {
   // whether it went up since it was last drawn: it glides forward, and snaps back, e.g. reset
   const rising = createMemo<{ value: number; up: boolean }>((last) => ({
-    value: props.fraction,
-    up: props.fraction >= (last?.value ?? props.fraction),
+    value: props.fraction ?? 0,
+    up: (props.fraction ?? 0) >= (last?.value ?? 0),
   }));
   return (
     <div
@@ -33,11 +35,18 @@ function Bar(props: { fraction: number; fill: Fill; children: JSX.Element }) {
       {props.children}
       <div
         aria-hidden="true"
-        style={{ width: `${Math.min(100, Math.max(0, props.fraction * 100))}%` }}
+        style={
+          props.fraction === undefined
+            ? undefined
+            : { width: `${Math.min(100, Math.max(0, props.fraction * 100))}%` }
+        }
         class={[
           "h-full rounded-full",
           fills[props.fill],
-          rising().up && "transition-[width] duration-300 ease-out motion-reduce:transition-none",
+          props.fraction === undefined
+            ? "w-2/5 animate-indeterminate motion-reduce:animate-none motion-reduce:w-full motion-reduce:opacity-40"
+            : rising().up
+              && "transition-[width] duration-300 ease-out motion-reduce:transition-none",
           "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
         ]}
       />

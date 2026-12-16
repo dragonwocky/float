@@ -20,6 +20,7 @@
 
 ### Added
 
+- Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
 - Modal: `labelledBy` and `describedBy`, the ids of what in it names and describes it, and `role="alertdialog"`.
 - Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
 - AvatarGroup: Avatars overlapping in a row, each cut away where the next overlaps it, with how many more than `max` there are, read out as its `label`.

@@ -12,7 +12,12 @@ export default {
       type: "boolean",
       description: "For screen readers only, when where it sits says what it is.",
     },
-    { name: "value", type: "number", description: "How far along it is." },
+    {
+      name: "value",
+      type: "number",
+      description:
+        "How far along it is; left out while that's unknown, e.g. before an upload's size is, and a short bar slides across.",
+    },
     { name: "max", type: "number", default: "100", description: "Its value when done." },
     {
       name: "format",

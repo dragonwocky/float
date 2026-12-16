@@ -290,6 +290,7 @@
   --animate-menu-in: menu-in 100ms ease;
 
   --animate-fade-in: fade-in 100ms ease-out both;
+  --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -302,6 +303,15 @@
       scale: 0.95;
       /* from above, or below when it's above its trigger */
       translate: 0 var(--fl-slide, -0.5rem);
+    }
+  }
+  /* a bar 40% wide, sliding from out of the track on the left to out of it on the right */
+  @keyframes indeterminate {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 250%;
     }
   }
   @keyframes pop {
