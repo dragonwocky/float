@@ -20,6 +20,7 @@
 
 ### Added
 
+- Meter: a measure within a known range, e.g. disk use or a quota, drawn as Progress is; with `low`, `high` and `optimum`, as a native meter, it's green in the best range, yellow next to it and red across from it.
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
 - Surface: `actions`, at the end of its title's header.
 - Popover: anything, its children, e.g. filters or a short form, opened beside its `trigger`, a Button. Menu, Select, Combobox and the date fields open in the same popup, so they look and move alike.

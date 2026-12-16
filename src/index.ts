@@ -51,6 +51,7 @@ export { default as List } from "./components/List";
 export * from "./components/List";
 export { default as Menu } from "./components/Menu";
 export * from "./components/Menu";
+export { default as Meter } from "./components/Meter";
 export { default as Dialog } from "./components/Dialog";
 export * from "./components/Dialog";
 export { default as Modal } from "./components/Modal";
