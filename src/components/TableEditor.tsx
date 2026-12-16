@@ -15,7 +15,7 @@ import {
 } from "solid-js";
 
 import FieldGroup from "../group";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -86,7 +86,7 @@ export default function TableEditor<T>(props: {
   disabled?: boolean;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   // the add row's fields belong to no form, so a form isn't submitted with them, or stopped by them
   const detached = createUniqueId(),
     [draft, setDraft] = createSignal<T>(() => props.blank()),

@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show, useContext } from "solid-js";
 
+import { useLocale } from "../locale";
 import { navigate } from "../router";
-import { useStrings } from "../strings";
 import { surfaceClass } from "../styles";
 import type { Class } from "../types";
 import InCommand from "./InCommand";
@@ -34,7 +34,7 @@ export default function Palette(props: {
   variant?: "compact";
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   const uid = createUniqueId(),
     command = useContext(InCommand),
     [query, setQuery] = createSignal(""),

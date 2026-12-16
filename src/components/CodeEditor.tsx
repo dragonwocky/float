@@ -18,7 +18,7 @@ import {
 } from "../code";
 import { conflictsIn, type Conflict } from "../diff";
 import type { Mark } from "../highlight";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import Button from "./Button";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
@@ -34,7 +34,7 @@ export default function CodeEditor(
     renderSpaces?: boolean;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $pre: HTMLPreElement | undefined,
     $textarea: HTMLTextAreaElement | undefined,
     // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap

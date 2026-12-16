@@ -1,7 +1,7 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Button from "./Button";
@@ -98,7 +98,7 @@ const toast = Object.assign(
 
 // where toasts appear: render once, in the app's shell
 export default function Toaster(props: { class?: Class }) {
-  const words = useStrings();
+  const words = useLocale();
   let $region: HTMLDivElement | undefined;
   createEffect(
     () => toasts().length > 0,

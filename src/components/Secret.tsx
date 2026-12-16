@@ -2,7 +2,7 @@ import Eye from "@lucide/solid/icons/eye";
 import EyeOff from "@lucide/solid/icons/eye-off";
 import { createSignal, Show } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -35,7 +35,7 @@ export default function Secret(props: {
   maxlength?: number;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   const [own, setOwn] = createSignal(false),
     [focused, setFocused] = createSignal(false),
     revealed = () => props.revealed ?? own(),

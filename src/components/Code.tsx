@@ -12,7 +12,7 @@ import {
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
 import { dots } from "../highlight";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import ScrollArea from "./ScrollArea";
 
 // the code blanked, but for dots on its runs of spaces; tabs and newlines kept, to line up
@@ -36,7 +36,7 @@ export default function Code(
     renderSpaces?: boolean;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $code: HTMLElement | undefined;
   const [comparing, setComparing] = createSignal(false),
     trailingNewline = () => !!props.showTrailingNewline && props.code.endsWith("\n"),

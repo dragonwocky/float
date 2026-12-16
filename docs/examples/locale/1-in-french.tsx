@@ -1,4 +1,4 @@
-import { Button, Date, Pagination, Stack, Strings } from "@dragonwocky/float";
+import { Button, Date, Locale, Pagination, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // only what's given changes; the rest stays English
@@ -6,7 +6,7 @@ export default function InFrench() {
   const [day, setDay] = createSignal<string>(),
     [page, setPage] = createSignal(2);
   return (
-    <Strings
+    <Locale
       value={{
         anyDate: "N'importe quelle date",
         clearDate: "Effacer la date",
@@ -22,6 +22,6 @@ export default function InFrench() {
         <Pagination label="Pages de résultats" page={page()} pages={5} setPage={setPage} />
         <Button loading>Enregistrer</Button>
       </Stack>
-    </Strings>
+    </Locale>
   );
 }

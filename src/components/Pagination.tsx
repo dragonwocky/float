@@ -2,7 +2,7 @@ import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { For, Show } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -31,7 +31,7 @@ export default function Pagination(props: {
   next?: string;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   const arrow = "flex size-8 items-center justify-center p-0";
   return (
     <Show when={props.pages > 1}>

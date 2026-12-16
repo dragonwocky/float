@@ -2,8 +2,8 @@ import ChevronRight from "@lucide/solid/icons/chevron-right";
 import type { JSX } from "@solidjs/web";
 import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
+import { useLocale } from "../locale";
 import { navigated, route, relative } from "../router";
-import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Heading from "./Heading";
 import Icon from "./Icon";
@@ -27,7 +27,7 @@ export default function Title(
     class?: Class;
   }>,
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $title: HTMLDivElement | undefined;
   // the first on the page names it, so a Title further down, e.g. in an example, doesn't
   const first = () =>

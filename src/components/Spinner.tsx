@@ -1,6 +1,6 @@
 import LoaderCircle from "@lucide/solid/icons/loader-circle";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { textTones } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
@@ -13,7 +13,7 @@ export default function Spinner(props: {
   tone?: keyof typeof textTones;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   return (
     <Icon
       label={props.label ?? words.loading}

@@ -1,7 +1,7 @@
 import Clock from "@lucide/solid/icons/clock";
 import { omit } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Button from "./Button";
 import { type FieldProps } from "./Field";
@@ -26,7 +26,7 @@ export default function Time(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $input: HTMLInputElement | undefined;
   return (
     <Input

@@ -12,8 +12,8 @@ import {
   type ParentProps,
 } from "solid-js";
 
+import { useLocale } from "../locale";
 import { spread, type Box, type Point } from "../spread";
-import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -87,7 +87,7 @@ export default function Canvas(
     class?: Class;
   }>,
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $canvas: HTMLDivElement | undefined,
     from = { left: 0, top: 0 };
   // placed again when what's shown changes, but not when one's dragged

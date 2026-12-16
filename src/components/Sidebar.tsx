@@ -13,12 +13,12 @@ import {
   type ParentProps,
 } from "solid-js";
 
+import { useLocale } from "../locale";
 import { duration } from "../motion";
 import { route, relative } from "../router";
 import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
-import { useStrings } from "../strings";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
 import ScrollArea from "./ScrollArea";
@@ -213,7 +213,7 @@ const themes = [
 
 // a Select drawn as an Item: the chosen theme's icon, and its label unless collapsed
 function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined }) {
-  const words = useStrings();
+  const words = useLocale();
   return (
     <Select
       label={words.theme}
@@ -267,7 +267,7 @@ export default function Sidebar(
     class?: Class;
   }>,
 ) {
-  const words = useStrings();
+  const words = useLocale();
   const // open over the page, which it makes inert, as a dialog would
     over = () => narrow() && !collapsed(),
     id = createUniqueId(),

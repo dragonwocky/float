@@ -12,7 +12,7 @@ import {
 } from "solid-js";
 
 import { togglePopover } from "../calendar";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import {
   dangerEdge,
   neutralFill,
@@ -89,7 +89,7 @@ export default function Select(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   const id = createUniqueId(),
     [query, setQuery] = createSignal(""),
     searchable = () => props.searchable !== false,

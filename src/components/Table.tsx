@@ -3,8 +3,8 @@ import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
+import { useLocale } from "../locale";
 import { relative } from "../router";
-import { useStrings } from "../strings";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import ScrollArea from "./ScrollArea";
@@ -60,7 +60,7 @@ export default function Table<T>(props: {
   setSort?: (sort: Sort | undefined) => void;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   const [ownSort, setOwnSort] = createSignal<Sort>(),
     sort = () => (props.setSort ? props.sort : ownSort()),
     setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),

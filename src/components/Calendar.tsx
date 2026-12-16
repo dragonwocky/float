@@ -15,7 +15,7 @@ import {
   weekdays,
   weekStart,
 } from "../calendar";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { neutralFill } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -39,7 +39,7 @@ export default function Calendar(props: {
   max?: string;
   class?: Class;
 }) {
-  const words = useStrings();
+  const words = useLocale();
   const uid = createUniqueId(),
     ranged = () => !!props.setFrom,
     start = props.from ?? props.value,

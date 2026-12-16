@@ -2,8 +2,8 @@ import ArrowDown from "@lucide/solid/icons/arrow-down";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { createSignal, createUniqueId, onSettled, type ParentProps } from "solid-js";
 
+import { useLocale } from "../locale";
 import { duration } from "../motion";
-import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Heading from "./Heading";
@@ -64,7 +64,7 @@ export default function Section(
     class?: Class;
   }>,
 ) {
-  const words = useStrings();
+  const words = useLocale();
   let $section: HTMLElement | undefined;
   const heading = createUniqueId(),
     [first, setFirst] = createSignal(true),

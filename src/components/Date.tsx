@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 
 import { label, parse } from "../calendar";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
@@ -18,7 +18,7 @@ export default function DateField(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   // counts openings, so each draws a new Calendar, at the chosen day's month
   const [opened, setOpened] = createSignal(0);
   let $popover: HTMLElement | undefined;

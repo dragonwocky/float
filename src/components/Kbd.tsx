@@ -5,7 +5,7 @@ import Option from "@lucide/solid/icons/option";
 import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 
 // symbol keys as icons, named for screen readers
@@ -20,7 +20,7 @@ const icons: Record<
 };
 
 export default function Kbd(props: ParentProps<{ class?: Class }>) {
-  const words = useStrings();
+  const words = useLocale();
   const symbol = () => (typeof props.children === "string" ? icons[props.children] : undefined);
   return (
     <kbd

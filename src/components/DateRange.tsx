@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 
 import { label, parse } from "../calendar";
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
 import DatePopup from "./DatePopup";
@@ -21,7 +21,7 @@ export default function DateRange(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   // counts openings, so each draws a new Calendar, at the range's month
   const [opened, setOpened] = createSignal(0),
     has = () => !!(props.from || props.to),

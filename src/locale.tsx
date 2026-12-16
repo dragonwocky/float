@@ -1,6 +1,6 @@
 import { createContext, useContext, type ParentProps } from "solid-js";
 
-// every word float shows or reads out itself, in English; an app sets its own with Strings
+// every word float shows or reads out itself, in English; an app sets its own with Locale
 const english = {
   // Spinner, Skeleton
   loading: "Loading",
@@ -100,22 +100,23 @@ const english = {
   control: "Control",
 };
 
-type Strings = typeof english;
+// what Locale's value is made of: each word as a string, or a function of what it's about
+type Words = typeof english;
 
-const Context = createContext<Strings>(english);
+const Context = createContext<Words>(english);
 
 // the words float uses where it's drawn
-const useStrings = () => useContext(Context);
+const useLocale = () => useContext(Context);
 
 // sets the words float uses inside it, e.g. an app's own language: any left out are the ones
 // around it, or English
-function Strings(props: ParentProps<{ value: Partial<Strings> }>) {
-  const around = useStrings(),
+function Locale(props: ParentProps<{ value: Partial<Words> }>) {
+  const around = useLocale(),
     // getters, so a word changed later is read where it's shown
-    strings = {} as Strings;
-  for (const key of Object.keys(english) as (keyof Strings)[])
-    Object.defineProperty(strings, key, { get: () => props.value[key] ?? around[key] });
-  return <Context value={strings}>{props.children}</Context>;
+    words = {} as Words;
+  for (const key of Object.keys(english) as (keyof Words)[])
+    Object.defineProperty(words, key, { get: () => props.value[key] ?? around[key] });
+  return <Context value={words}>{props.children}</Context>;
 }
 
-export { english, Strings, useStrings };
+export { english, Locale, useLocale, type Words };

@@ -1,7 +1,7 @@
 import X from "@lucide/solid/icons/x";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
@@ -29,7 +29,7 @@ export default function Combobox(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   const [text, setText] = createSignal(""),
     [open, setOpen] = createSignal(false),
     // the suggestion the arrow keys are on, which enter adds; none, so enter adds what's typed

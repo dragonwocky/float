@@ -3,7 +3,7 @@ import Upload from "@lucide/solid/icons/upload";
 import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { dangerEdge } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
@@ -44,7 +44,7 @@ export default function FileDrop(
     class?: Class;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   const [over, setOver] = createSignal(false),
     add = (files: Iterable<File>) => {
       const kept = [...files].filter((file) => accepts(props.accept, file));

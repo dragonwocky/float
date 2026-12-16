@@ -6,7 +6,7 @@ import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show, type ParentProps } from "solid-js";
 
-import { useStrings } from "../strings";
+import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Button from "./Button";
@@ -53,7 +53,7 @@ export default function Notice(
     class?: Class;
   }>,
 ) {
-  const words = useStrings();
+  const words = useLocale();
   const [dismissed, setDismissed] = createSignal(false),
     // in the corner, centred on the first line, as a toast's is
     close = () => (

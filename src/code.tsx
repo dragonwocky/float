@@ -9,7 +9,7 @@ import Button from "./components/Button";
 import Icon from "./components/Icon";
 import ScrollArea from "./components/ScrollArea";
 import { numbers, paint, type Mark } from "./highlight";
-import { useStrings } from "./strings";
+import { useLocale } from "./locale";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
 import type { Class } from "./types";
 
@@ -229,7 +229,7 @@ function CodeFrame(
     children: JSX.Element;
   },
 ) {
-  const words = useStrings();
+  const words = useLocale();
   // whether copying worked, until it's shown long enough to read
   const [copied, setCopied] = createSignal<boolean>();
   let resetting: ReturnType<typeof setTimeout> | undefined;
