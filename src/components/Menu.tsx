@@ -1,11 +1,13 @@
 import { dynamic, type JSX } from "@solidjs/web";
-import { createUniqueId, For, type ParentProps } from "solid-js";
+import { createMemo, createUniqueId, For, type ParentProps, Show } from "solid-js";
 
 import { markSide } from "../origin";
 import { relative } from "../router";
+import { ariaKeys } from "../shortcuts";
 import { menuItemClass, popupMotion, surfaceClass } from "../styles";
 import Icon from "./Icon";
 import InMenu, { InMenuList } from "./InMenu";
+import Kbd from "./Kbd";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -16,10 +18,19 @@ declare module "@solidjs/web" {
   }
 }
 
+// as a Palette's: under its group's name, with its shortcut's keys at its end
+type Common = {
+  label: string;
+  icon?: () => JSX.Element;
+  // a heading over it and the entries after it with the same group
+  group?: string;
+  // its keys, e.g. [mod, "D"], shown as Kbds; pressing them is the caller's to handle
+  shortcut?: string[];
+  danger?: boolean;
+};
 type Entry =
   // a target of "_blank" opens a link elsewhere, e.g. another app, in a new tab
-  | { label: string; icon?: () => JSX.Element; danger?: boolean; href: string; target?: string }
-  | { label: string; icon?: () => JSX.Element; danger?: boolean; onSelect: () => void };
+  (Common & { href: string; target?: string }) | (Common & { onSelect: () => void });
 type MenuItem =
   | Entry
   // between groups of items
@@ -84,6 +95,27 @@ const createMenu = (items: () => MenuItem[]) => {
 
   const anchor = { "anchor-name": `--${id}` };
 
+  // runs of entries with the same group, under its name; the rest, e.g. separators and
+  // Buttons, as they are
+  const sections = createMemo(() => {
+      const runs: { group?: string; items: MenuItem[] }[] = [];
+      for (const item of items()) {
+        const group = isEntry(item) ? item.group : undefined,
+          last = runs.at(-1);
+        if (last && last.group === group) last.items.push(item);
+        else runs.push({ group, items: [item] });
+      }
+      return runs;
+    }),
+    draw = (item: MenuItem) =>
+      item === "separator" ? (
+        <hr class="my-1.5 -mx-1.75 border-fl-border" />
+      ) : isEntry(item) ? (
+        <Entry item={item} onSelect={close} />
+      ) : (
+        item
+      );
+
   // straight after its trigger, so it's read next
   const list = (
     <div
@@ -118,14 +150,21 @@ const createMenu = (items: () => MenuItem[]) => {
         <InMenuList
           value={{ close: () => $menu?.hidePopover(), role: native ? undefined : "menuitem" }}
         >
-          <For each={items()}>
-            {(item) =>
-              item === "separator" ? (
-                <hr class="my-1.5 -mx-1.75 border-fl-border" />
-              ) : isEntry(item) ? (
-                <Entry item={item} onSelect={close} />
+          <For each={sections()}>
+            {(section, i) =>
+              section.group === undefined ? (
+                <For each={section.items}>{draw}</For>
               ) : (
-                item
+                // named, as a Palette's sections are
+                <div role="group" aria-labelledby={`${id}-group-${i()}`} class="flex flex-col">
+                  <div
+                    id={`${id}-group-${i()}`}
+                    class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
+                  >
+                    {section.group}
+                  </div>
+                  <For each={section.items}>{draw}</For>
+                </div>
               )
             }
           </For>
@@ -156,6 +195,7 @@ function Entry(props: { item: Entry; onSelect: () => void }) {
       rel={"href" in props.item && props.item.target === "_blank" ? "noopener" : undefined}
       type={"href" in props.item ? undefined : "button"}
       role={native ? undefined : "menuitem"}
+      aria-keyshortcuts={props.item.shortcut && ariaKeys(props.item.shortcut)}
       // hover and focus are one item
       onPointerMove={(event: PointerEvent) => (event.currentTarget as HTMLElement).focus()}
       onClick={() => {
@@ -166,7 +206,14 @@ function Entry(props: { item: Entry; onSelect: () => void }) {
     >
       {/* as wide without an icon, so labels line up */}
       <Icon class="w-[1.15em]">{props.item.icon?.()}</Icon>
-      <span class="truncate">{props.item.label}</span>
+      <span class="grow truncate">{props.item.label}</span>
+      <Show when={props.item.shortcut}>
+        {(keys) => (
+          <span class="flex gap-1">
+            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+          </span>
+        )}
+      </Show>
     </El>
   );
 }

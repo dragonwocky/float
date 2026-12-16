@@ -1,5 +1,5 @@
 import { dynamic } from "@solidjs/web";
-import { createUniqueId, Show, useContext } from "solid-js";
+import { createUniqueId, For, Show, useContext } from "solid-js";
 
 import { ariaKeys } from "../shortcuts";
 import {
@@ -12,6 +12,7 @@ import {
   type ButtonVariant,
 } from "../styles";
 import InMenu, { InMenuList } from "./InMenu";
+import Kbd from "./Kbd";
 import Tooltip from "./Tooltip";
 
 // with a label, it's only an icon, named by the label, which its tooltip shows so the two match
@@ -30,7 +31,9 @@ export default function Button(
     tip = createUniqueId(),
     menu = useContext(InMenu),
     item = useContext(InMenuList),
-    tipped = () => props.label !== undefined || props.shortcut !== undefined;
+    // in a Menu's list, its shortcut's keys are at its end, as an entry's are, rather than in a
+    // tooltip
+    tipped = () => props.label !== undefined || (props.shortcut !== undefined && !item);
   return (
     <>
       <Button
@@ -68,6 +71,13 @@ export default function Button(
         ]}
       >
         {props.children}
+        <Show when={item && props.shortcut}>
+          {(keys) => (
+            <span class="ml-auto flex gap-1">
+              <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+            </span>
+          )}
+        </Show>
       </Button>
       <Show when={tipped()}>
         <Tooltip id={tip} shortcut={props.shortcut}>
