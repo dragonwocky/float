@@ -1,5 +1,6 @@
 export { default as Avatar } from "./components/Avatar";
 export * from "./components/Avatar";
+export { default as AspectRatio } from "./components/AspectRatio";
 export { default as Badge } from "./components/Badge";
 export * from "./components/Badge";
 export { default as Bullets } from "./components/Bullets";

@@ -20,6 +20,7 @@
 
 ### Added
 
+- AspectRatio: a box kept to a `ratio` of width to height, e.g. `16 / 9`, which what's in it fills, a picture cropped to it.
 - Meter: a measure within a known range, e.g. disk use or a quota, drawn as Progress is; with `low`, `high` and `optimum`, as a native meter, it's green in the best range, yellow next to it and red across from it.
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
 - Surface: `actions`, at the end of its title's header.
