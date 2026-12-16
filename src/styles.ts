@@ -56,8 +56,8 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
   icon && variant === "ghost" && "text-fl-muted not-disabled:hover:text-fl-fg",
   // a toggle that's on, as the current of a set is; a filled one fills more, not less
   variant === "secondary"
-    ? "aria-pressed:bg-fl-fg/16 not-disabled:aria-pressed:hover:bg-fl-fg/20"
-    : "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg",
+    ? "aria-pressed:bg-fl-fg/16 not-disabled:aria-pressed:hover:bg-fl-fg/20 aria-[current]:bg-fl-fg/16"
+    : "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg aria-[current]:bg-fl-selected aria-[current]:text-fl-fg",
   // pressed in while held; scale, not a nudge, so it doesn't shift what's beside it
   "transition-transform duration-75 not-disabled:active:scale-[0.97] motion-reduce:transition-none",
 ];

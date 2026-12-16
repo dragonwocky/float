@@ -32,7 +32,6 @@ export default function Pagination(props: {
   class?: Class;
 }) {
   const words = useLocale();
-  const arrow = "flex size-8 items-center justify-center p-0";
   return (
     <Show when={props.pages > 1}>
       <nav aria-label={props.label} class={["flex items-center justify-end gap-1", props.class]}>
@@ -41,7 +40,6 @@ export default function Pagination(props: {
           label={props.previous ?? words.previousPage}
           disabled={props.page <= 1}
           onClick={() => props.setPage(props.page - 1)}
-          class={arrow}
         >
           <Icon>
             <ChevronLeft />
@@ -54,20 +52,15 @@ export default function Pagination(props: {
                 …
               </span>
             ) : (
-              <button
-                type="button"
-                aria-label={words.page(item)}
-                aria-current={props.page === item ? "page" : undefined}
+              <Button
+                size="sm"
+                current={props.page === item}
                 onClick={() => props.setPage(item)}
-                class={[
-                  "min-w-8 h-8 px-2 rounded-md text-sm tabular-nums cursor-pointer",
-                  props.page === item
-                    ? "bg-fl-selected text-fl-fg font-medium"
-                    : "text-fl-muted hover:bg-fl-hover hover:text-fl-fg",
-                ]}
+                class="tabular-nums"
               >
-                {item}
-              </button>
+                <span class="sr-only">{words.page(item)}</span>
+                <span aria-hidden="true">{item}</span>
+              </Button>
             )
           }
         </For>
@@ -76,7 +69,6 @@ export default function Pagination(props: {
           label={props.next ?? words.nextPage}
           disabled={props.page >= props.pages}
           onClick={() => props.setPage(props.page + 1)}
-          class={arrow}
         >
           <Icon>
             <ChevronRight />

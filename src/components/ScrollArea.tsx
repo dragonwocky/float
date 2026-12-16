@@ -116,7 +116,7 @@ export default function ScrollArea(
 
   return (
     // a column, so the viewport fits a max height as well as a height
-    <div class={["group/scroll relative flex flex-col overflow-clip", props.class]}>
+    <div class={["relative flex flex-col overflow-clip", props.class]}>
       <div
         {...omit(
           props,
@@ -179,7 +179,8 @@ export default function ScrollArea(
               !thumbs()[axis] && "hidden",
               props.show === "always" || scrolling()
                 ? "opacity-100"
-                : "opacity-0 group-hover/scroll:opacity-100 group-focus-within/scroll:opacity-100",
+                : // its own box's hover, not that of a ScrollArea it's in, e.g. the Page
+                  "opacity-0 [:hover>&]:opacity-100 [:focus-within>&]:opacity-100",
               "transition-opacity duration-150 motion-reduce:transition-none",
             ]}
           >

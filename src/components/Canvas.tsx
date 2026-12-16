@@ -16,6 +16,7 @@ import { useLocale } from "../locale";
 import { spread, type Box, type Point } from "../spread";
 import type { Class } from "../types";
 import Button from "./Button";
+import ButtonGroup from "./ButtonGroup";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
@@ -335,50 +336,42 @@ export default function Canvas(
           </ul>
         </div>
       </ScrollArea>
-      <div
-        role="group"
-        aria-label={words.zoom}
-        class="absolute bottom-4 right-4 z-20 rounded-md border border-fl-border bg-fl-raised text-xs"
+      {/* on a solid backing, so the dots don't show through its buttons */}
+      <ButtonGroup
+        label={words.zoom}
+        class="absolute bottom-4 right-4 z-20 rounded-md bg-fl-raised"
       >
-        {/* a border, as padding rounds unevenly at fractional scales */}
-        <div class="flex items-center border border-transparent rounded-[calc(var(--radius-md)-2px)]">
-          <Button
-            size="sm"
-            label={words.zoomToFit}
-            class="text-fl-subtle! rounded-[inherit]!"
-            onClick={() => fit(untrack(bounds))}
-          >
-            <Icon>
-              <Maximize />
-            </Icon>
-          </Button>
-          <span
-            role="separator"
-            aria-orientation="vertical"
-            class="mx-1 h-4 border-l border-fl-border"
-          />
-          <Button
-            size="sm"
-            label={words.zoomOut}
-            class="text-fl-subtle! rounded-[inherit]!"
-            onClick={() => zoomTo(zoom() / ZOOM_STEP)}
-          >
-            <Icon>
-              <Minus />
-            </Icon>
-          </Button>
-          <Button
-            size="sm"
-            label={words.zoomIn}
-            class="text-fl-subtle! rounded-[inherit]!"
-            onClick={() => zoomTo(zoom() * ZOOM_STEP)}
-          >
-            <Icon>
-              <Plus />
-            </Icon>
-          </Button>
-        </div>
-      </div>
+        <Button
+          variant="secondary"
+          size="sm"
+          label={words.zoomToFit}
+          onClick={() => fit(untrack(bounds))}
+        >
+          <Icon>
+            <Maximize />
+          </Icon>
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          label={words.zoomOut}
+          onClick={() => zoomTo(zoom() / ZOOM_STEP)}
+        >
+          <Icon>
+            <Minus />
+          </Icon>
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          label={words.zoomIn}
+          onClick={() => zoomTo(zoom() * ZOOM_STEP)}
+        >
+          <Icon>
+            <Plus />
+          </Icon>
+        </Button>
+      </ButtonGroup>
     </div>
   );
 }

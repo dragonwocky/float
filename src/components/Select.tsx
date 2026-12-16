@@ -13,12 +13,7 @@ import {
 
 import { togglePopover } from "../calendar";
 import { useLocale } from "../locale";
-import {
-  dangerEdge,
-  neutralFill,
-  pickerClass as defaultPickerClass,
-  styledSelect as styled,
-} from "../styles";
+import { inputClass, pickerClass as defaultPickerClass, styledSelect as styled } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps } from "./Field";
@@ -259,12 +254,7 @@ export default function Select(
   const fieldClass = () =>
     props.trigger
       ? "border-0 bg-transparent p-0!"
-      : [
-          "py-2.25 pl-4 pr-2",
-          "rounded-md border text-sm/5 cursor-pointer",
-          neutralFill,
-          props.error ? dangerEdge : "border-fl-control",
-        ];
+      : [inputClass(props.error), "py-2.25 pl-4 pr-2 text-sm/5 cursor-pointer"];
 
   // where the browser can't style a select: a button over a listbox, chosen from as a styled one
   // is, with its filter, ticks and select all

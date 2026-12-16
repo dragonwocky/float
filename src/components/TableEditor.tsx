@@ -20,6 +20,7 @@ import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Checkbox from "./Checkbox";
+import { Notes } from "./Field";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 import { nextSort, SortButton, type Sort } from "./Table";
@@ -253,16 +254,11 @@ export default function TableEditor<T>(props: {
     },
     // the line between two rows that a dragged one would be dropped on
     line = "before:absolute before:inset-x-0 before:h-0.5 before:bg-fl-accent before:z-1",
+    // a row's own error, or the new row's, drawn as a field's
     note = (error: string | undefined) => (
-      <p
-        data-own
-        data-note
-        aria-live="polite"
-        style={{ "grid-column": `${lead() + 1} / -1` }}
-        class="empty:hidden text-sm text-fl-danger"
-      >
-        {error}
-      </p>
+      <div data-own style={{ "grid-column": `${lead() + 1} / -1` }}>
+        <Notes id={createUniqueId()} error={error} />
+      </div>
     );
 
   return (
@@ -274,8 +270,8 @@ export default function TableEditor<T>(props: {
       disabled={props.disabled}
       class={props.class}
     >
-      // too narrow for its columns, it scrolls sideways rather than squashing them; with room // to
-      its left for the handles, which sit outside it
+      {/* too narrow for its columns, it scrolls sideways rather than squashing them; with room
+          to its left for the handles, which sit outside it */}
       <ScrollArea
         orientation="horizontal"
         class={[bleedClass, props.reorder && "-ml-10"]}

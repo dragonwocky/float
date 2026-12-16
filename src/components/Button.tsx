@@ -26,6 +26,8 @@ export default function Button(
     label?: string;
     // makes it a toggle, announced as pressed or not; in a Menu, an item that's ticked or not
     pressed?: boolean;
+    // the current of a set, e.g. a page's number, drawn as a pressed one is
+    current?: boolean;
     // its keys, shown in a tooltip, e.g. [mod, "K"]
     shortcut?: string[];
     // busy, e.g. while what it started saves: a Spinner over what's in it, which keeps its
@@ -56,6 +58,7 @@ export default function Button(
           props.pressed === undefined || checkable() ? undefined : props.pressed ? "true" : "false"
         }
         aria-checked={checkable() ? (props.pressed ? "true" : "false") : undefined}
+        aria-current={props.current ? "page" : undefined}
         aria-keyshortcuts={props.shortcut && ariaKeys(props.shortcut)}
         aria-busy={props.loading ? "true" : undefined}
         aria-disabled={props.loading ? "true" : undefined}

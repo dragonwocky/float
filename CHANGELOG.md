@@ -28,6 +28,7 @@
 
 ### Added
 
+- Button: `current`, for the current of a set, e.g. a page's number, drawn as a pressed one is and announced as current.
 - Fieldset: several fields under one name, e.g. an address's or a set of checkboxes, named by a legend drawn as a heading; its `hint`, under the legend, and `error` describe them all, and `disabled` disables them.
 - Time: a field for a time of day, typed a part at a time in the reader's own 12 or 24 hour clock, or picked from the browser's list with its clock button; `value` as HH:MM, undefined when empty, and `min`, `max` and `step` in minutes.
 - Locale: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Locale value={{ ... }}>`, a partial `Words`; any left out are the ones around it, or English. `english` has them all, which the Locale page lists, and `useLocale` reads them for an app's own components.
@@ -77,6 +78,8 @@
 
 ### Changed
 
+- Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
+- ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
 - Theme: a new `--fl-control`, at 3:1 on any surface, edges fields, Select, Date, Segmented, FileDrop, and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
