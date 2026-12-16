@@ -39,11 +39,11 @@ export default {
       description: "Wider, for what's too wide for a form, e.g. a table.",
     },
     {
-      name: "closable",
+      name: "dismissable",
       type: "boolean",
       default: "true",
       description:
-        "False hides its close button, e.g. where an action must be chosen. Escape still closes it.",
+        "False, e.g. where an action must be chosen, it has no close button, and a click outside or Escape doesn't close it: only its actions do.",
     },
     { name: "children", type: "JSX.Element", description: "Its fields." },
     { name: "class", type: "Class", description: "On its panel." },

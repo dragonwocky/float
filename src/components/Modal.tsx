@@ -10,6 +10,8 @@ export default function Modal(
     // what screen readers announce it as
     label: string;
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
+    // false, it's closed only by what's in it: not by a click outside, or Escape
+    dismissable?: boolean;
     // on its panel, which is as big as what's in it: e.g. a width, or padding
     class?: Class;
   }>,
@@ -29,10 +31,16 @@ export default function Modal(
     <dialog
       ref={(el) => ($modal = el)}
       aria-label={props.label}
+      // closedby, where supported, also stops Escape's second press, which cancel can't
+      closedby={props.dismissable === false ? "none" : undefined}
       onClose={props.onClose}
+      onCancel={(event) => props.dismissable === false && event.preventDefault()}
       onPointerDown={(event) => (pressedOutside = event.target === event.currentTarget)}
       onClick={(event) =>
-        pressedOutside && event.target === event.currentTarget && props.onClose(event)
+        props.dismissable !== false
+        && pressedOutside
+        && event.target === event.currentTarget
+        && props.onClose(event)
       }
       class={[
         // never scrolls, even to bring a focused option into view: what's in it shrinks to fit

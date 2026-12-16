@@ -22,8 +22,9 @@ export default function Dialog(
     actions?: JSX.Element;
     // for what's too wide for a form's width, e.g. a table
     wide?: boolean;
-    // false hides its close button, e.g. where an action must be chosen; Escape still closes it
-    closable?: boolean;
+    // false, e.g. where an action must be chosen, it has no close button, and a click outside
+    // or Escape doesn't close it: only its actions do
+    dismissable?: boolean;
     // on its panel
     class?: Class;
   }>,
@@ -33,6 +34,7 @@ export default function Dialog(
       open={props.open}
       label={props.title}
       onClose={props.onClose}
+      dismissable={props.dismissable}
       class={[
         // a container, so Stacks in it can break on its width, which it has from the window
         "@container w-full",
@@ -43,7 +45,7 @@ export default function Dialog(
       <Form onSubmit={props.onSubmit} actions={props.actions}>
         <Stack gap="default">
           {/* clear of the close button */}
-          <Heading level={2} class={["font-display", props.closable !== false && "pr-10"]}>
+          <Heading level={2} class={["font-display", props.dismissable !== false && "pr-10"]}>
             {props.title}
           </Heading>
           <Show when={props.description}>
@@ -52,11 +54,11 @@ export default function Dialog(
         </Stack>
         {props.children}
       </Form>
-      <Show when={props.closable !== false}>
+      <Show when={props.dismissable !== false}>
         {/* after the form, so opening focuses its first field. centred on the title, which Stack
           trims to its capitals, so a cap of its font tall; at the form's edge. closing the
           dialog calls onClose */}
-        <span class="absolute top-7 right-7 flex items-center h-[1cap] font-display text-xl">
+        <span class="absolute top-6 right-6 flex items-center h-[1cap] font-display text-xl">
           <Button
             size="sm"
             label="Close"

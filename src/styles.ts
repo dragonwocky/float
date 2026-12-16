@@ -107,7 +107,7 @@ const surfaceClass = (props: {
         // modal's form runs edge to edge, so has none at its sides
         props.table
           ? [
-              "in-[.surface]:not-in-[dialog]:border-transparent in-[.surface]:not-in-[dialog]:bg-transparent",
+              "in-[.surface]:not-in-[:is(dialog,form)]:border-transparent in-[.surface]:not-in-[:is(dialog,form)]:bg-transparent",
               "in-[[data-bleed]]:rounded-none in-[[data-bleed]]:border-x-0",
             ]
           : // an inverse one stands out from the card it's in

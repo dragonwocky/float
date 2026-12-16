@@ -18,6 +18,13 @@ export default {
       description:
         "Called on Escape, a click outside, or a form in it closing it. Set `open` to false here.",
     },
+    {
+      name: "dismissable",
+      type: "boolean",
+      default: "true",
+      description:
+        "False, it's closed only by what's in it, e.g. a form's actions: not by a click outside, or Escape.",
+    },
     { name: "children", type: "JSX.Element", description: "What it shows." },
     {
       name: "class",

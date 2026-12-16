@@ -20,8 +20,8 @@ export default function Form(
       data-bleed
       aria-busy={submitting() ? "true" : undefined}
       class={[
-        // roomier in a Dialog, which is its own panel
-        "[--fl-bleed:--spacing(6)] in-[dialog]:[--fl-bleed:--spacing(7)]",
+        // the same in a Dialog as on a Surface, so a Dialog is only a Form in a Modal
+        "[--fl-bleed:--spacing(6)]",
         props.class,
       ]}
       ref={(el) => ($form = el)}
@@ -44,13 +44,16 @@ export default function Form(
       }}
     >
       {/* its fields and text are groups of their own */}
-      {/* a table last in it meets its actions, whose line it shares */}
+      {/* a table last in it, with no actions under it, runs to its bottom edge, whose line it
+          shares */}
       <Stack
         gap="group"
         class={[
           "p-(--fl-bleed)",
-          "[&>:last-child:has(.bleed)]:-mb-(--fl-bleed)",
-          "[&>:last-child_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+          !props.actions && [
+            "[&>:last-child:has(.bleed)]:-mb-(--fl-bleed)",
+            "[&>:last-child_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+          ],
         ]}
       >
         {props.children}
@@ -59,10 +62,8 @@ export default function Form(
         <div
           inert={submitting()}
           class={[
-            "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
-            "bg-fl-surface border-fl-border",
-            // in a Dialog, they sit on its panel, under its fields
-            "in-[dialog]:bg-transparent in-[dialog]:border-t-0 in-[dialog]:px-(--fl-bleed) in-[dialog]:pt-0 in-[dialog]:pb-(--fl-bleed)",
+            // on its panel, under its fields
+            "flex justify-end gap-2 px-(--fl-bleed) pb-(--fl-bleed)",
             // the buttons pulse, rather than the footer behind them
             submitting() && "motion-safe:*:animate-pulse",
           ]}
