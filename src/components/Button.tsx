@@ -1,4 +1,3 @@
-import Check from "@lucide/solid/icons/check";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { dynamic } from "@solidjs/web";
 import { createUniqueId, For, Show, useContext } from "solid-js";
@@ -91,14 +90,6 @@ export default function Button(
           props.class,
         ]}
       >
-        {/* in a slot of its own, so ticked or not, its text stays put */}
-        <Show when={checkable()}>
-          <span class="flex size-4 shrink-0 items-center justify-center">
-            <Show when={props.pressed}>
-              <Check aria-hidden="true" class="size-4" />
-            </Show>
-          </span>
-        </Show>
         {/* hidden, not removed, while it's loading, so it keeps its width */}
         <span class={["contents", props.loading && "invisible"]}>{props.children}</span>
         <Show when={props.loading}>
@@ -111,10 +102,20 @@ export default function Button(
         </Show>
         <Show when={item && props.shortcut}>
           {(keys) => (
-            <span class="ml-auto flex gap-1">
+            // well clear of its label, however wide the menu is
+            <span class="ml-auto flex gap-1 pl-6">
               <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
             </span>
           )}
+        </Show>
+        {/* at its end, as a Select's chosen option's is; held while unticked, so items line up */}
+        <Show when={checkable()}>
+          <span
+            aria-hidden="true"
+            class={["text-fl-accent", !props.shortcut && "ml-auto", !props.pressed && "invisible"]}
+          >
+            ✓
+          </span>
         </Show>
       </Button>
       <Show when={tipped()}>

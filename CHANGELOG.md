@@ -82,6 +82,7 @@
 
 ### Changed
 
+- Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
 - `--fl-control`, a field's or an unchecked box's edge, is softer: about 2:1 on any surface, from 3:1. With `prefers-contrast: more` it's stronger still, as before.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
 - Table: `empty` can be anything, e.g. why there are no rows and a Button that adds the first, where it was a string.

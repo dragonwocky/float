@@ -154,7 +154,7 @@ export default function Palette(props: {
                       <span class="grow truncate">{row().item.label}</span>
                       <Show when={row().item.shortcut}>
                         {(keys) => (
-                          <span class="flex gap-1">
+                          <span class="flex gap-1 pl-6">
                             <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
                           </span>
                         )}
