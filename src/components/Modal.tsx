@@ -9,6 +9,11 @@ export default function Modal(
     open: boolean;
     // what screen readers announce it as
     label: string;
+    // in place of label, the id of what names it, e.g. a Dialog's title, and of what describes it
+    labelledBy?: string;
+    describedBy?: string;
+    // one that asks for a choice before going on, e.g. a confirmation that can't be dismissed
+    role?: "alertdialog";
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
     // false, it's closed only by what's in it: not by a click outside, or Escape
     dismissable?: boolean;
@@ -30,7 +35,10 @@ export default function Modal(
   return (
     <dialog
       ref={(el) => ($modal = el)}
-      aria-label={props.label}
+      role={props.role}
+      aria-label={props.labelledBy ? undefined : props.label}
+      aria-labelledby={props.labelledBy}
+      aria-describedby={props.describedBy}
       // closedby, where supported, also stops Escape's second press, which cancel can't
       closedby={props.dismissable === false ? "none" : undefined}
       onClose={props.onClose}

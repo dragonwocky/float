@@ -1,6 +1,6 @@
 import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
-import { Show, type ParentProps } from "solid-js";
+import { createUniqueId, Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
 import Button from "./Button";
@@ -11,7 +11,9 @@ import Modal from "./Modal";
 import Stack from "./Stack";
 import Text from "./Text";
 
-// a Modal of a Form: its title, what it's for, its fields, and its actions
+// a Modal of a Form: its title, what it's for, its fields, and its actions; named and described
+// by its title and description. one that can't be dismissed is an alert dialog, as it asks for
+// a choice before going on
 export default function Dialog(
   props: ParentProps<{
     open: boolean;
@@ -29,10 +31,14 @@ export default function Dialog(
     class?: Class;
   }>,
 ) {
+  const id = createUniqueId();
   return (
     <Modal
       open={props.open}
       label={props.title}
+      labelledBy={`${id}-title`}
+      describedBy={props.description ? `${id}-description` : undefined}
+      role={props.dismissable === false ? "alertdialog" : undefined}
       onClose={props.onClose}
       dismissable={props.dismissable}
       class={[
@@ -45,11 +51,15 @@ export default function Dialog(
       <Form onSubmit={props.onSubmit} actions={props.actions}>
         <Stack gap="default">
           {/* clear of the close button */}
-          <Heading level={2} class={props.dismissable !== false && "pr-10"}>
+          <Heading id={`${id}-title`} level={2} class={props.dismissable !== false && "pr-10"}>
             {props.title}
           </Heading>
           <Show when={props.description}>
-            {(description) => <Text tone="muted">{description()}</Text>}
+            {(description) => (
+              <div id={`${id}-description`}>
+                <Text tone="muted">{description()}</Text>
+              </div>
+            )}
           </Show>
         </Stack>
         {props.children}

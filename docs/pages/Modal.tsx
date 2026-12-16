@@ -13,6 +13,18 @@ export default {
       description: 'What it\'s announced as, e.g. "Keyboard shortcuts".',
     },
     {
+      name: "labelledBy, describedBy",
+      type: "string",
+      description:
+        "The ids of what in it names and describes it, e.g. its heading, read in place of `label`.",
+    },
+    {
+      name: "role",
+      type: '"alertdialog"',
+      description:
+        "For one that asks for a choice before going on, e.g. a confirmation that can't be dismissed.",
+    },
+    {
       name: "onClose",
       type: "(event) => void",
       description:

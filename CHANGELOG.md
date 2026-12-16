@@ -20,6 +20,7 @@
 
 ### Added
 
+- Modal: `labelledBy` and `describedBy`, the ids of what in it names and describes it, and `role="alertdialog"`.
 - Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
 - AvatarGroup: Avatars overlapping in a row, each cut away where the next overlaps it, with how many more than `max` there are, read out as its `label`.
 - Badge: `href`, making it a link, e.g. to everything with that label.
@@ -62,6 +63,7 @@
 
 ### Changed
 
+- Dialog: named and described by its title and description, where it was named by an `aria-label` of its title and had no description; one that isn't `dismissable` is an alert dialog.
 - Checkbox: a `mixed` one has a dash, where it was filled without a mark.
 - Checkbox, Radios: in forced colours, e.g. Windows High Contrast, they're the browser's own, so checked and unchecked differ, where both were drawn alike.
 - Button: pressed in while held; `secondary` has its own text colour, rather than the colour around it.

@@ -43,7 +43,7 @@ export default {
       type: "boolean",
       default: "true",
       description:
-        "False, e.g. where an action must be chosen, it has no close button, and a click outside or Escape doesn't close it: only its actions do.",
+        "False, e.g. where an action must be chosen, it has no close button, and a click outside or Escape doesn't close it: only its actions do. It's then announced as an alert dialog.",
     },
     { name: "children", type: "JSX.Element", description: "Its fields." },
     { name: "class", type: "Class", description: "On its panel." },
