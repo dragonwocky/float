@@ -9,6 +9,7 @@ import Form from "./Form";
 import Heading from "./Heading";
 import Icon from "./Icon";
 import Modal from "./Modal";
+import ScrollArea from "./ScrollArea";
 import Stack from "./Stack";
 import Text from "./Text";
 
@@ -50,22 +51,24 @@ export default function Dialog(
         props.class,
       ]}
     >
-      <Form onSubmit={props.onSubmit} actions={props.actions}>
-        <Stack gap="default">
-          {/* clear of the close button */}
-          <Heading id={`${id}-title`} level={2} class={props.dismissable !== false && "pr-10"}>
-            {props.title}
-          </Heading>
-          <Show when={props.description}>
-            {(description) => (
-              <div id={`${id}-description`}>
-                <Text tone="muted">{description()}</Text>
-              </div>
-            )}
-          </Show>
-        </Stack>
-        {props.children}
-      </Form>
+      <ScrollArea class="min-h-0 rounded-[inherit]">
+        <Form onSubmit={props.onSubmit} actions={props.actions}>
+          <Stack gap="default">
+            {/* clear of the close button */}
+            <Heading id={`${id}-title`} level={2} class={props.dismissable !== false && "pr-10"}>
+              {props.title}
+            </Heading>
+            <Show when={props.description}>
+              {(description) => (
+                <div id={`${id}-description`}>
+                  <Text tone="muted">{description()}</Text>
+                </div>
+              )}
+            </Show>
+          </Stack>
+          {props.children}
+        </Form>
+      </ScrollArea>
       <Show when={props.dismissable !== false}>
         {/* after the form, so opening focuses its first field. centred on the title, which Stack
           trims to its capitals, so a cap of its font tall; at the form's edge. closing the

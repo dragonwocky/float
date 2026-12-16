@@ -3,6 +3,7 @@ import { onSettled, type ParentProps } from "solid-js";
 // for its history entries, which restoring the scroll goes by
 import "../router";
 import type { Class } from "../types";
+import ScrollArea from "./ScrollArea";
 
 // where each history entry was scrolled to, until the page is reloaded
 const scrolls = new Map<number, number>();
@@ -87,26 +88,31 @@ export default function Page(
   return (
     // beside the Sidebar, or under its bar on narrow windows
     <div class="grow min-w-0 min-h-0 m-2 max-md:mt-0 rounded-lg bg-fl-canvas">
-      <main
+      <ScrollArea
         ref={(el) => ($page = el)}
-        class={[
-          "relative h-full overflow-auto rounded-lg border bg-fl-surface border-fl-border",
-          // its own stacking, so nothing in it rises over the sidebar opened over it
-          "isolate",
+        role="main"
+        // its own stacking, so nothing in it rises over the sidebar opened over it
+        class={["h-full rounded-lg border bg-fl-surface border-fl-border isolate", props.class]}
+        viewport={[
           // sized by the window, not what's in it, so a Section can be as tall as it with cqh
           "@container-size",
           // snapped to a Section scrolled near, just inside the padding, where the first one sits
           "snap-y snap-proximity",
-          !props.fill && [
-            "px-4 py-6 sm:px-10 sm:py-8 scroll-pt-6 sm:scroll-pt-8",
-            // for a Section to reach past it, to the window's edge
-            "[--fl-page-pad:--spacing(6)] sm:[--fl-page-pad:--spacing(8)]",
-          ],
-          props.class,
+          !props.fill && "scroll-pt-6 sm:scroll-pt-8",
+        ]}
+        content={[
+          "relative",
+          props.fill
+            ? "h-full"
+            : [
+                "px-4 py-6 sm:px-10 sm:py-8",
+                // for a Section to reach past it, to the window's edge
+                "[--fl-page-pad:--spacing(6)] sm:[--fl-page-pad:--spacing(8)]",
+              ],
         ]}
       >
         {props.children}
-      </main>
+      </ScrollArea>
     </div>
   );
 }

@@ -12,7 +12,7 @@ import Stack from "./Stack";
 
 // what a section is one of: the section it's in, or the Page
 const scope = ($section: HTMLElement) =>
-    $section.parentElement?.closest<HTMLElement>("[data-fl-section], main") ?? document.body,
+    $section.parentElement?.closest<HTMLElement>("[data-fl-section], [role=main]") ?? document.body,
   // the sections scrolled through with $section's arrows: those beside it, in order, without
   // those in them, e.g. an example's
   siblings = ($section: HTMLElement) => {

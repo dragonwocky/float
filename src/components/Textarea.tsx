@@ -3,6 +3,7 @@ import { omit } from "solid-js";
 import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
+import ScrollArea from "./ScrollArea";
 
 // prose that may run to several lines; it grows as it's typed into, as the CodeEditor does,
 // rather than being dragged larger
@@ -25,29 +26,36 @@ export default function Textarea(
   return (
     <Field {...omit(props, "class")} error={valid.error()}>
       {(control) => (
-        <textarea
-          {...control}
-          data-bone
-          name={props.name}
-          required={props.required}
-          disabled={props.disabled}
-          placeholder={props.placeholder}
-          minlength={props.minlength}
-          maxlength={props.maxlength}
-          value={props.value ?? ""}
-          ref={valid.ref}
-          onInput={(event) => {
-            props.setValue?.(event.currentTarget.value);
-            valid.onInput(event);
-          }}
-          onChange={valid.onChange}
-          onInvalid={valid.onInvalid}
+        // the box scrolls, rather than the textarea, which grows to fit what's typed
+        <ScrollArea
           class={[
             inputClass(valid.error()),
-            "block w-full px-4 py-2.5 text-sm/6 min-h-20 max-h-96 field-sizing-content resize-none",
+            "max-h-96",
+            "has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:-outline-offset-1 outline-fl-accent",
             props.class,
           ]}
-        />
+        >
+          <textarea
+            {...control}
+            data-bone
+            name={props.name}
+            required={props.required}
+            disabled={props.disabled}
+            placeholder={props.placeholder}
+            minlength={props.minlength}
+            maxlength={props.maxlength}
+            value={props.value ?? ""}
+            ref={valid.ref}
+            onInput={(event) => {
+              props.setValue?.(event.currentTarget.value);
+              valid.onInput(event);
+            }}
+            onChange={valid.onChange}
+            onInvalid={valid.onInvalid}
+            // as tall as an Input's two lines, inside the box's border
+            class="block w-full px-4 py-2.5 text-sm/6 min-h-[calc(--spacing(20)-2px)] field-sizing-content resize-none bg-transparent text-current outline-none placeholder:text-fl-subtle"
+          />
+        </ScrollArea>
       )}
     </Field>
   );

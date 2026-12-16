@@ -64,8 +64,9 @@ export default function Modal(
       <div
         class={[
           surfaceClass({ overlay: true }),
-          // shrinks to the window, leaving max-width to its class; scrolls past its height
-          "relative min-w-0 max-h-full overflow-auto",
+          // shrinks to the window, leaving max-width to its class; a column, so a ScrollArea in it
+          // shrinks to fit and scrolls
+          "relative min-w-0 max-h-full flex flex-col",
           props.class,
         ]}
       >

@@ -17,6 +17,7 @@ import { useStrings } from "../strings";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
+import ScrollArea from "./ScrollArea";
 
 // between items
 const GAP = 64,
@@ -276,11 +277,12 @@ export default function Canvas(
       class={[
         "relative grow min-h-0 flex",
         // the canvas's focus ring, drawn over its layers rather than under them
-        "after:absolute after:inset-0 after:z-10 after:pointer-events-none after:-outline-offset-2 after:outline-fl-accent has-[>[tabindex]:focus-visible]:after:outline-2",
+        "after:absolute after:inset-0 after:z-10 after:pointer-events-none after:-outline-offset-2 after:outline-fl-accent has-[>*>[tabindex]:focus-visible]:after:outline-2",
         props.class,
       ]}
     >
-      <div
+      <ScrollArea
+        orientation="both"
         ref={(el) => {
           $canvas = el;
           // not passive, to stop the browser zooming the page
@@ -295,11 +297,14 @@ export default function Canvas(
         onTouchStart={onTouch}
         onTouchEnd={onTouch}
         onTouchCancel={onTouch}
-        class="grow min-w-0 overflow-auto overscroll-contain scrollbar-none touch-pan-x touch-pan-y focus-visible:outline-none"
+        class="grow min-w-0"
+        viewport="touch-pan-x touch-pan-y focus-visible:outline-none"
+        // a row, so the dots stretch to its height
+        content="flex"
       >
         <div
           class={[
-            "flex w-max min-w-full min-h-full select-none cursor-grab active:cursor-grabbing",
+            "grow flex select-none cursor-grab active:cursor-grabbing",
             // dots
             "bg-radial from-fl-subtle/45 from-[calc(var(--zoom)*0.75px)] to-transparent to-[calc(var(--zoom)*1.25px)]",
           ]}
@@ -329,7 +334,7 @@ export default function Canvas(
             </Place>
           </ul>
         </div>
-      </div>
+      </ScrollArea>
       <div
         role="group"
         aria-label={words.zoom}

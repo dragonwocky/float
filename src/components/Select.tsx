@@ -23,6 +23,7 @@ import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps } from "./Field";
 import { Panel } from "./Popover";
+import ScrollArea from "./ScrollArea";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -403,11 +404,12 @@ export default function Select(
           )
             $button?.focus();
         }}
-        class="p-1.75 max-h-80 overflow-y-auto"
+        // a column: the filter and select all stay put, and the options scroll between them
+        class="max-h-80 open:flex flex-col"
       >
         <Show when={searchable()}>
           {/* as a Palette's field */}
-          <div class="sticky -top-1.75 -mx-1.75 -mt-1.75 mb-1.5 flex px-4.25 border-b border-fl-border bg-fl-raised text-sm text-fl-fg">
+          <div class="shrink-0 flex px-4.25 border-b border-fl-border text-sm text-fl-fg">
             <input
               ref={(el) => ($filter = el)}
               role="combobox"
@@ -428,62 +430,23 @@ export default function Select(
             />
           </div>
         </Show>
-        <div
-          id={`${id}-list`}
-          role="listbox"
-          aria-label={props.label}
-          aria-multiselectable={values() ? "true" : undefined}
-          // focused, with nothing to filter, so the keys reach it
-          tabindex={searchable() ? undefined : 0}
-          aria-activedescendant={!searchable() && active() ? optionId(active()!) : undefined}
-          onKeyDown={onListKeyDown}
-          class="outline-none"
-        >
-          <For each={sections()} keyed={(section) => section.label ?? ""}>
-            {(section) => (
-              <Show
-                when={section().label}
-                fallback={
-                  <For each={section().options} keyed={(option) => option.value}>
-                    {(option) => (
-                      <div
-                        id={optionId(option())}
-                        role="option"
-                        aria-selected={isChosen(option()) ? "true" : "false"}
-                        aria-disabled={option().disabled ? "true" : undefined}
-                        hidden={!matches(option())}
-                        // keeps focus in the filter
-                        onPointerDown={(event) => event.preventDefault()}
-                        onPointerMove={() => !option().disabled && setActive(option())}
-                        onClick={() => pick(option())}
-                        class={[
-                          // as a Palette's rows, and a styled select's options
-                          "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
-                          "aria-disabled:opacity-50 aria-disabled:cursor-default",
-                          active() === option()
-                            && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
-                        ]}
-                      >
-                        <Show when={option().icon}>
-                          {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                        </Show>
-                        <span class="grow">{option().label}</span>
-                        <span
-                          aria-hidden="true"
-                          class={["text-fl-accent", !isChosen(option()) && "invisible"]}
-                        >
-                          ✓
-                        </span>
-                      </div>
-                    )}
-                  </For>
-                }
-              >
-                {(label) => (
-                  <div role="group" aria-label={label()} hidden={!section().options.some(matches)}>
-                    <div aria-hidden="true" class={groupHeading}>
-                      {label()}
-                    </div>
+        <ScrollArea class="min-h-0" content="p-1.75">
+          <div
+            id={`${id}-list`}
+            role="listbox"
+            aria-label={props.label}
+            aria-multiselectable={values() ? "true" : undefined}
+            // focused, with nothing to filter, so the keys reach it
+            tabindex={searchable() ? undefined : 0}
+            aria-activedescendant={!searchable() && active() ? optionId(active()!) : undefined}
+            onKeyDown={onListKeyDown}
+            class="outline-none"
+          >
+            <For each={sections()} keyed={(section) => section.label ?? ""}>
+              {(section) => (
+                <Show
+                  when={section().label}
+                  fallback={
                     <For each={section().options} keyed={(option) => option.value}>
                       {(option) => (
                         <div
@@ -517,24 +480,69 @@ export default function Select(
                         </div>
                       )}
                     </For>
-                  </div>
-                )}
-              </Show>
-            )}
-          </For>
-        </div>
-        <Show when={noMatches()}>
-          <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
-            No results
-          </p>
-        </Show>
+                  }
+                >
+                  {(label) => (
+                    <div
+                      role="group"
+                      aria-label={label()}
+                      hidden={!section().options.some(matches)}
+                    >
+                      <div aria-hidden="true" class={groupHeading}>
+                        {label()}
+                      </div>
+                      <For each={section().options} keyed={(option) => option.value}>
+                        {(option) => (
+                          <div
+                            id={optionId(option())}
+                            role="option"
+                            aria-selected={isChosen(option()) ? "true" : "false"}
+                            aria-disabled={option().disabled ? "true" : undefined}
+                            hidden={!matches(option())}
+                            // keeps focus in the filter
+                            onPointerDown={(event) => event.preventDefault()}
+                            onPointerMove={() => !option().disabled && setActive(option())}
+                            onClick={() => pick(option())}
+                            class={[
+                              // as a Palette's rows, and a styled select's options
+                              "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
+                              "aria-disabled:opacity-50 aria-disabled:cursor-default",
+                              active() === option()
+                                && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
+                            ]}
+                          >
+                            <Show when={option().icon}>
+                              {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                            </Show>
+                            <span class="grow">{option().label}</span>
+                            <span
+                              aria-hidden="true"
+                              class={["text-fl-accent", !isChosen(option()) && "invisible"]}
+                            >
+                              ✓
+                            </span>
+                          </div>
+                        )}
+                      </For>
+                    </div>
+                  )}
+                </Show>
+              )}
+            </For>
+          </div>
+          <Show when={noMatches()}>
+            <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
+              {words.noResults}
+            </p>
+          </Show>
+        </ScrollArea>
         <Show when={values() && options().length && !query()}>
           <button
             type="button"
             onClick={() =>
               props.setValues?.(allChosen() ? [] : options().map((option) => option.value))
             }
-            class="sticky -bottom-1.75 -mx-1.75 -mb-1.75 mt-1.5 w-[calc(100%+--spacing(3.5))] text-left px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium"
+            class="shrink-0 w-full text-left px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium"
           >
             {allChosen() ? words.clearAll : words.selectAll}
           </button>
@@ -663,61 +671,27 @@ export default function Select(
               </Show>
               <Show when={searchable()}>
                 {/* as a Palette's field */}
-                <div class="sticky -top-1.75 -mx-1.75 -mt-1.75 mb-1.5 flex px-4.25 border-b border-fl-border bg-fl-raised text-sm text-fl-fg">
+                <div class="shrink-0 flex px-4.25 border-b border-fl-border text-sm text-fl-fg">
                   {filter()}
                 </div>
               </Show>
-              <Show when={noMatches()}>
-                <p
-                  role="status"
-                  class="px-3 pb-6 pt-4.5 text-center text-sm font-normal text-fl-muted"
-                >
-                  No results
-                </p>
-              </Show>
-              <Show when={options().length} fallback={<option value="">{props.empty}</option>}>
-                {/* keyed, as replacing the chosen one makes browsers choose the first */}
-                <For each={sections()} keyed={(section) => section.label ?? ""}>
-                  {(section) => (
-                    <Show
-                      when={section().label}
-                      fallback={
-                        <For each={section().options} keyed={(option) => option.value}>
-                          {(option) => (
-                            <option
-                              value={option().value}
-                              selected={
-                                values()?.includes(option().value) ?? option().value === props.value
-                              }
-                              hidden={!matches(option())}
-                              disabled={option().disabled}
-                              class={[
-                                // as a Palette's rows: 36px, rounded as they are, a pixel less than the dropdown
-                                "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
-                                "disabled:opacity-50 disabled:cursor-default",
-                                "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
-                                "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
-                                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
-                                // what enter chooses from the filter
-                                query()
-                                  && first() === option()
-                                  && "group-has-[input:focus]:bg-fl-selected",
-                                // multiple selects' are checkboxes otherwise
-                                "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
-                              ]}
-                            >
-                              <Show when={option().icon}>
-                                {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                              </Show>
-                              {option().label}
-                            </option>
-                          )}
-                        </For>
-                      }
-                    >
-                      {(label) => (
-                        <optgroup label={label()} hidden={!section().options.some(matches)}>
-                          <legend class={groupHeading}>{label()}</legend>
+              {/* the options scroll between the filter and select all, which stay put */}
+              <ScrollArea class="min-h-0" content="p-1.75">
+                <Show when={noMatches()}>
+                  <p
+                    role="status"
+                    class="px-3 pb-6 pt-4.5 text-center text-sm font-normal text-fl-muted"
+                  >
+                    {words.noResults}
+                  </p>
+                </Show>
+                <Show when={options().length} fallback={<option value="">{props.empty}</option>}>
+                  {/* keyed, as replacing the chosen one makes browsers choose the first */}
+                  <For each={sections()} keyed={(section) => section.label ?? ""}>
+                    {(section) => (
+                      <Show
+                        when={section().label}
+                        fallback={
                           <For each={section().options} keyed={(option) => option.value}>
                             {(option) => (
                               <option
@@ -750,17 +724,55 @@ export default function Select(
                               </option>
                             )}
                           </For>
-                        </optgroup>
-                      )}
-                    </Show>
-                  )}
-                </For>
-              </Show>
+                        }
+                      >
+                        {(label) => (
+                          <optgroup label={label()} hidden={!section().options.some(matches)}>
+                            <legend class={groupHeading}>{label()}</legend>
+                            <For each={section().options} keyed={(option) => option.value}>
+                              {(option) => (
+                                <option
+                                  value={option().value}
+                                  selected={
+                                    values()?.includes(option().value)
+                                    ?? option().value === props.value
+                                  }
+                                  hidden={!matches(option())}
+                                  disabled={option().disabled}
+                                  class={[
+                                    // as a Palette's rows: 36px, rounded as they are, a pixel less than the dropdown
+                                    "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
+                                    "disabled:opacity-50 disabled:cursor-default",
+                                    "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
+                                    "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
+                                    "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
+                                    // what enter chooses from the filter
+                                    query()
+                                      && first() === option()
+                                      && "group-has-[input:focus]:bg-fl-selected",
+                                    // multiple selects' are checkboxes otherwise
+                                    "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
+                                  ]}
+                                >
+                                  <Show when={option().icon}>
+                                    {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                                  </Show>
+                                  {option().label}
+                                </option>
+                              )}
+                            </For>
+                          </optgroup>
+                        )}
+                      </Show>
+                    )}
+                  </For>
+                </Show>
+              </ScrollArea>
               <Show when={values() && options().length}>
                 <option
                   value={TOGGLE_ALL}
                   hidden={!!query()}
-                  class="sticky -bottom-1.75 -mx-1.75 -mb-1.75 mt-1.5 px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
+                  class="shrink-0 px-4.75 py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium [&::checkmark]:hidden"
                 >
                   {allChosen() ? words.clearAll : words.selectAll}
                 </option>

@@ -21,6 +21,7 @@ import { stored } from "../storage";
 import { useStrings } from "../strings";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
+import ScrollArea from "./ScrollArea";
 import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
@@ -374,7 +375,7 @@ export default function Sidebar(
     const current = new MutationObserver(() => placeBar(true)),
       resized = new ResizeObserver(() => {
         // links scrolled to, e.g. by focus, stop above the actions rather than under them
-        $foot!.parentElement!.style.scrollPaddingBottom = `${$foot!.offsetHeight}px`;
+        if ($scroll) $scroll.style.scrollPaddingBottom = `${$foot!.offsetHeight}px`;
         // again, as the first frame's was before there was room for them
         if (!padded) showCurrent();
         padded = true;
@@ -438,19 +439,21 @@ export default function Sidebar(
         aria-modal={over() ? "true" : undefined}
         aria-label={over() ? words.sidebar : undefined}
       >
-        {/* all of it scrolls, so the scrollbar runs its full height; on the bar, only links do */}
-        <div
+        {/* all of it scrolls, so the bar runs its full height; on the bar, nothing does */}
+        <ScrollArea
           ref={(el) => ($scroll = el)}
           class={
             bar()
-              ? "contents"
+              ? "contents!"
               : [
                   // on desktop, as tall as the Page beside it, which has a margin of 2
-                  "grow min-h-0 flex flex-col gap-1 pt-3 md:my-2 md:pt-1 overflow-y-auto overflow-x-hidden overscroll-contain",
-                  // its scrollbar out into the page's margin, against the page's edge
+                  "grow min-h-0 md:my-2",
+                  // its bar out into the page's margin, against the page's edge
                   !over() && "-mr-2",
                 ]
           }
+          viewport={bar() && "contents!"}
+          content={bar() ? "contents!" : "flex flex-col gap-1 pt-3 md:pt-1"}
         >
           <Show when={props.brand}>
             {/* in line with the links' icons, as an Item is padded */}
@@ -495,7 +498,7 @@ export default function Sidebar(
               "relative flex gap-1",
               // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
               bar()
-                ? "items-center order-last min-h-0 -my-1 py-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+                ? "items-center order-last min-w-0 overflow-x-clip"
                 : "grow shrink-0 flex-col pr-2",
             ]}
           >
@@ -531,7 +534,7 @@ export default function Sidebar(
               <InSidebar value={collapsed}>{props.footer}</InSidebar>
             </Show>
           </div>
-        </div>
+        </ScrollArea>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
           <button

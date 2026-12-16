@@ -35,7 +35,7 @@ export default function Avatar(props: {
         data-bone
         style={{ "--fl-avatar-hue": hue(props.name) }}
         class={[
-          "relative flex items-center justify-center size-5 rounded-full overflow-hidden",
+          "relative flex items-center justify-center size-5 rounded-full overflow-clip",
           "text-[0.5625rem] font-semibold tracking-tight",
           // pale with dark text, or deep with light text, in the scheme's own contrast
           "bg-[oklch(0.88_0.07_var(--fl-avatar-hue))] text-[oklch(0.35_0.1_var(--fl-avatar-hue))]",

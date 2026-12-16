@@ -11,6 +11,11 @@
 - An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
 - Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog.
 - Switch: across its field, with the switch at the right of its label and hint.
+- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, CodeEditor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
+- Modal no longer scrolls: it's a column that shrinks to the window, so put what may not fit in a ScrollArea. Dialog does this for its form.
+- Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
+- Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
+- Select: its options scroll between its filter and select all, which stay put, rather than under them.
 
 - Palette is split in two. Command is a Modal opened by its `shortcut`, around a Palette as its child: render `<Command label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Command>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
 - Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `wide`. It's 512px wide, or 672px `wide`.
@@ -37,7 +42,7 @@
 - Tabs: `orientation="vertical"`, a column beside the panel, moved through with the up and down arrow keys; a tab's `icon`, before its label; and `disabled` tabs, shown but skipped.
 - ContextMenu: a Menu's items, opened where its `trigger`, e.g. a row, is right-clicked or long-pressed, or under it by the context menu key or Shift+F10.
 - Menu: a Menu among its items is a submenu, opened at their side, and by the right arrow key; a Button with `pressed` is an item that's ticked or not; typing an item's first letters jumps to it.
-- ScrollArea: a box that scrolls, with thin bars over its edge rather than beside it, shown while it's hovered, focused or scrolled, or `show="always"`; they're dragged, or clicked to page. `orientation` is `vertical`, `horizontal` or `both`, and a `label` makes it a stop for Tab.
+- ScrollArea: a box that scrolls, with thin bars over its edge rather than beside it, shown while it's hovered, focused or scrolled, or `show="always"`; they're dragged, or clicked to page. `orientation` is `vertical`, `horizontal` or `both`, and a `label` makes it a stop for Tab. `class` sizes it, by a height or a max height; `viewport` and `content` style what scrolls and what's in it, and `ref`, `role`, `onScroll` and other attributes go on what scrolls.
 - AspectRatio: a box kept to a `ratio` of width to height, e.g. `16 / 9`, which what's in it fills, a picture cropped to it.
 - Meter: a measure within a known range, e.g. disk use or a quota, drawn as Progress is; with `low`, `high` and `optimum`, as a native meter, it's green in the best range, yellow next to it and red across from it.
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.

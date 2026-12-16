@@ -55,6 +55,6 @@ export default {
     { name: "minlength", type: "number", description: "The fewest characters it takes." },
     { name: "maxlength", type: "number", description: "The most characters it takes." },
     { name: "disabled", type: "boolean", description: "Fades it to half." },
-    { name: "class", type: "Class", description: "On the `<textarea>`." },
+    { name: "class", type: "Class", description: "On its box, which scrolls past 24rem." },
   ],
 } satisfies Doc;

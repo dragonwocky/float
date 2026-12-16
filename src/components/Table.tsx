@@ -7,6 +7,7 @@ import { relative } from "../router";
 import { useStrings } from "../strings";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
+import ScrollArea from "./ScrollArea";
 
 type Column<T> = {
   label: string;
@@ -88,14 +89,11 @@ export default function Table<T>(props: {
     footed = () => props.columns.some((column) => column.footer !== undefined);
   return (
     // focusable, so it scrolls with the keyboard
-    <div
+    <ScrollArea
+      orientation="both"
       tabindex="0"
-      class={[
-        surfaceClass({ table: true }),
-        bleedClass,
-        "overflow-auto focus-visible:-outline-offset-2",
-        props.class,
-      ]}
+      class={[surfaceClass({ table: true }), bleedClass, props.class]}
+      viewport="focus-visible:-outline-offset-2"
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">
         <Show when={props.caption}>
@@ -252,7 +250,7 @@ export default function Table<T>(props: {
           </tfoot>
         </Show>
       </table>
-    </div>
+    </ScrollArea>
   );
 }
 

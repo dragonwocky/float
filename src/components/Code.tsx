@@ -13,6 +13,7 @@ import {
 import { createDiff, DiffLineView } from "../diff";
 import { dots } from "../highlight";
 import { useStrings } from "../strings";
+import ScrollArea from "./ScrollArea";
 
 // the code blanked, but for dots on its runs of spaces; tabs and newlines kept, to line up
 const underlay = (code: string) => {
@@ -103,67 +104,69 @@ export default function Code(
       <Show
         when={!comparing()}
         fallback={
-          <pre
+          <ScrollArea
+            orientation="horizontal"
             tabindex="0"
-            class={[
-              "overflow-x-auto rounded-[inherit] focus-visible:-outline-offset-2",
-              mono,
-              codePadding(props),
-            ]}
+            class="rounded-[inherit]"
+            viewport="focus-visible:-outline-offset-2"
           >
-            <For
-              each={shown.rows()}
-              fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
-            >
-              {(row) => (
-                <DiffLineView
-                  line={row.line}
-                  lang={props.lang}
-                  languages={props.languages}
-                  marks={row.marks}
-                />
-              )}
-            </For>
-          </pre>
+            <pre class={[mono, codePadding(props)]}>
+              <For
+                each={shown.rows()}
+                fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
+              >
+                {(row) => (
+                  <DiffLineView
+                    line={row.line}
+                    lang={props.lang}
+                    languages={props.languages}
+                    marks={row.marks}
+                  />
+                )}
+              </For>
+            </pre>
+          </ScrollArea>
         }
       >
         {/* focusable, so it scrolls with the keyboard */}
-        <pre
+        <ScrollArea
+          orientation="horizontal"
           tabindex="0"
           aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
-          onPointerMove={(event) =>
-            warnings.sync(warnings.underPointer(event.clientX, event.clientY))
-          }
-          onPointerLeave={warnings.hideSoon}
           onScroll={warnings.hide}
-          class={[
-            "overflow-x-auto rounded-[inherit] focus-visible:-outline-offset-2",
-            mono,
-            codePadding(props),
-          ]}
+          class="rounded-[inherit]"
+          viewport="focus-visible:-outline-offset-2"
         >
-          {/* the dots and the code in one grid cell, so they line up as long lines scroll */}
-          <span class="grid">
-            <Show when={props.renderSpaces}>
-              <span
-                aria-hidden="true"
-                class="[grid-area:1/1] select-none pointer-events-none"
-                style={{ color: dots }}
+          <pre
+            onPointerMove={(event) =>
+              warnings.sync(warnings.underPointer(event.clientX, event.clientY))
+            }
+            onPointerLeave={warnings.hideSoon}
+            class={[mono, codePadding(props)]}
+          >
+            {/* the dots and the code in one grid cell, so they line up as long lines scroll */}
+            <span class="grid">
+              <Show when={props.renderSpaces}>
+                <span
+                  aria-hidden="true"
+                  class="[grid-area:1/1] select-none pointer-events-none"
+                  style={{ color: dots }}
+                >
+                  {underlay(props.code)}
+                </span>
+              </Show>
+              <code
+                ref={(el) => ($code = el)}
+                class={[
+                  "[grid-area:1/1]",
+                  trailingNewline() && "after:block after:h-6 after:select-none after:content-['']",
+                ]}
               >
-                {underlay(props.code)}
-              </span>
-            </Show>
-            <code
-              ref={(el) => ($code = el)}
-              class={[
-                "[grid-area:1/1]",
-                trailingNewline() && "after:block after:h-6 after:select-none after:content-['']",
-              ]}
-            >
-              {props.code}
-            </code>
-          </span>
-        </pre>
+                {props.code}
+              </code>
+            </span>
+          </pre>
+        </ScrollArea>
       </Show>
     </CodeFrame>
   );

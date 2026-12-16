@@ -170,8 +170,9 @@ const pickerClass = [
   "[&::picker(select)]:duration-(--fl-duration-fast) [&::picker(select)]:ease-(--fl-ease)",
   "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
   // an overlay: a ring and a shadow, rather than a border
-  // as a Palette: 7px in, as its list is from its card's edge
-  "[&::picker(select)]:p-1.75 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
+  // a column: a filter and select all stay put, and the options scroll in a ScrollArea between
+  "open:[&::picker(select)]:flex [&::picker(select)]:flex-col [&::picker(select)]:overflow-hidden",
+  "[&::picker(select)]:p-0 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
   "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
   "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
 ];

@@ -1,4 +1,4 @@
-import { dynamic, type JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import { createUniqueId, type ParentProps } from "solid-js";
 
 import { markSide } from "../origin";
@@ -23,17 +23,15 @@ function Panel(
     side?: "beside";
     onToggle?: (open: boolean) => void;
     ref?: (el: HTMLElement) => void;
-    as?: "div" | "ul";
-    role?: "dialog" | "listbox";
+    role?: "dialog";
     "aria-label"?: string;
     "aria-labelledby"?: string;
     // its size and padding
     class?: Class;
   }>,
 ) {
-  const El = dynamic(() => props.as ?? "div");
   return (
-    <El
+    <div
       ref={(el: HTMLElement) => {
         props.ref?.(el);
         markSide(el, props.trigger);
@@ -53,7 +51,7 @@ function Panel(
       style={props.anchor ? { "position-anchor": props.anchor } : undefined}
       class={[
         surfaceClass({ overlay: true }),
-        "inset-auto m-0 text-fl-fg",
+        "inset-auto m-0 overflow-visible text-fl-fg",
         props.side === "beside"
           ? // its first item level with the anchor, past its 7px padding
             "mx-1.75 -my-1.75 [position-area:inline-end_span-block-end] [position-try-fallbacks:flip-inline,flip-block,flip-inline_flip-block]"
@@ -65,7 +63,7 @@ function Panel(
       ]}
     >
       {props.children}
-    </El>
+    </div>
   );
 }
 

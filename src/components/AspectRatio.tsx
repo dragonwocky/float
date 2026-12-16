@@ -10,7 +10,7 @@ export default function AspectRatio(props: ParentProps<{ ratio: number; class?: 
       data-bone
       style={{ "aspect-ratio": `${props.ratio}` }}
       class={[
-        "relative overflow-hidden",
+        "relative overflow-clip",
         "*:absolute *:inset-0 *:size-full [&>:is(img,video)]:object-cover",
         props.class,
       ]}

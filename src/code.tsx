@@ -7,6 +7,7 @@ import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 
 import Button from "./components/Button";
 import Icon from "./components/Icon";
+import ScrollArea from "./components/ScrollArea";
 import { numbers, paint, type Mark } from "./highlight";
 import { useStrings } from "./strings";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
@@ -160,7 +161,7 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
         onPointerLeave={hideSoon}
         class={[
           surfaceClass({ overlay: true }),
-          "inset-auto m-0 w-max max-w-xs open:animate-fade-in px-3 py-2 text-xs text-fl-fg",
+          "inset-auto m-0 w-max max-w-xs overflow-visible open:animate-fade-in px-3 py-2 text-xs text-fl-fg",
         ]}
       >
         <Show when={shown()}>
@@ -219,7 +220,6 @@ function CodeFrame(
     warnings: ReturnType<typeof createWarnings>;
     comparing?: boolean;
     onCompare?: () => void;
-    gutterRef?: (el: HTMLDivElement) => void;
     toolbar?: JSX.Element;
     actions?: JSX.Element;
     // the frame's own, e.g. CodeEditor's focus outline
@@ -289,7 +289,7 @@ function CodeFrame(
               fallback={<p class="truncate font-mono text-xs text-fl-muted">{props.filename}</p>}
             >
               {(files) => (
-                <div class="flex gap-1 min-w-0 overflow-x-auto">
+                <ScrollArea orientation="horizontal" class="min-w-0" content="flex gap-1">
                   <For each={files()}>
                     {(file) => (
                       <button
@@ -307,7 +307,7 @@ function CodeFrame(
                       </button>
                     )}
                   </For>
-                </div>
+                </ScrollArea>
               )}
             </Show>
             <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
@@ -337,8 +337,7 @@ function CodeFrame(
               style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
             >
               <div
-                ref={props.gutterRef}
-                class="absolute inset-0 overflow-hidden pt-3 pb-10 pl-3 pr-2 text-right"
+                class="absolute inset-0 overflow-clip pt-3 pb-3 pl-3 pr-2 text-right"
                 style={{ color: numbers }}
               >
                 {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join("\n")}
@@ -371,16 +370,10 @@ function CodeFrame(
   );
 }
 
-// the code's padding, beside the gutter or the border, as much at the end as the start; with
-// room, as far again as a textarea's scrollbars take, for a copy scrolled in step with one
-const codePadding = (props: CodeProps, room = false) => {
+// the code's padding, beside the gutter or the border, as much at the end as the start
+const codePadding = (props: CodeProps) => {
   const gutter = props.lineNumbers ?? true;
-  return [
-    "pt-3",
-    room ? "pb-10" : "pb-3",
-    gutter ? "pl-2" : "pl-3",
-    room ? "pr-10" : gutter ? "pr-2" : "pr-3",
-  ];
+  return ["py-3", gutter ? "pl-2" : "pl-3", gutter ? "pr-2" : "pr-3"];
 };
 
 export {

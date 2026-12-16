@@ -1,4 +1,5 @@
-import { createSignal, For, onCleanup, type ParentProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, For, omit, onCleanup } from "solid-js";
 
 import type { Class } from "../types";
 
@@ -14,17 +15,25 @@ const along = (el: HTMLElement, axis: Axis) =>
     : { client: el.clientWidth, scroll: el.scrollWidth, at: el.scrollLeft };
 
 // a box that scrolls, its size set by class, with thin bars drawn over its edge rather than
-// beside it, shown while it's hovered or scrolled, or always; dragged, or clicked to page
+// beside it, shown while it's hovered or scrolled, or always; dragged, or clicked to page. the
+// only thing that scrolls: everything else that does is one
 export default function ScrollArea(
-  props: ParentProps<{
+  props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class" | "ref" | "onScroll"> & {
     orientation?: Orientation;
     // "hover" shows the bars while it's hovered or scrolled; "always" keeps them
     show?: "hover" | "always";
     // names it, and makes it a stop for Tab, for when nothing in it can take focus to scroll it
     label?: string;
-    // its size, e.g. h-72
+    // its size, e.g. h-72, or max-h-72 to grow until then
     class?: Class;
-  }>,
+    // what scrolls, e.g. snapping or scroll padding
+    viewport?: Class;
+    // around what's in it, e.g. its layout; at least as tall as the box
+    content?: Class;
+    // what scrolls, to scroll it
+    ref?: (el: HTMLDivElement) => void;
+    onScroll?: (event: Event & { currentTarget: HTMLDivElement }) => void;
+  },
 ) {
   const axes = (): Axis[] =>
     ({ vertical: ["y"], horizontal: ["x"], both: ["y", "x"] })[
@@ -53,7 +62,8 @@ export default function ScrollArea(
   const observer = new ResizeObserver(measure);
   onCleanup(() => observer.disconnect());
 
-  const onScroll = () => {
+  const onScroll = (event: Event & { currentTarget: HTMLDivElement }) => {
+    props.onScroll?.(event);
     measure();
     setScrolling(true);
     clearTimeout(quiet);
@@ -105,20 +115,34 @@ export default function ScrollArea(
   };
 
   return (
-    <div class={["group/scroll relative overflow-hidden", props.class]}>
+    // a column, so the viewport fits a max height as well as a height
+    <div class={["group/scroll relative flex flex-col overflow-clip", props.class]}>
       <div
+        {...omit(
+          props,
+          "orientation",
+          "show",
+          "label",
+          "class",
+          "viewport",
+          "content",
+          "ref",
+          "onScroll",
+          "children",
+        )}
         ref={(el) => {
           $viewport = el;
+          props.ref?.(el);
           observer.observe(el);
           // what's in it changing size changes how much is hidden
           queueMicrotask(() => el.firstElementChild && observer.observe(el.firstElementChild));
         }}
-        role={props.label ? "region" : undefined}
-        aria-label={props.label}
-        tabindex={props.label ? 0 : undefined}
+        role={props.label ? "region" : props.role}
+        aria-label={props.label ?? props["aria-label"]}
+        tabindex={props.label ? 0 : props.tabindex}
         onScroll={onScroll}
         class={[
-          "size-full overscroll-contain rounded-[inherit]",
+          "grow min-h-0 overscroll-contain rounded-[inherit]",
           // its own bars hidden, as they'd sit beside what's in it
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           props.orientation === "horizontal"
@@ -126,10 +150,17 @@ export default function ScrollArea(
             : props.orientation === "both"
               ? "overflow-auto"
               : "overflow-y-auto overflow-x-hidden",
+          props.viewport,
         ]}
       >
         {/* as wide as what's in it, when it scrolls across */}
-        <div class={props.orientation && props.orientation !== "vertical" && "w-max min-w-full"}>
+        <div
+          class={[
+            "min-h-full",
+            props.orientation && props.orientation !== "vertical" && "w-max min-w-full",
+            props.content,
+          ]}
+        >
           {props.children}
         </div>
       </div>

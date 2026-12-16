@@ -21,6 +21,7 @@ import type { Mark } from "../highlight";
 import { useStrings } from "../strings";
 import Button from "./Button";
 import Icon from "./Icon";
+import ScrollArea from "./ScrollArea";
 
 export default function CodeEditor(
   props: CodeProps & {
@@ -35,8 +36,6 @@ export default function CodeEditor(
 ) {
   const words = useStrings();
   let $pre: HTMLPreElement | undefined,
-    $gutter: HTMLDivElement | undefined,
-    $marks: HTMLDivElement | undefined,
     $textarea: HTMLTextAreaElement | undefined,
     // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap
     escaped = false;
@@ -179,7 +178,6 @@ export default function CodeEditor(
       code={props.value}
       lines={lines()}
       warnings={warnings}
-      gutterRef={(el) => ($gutter = el)}
       toolbar={
         <>
           <Show when={current()}>
@@ -202,79 +200,72 @@ export default function CodeEditor(
       // the code's, not the file tabs' or copy button's, which have their own
       frameClass="has-[textarea:focus]:outline-2 -outline-offset-1 outline-fl-accent"
     >
-      <Show when={sides().length}>
-        <div
-          ref={(el) => ($marks = el)}
-          aria-hidden="true"
-          class="absolute inset-0 overflow-hidden pt-3 pb-10 pointer-events-none"
-        >
-          <For each={sides()}>
-            {(side) => (
-              <div
-                class={[
-                  "h-6",
-                  side === "before" && "bg-fl-danger/10",
-                  side === "after" && "bg-fl-success/10",
-                ]}
-              />
-            )}
-          </For>
-        </div>
-      </Show>
-      {/* the coloured copy the transparent textarea is typed over */}
-      <pre
-        ref={(el) => ($pre = el)}
-        aria-hidden="true"
-        class={[
-          "absolute inset-0 m-0 overflow-hidden pointer-events-none",
-          mono,
-          codePadding(props, true),
-        ]}
+      {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
+      <ScrollArea
+        orientation="horizontal"
+        onScroll={warnings.hide}
+        class="rounded-[inherit]"
+        content="relative"
       >
-        {/* a trailing newline only shows as a line with something after it */}
-        {`${dotted() ? props.value.replace(SPACES, (run) => "·".repeat(run.length)) : props.value}\n`}
-      </pre>
-      <textarea
-        ref={(el) => ($textarea = el)}
-        aria-label={props.label}
-        aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
-        spellcheck="false"
-        autocapitalize="off"
-        autocomplete="off"
-        wrap="off"
-        value={props.value}
-        onInput={(event) => {
-          props.setValue(event.currentTarget.value);
-          setCaret(event.currentTarget.selectionStart);
-        }}
-        onKeyDown={onKeyDown}
-        onKeyUp={(event) => {
-          setCaret(event.currentTarget.selectionStart);
-          if (event.key !== "Escape") sync(event.currentTarget);
-        }}
-        onClick={(event) => {
-          setCaret(event.currentTarget.selectionStart);
-          sync(event.currentTarget, { x: event.clientX, y: event.clientY });
-        }}
-        onPointerMove={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
-        onPointerLeave={warnings.hideSoon}
-        onBlur={warnings.hideSoon}
-        onScroll={(event) => {
-          warnings.hide();
-          if ($marks) $marks.scrollTop = event.currentTarget.scrollTop;
-          if (!$pre) return;
-          $pre.scrollTop = event.currentTarget.scrollTop;
-          $pre.scrollLeft = event.currentTarget.scrollLeft;
-          if ((props.lineNumbers ?? true) && $gutter)
-            $gutter.scrollTop = event.currentTarget.scrollTop;
-        }}
-        class={[
-          "relative block m-0 w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
-          mono,
-          codePadding(props),
-          "text-transparent caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
-        ]}
-      />
+        <Show when={sides().length}>
+          <div aria-hidden="true" class="absolute inset-0 pt-3 pointer-events-none">
+            <For each={sides()}>
+              {(side) => (
+                <div
+                  class={[
+                    "h-6",
+                    side === "before" && "bg-fl-danger/10",
+                    side === "after" && "bg-fl-success/10",
+                  ]}
+                />
+              )}
+            </For>
+          </div>
+        </Show>
+        {/* the coloured copy the transparent textarea is typed over */}
+        <pre
+          ref={(el) => ($pre = el)}
+          aria-hidden="true"
+          class={["absolute inset-0 m-0 pointer-events-none", mono, codePadding(props)]}
+        >
+          {/* a trailing newline only shows as a line with something after it */}
+          {`${dotted() ? props.value.replace(SPACES, (run) => "·".repeat(run.length)) : props.value}\n`}
+        </pre>
+        <textarea
+          ref={(el) => ($textarea = el)}
+          aria-label={props.label}
+          aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          wrap="off"
+          value={props.value}
+          onInput={(event) => {
+            props.setValue(event.currentTarget.value);
+            setCaret(event.currentTarget.selectionStart);
+          }}
+          onKeyDown={onKeyDown}
+          onKeyUp={(event) => {
+            setCaret(event.currentTarget.selectionStart);
+            if (event.key !== "Escape") sync(event.currentTarget);
+          }}
+          onClick={(event) => {
+            setCaret(event.currentTarget.selectionStart);
+            sync(event.currentTarget, { x: event.clientX, y: event.clientY });
+          }}
+          onPointerMove={(event) =>
+            sync(event.currentTarget, { x: event.clientX, y: event.clientY })
+          }
+          onPointerLeave={warnings.hideSoon}
+          onBlur={warnings.hideSoon}
+          class={[
+            "relative block m-0 min-w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
+            mono,
+            codePadding(props),
+            "text-transparent caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
+          ]}
+        />
+      </ScrollArea>
     </CodeFrame>
   );
 }

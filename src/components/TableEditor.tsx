@@ -21,6 +21,7 @@ import Button from "./Button";
 import Checkbox from "./Checkbox";
 import Field from "./Field";
 import Icon from "./Icon";
+import ScrollArea from "./ScrollArea";
 import { nextSort, SortButton, type Sort } from "./Table";
 
 // what a row's edits, error and selection are kept by
@@ -277,7 +278,12 @@ export default function TableEditor<T>(props: {
       {() => (
         // too narrow for its columns, it scrolls sideways rather than squashing them; with room
         // to its left for the handles, which sit outside it
-        <div class={["@container overflow-x-auto", bleedClass, props.reorder && "-ml-10 pl-10"]}>
+        <ScrollArea
+          orientation="horizontal"
+          class={[bleedClass, props.reorder && "-ml-10"]}
+          viewport="@container"
+          content={props.reorder && "pl-10"}
+        >
           <div
             // the browser's own drag and drop, so the row follows the pointer; escape, or dropping
             // it elsewhere, cancels it. all of it takes the drop, entering any part of it too, so
@@ -586,7 +592,7 @@ export default function TableEditor<T>(props: {
               </For>
             </div>
           </div>
-        </div>
+        </ScrollArea>
       )}
     </Field>
   );

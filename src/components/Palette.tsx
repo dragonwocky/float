@@ -7,6 +7,7 @@ import { surfaceClass } from "../styles";
 import type { Class } from "../types";
 import InCommand from "./InCommand";
 import Kbd from "./Kbd";
+import ScrollArea from "./ScrollArea";
 
 type PaletteItem = {
   group: string;
@@ -106,64 +107,67 @@ export default function Palette(props: {
         onKeyDown={onKeyDown}
         class="shrink-0 w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-fl-border outline-none text-sm placeholder:text-fl-subtle"
       />
-      <div
-        id={`${uid}-list`}
-        role="listbox"
-        aria-label={props.label ?? words.searchCommands}
-        // relative, so what's positioned in a row, e.g. a hidden label, scrolls in it
-        class="relative min-h-0 max-h-96 overflow-auto p-1.5 [--fl-pad:--spacing(1.5)]"
-      >
-        <For each={sections()} keyed={(section) => section.name}>
-          {(section, i) => (
-            <div
-              role={compact() ? undefined : "group"}
-              aria-labelledby={compact() ? undefined : `${uid}-group-${i()}`}
-            >
-              <Show when={!compact()}>
-                <div
-                  id={`${uid}-group-${i()}`}
-                  class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
-                >
-                  {section().name}
-                </div>
-              </Show>
-              <For
-                each={section().rows}
-                // loading makes new objects: keep the rows, whose icons are slow to draw
-                keyed={(row) => row.item.label}
+      {/* shrinks to fit, e.g. a Command's in a short window */}
+      <ScrollArea class="min-h-0 max-h-96">
+        <div
+          id={`${uid}-list`}
+          role="listbox"
+          aria-label={props.label ?? words.searchCommands}
+          // relative, so what's positioned in a row, e.g. a hidden label, scrolls in it
+          class="relative p-1.5 [--fl-pad:--spacing(1.5)]"
+        >
+          <For each={sections()} keyed={(section) => section.name}>
+            {(section, i) => (
+              <div
+                role={compact() ? undefined : "group"}
+                aria-labelledby={compact() ? undefined : `${uid}-group-${i()}`}
               >
-                {(row) => (
+                <Show when={!compact()}>
                   <div
-                    id={optionId(row().at)}
-                    role="option"
-                    aria-selected={active() === row().at ? "true" : "false"}
-                    onPointerMove={() => setActive(row().at)}
-                    onClick={() => run(row().item)}
-                    class={[
-                      "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
-                      active() === row().at
-                        && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
-                    ]}
+                    id={`${uid}-group-${i()}`}
+                    class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
                   >
-                    <span class="shrink-0 text-fl-muted [&>svg]:size-4">{row().item.icon()}</span>
-                    <span class="grow truncate">{row().item.label}</span>
-                    <Show when={row().item.shortcut}>
-                      {(keys) => (
-                        <span class="flex gap-1">
-                          <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-                        </span>
-                      )}
-                    </Show>
-                    <Show when={compact()}>
-                      <span class="text-xs text-fl-muted">{row().item.group}</span>
-                    </Show>
+                    {section().name}
                   </div>
-                )}
-              </For>
-            </div>
-          )}
-        </For>
-      </div>
+                </Show>
+                <For
+                  each={section().rows}
+                  // loading makes new objects: keep the rows, whose icons are slow to draw
+                  keyed={(row) => row.item.label}
+                >
+                  {(row) => (
+                    <div
+                      id={optionId(row().at)}
+                      role="option"
+                      aria-selected={active() === row().at ? "true" : "false"}
+                      onPointerMove={() => setActive(row().at)}
+                      onClick={() => run(row().item)}
+                      class={[
+                        "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
+                        active() === row().at
+                          && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
+                      ]}
+                    >
+                      <span class="shrink-0 text-fl-muted [&>svg]:size-4">{row().item.icon()}</span>
+                      <span class="grow truncate">{row().item.label}</span>
+                      <Show when={row().item.shortcut}>
+                        {(keys) => (
+                          <span class="flex gap-1">
+                            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+                          </span>
+                        )}
+                      </Show>
+                      <Show when={compact()}>
+                        <span class="text-xs text-fl-muted">{row().item.group}</span>
+                      </Show>
+                    </div>
+                  )}
+                </For>
+              </div>
+            )}
+          </For>
+        </div>
+      </ScrollArea>
       <Show when={!results().length}>
         <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
           {words.noResults}

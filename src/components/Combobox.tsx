@@ -6,6 +6,7 @@ import { inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
 import { Panel } from "./Popover";
+import ScrollArea from "./ScrollArea";
 
 // short values, typed in and shown as tags, e.g. labels or email addresses; each is added with
 // enter or a comma, or picked from suggestions that match what's typed
@@ -70,14 +71,15 @@ export default function Combobox(
     },
     remove = (value: string) => props.setValues(props.values.filter((one) => one !== value));
   let $input: HTMLInputElement | undefined,
+    $panel: HTMLElement | undefined,
     $list: HTMLElement | undefined,
     // the next focus is the field's own doing, so it doesn't open the list
     quiet = false;
 
   createEffect(shown, (shown) => {
-    if (!$list || shown === $list.matches(":popover-open")) return;
-    if (shown) $list.showPopover();
-    else $list.hidePopover();
+    if (!$panel || shown === $panel.matches(":popover-open")) return;
+    if (shown) $panel.showPopover();
+    else $panel.hidePopover();
   });
   // braced, as scrolling returns a promise in some browsers, which isn't a cleanup
   createEffect(active, (i) => {
@@ -190,44 +192,51 @@ export default function Combobox(
             class="grow w-0 min-w-24 h-6 px-2 bg-transparent text-sm/5 outline-none placeholder:text-fl-subtle"
           />
           <Panel
-            as="ul"
-            ref={(el) => ($list = el)}
-            id={`${control.id}-list`}
+            ref={(el) => ($panel = el)}
+            id={`${control.id}-popup`}
             // the field around the input and the chosen values, which it's anchored to
             anchor={`--${control.id}`}
-            trigger={() => $list?.parentElement ?? undefined}
+            trigger={() => $panel?.parentElement ?? undefined}
             manual
             dropdown
-            role="listbox"
-            aria-label={props.label}
-            class="p-1.75 max-h-60 overflow-y-auto"
+            class="max-h-60 open:flex flex-col"
           >
-            <For each={matches()}>
-              {(suggestion, i) => (
-                <li
-                  id={`${control.id}-${i()}`}
-                  role="option"
-                  // a line tall, as a Select's options are
-                  data-untrimmed
-                  aria-selected={active() === i() ? "true" : "false"}
-                  // keeps focus in the field
-                  onPointerDown={(event) => event.preventDefault()}
-                  onClick={() => add(suggestion)}
-                  onPointerMove={() => setActive(i())}
-                  class={[
-                    // as a Select's options
-                    "flex items-center rounded-[calc(var(--radius-lg)-1px)] px-3 py-2 text-sm/5 cursor-pointer",
-                    "hover:bg-fl-selected",
-                    active() === i()
-                      && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
-                  ]}
-                >
-                  {/* inside, as truncated text's clip is widened with margins, which would pull
+            <ScrollArea class="min-h-0">
+              <ul
+                ref={(el) => ($list = el)}
+                id={`${control.id}-list`}
+                role="listbox"
+                aria-label={props.label}
+                class="p-1.75"
+              >
+                <For each={matches()}>
+                  {(suggestion, i) => (
+                    <li
+                      id={`${control.id}-${i()}`}
+                      role="option"
+                      // a line tall, as a Select's options are
+                      data-untrimmed
+                      aria-selected={active() === i() ? "true" : "false"}
+                      // keeps focus in the field
+                      onPointerDown={(event) => event.preventDefault()}
+                      onClick={() => add(suggestion)}
+                      onPointerMove={() => setActive(i())}
+                      class={[
+                        // as a Select's options
+                        "flex items-center rounded-[calc(var(--radius-lg)-1px)] px-3 py-2 text-sm/5 cursor-pointer",
+                        "hover:bg-fl-selected",
+                        active() === i()
+                          && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
+                      ]}
+                    >
+                      {/* inside, as truncated text's clip is widened with margins, which would pull
                       the options together */}
-                  <span class="truncate">{suggestion}</span>
-                </li>
-              )}
-            </For>
+                      <span class="truncate">{suggestion}</span>
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </ScrollArea>
           </Panel>
         </div>
       )}

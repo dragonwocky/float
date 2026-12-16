@@ -3,15 +3,19 @@ import { children, Show, type ParentProps } from "solid-js";
 
 import { bleedClass, buttonProps, type ButtonProps, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
+import ScrollArea from "./ScrollArea";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
   // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
-    <div class={[surfaceClass({ table: true }), bleedClass, "overflow-x-auto", props.class]}>
-      <ul role="list" class={["w-fit min-w-full", tableClass.rows]}>
+    <ScrollArea
+      orientation="horizontal"
+      class={[surfaceClass({ table: true }), bleedClass, props.class]}
+    >
+      <ul role="list" class={tableClass.rows}>
         {props.children}
       </ul>
-    </div>
+    </ScrollArea>
   );
 }
 

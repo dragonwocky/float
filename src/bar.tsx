@@ -28,7 +28,7 @@ function Bar(props: { fraction?: number; fill: Fill; children: JSX.Element }) {
       data-bone
       class={[
         // a Slider's track, centred in a line as tall as its thumb
-        "relative h-1.5 my-1.25 rounded-full overflow-hidden bg-fl-selected",
+        "relative h-1.5 my-1.25 rounded-full overflow-clip bg-fl-selected",
         "forced-colors:outline forced-colors:outline-1",
       ]}
     >

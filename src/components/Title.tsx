@@ -30,7 +30,8 @@ export default function Title(
   const words = useStrings();
   let $title: HTMLDivElement | undefined;
   // the first on the page names it, so a Title further down, e.g. in an example, doesn't
-  const first = () => !!$title && document.querySelector("main h1") === $title.querySelector("h1");
+  const first = () =>
+    !!$title && document.querySelector("[role=main] h1") === $title.querySelector("h1");
   createEffect(
     () => [props.title, ...(props.parents ?? []).map((crumb) => crumb.label).reverse()],
     // once it's in the document, so it can tell if it's first

@@ -5,7 +5,7 @@ export default {
   description:
     "A box that scrolls, with thin bars drawn over its edge, shown while it's hovered or scrolled.",
   summary:
-    "Use it for a box of its own size that scrolls inside a page, e.g. a long list in a card, where a bar beside what's in it would narrow it, or always showing would be noisy. Its bars can be dragged, or clicked to page. Elsewhere, the browser's own bars are already thin, with a rounded thumb.",
+    "Use it for anything that scrolls: nothing in float scrolls without one, from the Page and the Sidebar to a Table or a Select's options, and the browser's own bars aren't styled. Give it a height, or a max height to grow until then. Its bars can be dragged, or clicked to page.",
   props: [
     { name: "children", type: "JSX.Element", description: "What scrolls." },
     {
@@ -26,6 +26,26 @@ export default {
       description:
         "Names it, and makes it a stop for Tab, so it can be scrolled with keys when nothing in it can be focused.",
     },
-    { name: "class", type: "Class", description: "Its size, e.g. `h-72`." },
+    {
+      name: "class",
+      type: "Class",
+      description: "Its size, e.g. `h-72`, or `max-h-72` to grow until then; and its edge.",
+    },
+    {
+      name: "viewport",
+      type: "Class",
+      description: "On what scrolls, e.g. snapping or scroll padding.",
+    },
+    {
+      name: "content",
+      type: "Class",
+      description: "Around what's in it, at least as tall as it, e.g. its padding or layout.",
+    },
+    {
+      name: "ref",
+      type: "(el: HTMLDivElement) => void",
+      description:
+        "What scrolls, to scroll it. Other attributes, e.g. `role` or `onScroll`, go on it too.",
+    },
   ],
 } satisfies Doc;

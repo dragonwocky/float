@@ -14,6 +14,7 @@ import { route } from "../router";
 import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
+import ScrollArea from "./ScrollArea";
 
 type Tab = {
   id: string;
@@ -100,55 +101,56 @@ export default function Tabs(props: {
   return (
     <div class={[vertical() && "flex gap-8", props.class]}>
       {/* one row, which scrolls when it doesn't fit, or a column; padded so outlines aren't clipped */}
-      <div
-        ref={(el) => ($list = el)}
-        role="tablist"
-        aria-label={props.label}
-        aria-orientation={vertical() ? "vertical" : undefined}
-        style={{ "--fl-indicator": anchor(index()) }}
-        class={[
-          "relative flex gap-1 -m-0.5 p-0.5",
-          vertical() ? "flex-col shrink-0 self-start" : "mb-6 overflow-x-auto scrollbar-none",
-          indicatorClass,
-        ]}
+      <ScrollArea
+        orientation={vertical() ? "vertical" : "horizontal"}
+        class={["-m-0.5", vertical() ? "shrink-0 self-start" : "mb-6"]}
       >
-        <For each={props.tabs}>
-          {(tab, i) => (
-            <button
-              id={tabId(tab)}
-              role="tab"
-              data-bone
-              type="button"
-              aria-selected={chosen(tab) ? "true" : "false"}
-              tabindex={chosen(tab) ? 0 : -1}
-              disabled={tab.disabled}
-              onClick={() => choose(tab.id)}
-              onKeyDown={(event) => onKeyDown(event, tab.id)}
-              style={{ "anchor-name": anchor(i()) }}
-              class={[
-                // padded as a Button
-                "relative shrink-0 inline-flex items-center gap-2 px-4 py-3 rounded-md text-sm/4 font-medium cursor-pointer",
-                "disabled:opacity-50 disabled:cursor-default",
-                // inside it, as the row scrolls, so clips what's outside its padding
-                "focus-visible:-outline-offset-1",
-                // forced colours drop backgrounds, so the selected tab is underlined too
-                "forced-colors:aria-selected:after:absolute forced-colors:aria-selected:after:inset-x-2",
-                "forced-colors:aria-selected:after:bottom-0 forced-colors:aria-selected:after:border-b-2",
-                // a column's are as wide as its widest, their labels at the start
-                vertical() && "justify-start",
-                chosen(tab)
-                  ? "text-fl-fg not-supports-[position-anchor:--a]:bg-fl-selected"
-                  : "text-fl-muted not-disabled:hover:text-fl-fg not-disabled:hover:bg-fl-hover",
-              ]}
-            >
-              <Show when={tab.icon}>
-                <Icon>{tab.icon}</Icon>
-              </Show>
-              {tab.label}
-            </button>
-          )}
-        </For>
-      </div>
+        <div
+          ref={(el) => ($list = el)}
+          role="tablist"
+          aria-label={props.label}
+          aria-orientation={vertical() ? "vertical" : undefined}
+          style={{ "--fl-indicator": anchor(index()) }}
+          class={["relative flex gap-1 p-0.5", vertical() && "flex-col", indicatorClass]}
+        >
+          <For each={props.tabs}>
+            {(tab, i) => (
+              <button
+                id={tabId(tab)}
+                role="tab"
+                data-bone
+                type="button"
+                aria-selected={chosen(tab) ? "true" : "false"}
+                tabindex={chosen(tab) ? 0 : -1}
+                disabled={tab.disabled}
+                onClick={() => choose(tab.id)}
+                onKeyDown={(event) => onKeyDown(event, tab.id)}
+                style={{ "anchor-name": anchor(i()) }}
+                class={[
+                  // padded as a Button
+                  "relative shrink-0 inline-flex items-center gap-2 px-4 py-3 rounded-md text-sm/4 font-medium cursor-pointer",
+                  "disabled:opacity-50 disabled:cursor-default",
+                  // inside it, as the row scrolls, so clips what's outside its padding
+                  "focus-visible:-outline-offset-1",
+                  // forced colours drop backgrounds, so the selected tab is underlined too
+                  "forced-colors:aria-selected:after:absolute forced-colors:aria-selected:after:inset-x-2",
+                  "forced-colors:aria-selected:after:bottom-0 forced-colors:aria-selected:after:border-b-2",
+                  // a column's are as wide as its widest, their labels at the start
+                  vertical() && "justify-start",
+                  chosen(tab)
+                    ? "text-fl-fg not-supports-[position-anchor:--a]:bg-fl-selected"
+                    : "text-fl-muted not-disabled:hover:text-fl-fg not-disabled:hover:bg-fl-hover",
+                ]}
+              >
+                <Show when={tab.icon}>
+                  <Icon>{tab.icon}</Icon>
+                </Show>
+                {tab.label}
+              </button>
+            )}
+          </For>
+        </div>
+      </ScrollArea>
       <div class={vertical() && "min-w-0 flex-1"}>
         <For each={props.tabs}>
           {(tab) => (
