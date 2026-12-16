@@ -32,7 +32,7 @@ export default {
     {
       name: "hint",
       type: "string",
-      description: "How to fill it in, under it until there's an error.",
+      description: "How to fill it in, under it, kept with an error.",
     },
     {
       name: "error",

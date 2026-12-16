@@ -64,6 +64,7 @@
 
 ### Changed
 
+- Fields: a hint stays with an error, under it, and the field is described by both, where the error took the hint's place, e.g. hiding a password's rules once it was wrong.
 - Tabs: only the chosen tab is a stop for Tab, as the ARIA tabs pattern has it, where each was; arrow keys move between them.
 - Calendar, Date, DateRange: the days are a grid, one stop for Tab, moved through with the arrow keys, Page Up and Down for months, with Shift for years, and Home and End for the week's ends, where each day was a stop of its own; the month in view is read out as it changes. The week starts on the day it does where the page is read, e.g. Monday in Australia, where it was always Sunday.
 - Tooltip: wraps past 240px, where it ran on in one line, off a narrow screen.

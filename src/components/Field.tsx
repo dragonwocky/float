@@ -16,7 +16,7 @@ type FieldProps = {
   hideLabel?: boolean;
   // says it can be left empty, after the label
   optional?: boolean;
-  // how to fill it in, under it until there's an error
+  // how to fill it in, under it, kept with an error
   hint?: string;
   error?: string;
 };
@@ -82,16 +82,17 @@ export default function Field(
   );
 }
 
-// what describes a control with its label beside it
+// what describes a control: its hint and its error, both, as the hint's rules still apply once
+// there's an error, e.g. a password's
 const described = (id: string, props: { hint?: string; error?: string }) =>
-  props.error ? `${id}-error` : props.hint ? `${id}-hint` : undefined;
+  [props.hint && `${id}-hint`, props.error && `${id}-error`].filter(Boolean).join(" ") || undefined;
 
-// a label beside its control, with its hint or error under it, as Field draws them under a field
+// a label beside its control, with its hint and error under it, as Field draws them under a field
 function Beside(props: ParentProps<{ id: string; hint?: string; error?: string }>) {
   return (
     <span class="flex flex-col gap-y-1.5">
       {props.children}
-      <Show when={props.hint && !props.error}>
+      <Show when={props.hint}>
         <span id={`${props.id}-hint`} class="text-sm text-fl-muted">
           {props.hint}
         </span>
@@ -106,11 +107,11 @@ function Beside(props: ParentProps<{ id: string; hint?: string; error?: string }
   );
 }
 
-// a field's hint, or its error in its place, under it; for a control that lays out its own label
+// a field's hint, and its error under that; for a control that lays out its own label
 function Notes(props: { id: string; hint?: string; error?: string }) {
   return (
     <>
-      <Show when={props.hint && !props.error}>
+      <Show when={props.hint}>
         <p id={`${props.id}-hint`} data-note class="mt-1.5 text-sm text-fl-muted">
           {props.hint}
         </p>
