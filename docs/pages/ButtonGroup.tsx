@@ -17,6 +17,12 @@ export default {
       type: "JSX.Element",
       description: "Its Buttons, Menus, Inputs or Selects; give a field `hideLabel`.",
     },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      default: '"horizontal"',
+      description: "A row, or a column, e.g. a toolbar down a canvas's side.",
+    },
     { name: "class", type: "Class", description: "For position." },
   ],
 } satisfies Doc;
