@@ -65,7 +65,7 @@ export default function Secret(props: {
         </span>
         <Show when={props.revealable !== false && canToggle()}>
           <Button
-            size="sm"
+            size="small"
             label={(revealed() ? words.hide : words.reveal)(props.label)}
             pressed={revealed()}
             onClick={toggle}
@@ -105,7 +105,7 @@ export default function Secret(props: {
         suffix={
           props.revealable === false || !canToggle() ? undefined : (
             <Button
-              size="sm"
+              size="small"
               label={(revealed() ? words.hide : words.reveal)(props.label)}
               pressed={revealed()}
               onClick={toggle}

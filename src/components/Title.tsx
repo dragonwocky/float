@@ -49,7 +49,7 @@ export default function Title(
   return (
     <div class={props.class}>
       {/* as tall with actions as without, so titles don't move between pages */}
-      <Stack direction="horizontal" gap="group" justify="between" class="min-h-9">
+      <Stack orientation="horizontal" gap="group" justify="between" class="min-h-9">
         <div ref={(el) => ($title = el)} class="min-w-0">
           <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
             {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
@@ -90,7 +90,7 @@ export default function Title(
           </Show>
         </div>
         {/* together on the right, however many there are */}
-        <Stack direction="horizontal" gap="related">
+        <Stack orientation="horizontal" gap="related">
           {props.children}
         </Stack>
       </Stack>

@@ -7,7 +7,7 @@ import Icon from "./Icon";
 export default function Clear(props: { label: string; onClick: () => void }) {
   return (
     <Button
-      size="sm"
+      size="small"
       label={props.label}
       onClick={props.onClick}
       class="absolute right-1 top-1/2 -translate-y-1/2"

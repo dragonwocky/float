@@ -15,7 +15,7 @@ export default function Actions() {
       setValue={setCode}
       toolbar={
         <Button
-          size="sm"
+          size="small"
           label="Format"
           onClick={() => setCode(`${JSON.stringify(JSON.parse(code()), null, 2)}\n`)}
         >
@@ -25,7 +25,7 @@ export default function Actions() {
         </Button>
       }
       actions={
-        <Stack direction="horizontal" gap="related" align="end" class="w-full">
+        <Stack orientation="horizontal" gap="related" align="end" class="w-full">
           <div class="grow">
             <Input
               label="Version"

@@ -5,7 +5,7 @@ import Start from "@lucide/solid/icons/text-align-start";
 
 export default function Toolbar() {
   return (
-    <Stack direction="horizontal" gap="group">
+    <Stack orientation="horizontal" gap="group">
       <ButtonGroup label="Export">
         <Button variant="secondary">CSV</Button>
         <Button variant="secondary">JSON</Button>

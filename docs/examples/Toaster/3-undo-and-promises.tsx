@@ -8,7 +8,7 @@ const save = () =>
 
 export default function UndoAndPromises() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Button
         onClick={() =>
           toast("Message archived.", {

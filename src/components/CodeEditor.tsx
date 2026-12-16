@@ -182,12 +182,12 @@ export default function CodeEditor(
         <>
           <Show when={current()}>
             <>
-              <Button size="sm" label={words.keepAbove} onClick={() => keep("before")}>
+              <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
                 <Icon>
                   <ChevronsUp />
                 </Icon>
               </Button>
-              <Button size="sm" label={words.keepBelow} onClick={() => keep("after")}>
+              <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
                 <Icon>
                   <ChevronsDown />
                 </Icon>

@@ -4,7 +4,7 @@ import ada from "../ada-lovelace.jpg";
 
 export default function APicture() {
   return (
-    <Stack direction="horizontal" gap="group" class="items-start">
+    <Stack orientation="horizontal" gap="group" class="items-start">
       <AspectRatio ratio={16 / 9} class="w-64 rounded-lg">
         <img src={ada} alt="Ada Lovelace" />
       </AspectRatio>

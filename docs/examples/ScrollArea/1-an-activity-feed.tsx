@@ -23,7 +23,7 @@ export default function AnActivityFeed() {
         <Stack gap="group">
           <For each={feed}>
             {(item) => (
-              <Stack direction="horizontal" wrap={false}>
+              <Stack orientation="horizontal" wrap={false}>
                 <Avatar name={item.who} size="large" />
                 <Stack gap="related" class="grow">
                   <Text>

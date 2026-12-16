@@ -5,7 +5,7 @@ import Trash from "@lucide/solid/icons/trash";
 // from filled to bare, then one that destroys something, and one that can't be pressed
 export default function Variants() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Button
         variant="accent"
         shortcut={["N"]}

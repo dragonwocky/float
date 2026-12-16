@@ -37,9 +37,10 @@ export default {
       description: "Takes any number, added to those already chosen, rather than one.",
     },
     {
-      name: "compact",
-      type: "boolean",
-      description: "A button-sized zone, e.g. for a logo or an import, rather than a large one.",
+      name: "variant",
+      type: '"compact"',
+      description:
+        "`compact`: a button-sized zone, e.g. for a logo or an import, rather than a large one.",
     },
     {
       name: "hint",

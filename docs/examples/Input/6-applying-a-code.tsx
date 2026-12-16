@@ -15,7 +15,7 @@ export default function ApplyingACode() {
         <>
           {applying() && <Spinner label="Applying" />}
           <Button
-            size="sm"
+            size="small"
             variant="secondary"
             disabled={applying() || !code()}
             onClick={() => {

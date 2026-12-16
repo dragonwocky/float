@@ -186,7 +186,7 @@ export default function Calendar(props: {
           </div>
           <div class="flex items-center -mr-1.5">
             <Button
-              size="sm"
+              size="small"
               label={words.previousMonth}
               disabled={!!first() && month() <= first()!}
               onClick={() => shift(-1)}
@@ -196,7 +196,7 @@ export default function Calendar(props: {
               </Icon>
             </Button>
             <Button
-              size="sm"
+              size="small"
               label={words.nextMonth}
               disabled={!!last() && month() >= last()!}
               onClick={() => shift(1)}

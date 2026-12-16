@@ -39,7 +39,7 @@ export default function Time(
       ref={(el) => ($input = el)}
       suffix={
         <Button
-          size="sm"
+          size="small"
           label={words.chooseTime}
           disabled={props.disabled}
           onClick={() => {

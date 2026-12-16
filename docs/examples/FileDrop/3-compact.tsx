@@ -6,7 +6,7 @@ export default function Compact() {
   return (
     <FileDrop
       label="Logo"
-      compact
+      variant="compact"
       files={logo()}
       setFiles={setLogo}
       accept="image/*"

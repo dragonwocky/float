@@ -5,7 +5,7 @@ import ada from "../ada-lovelace.jpg";
 // beside a name and a line under it, e.g. a comment's author
 export default function Large() {
   return (
-    <Stack direction="horizontal" wrap={false}>
+    <Stack orientation="horizontal" wrap={false}>
       <Avatar name="Ada Lovelace" picture={ada} size="large" />
       <Stack gap="related">
         <Text>Ada Lovelace</Text>

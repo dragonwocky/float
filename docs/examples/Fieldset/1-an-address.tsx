@@ -6,7 +6,7 @@ export default function AnAddress() {
     <Fieldset label="Billing address" hint="As it appears on your invoices." class="max-w-md">
       <Stack gap="group">
         <Input label="Street" value="12 Harbour St" />
-        <Stack direction="horizontal" wrap={false}>
+        <Stack orientation="horizontal" wrap={false}>
           <Input label="City" value="Sydney" class="grow" />
           <Input label="Postcode" value="2000" class="w-28" />
         </Stack>

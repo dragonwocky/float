@@ -104,13 +104,13 @@ export default function Section(
       ]}
     >
       <Stack gap="group">
-        <Stack direction="horizontal" gap="group" justify="between">
+        <Stack orientation="horizontal" gap="group" justify="between">
           <Heading level={2} id={heading}>
             {props.title}
           </Heading>
-          <Stack direction="horizontal" gap="related">
+          <Stack orientation="horizontal" gap="related">
             <Button
-              size="sm"
+              size="small"
               label={words.previousSection}
               data-go="-1"
               disabled={first()}
@@ -121,7 +121,7 @@ export default function Section(
               </Icon>
             </Button>
             <Button
-              size="sm"
+              size="small"
               label={words.nextSection}
               data-go="1"
               disabled={last()}

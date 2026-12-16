@@ -16,12 +16,13 @@
 - Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
 - Select: its options scroll between its filter and select all, which stay put, rather than under them.
+- Variants are named alike: a look is a `variant`, a size is `size="small"` or `"large"`, and a direction is `orientation`. Stack's `direction` is now `orientation`; Surface's `overlay` and `inverse` are `variant="overlay"` and `variant="inverse"`; FileDrop's `compact` is `variant="compact"`, as Palette's is; Button's `size="sm"` is `size="small"`; and Dialog's `wide` is `size="large"`.
 - Progress: `tone` is gone; it's always the accent. Say how a task went beside it, e.g. in a Notice or a toast.
 - Field: `group` and `disabled` are gone. For several controls under one name, use a Fieldset, whose legend is a heading, apart from its fields' labels: `<Field group label="Notify me by">{() => …}</Field>` is now `<Fieldset label="Notify me by">…</Fieldset>`, with its controls as children, which no longer get a `control` to spread. Its hint is under its legend.
 
 - Palette is split in two. Command is a Modal opened by its `shortcut`, around a Palette as its child: render `<Command label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Command>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
-- Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `wide`. It's 512px wide, or 672px `wide`.
-- Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="sm"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
+- Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `size`. It's 512px wide, or 672px with `size="large"`.
+- Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="small"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
 - Button and Menu: `accent` is now `variant="accent"`, on the Button.
 - Menu: its items are its children, and its trigger is a `<Button>` given as `trigger`, so `label`, `variant`, `size` and `class` are gone from Menu: set them on the Button. `<Menu items={items} label="More">` is now `<Menu trigger={<Button label="More">…</Button>}>…</Menu>`. `items` is gone, with its entry objects and the `MenuItem` type: give Buttons, e.g. `<Button href="/settings">` for a link or `variant="danger"`, a `<Separator />` where `"separator"` was, and a `<MenuGroup label>` around a named group. Profile's `items` are likewise its children.
 - Corners are 2px rounder: float raises Tailwind's `--radius-xs` to `--radius-lg` to 4, 6, 8 and 10px, so controls are 8px and surfaces 10px. Your own `rounded-*` classes follow it.
@@ -70,7 +71,7 @@
 - Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. Date and DateRange open one.
 
 - `fl-on-accent`: black or white, whichever reads better on the accent, for marks on it, such as a checked box's tick.
-- Button: `variant`, one of `accent`, `secondary`, `ghost` (the default) or `danger`; `size="sm"`, 28px tall rather than 40px; `label`, for an icon alone; and `pressed`, which makes it a toggle.
+- Button: `variant`, one of `accent`, `secondary`, `ghost` (the default) or `danger`; `size="small"`, 28px tall rather than 40px; `label`, for an icon alone; and `pressed`, which makes it a toggle.
 - ButtonGroup: Buttons joined into one, with only its outer corners rounded, named by its `label`.
 - Dot: children, which it marks on their bottom-right corner; hovering any of them shows its label.
 - Section: `natural`, to keep its own height and scroll freely, rather than being at least as tall as the Page and snapped to.

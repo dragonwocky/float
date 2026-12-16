@@ -60,7 +60,7 @@ export default function Notice(
       <Show when={props.dismissable}>
         <span class="flex items-center h-lh -my-0.5 -mr-1.5">
           <Button
-            size="sm"
+            size="small"
             label={words.dismiss}
             onClick={() => {
               setDismissed(true);

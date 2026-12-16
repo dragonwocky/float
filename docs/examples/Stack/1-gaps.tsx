@@ -7,7 +7,7 @@ export default function Gaps() {
         <Heading level={3}>Notifications</Heading>
         <Text tone="muted">Sent when someone mentions you.</Text>
       </Stack>
-      <Stack direction="horizontal" gap="related" justify="end">
+      <Stack orientation="horizontal" gap="related" justify="end">
         <Button variant="accent">Save</Button>
         <Button>Cancel</Button>
       </Stack>

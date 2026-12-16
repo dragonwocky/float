@@ -6,7 +6,7 @@ import Lock from "@lucide/solid/icons/lock";
 // an Icon says its kind at a glance, sized to the badge's text
 export default function WithIcons() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Badge>
         <Icon>
           <GitBranch />

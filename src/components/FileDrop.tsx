@@ -37,8 +37,8 @@ export default function FileDrop(
     // as on <input type="file">, e.g. "image/*,.pdf"
     accept?: string;
     multiple?: boolean;
-    // a button-sized zone, e.g. for a logo, rather than a large one
-    compact?: boolean;
+    // compact: a button-sized zone, e.g. for a logo, rather than a large one
+    variant?: "compact";
     disabled?: boolean;
     name?: string;
     class?: Class;
@@ -83,7 +83,7 @@ export default function FileDrop(
               if (!props.disabled) add(event.dataTransfer?.files ?? []);
             }}
             class={[
-              props.compact
+              props.variant === "compact"
                 ? "inline-flex items-center gap-2 h-8 px-3 rounded-md border border-dashed text-sm font-medium cursor-pointer"
                 : "flex flex-col items-center gap-2 px-4 py-8 rounded-md border border-dashed text-center text-sm cursor-pointer",
               // tinted, unlike the fields around it, in either theme; darker hovered
@@ -99,10 +99,10 @@ export default function FileDrop(
           >
             <Upload
               aria-hidden="true"
-              class={`${props.compact ? "size-4" : "size-5"} shrink-0 text-fl-subtle`}
+              class={`${props.variant === "compact" ? "size-4" : "size-5"} shrink-0 text-fl-subtle`}
             />
             <Show
-              when={!props.compact}
+              when={props.variant !== "compact"}
               fallback={<span class="text-fl-fg">{words.chooseFiles(!!props.multiple)}</span>}
             >
               <span>
@@ -136,7 +136,7 @@ export default function FileDrop(
                     {/* kept as chosen while it's disabled */}
                     <Show when={!props.disabled}>
                       <Button
-                        size="sm"
+                        size="small"
                         label={words.remove(file.name)}
                         onClick={() => props.setFiles(props.files.filter((one) => one !== file))}
                       >

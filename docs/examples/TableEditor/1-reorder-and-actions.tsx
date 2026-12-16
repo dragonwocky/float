@@ -21,7 +21,7 @@ export default function ReorderAndActions() {
       reorder
       actions={(item, i) => (
         <Button
-          size="sm"
+          size="small"
           label={`Duplicate item ${i + 1}`}
           onClick={() => setItems([...items(), item()])}
         >

@@ -220,7 +220,7 @@ export default function Theming() {
                     {(theme) => (
                       <Button
                         variant="secondary"
-                        size="sm"
+                        size="small"
                         pressed={scheme() === theme.value}
                         onClick={() => setScheme(theme.value)}
                       >
@@ -231,7 +231,7 @@ export default function Theming() {
                   </For>
                 </ButtonGroup>
                 <Button
-                  size="sm"
+                  size="small"
                   onClick={() => {
                     cancelAnimationFrame(frame);
                     themed.forEach((name) => style.removeProperty(name));

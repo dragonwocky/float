@@ -35,9 +35,9 @@ type Gap = keyof typeof vertical;
 // lays out its children down, or across, spaced by how closely they're related
 export default function Stack(
   props: ParentProps<{
-    direction?: "vertical" | "horizontal";
+    orientation?: "vertical" | "horizontal";
     gap?: Gap;
-    // across the direction; horizontal stacks centre by default
+    // across its orientation; horizontal stacks centre by default
     align?: keyof typeof aligns;
     // along a horizontal stack
     justify?: "between" | "end";
@@ -55,7 +55,7 @@ export default function Stack(
       class={[
         "flex",
         vertical[gap()],
-        props.direction === "horizontal"
+        props.orientation === "horizontal"
           ? [
               // wraps onto more lines, spaced down as a vertical stack of the same gap
               props.wrap === false ? "flex-nowrap" : "flex-wrap",

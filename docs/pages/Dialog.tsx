@@ -34,9 +34,9 @@ export default {
       description: 'Its buttons: a submit Button, and a `type="reset"` one to cancel.',
     },
     {
-      name: "wide",
-      type: "boolean",
-      description: "Wider, for what's too wide for a form, e.g. a table.",
+      name: "size",
+      type: '"large"',
+      description: "672px wide, rather than 512px, for what's too wide for a form, e.g. a table.",
     },
     {
       name: "dismissable",

@@ -200,7 +200,7 @@ export default function Toaster(props: { class?: Class }) {
                       ]}
                     >
                       <Button
-                        size="sm"
+                        size="small"
                         variant="secondary"
                         onClick={() => {
                           action().onClick();
@@ -215,7 +215,7 @@ export default function Toaster(props: { class?: Class }) {
                 {/* centred on the message's first line */}
                 <Show when={toast.dismissable}>
                   <span class="flex items-center box-content h-lh py-2.5">
-                    <Button size="sm" label={words.close} onClick={() => close(toast, $toast!)}>
+                    <Button size="small" label={words.close} onClick={() => close(toast, $toast!)}>
                       <Icon>
                         <X />
                       </Icon>

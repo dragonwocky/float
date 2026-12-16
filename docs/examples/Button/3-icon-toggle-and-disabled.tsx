@@ -10,7 +10,7 @@ import { createSignal } from "solid-js";
 export default function IconToggleAndDisabled() {
   const [pinned, setPinned] = createSignal(false);
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Button label="Pin" pressed={pinned()} onClick={() => setPinned(!pinned())}>
         <Icon>
           <Pin />

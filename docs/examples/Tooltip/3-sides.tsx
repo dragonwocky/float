@@ -4,7 +4,7 @@ import { createUniqueId, For } from "solid-js";
 // each side of what it's on, on hover; it flips to the other where there's no room
 export default function Sides() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <For each={["top", "bottom", "left", "right"] as const}>
         {(side) => {
           const tip = createUniqueId();

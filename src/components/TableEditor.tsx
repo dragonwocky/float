@@ -489,7 +489,7 @@ export default function TableEditor<T>(props: {
                               <span class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100">
                                 {props.actions?.(value, shown)}
                                 <Button
-                                  size="sm"
+                                  size="small"
                                   variant="danger"
                                   label={`Remove row ${shown + 1}`}
                                   onClick={() => remove(at())}
@@ -502,7 +502,7 @@ export default function TableEditor<T>(props: {
                             }
                           >
                             <Button
-                              size="sm"
+                              size="small"
                               label={`Save row ${shown + 1}`}
                               variant="accent"
                               onClick={() => save(at())}
@@ -512,7 +512,7 @@ export default function TableEditor<T>(props: {
                               </Icon>
                             </Button>
                             <Button
-                              size="sm"
+                              size="small"
                               label={`Undo changes to row ${shown + 1}`}
                               variant="danger"
                               onClick={() => undo(at())}
@@ -566,7 +566,7 @@ export default function TableEditor<T>(props: {
                   )}
                   <span data-own data-actions class="flex items-center justify-end h-10">
                     <Button
-                      size="sm"
+                      size="small"
                       label={props.add ?? words.add}
                       variant={same(draft(), props.blank()) ? undefined : "accent"}
                       onClick={() => void add()}

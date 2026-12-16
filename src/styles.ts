@@ -33,7 +33,7 @@ const buttonProps = (props: ButtonProps) => ({
 
 type ButtonVariant = "accent" | "secondary" | "ghost" | "danger";
 // small is 28px, for tight spots, e.g. in a field or a row; the default is 40px, as a field
-type ButtonSize = "sm";
+type ButtonSize = "small";
 
 // a secondary Button's fill, which fields share
 const neutralFill = "bg-fl-fg/8 not-disabled:hover:bg-fl-fg/12";
@@ -51,7 +51,7 @@ const variants: Record<ButtonVariant, string> = {
 const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: ButtonSize) => [
   "rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
-  size === "sm" ? (icon ? "p-1.5" : "px-3 py-1.5") : icon ? "p-3" : "px-4 py-3",
+  size === "small" ? (icon ? "p-1.5" : "px-3 py-1.5") : icon ? "p-3" : "px-4 py-3",
   variants[variant],
   icon && variant === "ghost" && "text-fl-muted not-disabled:hover:text-fl-fg",
   // a toggle that's on, as the current of a set is; a filled one fills more, not less

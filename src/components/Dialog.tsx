@@ -24,8 +24,8 @@ export default function Dialog(
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
     onSubmit?: (event: SubmitEvent) => unknown;
     actions?: JSX.Element;
-    // for what's too wide for a form's width, e.g. a table
-    wide?: boolean;
+    // large, for what's too wide for a form's width, e.g. a table
+    size?: "large";
     // false, e.g. where an action must be chosen, it has no close button, and a click outside
     // or Escape doesn't close it: only its actions do
     dismissable?: boolean;
@@ -47,7 +47,7 @@ export default function Dialog(
       class={[
         // a container, so Stacks in it can break on its width, which it has from the window
         "@container w-full",
-        props.wide ? "max-w-2xl" : "max-w-lg",
+        props.size === "large" ? "max-w-2xl" : "max-w-lg",
         props.class,
       ]}
     >
@@ -75,7 +75,7 @@ export default function Dialog(
           dialog calls onClose */}
         <span class="absolute top-6 right-6 flex items-center h-[1cap] font-display text-xl">
           <Button
-            size="sm"
+            size="small"
             label={words.close}
             onClick={(event) => event.currentTarget.closest("dialog")?.close()}
           >

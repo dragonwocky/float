@@ -343,7 +343,7 @@ export default function Canvas(
       >
         <Button
           variant="secondary"
-          size="sm"
+          size="small"
           label={words.zoomToFit}
           onClick={() => fit(untrack(bounds))}
         >
@@ -353,7 +353,7 @@ export default function Canvas(
         </Button>
         <Button
           variant="secondary"
-          size="sm"
+          size="small"
           label={words.zoomOut}
           onClick={() => zoomTo(zoom() / ZOOM_STEP)}
         >
@@ -363,7 +363,7 @@ export default function Canvas(
         </Button>
         <Button
           variant="secondary"
-          size="sm"
+          size="small"
           label={words.zoomIn}
           onClick={() => zoomTo(zoom() * ZOOM_STEP)}
         >

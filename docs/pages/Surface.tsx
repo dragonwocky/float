@@ -8,17 +8,10 @@ export default {
   imports: 'import { Surface, Inner } from "@dragonwocky/float";',
   props: [
     {
-      name: "overlay",
-      type: "boolean",
-      default: "false",
-      description: "Above the page, as a dialog, menu or tooltip is.",
-    },
-    {
-      name: "inverse",
-      type: "boolean",
-      default: "false",
+      name: "variant",
+      type: '"overlay" | "inverse"',
       description:
-        "In the other colour scheme, e.g. dark on a light page, with everything in it drawn to match.",
+        "`overlay`: above the page, as a dialog, menu or tooltip is. `inverse`: in the other colour scheme, e.g. dark on a light page, with everything in it drawn to match.",
     },
     {
       name: "pad",

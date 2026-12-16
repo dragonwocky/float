@@ -44,7 +44,7 @@ render(
       <Toaster />
       <Sidebar
         brand={
-          <Stack direction="horizontal" gap="related" wrap={false} breakpoint="none">
+          <Stack orientation="horizontal" gap="related" wrap={false} breakpoint="none">
             <img src={float} alt="float" class="size-4" />
             <Show when={!railed()}>
               <Badge>v{version}</Badge>

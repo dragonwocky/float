@@ -11,7 +11,7 @@ const deploys = Array.from({ length: 8 }, (_, i) => ({
 export default function Across() {
   return (
     <ScrollArea label="Deploys" orientation="horizontal" show="always" content="pb-4">
-      <Stack direction="horizontal" align="stretch" wrap={false}>
+      <Stack orientation="horizontal" align="stretch" wrap={false}>
         <For each={deploys}>
           {(deploy) => (
             <Surface pad="normal" class="w-48 shrink-0">

@@ -19,7 +19,7 @@ export default function SpinnerOrButton() {
         label="API URL"
         value={url}
         suffix={
-          <Button size="sm" label="Copy URL" onClick={() => navigator.clipboard.writeText(url)}>
+          <Button size="small" label="Copy URL" onClick={() => navigator.clipboard.writeText(url)}>
             <Icon>
               <Copy />
             </Icon>

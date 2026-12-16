@@ -2,7 +2,7 @@ import { Button, Stack, toast } from "@dragonwocky/float";
 
 export default function Tones() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Button onClick={() => toast("Link copied.")}>Neutral</Button>
       <Button onClick={() => toast.info("A new version is ready. Reload to use it.")}>Info</Button>
       <Button

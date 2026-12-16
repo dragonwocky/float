@@ -5,7 +5,7 @@ import Pencil from "@lucide/solid/icons/pencil";
 export default function Sizes() {
   return (
     <Stack gap="group">
-      <Stack direction="horizontal" gap="related">
+      <Stack orientation="horizontal" gap="related">
         <Button variant="secondary">Edit</Button>
         <Button variant="secondary" label="Edit">
           <Icon>
@@ -13,11 +13,11 @@ export default function Sizes() {
           </Icon>
         </Button>
       </Stack>
-      <Stack direction="horizontal" gap="related">
-        <Button variant="secondary" size="sm">
+      <Stack orientation="horizontal" gap="related">
+        <Button variant="secondary" size="small">
           Edit
         </Button>
-        <Button variant="secondary" size="sm" label="Edit">
+        <Button variant="secondary" size="small" label="Edit">
           <Icon>
             <Pencil />
           </Icon>

@@ -2,7 +2,7 @@ import { Badge, Stack } from "@dragonwocky/float";
 
 export default function Tones() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <Badge tone="info">Deploying</Badge>
       <Badge tone="success">Running</Badge>
       <Badge tone="warning">Degraded</Badge>

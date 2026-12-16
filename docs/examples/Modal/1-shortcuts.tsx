@@ -18,9 +18,9 @@ export default function Shortcuts() {
           <Heading level={2}>Keyboard shortcuts</Heading>
           <For each={shortcuts}>
             {(shortcut) => (
-              <Stack direction="horizontal" justify="between" gap="section" wrap={false}>
+              <Stack orientation="horizontal" justify="between" gap="section" wrap={false}>
                 <Text>{shortcut.does}</Text>
-                <Stack direction="horizontal" gap="related" wrap={false}>
+                <Stack orientation="horizontal" gap="related" wrap={false}>
                   <For each={shortcut.keys}>{(key) => <Kbd>{key}</Kbd>}</For>
                 </Stack>
               </Stack>

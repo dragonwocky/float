@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <Stack gap="group">
       <Title title="Page not found" description="This page could not be found." />
-      <Stack direction="horizontal" gap="related">
+      <Stack orientation="horizontal" gap="related">
         <Button href="/" variant="accent">
           <Icon>
             <Rocket />

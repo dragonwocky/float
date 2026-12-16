@@ -4,7 +4,7 @@ import ada from "../ada-lovelace.jpg";
 
 export default function AGroup() {
   return (
-    <Stack direction="horizontal" gap="related">
+    <Stack orientation="horizontal" gap="related">
       <AvatarGroup label="Ada, Grace, Alan and 4 others" max={3}>
         <Avatar name="Ada Lovelace" picture={ada} />
         <Avatar name="Grace Hopper" />

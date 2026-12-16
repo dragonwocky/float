@@ -236,7 +236,7 @@ function CodeFrame(
   const header = () => !!(props.files || props.filename || props.onCompare || props.toolbar),
     copy = () => (
       <Button
-        size="sm"
+        size="small"
         label={
           copied() === undefined
             ? props.comparing
@@ -314,7 +314,7 @@ function CodeFrame(
               {props.toolbar}
               <Show when={props.onCompare}>
                 <Button
-                  size="sm"
+                  size="small"
                   label={props.comparing ? words.hideDiff : words.showDiff}
                   pressed={props.comparing}
                   onClick={props.onCompare}

@@ -36,7 +36,7 @@ export default function Pagination(props: {
     <Show when={props.pages > 1}>
       <nav aria-label={props.label} class={["flex items-center justify-end gap-1", props.class]}>
         <Button
-          size="sm"
+          size="small"
           label={props.previous ?? words.previousPage}
           disabled={props.page <= 1}
           onClick={() => props.setPage(props.page - 1)}
@@ -53,7 +53,7 @@ export default function Pagination(props: {
               </span>
             ) : (
               <Button
-                size="sm"
+                size="small"
                 current={props.page === item}
                 onClick={() => props.setPage(item)}
                 class="tabular-nums"
@@ -65,7 +65,7 @@ export default function Pagination(props: {
           }
         </For>
         <Button
-          size="sm"
+          size="small"
           label={props.next ?? words.nextPage}
           disabled={props.page >= props.pages}
           onClick={() => props.setPage(props.page + 1)}
