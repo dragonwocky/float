@@ -7,19 +7,34 @@ import Button from "./Button";
 import Icon from "./Icon";
 import { toneIcons } from "./Notice";
 
-type Toast = { message: string; tone: Tone; description?: string; from: HTMLElement | null };
+type Toast = {
+  message: string;
+  tone: Tone;
+  description?: string;
+  dismissable: boolean;
+  from: HTMLElement | null;
+};
+type ToastOptions = {
+  // with one, the message is its title
+  description?: string;
+  // false, it has no close button: it's closed by the function the call returns, e.g. once an
+  // upload it's about has finished
+  dismissable?: boolean;
+};
 // not yet in typescript's dom types
 type Notifying = Document & { ariaNotify: (message: string, options: object) => void };
 
 const [toasts, setToasts] = createSignal<Toast[]>([]),
   [said, setSaid] = createSignal("");
 
-// says what happened, until it's closed; it must also be shown elsewhere on the page. with a
-// description, the message is its title
-function toast(message: string, tone: Tone = "neutral", description?: string) {
+// says what happened, until it's closed; it must also be shown elsewhere on the page. returns
+// what closes it
+const show = (tone: Tone, message: string, options: ToastOptions = {}) => {
   const from = document.activeElement as HTMLElement | null,
-    said = description ? `${message}. ${description}` : message;
-  setToasts((all) => [...all, { message, tone, description, from }]);
+    { description, dismissable = true } = options,
+    said = description ? `${message}. ${description}` : message,
+    one: Toast = { message, tone, description, dismissable, from };
+  setToasts((all) => [...all, one]);
   if ("ariaNotify" in document)
     (document as Notifying).ariaNotify(said, {
       priority: tone === "danger" ? "high" : "normal",
@@ -29,10 +44,22 @@ function toast(message: string, tone: Tone = "neutral", description?: string) {
     setSaid("");
     requestAnimationFrame(() => setSaid(said));
   }
-}
+  return () => setToasts((all) => all.filter((other) => other !== one));
+};
+
+// neutral, or in a tone, e.g. toast.success("Saved.")
+const toast = Object.assign(
+  (message: string, options?: ToastOptions) => show("neutral", message, options),
+  {
+    info: (message: string, options?: ToastOptions) => show("info", message, options),
+    success: (message: string, options?: ToastOptions) => show("success", message, options),
+    warning: (message: string, options?: ToastOptions) => show("warning", message, options),
+    danger: (message: string, options?: ToastOptions) => show("danger", message, options),
+  },
+);
 
 // where toasts appear: render once, in the app's shell
-export default function Toasts(props: { class?: Class }) {
+export default function Toaster(props: { class?: Class }) {
   let $region: HTMLDivElement | undefined;
   createEffect(
     () => toasts().length > 0,
@@ -75,7 +102,13 @@ export default function Toasts(props: { class?: Class }) {
                   "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-150",
                 ]}
               >
-                <div class="flex flex-1 items-start gap-3 min-w-0 py-2.5 pl-3">
+                <div
+                  class={[
+                    "flex flex-1 items-start gap-3 min-w-0 py-2.5 pl-3",
+                    // without a close button, as far from the right as the left
+                    !toast.dismissable && "pr-3",
+                  ]}
+                >
                   {toast.tone !== "neutral" && toneIcons[toast.tone]()}
                   {/* as a Notice's title and text */}
                   <div class="flex flex-col gap-y-0.5 min-w-0 wrap-break-word">
@@ -86,13 +119,15 @@ export default function Toasts(props: { class?: Class }) {
                   </div>
                 </div>
                 {/* centred on the message's first line */}
-                <span class="flex items-center box-content h-lh py-2.5">
-                  <Button size="sm" label="Close" onClick={() => close(toast, $toast!)}>
-                    <Icon>
-                      <X />
-                    </Icon>
-                  </Button>
-                </span>
+                <Show when={toast.dismissable}>
+                  <span class="flex items-center box-content h-lh py-2.5">
+                    <Button size="sm" label="Close" onClick={() => close(toast, $toast!)}>
+                      <Icon>
+                        <X />
+                      </Icon>
+                    </Button>
+                  </span>
+                </Show>
               </div>
             );
           }}
@@ -102,4 +137,4 @@ export default function Toasts(props: { class?: Class }) {
   );
 }
 
-export { toast, type Tone };
+export { toast, type ToastOptions, type Tone };

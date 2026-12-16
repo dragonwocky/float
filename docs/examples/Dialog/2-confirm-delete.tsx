@@ -47,7 +47,7 @@ export default function ConfirmDelete() {
             setFailed(undefined);
             await remove(name);
             close();
-            toast(`Deleted ${name}.`, "success");
+            toast.success(`Deleted ${name}.`);
             return true;
           } catch (failure) {
             setFailed(`${(failure as Error).message} Try again in a moment.`);

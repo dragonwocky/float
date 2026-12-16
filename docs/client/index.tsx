@@ -14,7 +14,7 @@ import {
   Item,
   Stack,
   Title,
-  Toasts,
+  Toaster,
 } from "@dragonwocky/float";
 import PaletteIcon from "@lucide/solid/icons/palette";
 import Rocket from "@lucide/solid/icons/rocket";
@@ -37,7 +37,7 @@ render(
       <Command>
         <Palette search={search} />
       </Command>
-      <Toasts />
+      <Toaster />
       <Sidebar
         brand={
           <Stack direction="horizontal" gap="related" wrap={false} breakpoint="none">

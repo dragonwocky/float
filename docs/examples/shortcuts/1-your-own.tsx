@@ -6,7 +6,7 @@ export default function YourOwn() {
     const onKeydown = (event: KeyboardEvent) => {
       if (!isShortcut(event, "s", { mod: true })) return;
       event.preventDefault();
-      toast("Saved", "success");
+      toast.success("Saved");
     };
     addEventListener("keydown", onKeydown);
     return () => removeEventListener("keydown", onKeydown);

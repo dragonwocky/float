@@ -11,7 +11,7 @@ import {
   Sidebar,
   Item,
   Title,
-  Toasts,
+  Toaster,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import FolderKanban from "@lucide/solid/icons/folder-kanban";
@@ -40,7 +40,7 @@ export default function TheWholeApp() {
       <Command>
         <Palette search={search} />
       </Command>
-      <Toasts />
+      <Toaster />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
         <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommand(true)}>
           <SearchIcon />

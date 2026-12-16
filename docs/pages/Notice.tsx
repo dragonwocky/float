@@ -21,6 +21,18 @@ export default {
       description:
         "Mark the body as a bleed context: Float's Table, List, TableEditor, Code and CodeEditor can extend to the notice's inner edges; other children stay within its padding.",
     },
+    {
+      name: "dismissable",
+      type: "boolean",
+      default: "false",
+      description:
+        "With a close button, as a toast has, which hides it, e.g. for news that's read once.",
+    },
+    {
+      name: "onDismiss",
+      type: "() => void",
+      description: "Called as it's dismissed, e.g. to remember not to show it again.",
+    },
     { name: "children", type: "JSX.Element", description: "More detail, and what to do about it." },
     { name: "class", type: "Class", description: "For size and position." },
   ],
