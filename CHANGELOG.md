@@ -21,6 +21,7 @@
 ### Added
 
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
+- Surface: `actions`, at the end of its title's header.
 - Spinner: an icon that spins while something loads, e.g. in a Button or an Input's suffix.
 - Input: components as a `prefix` or `suffix`, e.g. a Spinner or a small Button, 6px from the box's edge.
 - Fields: `optional`, with "Optional" after the label; an error is marked with an icon.
@@ -47,7 +48,8 @@
 ### Changed
 
 - Button: pressed in while held; `secondary` has its own text colour, rather than the colour around it.
-- Heading: level 3 is in the text's colour, not muted.
+- Heading: level 2 is in the display font; level 3 is in the text's colour, not muted.
+- Button: a pressed `secondary` one is filled more, where it was filled less than one that isn't.
 - Select: opens with its chosen option centred, e.g. a year among a century's.
 
 - Toasts: 360px wide, from 320px, in 13px text, from 14px.

@@ -1,5 +1,6 @@
 import {
   Button,
+  ButtonGroup,
   Code,
   Heading,
   Link,
@@ -7,12 +8,15 @@ import {
   Surface,
   Text,
   getScheme,
-  Segmented,
+  Icon,
+  scheme,
   setScheme,
-  type Scheme,
   Dot,
   Input,
 } from "@dragonwocky/float";
+import Moon from "@lucide/solid/icons/moon";
+import Sun from "@lucide/solid/icons/sun";
+import SunMoon from "@lucide/solid/icons/sun-moon";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 
 type RGB = [number, number, number];
@@ -197,7 +201,48 @@ export default function Theming() {
             On each text colour's swatch, a dot for its lowest contrast on any background, as WCAG
             measures it, with each on hover. 14px text needs 4.5.
           </Text>
-          <Surface title="Tokens" description={<code>--fl-*</code>} pad="loose">
+          <Surface
+            title="Tokens"
+            description={<code>--fl-*</code>}
+            pad="loose"
+            actions={
+              <>
+                {/* the page's theme, with the sidebar's options: tokens are only on the root */}
+                <ButtonGroup label="Theme">
+                  <For
+                    each={[
+                      { value: "light" as const, label: "Light", icon: () => <Sun /> },
+                      { value: "dark" as const, label: "Dark", icon: () => <Moon /> },
+                      { value: "system" as const, label: "System", icon: () => <SunMoon /> },
+                    ]}
+                  >
+                    {(theme) => (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        pressed={scheme() === theme.value}
+                        onClick={() => setScheme(theme.value)}
+                      >
+                        <Icon>{theme.icon()}</Icon>
+                        {theme.label}
+                      </Button>
+                    )}
+                  </For>
+                </ButtonGroup>
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    cancelAnimationFrame(frame);
+                    themed.forEach((name) => style.removeProperty(name));
+                    readValues();
+                    setPicked((n) => n + 1);
+                  }}
+                >
+                  Reset
+                </Button>
+              </>
+            }
+          >
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8">
               <For each={Object.entries(tokens)}>
                 {([group, names]) => (
@@ -241,32 +286,9 @@ export default function Theming() {
                 )}
               </For>
             </div>
-            <Stack direction="horizontal" gap="group" justify="between" class="mt-8">
-              <Text tone="muted">
-                Pick a base or accent by its swatch to try it, until you reload.
-              </Text>
-              {/* the page's scheme, as the sidebar's switch sets it: tokens are only on the root */}
-              <Segmented
-                label="Scheme"
-                value={getScheme()}
-                setValue={(to) => setScheme(to as Scheme)}
-                options={[
-                  { value: "light", label: "Light" },
-                  { value: "dark", label: "Dark" },
-                ]}
-                class="ml-auto"
-              />
-              <Button
-                onClick={() => {
-                  cancelAnimationFrame(frame);
-                  themed.forEach((name) => style.removeProperty(name));
-                  readValues();
-                  setPicked((n) => n + 1);
-                }}
-              >
-                Reset
-              </Button>
-            </Stack>
+            <Text tone="muted" class="mt-8">
+              Pick a base or accent by its swatch to try it, until you reload.
+            </Text>
             <div aria-hidden="true" class="hidden">
               <For each={[...Object.entries(backgrounds), ...Object.entries(texts)]}>
                 {([name, cls]) => <span ref={(el) => (probes[name] = el)} class={cls} />}

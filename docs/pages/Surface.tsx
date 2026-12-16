@@ -37,6 +37,11 @@ export default {
       type: "JSX.Element",
       description: "A muted note beside the `title`.",
     },
+    {
+      name: "actions",
+      type: "JSX.Element",
+      description: "At the end of the `title`'s header, e.g. small Buttons for what's in it.",
+    },
     { name: "class", type: "Class", description: "For size and position only." },
     {
       name: "Inner",

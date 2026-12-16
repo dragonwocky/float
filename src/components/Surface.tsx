@@ -13,6 +13,8 @@ export default function Surface(
     // a header above what's in it, ruled off, with a note beside it
     title?: string;
     description?: JSX.Element;
+    // at the header's end, e.g. small Buttons for what's in it
+    actions?: JSX.Element;
     // for size and position only
     class?: Class;
   }>,
@@ -32,6 +34,9 @@ export default function Surface(
         <div class="flex flex-wrap items-baseline gap-x-3 px-6 py-4 border-b border-fl-border">
           <span class="font-medium">{props.title}</span>
           <span class="text-fl-muted">{props.description}</span>
+          <Show when={props.actions}>
+            <span class="ml-auto flex items-center gap-2 h-lh">{props.actions}</span>
+          </Show>
         </div>
         {/* padded below the header, with corners still concentric with the surface's */}
         <div
