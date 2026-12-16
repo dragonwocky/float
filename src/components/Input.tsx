@@ -4,7 +4,7 @@ import { children, omit, Show } from "solid-js";
 
 import { inputClass } from "../styles";
 import type { Class } from "../types";
-import Field, { validation } from "./Field";
+import Field, { type FieldProps, validation } from "./Field";
 
 type Native = Pick<
   JSX.InputHTMLAttributes<HTMLInputElement>,
@@ -39,26 +39,22 @@ type Type =
   | "color";
 
 export default function Input(
-  props: Native & {
-    type?: Type;
-    label: string;
-    // for a field whose purpose is clear from where it sits
-    hideLabel?: boolean;
-    // an example of what to type, not instructions, which go in the label
-    placeholder?: string;
-    // how to fill it in, under it until there's an error
-    hint?: string;
-    error?: string;
-    // what's wrong with a value, checked with the browser's own checks, e.g. required or pattern
-    validate?: (value: string) => string | undefined;
-    // in the box, before and after what's typed, e.g. a currency or a unit
-    prefix?: JSX.Element;
-    suffix?: JSX.Element;
-    value?: string;
-    setValue?: (value: string) => void;
-    ref?: JSX.Ref<HTMLInputElement>;
-    class?: Class;
-  },
+  props: Native
+    & FieldProps & {
+      type?: Type;
+      // an example of what to type, not instructions, which go in the label
+      placeholder?: string;
+      // what's wrong with a value, checked with the browser's own checks, e.g. required or pattern
+      validate?: (value: string) => string | undefined;
+      // in the box, before and after what's typed, e.g. a currency, a unit, a Spinner or a small
+      // Button
+      prefix?: JSX.Element;
+      suffix?: JSX.Element;
+      value?: string;
+      setValue?: (value: string) => void;
+      ref?: JSX.Ref<HTMLInputElement>;
+      class?: Class;
+    },
 ) {
   const valid = validation(props, () => props.value),
     // drawn once, though read twice, as they can be components, e.g. a Button
@@ -66,7 +62,7 @@ export default function Input(
     suffix = children(() => props.suffix),
     boxed = () => !!(prefix() || suffix());
   return (
-    <Field label={props.label} hideLabel={props.hideLabel} hint={props.hint} error={valid.error()}>
+    <Field {...omit(props, "class", "disabled")} error={valid.error()}>
       {(control) => {
         const input = (
           <input

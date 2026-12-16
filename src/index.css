@@ -152,7 +152,8 @@
     /* no darker than this, for the same reason */
     --fl-accent-legible: oklch(from var(--fl-accent) max(l, 0.65) c h);
     --fl-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
-    --fl-danger: oklch(from var(--color-red-500) max(l, 0.65) c h);
+    /* red-400, softer on the dark than red-500 */
+    --fl-danger: oklch(from var(--color-red-400) max(l, 0.65) c h);
     --fl-info-fill: var(--fl-info);
     --fl-danger-fill: var(--fl-danger);
     --fl-success: var(--color-green-500);

@@ -1,35 +1,29 @@
 import type { Class } from "../types";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 
 // a number from a range, picked by dragging; a native range input, restyled, with its value
 // beside its label
-export default function Slider(props: {
-  label: string;
-  hideLabel?: boolean;
-  value: number;
-  setValue?: (value: number) => void;
-  min?: number;
-  max?: number;
-  step?: number;
-  // how its value is written, e.g. as a percentage
-  format?: (value: number) => string;
-  hint?: string;
-  error?: string;
-  name?: string;
-  disabled?: boolean;
-  class?: Class;
-}) {
+export default function Slider(
+  props: Omit<FieldProps, "optional"> & {
+    value: number;
+    setValue?: (value: number) => void;
+    min?: number;
+    max?: number;
+    step?: number;
+    // how its value is written, e.g. as a percentage
+    format?: (value: number) => string;
+    name?: string;
+    disabled?: boolean;
+    class?: Class;
+  },
+) {
   const min = () => props.min ?? 0,
     max = () => props.max ?? 100,
     text = () => props.format?.(props.value) ?? `${props.value}`,
     fill = () => `${((props.value - min()) / (max() - min() || 1)) * 100}%`;
   return (
     <Field
-      label={props.label}
-      hideLabel={props.hideLabel}
-      hint={props.hint}
-      error={props.error}
-      class={props.class}
+      {...props}
       aside={<span class="text-xs font-medium tabular-nums text-fl-fg">{text()}</span>}
     >
       {(control) => (

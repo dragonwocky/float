@@ -34,6 +34,13 @@ export default {
       description: "For screen readers only, when where it sits says what it is.",
     },
     {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
+    {
       name: "match",
       type: "(query: string, suggestion: string) => boolean",
       default: "contains, ignoring case",

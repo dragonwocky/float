@@ -6,7 +6,7 @@ import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { dangerEdge } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 import Icon from "./Icon";
 
 const size = new Intl.NumberFormat(undefined, {
@@ -29,22 +29,20 @@ const accepts = (accept: string | undefined, file: File) =>
 
 // files chosen by dropping them on it, or by clicking it to browse; a native file input,
 // which is kept holding them, so a form submits them
-export default function FileDrop(props: {
-  label: string;
-  hideLabel?: boolean;
-  files: File[];
-  setFiles: (files: File[]) => void;
-  // as on <input type="file">, e.g. "image/*,.pdf"
-  accept?: string;
-  multiple?: boolean;
-  // a button-sized zone, e.g. for a logo, rather than a large one
-  compact?: boolean;
-  disabled?: boolean;
-  hint?: string;
-  error?: string;
-  name?: string;
-  class?: Class;
-}) {
+export default function FileDrop(
+  props: FieldProps & {
+    files: File[];
+    setFiles: (files: File[]) => void;
+    // as on <input type="file">, e.g. "image/*,.pdf"
+    accept?: string;
+    multiple?: boolean;
+    // a button-sized zone, e.g. for a logo, rather than a large one
+    compact?: boolean;
+    disabled?: boolean;
+    name?: string;
+    class?: Class;
+  },
+) {
   const [over, setOver] = createSignal(false),
     add = (files: Iterable<File>) => {
       const kept = [...files].filter((file) => accepts(props.accept, file));
@@ -64,13 +62,7 @@ export default function FileDrop(props: {
   );
 
   return (
-    <Field
-      label={props.label}
-      hideLabel={props.hideLabel}
-      hint={props.hint}
-      error={props.error}
-      class={props.class}
-    >
+    <Field {...props}>
       {(control) => (
         <>
           <label

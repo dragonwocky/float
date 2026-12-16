@@ -60,9 +60,8 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
   "transition-transform duration-75 not-disabled:active:scale-[0.97] motion-reduce:transition-none",
 ];
 
-// an invalid field's edge: a red border with a ring inside it, as bold as a ring outside would be,
-// but no bigger than the fields beside it
-const dangerEdge = "border-fl-danger inset-ring inset-ring-fl-danger";
+// an invalid field's edge: its border in red, no bolder, as its error says what's wrong
+const dangerEdge = "border-fl-danger";
 
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",

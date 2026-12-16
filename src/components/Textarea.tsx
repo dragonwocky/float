@@ -1,29 +1,29 @@
+import { omit } from "solid-js";
+
 import { inputClass } from "../styles";
 import type { Class } from "../types";
-import Field, { validation } from "./Field";
+import Field, { type FieldProps, validation } from "./Field";
 
 // prose that may run to several lines; it grows as it's typed into, as the CodeEditor does,
 // rather than being dragged larger
-export default function Textarea(props: {
-  label: string;
-  hideLabel?: boolean;
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  // what's wrong with a value, checked with the browser's own checks, e.g. required
-  validate?: (value: string) => string | undefined;
-  minlength?: number;
-  maxlength?: number;
-  value?: string;
-  setValue?: (value: string) => void;
-  name?: string;
-  required?: boolean;
-  disabled?: boolean;
-  class?: Class;
-}) {
+export default function Textarea(
+  props: FieldProps & {
+    placeholder?: string;
+    // what's wrong with a value, checked with the browser's own checks, e.g. required
+    validate?: (value: string) => string | undefined;
+    minlength?: number;
+    maxlength?: number;
+    value?: string;
+    setValue?: (value: string) => void;
+    name?: string;
+    required?: boolean;
+    disabled?: boolean;
+    class?: Class;
+  },
+) {
   const valid = validation(props, () => props.value);
   return (
-    <Field label={props.label} hideLabel={props.hideLabel} hint={props.hint} error={valid.error()}>
+    <Field {...omit(props, "class")} error={valid.error()}>
       {(control) => (
         <textarea
           {...control}

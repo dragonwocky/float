@@ -4,31 +4,29 @@ import { createEffect, createMemo, createSignal, For } from "solid-js";
 import { markSide } from "../origin";
 import { inputClass, popupMotion } from "../styles";
 import type { Class } from "../types";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 
 // short values, typed in and shown as tags, e.g. labels or email addresses; each is added with
 // enter or a comma, or picked from suggestions that match what's typed
-export default function Combobox(props: {
-  label: string;
-  values: string[];
-  setValues: (values: string[]) => void;
-  // listed under it, filtered by what's typed
-  suggestions?: string[];
-  // whether a suggestion matches what's typed: by default, if it contains it, ignoring case
-  match?: (query: string, suggestion: string) => boolean;
-  // only suggestions can be added, rather than anything typed
-  strict?: boolean;
-  // one tag, which another replaces, rather than any number
-  single?: boolean;
-  hideLabel?: boolean;
-  disabled?: boolean;
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  // submitted with a form once for each value
-  name?: string;
-  class?: Class;
-}) {
+export default function Combobox(
+  props: FieldProps & {
+    values: string[];
+    setValues: (values: string[]) => void;
+    // listed under it, filtered by what's typed
+    suggestions?: string[];
+    // whether a suggestion matches what's typed: by default, if it contains it, ignoring case
+    match?: (query: string, suggestion: string) => boolean;
+    // only suggestions can be added, rather than anything typed
+    strict?: boolean;
+    // one tag, which another replaces, rather than any number
+    single?: boolean;
+    disabled?: boolean;
+    placeholder?: string;
+    // submitted with a form once for each value
+    name?: string;
+    class?: Class;
+  },
+) {
   const [text, setText] = createSignal(""),
     [open, setOpen] = createSignal(false),
     // the suggestion the arrow keys are on, which enter adds; none, so enter adds what's typed
@@ -111,13 +109,7 @@ export default function Combobox(props: {
   };
 
   return (
-    <Field
-      label={props.label}
-      hideLabel={props.hideLabel}
-      hint={props.hint}
-      error={props.error}
-      class={props.class}
-    >
+    <Field {...props}>
       {(control) => (
         // a click anywhere in it types into it, as it looks like one field
         <div

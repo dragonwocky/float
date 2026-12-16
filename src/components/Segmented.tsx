@@ -2,27 +2,24 @@ import { createEffect, createUniqueId, For } from "solid-js";
 
 import { dangerEdge, indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 
 type SegmentedOption = { value: string; label: string; disabled?: boolean };
 
 // one of two to four short options, as a row of buttons; native radios, so arrow keys move
 // between them, as in Radios
-export default function Segmented(props: {
-  label: string;
-  options: SegmentedOption[];
-  value?: string;
-  setValue?: (value: string) => void;
-  // for a control whose purpose is clear from where it sits
-  hideLabel?: boolean;
-  hint?: string;
-  error?: string;
-  // all of its options
-  disabled?: boolean;
-  // the name submitted with a form; unique, unless given
-  name?: string;
-  class?: Class;
-}) {
+export default function Segmented(
+  props: Omit<FieldProps, "optional"> & {
+    options: SegmentedOption[];
+    value?: string;
+    setValue?: (value: string) => void;
+    // all of its options
+    disabled?: boolean;
+    // the name submitted with a form; unique, unless given
+    name?: string;
+    class?: Class;
+  },
+) {
   let $row: HTMLDivElement | undefined;
   const id = createUniqueId(),
     // as Tabs': each option's own, which the background follows
@@ -30,15 +27,7 @@ export default function Segmented(props: {
     chosen = () => props.options.findIndex((option) => option.value === props.value);
   createEffect(chosen, (i, prev) => slide($row, prev, i));
   return (
-    <Field
-      group
-      label={props.label}
-      hideLabel={props.hideLabel}
-      hint={props.hint}
-      error={props.error}
-      disabled={props.disabled}
-      class={props.class}
-    >
+    <Field group {...props}>
       {(control) => (
         <div
           ref={(el) => ($row = el)}

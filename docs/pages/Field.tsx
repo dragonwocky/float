@@ -9,6 +9,13 @@ export default {
   props: [
     { name: "label", type: "string", description: "What the control is for." },
     { name: "hideLabel", type: "boolean", description: "For screen readers only." },
+    {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
     { name: "hint", type: "string", description: "How to fill it in." },
     { name: "error", type: "string", description: "What's wrong with it and how to fix it." },
     {

@@ -12,6 +12,13 @@ export default {
       type: "boolean",
       description: "For screen readers only, when where it sits says what it is.",
     },
+    {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
     { name: "value", type: "string", description: "What's in it." },
     {
       name: "setValue",
