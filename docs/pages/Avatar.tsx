@@ -2,12 +2,18 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Typography",
-  description: "Someone's picture, or their initial until it loads or if it fails.",
+  description:
+    "Someone's picture, or their initials on a colour of their own until it loads or if it fails.",
   summary:
-    "Use it beside someone's name, e.g. in a row or a comment: it shows their initial until their picture loads, or if it's missing. Give it `labelled` when it stands alone, without their name beside it.",
+    "Use it beside someone's name, e.g. in a row or a comment: it shows their initials, on a colour from their name, until their picture loads, or if it's missing. Give it `labelled` when it stands alone, without their name beside it.",
   imports: 'import { Avatar, AvatarGroup } from "@dragonwocky/float";',
   props: [
-    { name: "name", type: "string", description: "Their name, whose initial it shows." },
+    {
+      name: "name",
+      type: "string",
+      description:
+        "Their name, whose first and last initials it shows, and whose colour it's given.",
+    },
     { name: "picture", type: "string", description: "Their picture's URL." },
     {
       name: "labelled",
