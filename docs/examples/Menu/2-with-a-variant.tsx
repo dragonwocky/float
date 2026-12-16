@@ -4,17 +4,17 @@ import ChevronDown from "@lucide/solid/icons/chevron-down";
 export default function WithAVariant() {
   return (
     <Menu
-      items={[
-        { label: "Project", onSelect: () => {} },
-        { label: "Team", onSelect: () => {} },
-      ]}
+      trigger={
+        <Button variant="accent">
+          New
+          <Icon>
+            <ChevronDown />
+          </Icon>
+        </Button>
+      }
     >
-      <Button variant="accent">
-        New
-        <Icon>
-          <ChevronDown />
-        </Icon>
-      </Button>
+      <Button onClick={() => {}}>Project</Button>
+      <Button onClick={() => {}}>Team</Button>
     </Menu>
   );
 }

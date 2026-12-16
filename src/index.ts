@@ -81,6 +81,7 @@ export { default as Segmented } from "./components/Segmented";
 export * from "./components/Segmented";
 export { default as Select } from "./components/Select";
 export * from "./components/Select";
+export { default as Separator } from "./components/Separator";
 export { default as Shell } from "./components/Shell";
 export * from "./components/Shell";
 export { default as Sidebar } from "./components/Sidebar";

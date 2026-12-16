@@ -64,12 +64,12 @@ function Panel(
   );
 }
 
-// anything, e.g. filters or a short form, opened beside a Button, its child
+// anything, its children, e.g. filters or a short form, opened beside its trigger, a Button
 export default function Popover(
   props: ParentProps<{
     // names it, for screen readers
     label: string;
-    content: JSX.Element;
+    trigger: JSX.Element;
     // its size, e.g. w-72; it's padded 16px
     class?: Class;
   }>,
@@ -89,7 +89,7 @@ export default function Popover(
           style: { "anchor-name": `--${id}` },
         }}
       >
-        {props.children}
+        {props.trigger}
       </InMenu>
       {/* straight after its trigger, so it's read next */}
       <Panel
@@ -100,7 +100,7 @@ export default function Popover(
         aria-label={props.label}
         class={["p-4", props.class]}
       >
-        {props.content}
+        {props.children}
       </Panel>
     </>
   );

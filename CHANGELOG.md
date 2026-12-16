@@ -15,21 +15,22 @@
 - Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `wide`. It's 512px wide, or 672px `wide`.
 - Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="sm"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
 - Button and Menu: `accent` is now `variant="accent"`, on the Button.
-- Menu: its trigger is a `<Button>`, its child, so `label`, `variant`, `size` and `class` are gone from Menu: set them on the Button. `<Menu items={items} label="More">…</Menu>` is now `<Menu items={items}><Button label="More">…</Button></Menu>`.
+- Menu: its items are its children, and its trigger is a `<Button>` given as `trigger`, so `label`, `variant`, `size` and `class` are gone from Menu: set them on the Button. `<Menu items={items} label="More">` is now `<Menu trigger={<Button label="More">…</Button>}>…</Menu>`. `items` is gone, with its entry objects and the `MenuItem` type: give Buttons, e.g. `<Button href="/settings">` for a link or `variant="danger"`, a `<Separator />` where `"separator"` was, and a `<MenuGroup label>` around a named group. Profile's `items` are likewise its children.
 - Corners are 2px rounder: float raises Tailwind's `--radius-xs` to `--radius-lg` to 4, 6, 8 and 10px, so controls are 8px and surfaces 10px. Your own `rounded-*` classes follow it.
 
 ### Added
 
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
 - Surface: `actions`, at the end of its title's header.
-- Popover: anything, e.g. filters or a short form, opened beside a Button, its child. Menu, Select, Combobox and the date fields open in the same popup, so they look and move alike.
+- Popover: anything, its children, e.g. filters or a short form, opened beside its `trigger`, a Button. Menu, Select, Combobox and the date fields open in the same popup, so they look and move alike.
 - Spinner: an icon that spins while something loads, e.g. in a Button or an Input's suffix.
 - Input: components as a `prefix` or `suffix`, e.g. a Spinner or a small Button, 6px from the box's edge.
 - Fields: `optional`, with "Optional" after the label; an error is marked with an icon.
 - Notice: `dismissable`, with a close button that hides it, and `onDismiss`.
 - Modal: `dismissable={false}`, closed only by what's in it.
 - Calendar, Date, DateRange: the month and year are picked from lists, and `min` and `max` disable the days outside them. Date and DateRange take a `hint`, `error` and `optional`.
-- Menu: entries take a `group`, under its name, and a `shortcut`, shown as keys at their end, as a Palette's; a Button among them shows its shortcut there too.
+- Menu: a MenuGroup puts its items under its `label`, as a Palette's sections, and a Button among them shows its `shortcut`'s keys at its end.
+- Separator: a line across, between groups of things, e.g. a Menu's items.
 - ButtonGroup: joins Inputs and Selects as well as Buttons.
 - Tooltip: `side="left"`.
 

@@ -9,19 +9,19 @@ export default function Filters() {
     <Popover
       label="Filters"
       class="w-56"
-      content={
-        <Stack gap="related">
-          <Checkbox label="Open" checked={open()} setChecked={setOpen} />
-          <Checkbox label="Assigned to me" checked={mine()} setChecked={setMine} />
-        </Stack>
+      trigger={
+        <Button variant="secondary">
+          <Icon>
+            <Filter />
+          </Icon>
+          Filters
+        </Button>
       }
     >
-      <Button variant="secondary">
-        <Icon>
-          <Filter />
-        </Icon>
-        Filters
-      </Button>
+      <Stack gap="related">
+        <Checkbox label="Open" checked={open()} setChecked={setOpen} />
+        <Checkbox label="Assigned to me" checked={mine()} setChecked={setMine} />
+      </Stack>
     </Popover>
   );
 }

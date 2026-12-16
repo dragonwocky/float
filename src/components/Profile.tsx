@@ -3,21 +3,21 @@ import { createUniqueId, Show, useContext } from "solid-js";
 
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import Avatar from "./Avatar";
-import { createMenu, type MenuItem } from "./Menu";
+import { createMenu } from "./Menu";
 import { InSidebar } from "./Sidebar";
 import Tooltip from "./Tooltip";
 
 // who's signed in, e.g. in the Sidebar's footer; pressed, it goes to its href, calls its onClick,
-// or opens a menu of its items
+// or opens a menu of its children, as a Menu's
 export default function Profile(
-  props: ButtonProps<{ name: string; email?: string; picture?: string; items?: MenuItem[] }>,
+  props: ButtonProps<{ name: string; email?: string; picture?: string }>,
 ) {
   const sidebar = useContext(InSidebar),
     // in the Sidebar, collapsed to a rail, only its picture shows, and its name is in a tooltip
     collapsed = () => !!sidebar?.(),
     tip = createUniqueId(),
     // whether it has a menu is fixed once it's made
-    menu = props.items && createMenu(() => props.items ?? []),
+    menu = "children" in props ? createMenu(() => props.children) : undefined,
     interactive = () => "href" in props || "onClick" in props || !!menu,
     // a button when it does nothing only while collapsed, as only buttons and links open a
     // tooltip; otherwise nothing to press is read out or tabbed to

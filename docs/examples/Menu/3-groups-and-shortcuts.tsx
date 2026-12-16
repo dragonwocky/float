@@ -1,4 +1,4 @@
-import { Button, ctrl, Icon, Menu, mod } from "@dragonwocky/float";
+import { Button, ctrl, Icon, Menu, MenuGroup, mod, Separator } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import Pencil from "@lucide/solid/icons/pencil";
@@ -6,41 +6,52 @@ import Share from "@lucide/solid/icons/share";
 import Star from "@lucide/solid/icons/star";
 import Trash from "@lucide/solid/icons/trash";
 
-// as a Palette's: entries under their group's name, with their keys at their end
+// as a Palette's: items under their group's name, with their keys at their end
 export default function GroupsAndShortcuts() {
   return (
     <Menu
-      items={[
-        { group: "Edit", label: "Rename", icon: () => <Pencil />, shortcut: ["F2"], onSelect() {} },
-        {
-          group: "Edit",
-          label: "Duplicate",
-          icon: () => <Copy />,
-          shortcut: [mod, "D"],
-          onSelect() {},
-        },
-        {
-          group: "Share",
-          label: "Copy link",
-          icon: () => <Share />,
-          shortcut: [ctrl, "L"],
-          onSelect() {},
-        },
-        { group: "Share", label: "Add to favourites", icon: () => <Star />, onSelect() {} },
-        "separator",
-        // a Button among them shows its shortcut at its end too
-        <Button variant="danger" shortcut={[mod, "⌫"]} onClick={() => {}}>
+      trigger={
+        <Button label="More actions">
           <Icon>
-            <Trash />
+            <Ellipsis />
           </Icon>
-          Delete
-        </Button>,
-      ]}
+        </Button>
+      }
     >
-      <Button label="More actions">
+      <MenuGroup label="Edit">
+        <Button shortcut={["F2"]} onClick={() => {}}>
+          <Icon>
+            <Pencil />
+          </Icon>
+          Rename
+        </Button>
+        <Button shortcut={[mod, "D"]} onClick={() => {}}>
+          <Icon>
+            <Copy />
+          </Icon>
+          Duplicate
+        </Button>
+      </MenuGroup>
+      <MenuGroup label="Share">
+        <Button shortcut={[ctrl, "L"]} onClick={() => {}}>
+          <Icon>
+            <Share />
+          </Icon>
+          Copy link
+        </Button>
+        <Button onClick={() => {}}>
+          <Icon>
+            <Star />
+          </Icon>
+          Add to favourites
+        </Button>
+      </MenuGroup>
+      <Separator />
+      <Button variant="danger" shortcut={[mod, "⌫"]} onClick={() => {}}>
         <Icon>
-          <Ellipsis />
+          <Trash />
         </Icon>
+        Delete
       </Button>
     </Menu>
   );

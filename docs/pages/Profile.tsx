@@ -5,7 +5,7 @@ export default {
   description:
     "Who's signed in, as their Avatar, name and email, e.g. in the Sidebar's footer, opening a menu of their account's actions.",
   summary:
-    "Use it in the Sidebar's footer for who's signed in. Give it `items` to open a menu of their account's actions, e.g. settings and signing out.",
+    "Use it in the Sidebar's footer for who's signed in. Give it children, as a Menu's, to open a menu of their account's actions, e.g. settings and signing out.",
   props: [
     { name: "name", type: "string", description: "Their name." },
     { name: "email", type: "string", description: "Under it." },
@@ -26,10 +26,10 @@ export default {
       description: "What pressing it does. Without an `href`.",
     },
     {
-      name: "items",
-      type: "MenuItem[]",
+      name: "children",
+      type: "JSX.Element",
       description:
-        "A menu it opens, as a Menu's `items`, e.g. to edit their profile or sign out. Without an `href` or `onClick`.",
+        "A menu it opens, of a Menu's children, e.g. to edit their profile or sign out. Without an `href` or `onClick`.",
     },
     { name: "class", type: "Class", description: "For position." },
   ],

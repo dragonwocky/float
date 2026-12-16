@@ -1,12 +1,7 @@
-import { dynamic, type JSX } from "@solidjs/web";
-import { createMemo, createUniqueId, For, type ParentProps, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createUniqueId, type ParentProps } from "solid-js";
 
-import { relative } from "../router";
-import { ariaKeys } from "../shortcuts";
-import { menuItemClass } from "../styles";
-import Icon from "./Icon";
 import InMenu, { InMenuList } from "./InMenu";
-import Kbd from "./Kbd";
 import { Panel } from "./Popover";
 
 declare module "@solidjs/web" {
@@ -18,37 +13,13 @@ declare module "@solidjs/web" {
   }
 }
 
-// as a Palette's: under its group's name, with its shortcut's keys at its end
-type Common = {
-  label: string;
-  icon?: () => JSX.Element;
-  // a heading over it and the entries after it with the same group
-  group?: string;
-  // its keys, e.g. [mod, "D"], shown as Kbds; pressing them is the caller's to handle
-  shortcut?: string[];
-  danger?: boolean;
-};
-type Entry =
-  // a target of "_blank" opens a link elsewhere, e.g. another app, in a new tab
-  (Common & { href: string; target?: string }) | (Common & { onSelect: () => void });
-type MenuItem =
-  | Entry
-  // between groups of items
-  | "separator"
-  // a Button, drawn as an item
-  | JSX.Element;
-
-// a plain object, rather than what a Button renders
-const isEntry = (item: MenuItem): item is Entry =>
-  typeof item === "object" && item?.constructor === Object && "label" in item;
-
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
 
 // a list of commands and links, and what the button that opens it needs: Menu's own, or another
 // component's, e.g. a Profile. made once, in that component. it opens beside its anchor's style,
 // the button or what's seen of it, e.g. a Profile's card inside the Sidebar's padding
-const createMenu = (items: () => MenuItem[]) => {
+const createMenu = (items: () => JSX.Element) => {
   const id = createUniqueId();
   let $trigger: HTMLElement | undefined,
     $menu: HTMLElement | undefined,
@@ -95,27 +66,6 @@ const createMenu = (items: () => MenuItem[]) => {
 
   const anchor = { "anchor-name": `--${id}` };
 
-  // runs of entries with the same group, under its name; the rest, e.g. separators and
-  // Buttons, as they are
-  const sections = createMemo(() => {
-      const runs: { group?: string; items: MenuItem[] }[] = [];
-      for (const item of items()) {
-        const group = isEntry(item) ? item.group : undefined,
-          last = runs.at(-1);
-        if (last && last.group === group) last.items.push(item);
-        else runs.push({ group, items: [item] });
-      }
-      return runs;
-    }),
-    draw = (item: MenuItem) =>
-      item === "separator" ? (
-        <hr class="my-1.5 -mx-1.75 border-fl-border" />
-      ) : isEntry(item) ? (
-        <Entry item={item} onSelect={close} />
-      ) : (
-        item
-      );
-
   // straight after its trigger, so it's read next
   const list = (
     <Panel
@@ -137,75 +87,36 @@ const createMenu = (items: () => MenuItem[]) => {
         onKeyDown={onKeyDown}
         class="flex flex-col"
       >
-        <InMenuList
-          value={{ close: () => $menu?.hidePopover(), role: native ? undefined : "menuitem" }}
-        >
-          <For each={sections()}>
-            {(section, i) =>
-              section.group === undefined ? (
-                <For each={section.items}>{draw}</For>
-              ) : (
-                // named, as a Palette's sections are
-                <div role="group" aria-labelledby={`${id}-group-${i()}`} class="flex flex-col">
-                  <div
-                    id={`${id}-group-${i()}`}
-                    class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
-                  >
-                    {section.group}
-                  </div>
-                  <For each={section.items}>{draw}</For>
-                </div>
-              )
-            }
-          </For>
-        </InMenuList>
+        <InMenuList value={{ close, role: native ? undefined : "menuitem" }}>{items()}</InMenuList>
       </div>
     </Panel>
   );
   return { trigger, anchor, list };
 };
 
-// a list of commands and links, opened by a Button, its child, and moved through with arrow keys
-export default function Menu(props: ParentProps<{ items: MenuItem[] }>) {
-  const { trigger, anchor, list } = createMenu(() => props.items);
+// a list of commands and links, its children, e.g. Buttons, opened by its trigger, a Button, and
+// moved through with arrow keys
+export default function Menu(props: ParentProps<{ trigger: JSX.Element }>) {
+  const { trigger, anchor, list } = createMenu(() => props.children);
   return (
     <>
-      <InMenu value={{ ...trigger, style: anchor }}>{props.children}</InMenu>
+      <InMenu value={{ ...trigger, style: anchor }}>{props.trigger}</InMenu>
       {list}
     </>
   );
 }
 
-function Entry(props: { item: Entry; onSelect: () => void }) {
-  const El = dynamic(() => ("href" in props.item ? "a" : "button"));
+// items under a heading of its label, as a Palette's sections are
+function MenuGroup(props: ParentProps<{ label: string }>) {
+  const id = createUniqueId();
   return (
-    <El
-      href={"href" in props.item ? relative(props.item.href) : undefined}
-      target={"href" in props.item ? props.item.target : undefined}
-      rel={"href" in props.item && props.item.target === "_blank" ? "noopener" : undefined}
-      type={"href" in props.item ? undefined : "button"}
-      role={native ? undefined : "menuitem"}
-      aria-keyshortcuts={props.item.shortcut && ariaKeys(props.item.shortcut)}
-      // hover and focus are one item
-      onPointerMove={(event: PointerEvent) => (event.currentTarget as HTMLElement).focus()}
-      onClick={() => {
-        props.onSelect();
-        if ("onSelect" in props.item) props.item.onSelect();
-      }}
-      class={menuItemClass(props.item.danger)}
-    >
-      {/* as wide without an icon, so labels line up */}
-      <Icon class="w-[1.15em]">{props.item.icon?.()}</Icon>
-      <span class="grow truncate">{props.item.label}</span>
-      <Show when={props.item.shortcut}>
-        {(keys) => (
-          <span class="flex gap-1">
-            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-          </span>
-        )}
-      </Show>
-    </El>
+    <div role="group" aria-labelledby={id} class="flex flex-col">
+      <div id={id} class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted">
+        {props.label}
+      </div>
+      {props.children}
+    </div>
   );
 }
 
-export { createMenu, type MenuItem };
+export { createMenu, MenuGroup };
