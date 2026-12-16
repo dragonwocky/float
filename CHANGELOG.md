@@ -20,6 +20,7 @@
 
 ### Added
 
+- Tabs: `orientation="vertical"`, a column beside the panel, moved through with the up and down arrow keys; a tab's `icon`, before its label; and `disabled` tabs, shown but skipped.
 - ContextMenu: a Menu's items, opened where its `trigger`, e.g. a row, is right-clicked or long-pressed, or under it by the context menu key or Shift+F10.
 - Menu: a Menu among its items is a submenu, opened at their side, and by the right arrow key; a Button with `pressed` is an item that's ticked or not; typing an item's first letters jumps to it.
 - ScrollArea: a box that scrolls, with thin bars over its edge rather than beside it, shown while it's hovered, focused or scrolled, or `show="always"`; they're dragged, or clicked to page. `orientation` is `vertical`, `horizontal` or `both`, and a `label` makes it a stop for Tab.

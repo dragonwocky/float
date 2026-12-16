@@ -9,9 +9,16 @@ export default {
     { name: "label", type: "string", description: "What the tabs are views of." },
     {
       name: "tabs",
-      type: "{ id, label, content, skeleton? }[]",
+      type: "{ id, label, icon?, disabled?, content, skeleton? }[]",
       description:
-        "Each tab, which a link opens with its #id, its panel's content, and what shows while that loads.",
+        "Each tab, which a link opens with its #id, an icon before its label, whether it can't be chosen, its panel's content, and what shows while that loads.",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      default: '"horizontal"',
+      description:
+        "A row above the panel, or a column beside it, e.g. for a settings page's many tabs, moved through with the up and down arrow keys.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],
