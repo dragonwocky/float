@@ -1,7 +1,6 @@
 import {
   Command,
   Palette,
-  setCommand,
   type PaletteItem,
   Page,
   Profile,
@@ -18,6 +17,7 @@ import FolderKanban from "@lucide/solid/icons/folder-kanban";
 import House from "@lucide/solid/icons/house";
 import SearchIcon from "@lucide/solid/icons/search";
 import Settings from "@lucide/solid/icons/settings";
+import { createSignal } from "solid-js";
 
 const pages: PaletteItem[] = [
   { group: "Pages", label: "Home", href: "#", icon: () => <House /> },
@@ -35,14 +35,16 @@ const search = (typed: string) =>
 
 // rendered once, at the root: what the whole app shows once, then the Sidebar and the Page
 export default function TheWholeApp() {
+  // opened by its shortcut, or by the Sidebar's Search
+  const [searching, setSearching] = createSignal(false);
   return (
     <Shell>
-      <Command>
+      <Command label="Search" shortcut={[mod, "K"]} open={searching()} setOpen={setSearching}>
         <Palette search={search} />
       </Command>
       <Toaster />
       <Sidebar footer={<Profile name="Ada Lovelace" email="ada@example.com" href="#" />}>
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommand(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
         </Item>
         {pages.map((page) => (

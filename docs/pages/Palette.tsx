@@ -4,7 +4,7 @@ export default {
   group: "Navigation",
   description: "Finds a page or runs a command by typing, in sections, wherever it's placed.",
   summary:
-    "Use it in a page for what's found by typing, e.g. a help centre's topics; use a Command for the app's own, opened by a shortcut from anywhere. Each item's `group` is a section, under its name, in the order it first appears.",
+    "Use it in a page for what's found by typing, e.g. a help centre's topics; put it in a Command for the app's own, opened by a shortcut from anywhere. Each item's `group` is a section, under its name, in the order it first appears.",
   imports: 'import { Palette, type PaletteItem } from "@dragonwocky/float";',
   props: [
     {

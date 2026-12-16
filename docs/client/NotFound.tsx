@@ -1,6 +1,8 @@
-import { Button, setCommand, Stack, Title, Icon } from "@dragonwocky/float";
+import { Button, Stack, Title, Icon } from "@dragonwocky/float";
 import Rocket from "@lucide/solid/icons/rocket";
 import Search from "@lucide/solid/icons/search";
+
+import { setSearching } from "./commands";
 
 export default function NotFound() {
   return (
@@ -13,7 +15,7 @@ export default function NotFound() {
           </Icon>
           Getting started
         </Button>
-        <Button onClick={() => setCommand(true)}>
+        <Button onClick={() => setSearching(true)}>
           <Icon>
             <Search />
           </Icon>

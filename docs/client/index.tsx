@@ -1,7 +1,6 @@
 import {
   Command,
   Palette,
-  setCommand,
   Badge,
   railed,
   Page,
@@ -23,7 +22,7 @@ import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
 import { version } from "../../package.json";
-import { search, slug } from "./commands";
+import { search, searching, setSearching, slug } from "./commands";
 import { docs, groups } from "./docs";
 import DocSection from "./DocSection";
 import float from "./float.svg";
@@ -34,7 +33,12 @@ import Theming from "./Theming";
 render(
   () => (
     <Shell>
-      <Command>
+      <Command
+        label="Search the docs"
+        shortcut={[mod, "K"]}
+        open={searching()}
+        setOpen={setSearching}
+      >
         <Palette search={search} />
       </Command>
       <Toaster />
@@ -48,7 +52,7 @@ render(
           </Stack>
         }
       >
-        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setCommand(true)}>
+        <Item label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
         </Item>
         <Item label="Getting started" href="/#getting-started">

@@ -57,7 +57,7 @@ const search = (typed: string) =>
 
 export default function PagesAndActions() {
   return (
-    <Command onOpen={loadProjects}>
+    <Command label="Search" shortcut={[mod, "K"]} onOpen={loadProjects}>
       <Palette search={search} />
     </Command>
   );

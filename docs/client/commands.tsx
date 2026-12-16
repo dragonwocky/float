@@ -15,8 +15,12 @@ import Rocket from "@lucide/solid/icons/rocket";
 import Shapes from "@lucide/solid/icons/shapes";
 import Sun from "@lucide/solid/icons/sun";
 import SunMoon from "@lucide/solid/icons/sun-moon";
+import { createSignal } from "solid-js";
 
 import { docs } from "./docs";
+
+// whether the site's search is open: by its shortcut, the Sidebar's Search, or a 404's button
+const [searching, setSearching] = createSignal(false);
 
 const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
   commands: PaletteItem[] = [
@@ -74,4 +78,4 @@ const search = (typed: string) =>
       ).map(({ command }) => command)
     : commands;
 
-export { search, slug };
+export { search, slug, searching, setSearching };

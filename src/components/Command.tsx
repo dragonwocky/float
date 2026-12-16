@@ -1,12 +1,9 @@
 import { createEffect, createSignal, For, onSettled, type ParentProps } from "solid-js";
 
-import { isShortcut, mod } from "../shortcuts";
+import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";
 import InCommand from "./InCommand";
 import Modal from "./Modal";
-
-// opens or closes it from elsewhere, e.g. a Search item in the Sidebar, as its shortcut does
-const [open, setCommand] = createSignal(false);
 
 // keys as Kbd shows them, e.g. [mod, "K"]; any of ⌘, Ctrl and ⌃ is mod, as isShortcut has it
 const pressed = (event: KeyboardEvent, keys: string[]) =>
@@ -16,29 +13,41 @@ const pressed = (event: KeyboardEvent, keys: string[]) =>
     alt: keys.includes("⌥"),
   });
 
-// a Modal around a Palette, its child, opened by a shortcut from anywhere
+// a Modal opened by a shortcut from anywhere, e.g. a Palette to search the app, or a form to add
+// something; any number of them, each with its own. what's in it is drawn anew each time it
+// opens, and a Palette in it closes it once one of its items is run
 export default function Command(
   props: ParentProps<{
-    // opens or closes it; mod K unless given
+    // opens or closes it, as Kbd shows the keys, e.g. [mod, "K"]
     shortcut?: string[];
+    // given, it's opened and closed by the caller, e.g. from a Search item in the Sidebar too;
+    // otherwise by its shortcut alone
+    open?: boolean;
+    setOpen?: (open: boolean) => void;
     // what screen readers announce it as
-    label?: string;
+    label: string;
     // e.g. to load what's searched, so new records show up
     onOpen?: () => void;
     // on its panel
     class?: Class;
   }>,
 ) {
-  const close = () => setCommand(false);
+  const [own, setOwn] = createSignal(false),
+    open = () => props.open ?? own(),
+    setOpen = (to: boolean) => {
+      setOwn(to);
+      props.setOpen?.(to);
+    },
+    close = () => setOpen(false);
   createEffect(open, (open) => {
     if (open) props.onOpen?.();
   });
 
   onSettled(() => {
     const onGlobalKeydown = (event: KeyboardEvent) => {
-      if (!pressed(event, props.shortcut ?? [mod, "K"])) return;
+      if (!props.shortcut || !pressed(event, props.shortcut)) return;
       event.preventDefault();
-      setCommand(!open());
+      setOpen(!open());
     };
     addEventListener("keydown", onGlobalKeydown);
     return () => removeEventListener("keydown", onGlobalKeydown);
@@ -47,7 +56,7 @@ export default function Command(
   return (
     <Modal
       open={open()}
-      label={props.label ?? "Command menu"}
+      label={props.label}
       onClose={close}
       class={[
         // a column, so its Palette's list shrinks to fit and scrolls on its own
@@ -74,5 +83,3 @@ export default function Command(
     </Modal>
   );
 }
-
-export { setCommand };
