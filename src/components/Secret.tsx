@@ -107,7 +107,6 @@ export default function Secret(props: {
               label={`${revealed() ? "Hide" : "Reveal"} ${props.label.toLowerCase()}`}
               pressed={revealed()}
               onClick={toggle}
-              class="-mr-2"
             >
               <Icon>
                 <Show when={revealed()} fallback={<Eye />}>

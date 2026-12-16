@@ -1,6 +1,6 @@
 import Pipette from "@lucide/solid/icons/pipette";
 import type { JSX } from "@solidjs/web";
-import { Show } from "solid-js";
+import { children, omit, Show } from "solid-js";
 
 import { inputClass } from "../styles";
 import type { Class } from "../types";
@@ -61,7 +61,10 @@ export default function Input(
   },
 ) {
   const valid = validation(props, () => props.value),
-    boxed = () => !!(props.prefix || props.suffix);
+    // drawn once, though read twice, as they can be components, e.g. a Button
+    prefix = children(() => props.prefix),
+    suffix = children(() => props.suffix),
+    boxed = () => !!(prefix() || suffix());
   return (
     <Field label={props.label} hideLabel={props.hideLabel} hint={props.hint} error={valid.error()}>
       {(control) => {
@@ -144,16 +147,22 @@ export default function Input(
               class={[
                 inputClass(valid.error()),
                 "flex items-center gap-2 h-10 w-full px-4 text-sm/5 cursor-text",
-                "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
+                // the input's focus, not a button's beside it, which draws its own
+                "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 outline-fl-accent",
                 props.class,
               ]}
             >
-              <Show when={props.prefix}>
-                <span class="shrink-0 text-fl-muted">{props.prefix}</span>
+              {/* a small button is as far from the side as from the top and bottom, past the padding */}
+              <Show when={prefix()}>
+                <span class="shrink-0 flex items-center gap-2 text-fl-muted has-[button]:-ml-2.75">
+                  {prefix()}
+                </span>
               </Show>
               {input}
-              <Show when={props.suffix}>
-                <span class="shrink-0 text-fl-muted">{props.suffix}</span>
+              <Show when={suffix()}>
+                <span class="shrink-0 flex items-center gap-2 text-fl-muted has-[button]:-mr-2.75">
+                  {suffix()}
+                </span>
               </Show>
             </div>
           </Show>
