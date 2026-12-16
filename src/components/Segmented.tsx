@@ -1,8 +1,9 @@
 import { createEffect, createUniqueId, For } from "solid-js";
 
+import FieldGroup from "../group";
 import { dangerEdge, indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
-import Field, { type FieldProps } from "./Field";
+import type { FieldProps } from "./Field";
 
 type SegmentedOption = { value: string; label: string; disabled?: boolean };
 
@@ -27,52 +28,50 @@ export default function Segmented(
     chosen = () => props.options.findIndex((option) => option.value === props.value);
   createEffect(chosen, (i, prev) => slide($row, prev, i));
   return (
-    <Field group {...props}>
-      {(control) => (
-        <div
-          ref={(el) => ($row = el)}
-          style={{ "--fl-indicator": anchor(chosen()) }}
-          class={[
-            "relative inline-flex gap-1 p-0.5 rounded-lg border",
-            props.error ? dangerEdge : "border-fl-control",
-            indicatorClass,
-            chosen() < 0 && "before:hidden",
-          ]}
-        >
-          <For each={props.options}>
-            {(option, i) => (
-              <label
-                data-bone
-                style={{ "anchor-name": anchor(i()) }}
-                class={[
-                  // positioned, so it's drawn over the background
-                  "relative px-3 py-1 rounded-md text-sm/4 font-medium cursor-pointer",
-                  "text-fl-muted not-has-disabled:hover:text-fl-fg has-checked:text-fl-fg",
-                  "not-supports-[position-anchor:--a]:has-checked:bg-fl-selected",
-                  "has-disabled:opacity-50 has-disabled:cursor-default",
-                  // the radio's focus, shown around its button
-                  "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
-                  // forced colours drop backgrounds; a transparent border is drawn in them
-                  "border border-transparent not-has-checked:forced-colors:border-[Canvas]",
-                ]}
-              >
-                <input
-                  {...control}
-                  type="radio"
-                  name={props.name ?? id}
-                  value={option.value}
-                  checked={option.value === props.value}
-                  disabled={option.disabled}
-                  onChange={() => props.setValue?.(option.value)}
-                  class="sr-only"
-                />
-                {option.label}
-              </label>
-            )}
-          </For>
-        </div>
-      )}
-    </Field>
+    <FieldGroup {...props}>
+      <div
+        ref={(el) => ($row = el)}
+        style={{ "--fl-indicator": anchor(chosen()) }}
+        class={[
+          "relative inline-flex gap-1 p-0.5 rounded-lg border",
+          props.error ? dangerEdge : "border-fl-control",
+          indicatorClass,
+          chosen() < 0 && "before:hidden",
+        ]}
+      >
+        <For each={props.options}>
+          {(option, i) => (
+            <label
+              data-bone
+              style={{ "anchor-name": anchor(i()) }}
+              class={[
+                // positioned, so it's drawn over the background
+                "relative px-3 py-1 rounded-md text-sm/4 font-medium cursor-pointer",
+                "text-fl-muted not-has-disabled:hover:text-fl-fg has-checked:text-fl-fg",
+                "not-supports-[position-anchor:--a]:has-checked:bg-fl-selected",
+                "has-disabled:opacity-50 has-disabled:cursor-default",
+                // the radio's focus, shown around its button
+                "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
+                // forced colours drop backgrounds; a transparent border is drawn in them
+                "border border-transparent not-has-checked:forced-colors:border-[Canvas]",
+              ]}
+            >
+              <input
+                aria-invalid={props.error ? "true" : undefined}
+                type="radio"
+                name={props.name ?? id}
+                value={option.value}
+                checked={option.value === props.value}
+                disabled={option.disabled}
+                onChange={() => props.setValue?.(option.value)}
+                class="sr-only"
+              />
+              {option.label}
+            </label>
+          )}
+        </For>
+      </div>
+    </FieldGroup>
   );
 }
 

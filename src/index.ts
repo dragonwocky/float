@@ -36,6 +36,7 @@ export { default as Dot } from "./components/Dot";
 export * from "./components/Dot";
 export { default as Field } from "./components/Field";
 export * from "./components/Field";
+export { default as Fieldset } from "./components/Fieldset";
 export { default as FileDrop } from "./components/FileDrop";
 export * from "./components/FileDrop";
 export { default as Form } from "./components/Form";

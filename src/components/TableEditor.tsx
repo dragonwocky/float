@@ -14,12 +14,12 @@ import {
   type Accessor,
 } from "solid-js";
 
+import FieldGroup from "../group";
 import { useStrings } from "../strings";
 import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Checkbox from "./Checkbox";
-import Field from "./Field";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 import { nextSort, SortButton, type Sort } from "./Table";
@@ -266,8 +266,7 @@ export default function TableEditor<T>(props: {
     );
 
   return (
-    <Field
-      group
+    <FieldGroup
       label={props.label}
       hideLabel={props.hideLabel}
       hint={props.hint}
@@ -275,326 +274,320 @@ export default function TableEditor<T>(props: {
       disabled={props.disabled}
       class={props.class}
     >
-      {() => (
-        // too narrow for its columns, it scrolls sideways rather than squashing them; with room
-        // to its left for the handles, which sit outside it
-        <ScrollArea
-          orientation="horizontal"
-          class={[bleedClass, props.reorder && "-ml-10"]}
-          viewport="@container"
-          content={props.reorder && "pl-10"}
+      // too narrow for its columns, it scrolls sideways rather than squashing them; with room // to
+      its left for the handles, which sit outside it
+      <ScrollArea
+        orientation="horizontal"
+        class={[bleedClass, props.reorder && "-ml-10"]}
+        viewport="@container"
+        content={props.reorder && "pl-10"}
+      >
+        <div
+          // the browser's own drag and drop, so the row follows the pointer; escape, or dropping
+          // it elsewhere, cancels it. all of it takes the drop, entering any part of it too, so
+          // the cursor doesn't flash to no-drop between its parts
+          onDragEnter={accept}
+          onDragOver={accept}
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node)) setGap(undefined);
+          }}
+          onDrop={(event) => {
+            const from = dragged,
+              to = gap();
+            if (from === undefined) return;
+            event.preventDefault();
+            if (to !== undefined) move(from, to > from ? to - 1 : to);
+          }}
+          class={[surfaceClass({ table: true }), "min-w-xl text-sm"]}
         >
           <div
-            // the browser's own drag and drop, so the row follows the pointer; escape, or dropping
-            // it elsewhere, cancels it. all of it takes the drop, entering any part of it too, so
-            // the cursor doesn't flash to no-drop between its parts
-            onDragEnter={accept}
-            onDragOver={accept}
-            onDragLeave={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node)) setGap(undefined);
+            style={{
+              "grid-template-columns": columns(),
             }}
-            onDrop={(event) => {
-              const from = dragged,
-                to = gap();
-              if (from === undefined) return;
-              event.preventDefault();
-              if (to !== undefined) move(from, to > from ? to - 1 : to);
-            }}
-            class={[surfaceClass({ table: true }), "min-w-xl text-sm"]}
+            class={[
+              ["grid", tableClass.rows],
+              // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
+              "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
+              // fields are bare, so typed text lines up with the headings; the row draws the rest
+              "[&_[data-bone]:not(select,button,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,button,[type=checkbox])]:bg-transparent",
+              "[&_[data-bone]:not(select,button,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,button,[type=checkbox])]:outline-none",
+            ]}
           >
-            <div
-              style={{
-                "grid-template-columns": columns(),
-              }}
-              class={[
-                ["grid", tableClass.rows],
-                // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
-                "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
-                // fields are bare, so typed text lines up with the headings; the row draws the rest
-                "[&_[data-bone]:not(select,button,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,button,[type=checkbox])]:bg-transparent",
-                "[&_[data-bone]:not(select,button,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,button,[type=checkbox])]:outline-none",
-              ]}
-            >
-              <Show when={props.headings?.length || (props.bulk && props.rows.length)}>
-                {/* padded as a Table's headings are */}
-                <div
-                  class={[
-                    "grid grid-cols-subgrid col-span-full items-center gap-x-1 px-0.75",
-                    tableClass.row,
-                    tableClass.header,
-                    tableClass.heading,
-                  ]}
-                >
-                  <Show when={props.bulk}>
-                    {/* kept empty without rows, so the headings stay over their columns */}
-                    <span class="flex items-center justify-center w-9">
-                      <Show when={props.rows.length}>
-                        <Checkbox
-                          label={words.selectAllRows}
-                          hideLabel
-                          checked={selected().length === props.rows.length}
-                          mixed={selected().length > 0 && selected().length < props.rows.length}
-                          setChecked={(on) =>
-                            setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])
+            <Show when={props.headings?.length || (props.bulk && props.rows.length)}>
+              {/* padded as a Table's headings are */}
+              <div
+                class={[
+                  "grid grid-cols-subgrid col-span-full items-center gap-x-1 px-0.75",
+                  tableClass.row,
+                  tableClass.header,
+                  tableClass.heading,
+                ]}
+              >
+                <Show when={props.bulk}>
+                  {/* kept empty without rows, so the headings stay over their columns */}
+                  <span class="flex items-center justify-center w-9">
+                    <Show when={props.rows.length}>
+                      <Checkbox
+                        label={words.selectAllRows}
+                        hideLabel
+                        checked={selected().length === props.rows.length}
+                        mixed={selected().length > 0 && selected().length < props.rows.length}
+                        setChecked={(on) =>
+                          setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])
+                        }
+                      />
+                    </Show>
+                  </span>
+                </Show>
+                <Show
+                  when={props.bulk && selected().length}
+                  fallback={
+                    <For each={headings()} keyed={false}>
+                      {(heading) => (
+                        <Show
+                          when={heading().sort}
+                          fallback={
+                            <span aria-hidden="true" class="px-4.25">
+                              <span data-bone="text">{heading().label}</span>
+                            </span>
                           }
-                        />
-                      </Show>
-                    </span>
-                  </Show>
-                  <Show
-                    when={props.bulk && selected().length}
-                    fallback={
-                      <For each={headings()} keyed={false}>
-                        {(heading) => (
-                          <Show
-                            when={heading().sort}
-                            fallback={
-                              <span aria-hidden="true" class="px-4.25">
-                                <span data-bone="text">{heading().label}</span>
-                              </span>
-                            }
-                          >
-                            <SortButton
-                              label={heading().label}
-                              dir={sort()?.by === heading().label ? sort()?.dir : undefined}
-                              onClick={() => setSort((now) => nextSort(now, heading().label))}
-                              class="px-4.25"
-                            />
-                          </Show>
-                        )}
-                      </For>
-                    }
-                  >
-                    <div
-                      style={{ "grid-column": `${lead() + 1} / -1` }}
-                      class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-4.25 pr-1 font-normal"
-                    >
-                      <span aria-live="polite">{selected().length} selected</span>
-                      <div class="ml-auto flex flex-wrap items-center gap-2">
-                        {props.bulk?.(selected(), clear)}
-                      </div>
-                    </div>
-                  </Show>
-                </div>
-              </Show>
-              <Show when={props.rows.length}>
-                <ul
-                  ref={(el) => ($rows = el)}
-                  role="list"
-                  class={["grid grid-cols-subgrid col-span-full", tableClass.rows]}
+                        >
+                          <SortButton
+                            label={heading().label}
+                            dir={sort()?.by === heading().label ? sort()?.dir : undefined}
+                            onClick={() => setSort((now) => nextSort(now, heading().label))}
+                            class="px-4.25"
+                          />
+                        </Show>
+                      )}
+                    </For>
+                  }
                 >
-                  {/* by position, so a row being typed in is kept as its values change */}
-                  <For each={order()} keyed={false}>
-                    {(at, shown) => {
-                      const value = () => valueOf(at());
-                      return (
-                        <li
-                          // only once its handle is pressed, so text in its fields can be selected
-                          onDragStart={(event) => {
-                            if (!event.currentTarget.draggable) return;
-                            event.dataTransfer?.setData("text/plain", "");
-                            if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
-                            // dimmed once the browser has its picture of it, to follow the pointer
-                            const from = (dragged = at());
-                            requestAnimationFrame(() => setDragging(from));
-                          }}
-                          onDragEnd={(event) => {
-                            event.currentTarget.draggable = false;
-                            dragged = undefined;
-                            setDragging(undefined);
-                            setGap(undefined);
-                          }}
-                          class={[
-                            "group",
-                            row,
-                            dragging() === at() && "opacity-60",
-                            props.bulk && selected().includes(at())
-                              ? "bg-fl-selected"
-                              : tableClass.hover,
-                            errorOf(at()) && "ring-1 ring-fl-danger",
-                            gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
-                            gap() === props.rows.length
-                              && shown === props.rows.length - 1 && [
-                                "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
-                                "after:-bottom-px after:translate-y-1/2",
-                              ],
-                          ]}
-                          onKeyDown={(event) => {
-                            const target = event.target as HTMLInputElement,
-                              field = fieldsOf(event.currentTarget).indexOf(target);
-                            if (field === -1) return;
-                            if (
-                              props.drafts
-                              && event.key === "Enter"
-                              && target.tagName === "INPUT"
-                            ) {
-                              event.preventDefault();
-                              void save(at());
-                            } else if (
-                              props.drafts
-                              && event.key === "Escape"
-                              && edits().has(keyOf(at()))
-                            ) {
-                              event.preventDefault();
-                              undo(at());
-                            } else if (movable() && event.altKey) {
+                  <div
+                    style={{ "grid-column": `${lead() + 1} / -1` }}
+                    class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-4.25 pr-1 font-normal"
+                  >
+                    <span aria-live="polite">{selected().length} selected</span>
+                    <div class="ml-auto flex flex-wrap items-center gap-2">
+                      {props.bulk?.(selected(), clear)}
+                    </div>
+                  </div>
+                </Show>
+              </div>
+            </Show>
+            <Show when={props.rows.length}>
+              <ul
+                ref={(el) => ($rows = el)}
+                role="list"
+                class={["grid grid-cols-subgrid col-span-full", tableClass.rows]}
+              >
+                {/* by position, so a row being typed in is kept as its values change */}
+                <For each={order()} keyed={false}>
+                  {(at, shown) => {
+                    const value = () => valueOf(at());
+                    return (
+                      <li
+                        // only once its handle is pressed, so text in its fields can be selected
+                        onDragStart={(event) => {
+                          if (!event.currentTarget.draggable) return;
+                          event.dataTransfer?.setData("text/plain", "");
+                          if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+                          // dimmed once the browser has its picture of it, to follow the pointer
+                          const from = (dragged = at());
+                          requestAnimationFrame(() => setDragging(from));
+                        }}
+                        onDragEnd={(event) => {
+                          event.currentTarget.draggable = false;
+                          dragged = undefined;
+                          setDragging(undefined);
+                          setGap(undefined);
+                        }}
+                        class={[
+                          "group",
+                          row,
+                          dragging() === at() && "opacity-60",
+                          props.bulk && selected().includes(at())
+                            ? "bg-fl-selected"
+                            : tableClass.hover,
+                          errorOf(at()) && "ring-1 ring-fl-danger",
+                          gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
+                          gap() === props.rows.length
+                            && shown === props.rows.length - 1 && [
+                              "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
+                              "after:-bottom-px after:translate-y-1/2",
+                            ],
+                        ]}
+                        onKeyDown={(event) => {
+                          const target = event.target as HTMLInputElement,
+                            field = fieldsOf(event.currentTarget).indexOf(target);
+                          if (field === -1) return;
+                          if (props.drafts && event.key === "Enter" && target.tagName === "INPUT") {
+                            event.preventDefault();
+                            void save(at());
+                          } else if (
+                            props.drafts
+                            && event.key === "Escape"
+                            && edits().has(keyOf(at()))
+                          ) {
+                            event.preventDefault();
+                            undo(at());
+                          } else if (movable() && event.altKey) {
+                            const by = steps[event.key];
+                            if (!by) return;
+                            event.preventDefault();
+                            move(at(), at() + by, ($row) => fieldsOf($row)[field]);
+                          }
+                        }}
+                      >
+                        <Show when={props.reorder}>
+                          <button
+                            type="button"
+                            data-own
+                            data-handle
+                            disabled={!movable()}
+                            aria-label={`Move row ${shown + 1}`}
+                            aria-keyshortcuts="ArrowUp ArrowDown"
+                            onPointerDown={grip(true)}
+                            // pressed and let go without dragging
+                            onPointerUp={grip(false)}
+                            onKeyDown={(event) => {
                               const by = steps[event.key];
                               if (!by) return;
                               event.preventDefault();
-                              move(at(), at() + by, ($row) => fieldsOf($row)[field]);
-                            }
-                          }}
-                        >
-                          <Show when={props.reorder}>
-                            <button
-                              type="button"
-                              data-own
-                              data-handle
-                              disabled={!movable()}
-                              aria-label={`Move row ${shown + 1}`}
-                              aria-keyshortcuts="ArrowUp ArrowDown"
-                              onPointerDown={grip(true)}
-                              // pressed and let go without dragging
-                              onPointerUp={grip(false)}
-                              onKeyDown={(event) => {
-                                const by = steps[event.key];
-                                if (!by) return;
-                                event.preventDefault();
-                                move(at(), at() + by, ($row) =>
-                                  $row.querySelector<HTMLElement>("[data-handle]"),
-                                );
-                              }}
-                              class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
-                            >
-                              <GripVertical aria-hidden="true" class="size-4" />
-                            </button>
-                          </Show>
-                          <Show when={props.bulk}>
-                            <span data-own class="flex items-center justify-center h-10 w-9">
-                              <Checkbox
-                                label={`Select row ${shown + 1}`}
-                                hideLabel
-                                checked={selected().includes(at())}
-                                setChecked={(on) =>
-                                  setChosen((all) =>
-                                    on
-                                      ? [...all, keyOf(at())]
-                                      : all.filter((one) => one !== keyOf(at())),
-                                  )
-                                }
-                              />
-                            </span>
-                          </Show>
-                          {props.children(value, (next) => set(at(), next), shown)}
-                          {/* save and undo once edited; otherwise shown on hover or focus, as in a
-                        table, and always on touch */}
-                          <span
-                            data-own
-                            data-actions
-                            class="flex items-center justify-end gap-0.5 h-10"
+                              move(at(), at() + by, ($row) =>
+                                $row.querySelector<HTMLElement>("[data-handle]"),
+                              );
+                            }}
+                            class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
                           >
-                            <Show
-                              when={edited(at())}
-                              fallback={
-                                <span class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100">
-                                  {props.actions?.(value, shown)}
-                                  <Button
-                                    size="sm"
-                                    variant="danger"
-                                    label={`Remove row ${shown + 1}`}
-                                    onClick={() => remove(at())}
-                                  >
-                                    <Icon>
-                                      <Trash />
-                                    </Icon>
-                                  </Button>
-                                </span>
+                            <GripVertical aria-hidden="true" class="size-4" />
+                          </button>
+                        </Show>
+                        <Show when={props.bulk}>
+                          <span data-own class="flex items-center justify-center h-10 w-9">
+                            <Checkbox
+                              label={`Select row ${shown + 1}`}
+                              hideLabel
+                              checked={selected().includes(at())}
+                              setChecked={(on) =>
+                                setChosen((all) =>
+                                  on
+                                    ? [...all, keyOf(at())]
+                                    : all.filter((one) => one !== keyOf(at())),
+                                )
                               }
-                            >
-                              <Button
-                                size="sm"
-                                label={`Save row ${shown + 1}`}
-                                variant="accent"
-                                onClick={() => save(at())}
-                              >
-                                <Icon>
-                                  <Save />
-                                </Icon>
-                              </Button>
-                              <Button
-                                size="sm"
-                                label={`Undo changes to row ${shown + 1}`}
-                                variant="danger"
-                                onClick={() => undo(at())}
-                              >
-                                <Icon>
-                                  <Undo />
-                                </Icon>
-                              </Button>
-                            </Show>
+                            />
                           </span>
-                          {note(errorOf(at()))}
-                        </li>
-                      );
-                    }}
-                  </For>
-                </ul>
-              </Show>
-              <For each={[round()]}>
-                {() => (
-                  <div
-                    ref={(el) => {
-                      $add = el;
-                      // as its fields are drawn, which in async content can be after it is
-                      const detach = () => {
-                        for (const field of fieldsOf(el)) field.setAttribute("form", detached);
-                      };
-                      queueMicrotask(detach);
-                      new MutationObserver(detach).observe(el, { childList: true, subtree: true });
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement))
-                        return;
-                      event.preventDefault();
-                      // left blank, it submits the form it's in, as enter in its other fields does
-                      if (same(draft(), props.blank()))
-                        return void event.currentTarget.closest("form")?.requestSubmit();
-                      void add();
-                    }}
-                    class={[row, addError() && "ring-1 ring-fl-danger"]}
-                  >
-                    <Show when={props.bulk}>
-                      <span data-own class="w-9" />
-                    </Show>
-                    {props.children(
-                      draft,
-                      (next) => {
-                        setAddError(undefined);
-                        setDraft(() => next);
-                      },
-                      props.rows.length,
-                    )}
-                    <span data-own data-actions class="flex items-center justify-end h-10">
-                      <Button
-                        size="sm"
-                        label={props.add ?? words.add}
-                        variant={same(draft(), props.blank()) ? undefined : "accent"}
-                        onClick={() => void add()}
-                      >
-                        <Icon>
-                          <Plus />
-                        </Icon>
-                      </Button>
-                    </span>
-                    {note(addError())}
-                  </div>
-                )}
-              </For>
-            </div>
+                        </Show>
+                        {props.children(value, (next) => set(at(), next), shown)}
+                        {/* save and undo once edited; otherwise shown on hover or focus, as in a
+                        table, and always on touch */}
+                        <span
+                          data-own
+                          data-actions
+                          class="flex items-center justify-end gap-0.5 h-10"
+                        >
+                          <Show
+                            when={edited(at())}
+                            fallback={
+                              <span class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100">
+                                {props.actions?.(value, shown)}
+                                <Button
+                                  size="sm"
+                                  variant="danger"
+                                  label={`Remove row ${shown + 1}`}
+                                  onClick={() => remove(at())}
+                                >
+                                  <Icon>
+                                    <Trash />
+                                  </Icon>
+                                </Button>
+                              </span>
+                            }
+                          >
+                            <Button
+                              size="sm"
+                              label={`Save row ${shown + 1}`}
+                              variant="accent"
+                              onClick={() => save(at())}
+                            >
+                              <Icon>
+                                <Save />
+                              </Icon>
+                            </Button>
+                            <Button
+                              size="sm"
+                              label={`Undo changes to row ${shown + 1}`}
+                              variant="danger"
+                              onClick={() => undo(at())}
+                            >
+                              <Icon>
+                                <Undo />
+                              </Icon>
+                            </Button>
+                          </Show>
+                        </span>
+                        {note(errorOf(at()))}
+                      </li>
+                    );
+                  }}
+                </For>
+              </ul>
+            </Show>
+            <For each={[round()]}>
+              {() => (
+                <div
+                  ref={(el) => {
+                    $add = el;
+                    // as its fields are drawn, which in async content can be after it is
+                    const detach = () => {
+                      for (const field of fieldsOf(el)) field.setAttribute("form", detached);
+                    };
+                    queueMicrotask(detach);
+                    new MutationObserver(detach).observe(el, { childList: true, subtree: true });
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement))
+                      return;
+                    event.preventDefault();
+                    // left blank, it submits the form it's in, as enter in its other fields does
+                    if (same(draft(), props.blank()))
+                      return void event.currentTarget.closest("form")?.requestSubmit();
+                    void add();
+                  }}
+                  class={[row, addError() && "ring-1 ring-fl-danger"]}
+                >
+                  <Show when={props.bulk}>
+                    <span data-own class="w-9" />
+                  </Show>
+                  {props.children(
+                    draft,
+                    (next) => {
+                      setAddError(undefined);
+                      setDraft(() => next);
+                    },
+                    props.rows.length,
+                  )}
+                  <span data-own data-actions class="flex items-center justify-end h-10">
+                    <Button
+                      size="sm"
+                      label={props.add ?? words.add}
+                      variant={same(draft(), props.blank()) ? undefined : "accent"}
+                      onClick={() => void add()}
+                    >
+                      <Icon>
+                        <Plus />
+                      </Icon>
+                    </Button>
+                  </span>
+                  {note(addError())}
+                </div>
+              )}
+            </For>
           </div>
-        </ScrollArea>
-      )}
-    </Field>
+        </div>
+      </ScrollArea>
+    </FieldGroup>
   );
 }
 

@@ -23,6 +23,7 @@
    variables its styles use */
 @source "./components";
 @source "./bar.tsx";
+@source "./group.tsx";
 @source "./code.tsx";
 @source "./highlight.ts";
 @source "./styles.ts";
