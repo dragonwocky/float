@@ -45,7 +45,7 @@ export default function Dialog(
       <Form onSubmit={props.onSubmit} actions={props.actions}>
         <Stack gap="default">
           {/* clear of the close button */}
-          <Heading level={2} class={["font-display", props.dismissable !== false && "pr-10"]}>
+          <Heading level={2} class={props.dismissable !== false && "pr-10"}>
             {props.title}
           </Heading>
           <Show when={props.description}>
