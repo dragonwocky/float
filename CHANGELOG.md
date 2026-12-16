@@ -4,7 +4,14 @@
 
 ### Breaking
 
-- Palette is split in two. Command is the Modal, opened by mod K, or by its own `shortcut`, around a Palette as its child: render `<Command><Palette search={search} /></Command>` where `<Palette>` was, and call `setCommand` where you called `setPalette`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
+- Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.
+- Toasts is renamed Toaster: render `<Toaster />`. `toast(message, tone, description)` is now `toast(message, { description })` for neutral, and `toast.info`, `toast.success`, `toast.warning` and `toast.danger` for the tones; each returns what closes it.
+- Fields share one set of props, `FieldProps`: `label`, `hideLabel`, `optional`, `hint` and `error`, spread onto Field. Select is drawn in a Field, so its hint and error are a Field's.
+- An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
+- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog.
+- Switch: across its field, with the switch at the right of its label and hint.
+
+- Palette is split in two. Command is a Modal opened by its `shortcut`, around a Palette as its child: render `<Command label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Command>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, with `onRun`, `label`, `placeholder` and `autofocus`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
 - Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `wide`. It's 512px wide, or 672px `wide`.
 - Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="sm"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
 - Button and Menu: `accent` is now `variant="accent"`, on the Button.
@@ -13,8 +20,19 @@
 
 ### Added
 
-- Toasts: `toast(message, tone, description)`, a description under the message, which is then its title, spaced and coloured as a Notice's.
-- Dialog: a form in a Modal, with its title, in the display font, a description, a close button that `closable={false}` hides, and actions on its panel, e.g. to rename or confirm a delete.
+- Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
+- Spinner: an icon that spins while something loads, e.g. in a Button or an Input's suffix.
+- Input: components as a `prefix` or `suffix`, e.g. a Spinner or a small Button, 6px from the box's edge.
+- Fields: `optional`, with "Optional" after the label; an error is marked with an icon.
+- Notice: `dismissable`, with a close button that hides it, and `onDismiss`.
+- Modal: `dismissable={false}`, closed only by what's in it.
+- Calendar, Date, DateRange: the month and year are picked from lists, and `min` and `max` disable the days outside them. Date and DateRange take a `hint`, `error` and `optional`.
+- Menu: entries take a `group`, under its name, and a `shortcut`, shown as keys at their end, as a Palette's; a Button among them shows its shortcut there too.
+- ButtonGroup: joins Inputs and Selects as well as Buttons.
+- Tooltip: `side="left"`.
+
+- Toaster: a toast's `description` goes under its message, which is then its title, spaced and coloured as a Notice's; `dismissable: false` drops its close button.
+- Dialog: a form in a Modal, with its title, in the display font, a description, a close button, which `dismissable={false}` hides, along with closing on a click outside or Escape, and actions on its panel, e.g. to rename or confirm a delete.
 
 - Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. Date and DateRange open one.
 
@@ -27,6 +45,10 @@
 - `seenSection()`, the `id` of the Page's Section across its middle, or the last at the bottom. A Sidebar `Item` whose `href` points to a Section, e.g. `/#billing`, is current while that Section is in view, and the sidebar keeps it scrolled into view.
 
 ### Changed
+
+- Button: pressed in while held; `secondary` has its own text colour, rather than the colour around it.
+- Heading: level 3 is in the text's colour, not muted.
+- Select: opens with its chosen option centred, e.g. a year among a century's.
 
 - Toasts: 360px wide, from 320px, in 13px text, from 14px.
 - Tabs: padded as a Button, 40px tall.
