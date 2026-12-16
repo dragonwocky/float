@@ -21,6 +21,7 @@
 
 ### Added
 
+- EmptyState: what's shown where there's nothing yet, e.g. a page with no projects: an `icon` in a tile, its `title`, why, and `actions`, centred.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
 - Modal: `labelledBy` and `describedBy`, the ids of what in it names and describes it, and `role="alertdialog"`.
 - Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
