@@ -8,7 +8,7 @@ const levels = {
   1: "font-display font-bold text-3xl",
   // apart from 14px body text by size and weight
   2: "text-xl font-semibold",
-  3: "text-lg font-semibold text-fl-muted",
+  3: "text-lg font-semibold",
 };
 
 export default function Heading(
