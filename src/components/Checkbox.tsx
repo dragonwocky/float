@@ -1,4 +1,5 @@
 import Check from "@lucide/solid/icons/check";
+import Minus from "@lucide/solid/icons/minus";
 import { createUniqueId } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
@@ -12,7 +13,7 @@ export default function Checkbox(props: {
   // for a checkbox whose purpose is clear from where it sits, e.g. selecting a table row
   hideLabel?: boolean;
   checked: boolean;
-  // half-ticked: filled without a tick, e.g. selecting all when only some are
+  // half-ticked: filled with a dash, e.g. selecting all when only some are
   mixed?: boolean;
   setChecked?: (checked: boolean) => void;
   // under its label, as an option's description is in Radios
@@ -41,7 +42,7 @@ export default function Checkbox(props: {
           class={[
             "peer size-4.5 rounded-sm",
             checkClass(props.error),
-            // half-ticked, filled as a checked one is; the tick brings the motion
+            // half-ticked, filled as a checked one is, with a dash; the mark brings the motion
             "indeterminate:border-transparent indeterminate:bg-fl-accent",
           ]}
         />
@@ -52,7 +53,19 @@ export default function Checkbox(props: {
           class={[
             "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
             "opacity-0 scale-0 peer-checked:opacity-100 peer-checked:scale-100 motion-reduce:scale-100",
-            "transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)]",
+            "peer-indeterminate:opacity-0 transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)]",
+            // the browser's own box draws its state in forced colours
+            "forced-colors:hidden",
+          ].join(" ")}
+        />
+        {/* half-ticked: a dash, so it isn't told from a checked box by the fill alone */}
+        <Minus
+          aria-hidden="true"
+          stroke-width={3}
+          class={[
+            "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
+            "opacity-0 scale-0 peer-indeterminate:opacity-100 peer-indeterminate:scale-100 motion-reduce:scale-100",
+            "transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.45,0,0.4,1)] forced-colors:hidden",
           ].join(" ")}
         />
       </span>

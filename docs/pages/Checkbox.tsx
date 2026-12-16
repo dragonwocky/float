@@ -17,7 +17,7 @@ export default {
       name: "mixed",
       type: "boolean",
       description:
-        "Half-ticked: filled, without a tick, e.g. a checkbox that selects all when only some are. Clicking it checks it.",
+        "Half-ticked: filled, with a dash, e.g. a checkbox that selects all when only some are. Clicking it checks it.",
     },
     {
       name: "setChecked",

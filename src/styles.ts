@@ -178,7 +178,8 @@ const pickerClass = [
 // straight away. off, it's bare; on, filled with the accent, with no border, and a radio has a
 // dot, as it has no tick
 const checkClass = (error?: string, radio?: boolean) => [
-  "shrink-0 m-0 appearance-none cursor-pointer disabled:cursor-default",
+  // in forced colours, the browser's own, as a drawn one's fill would be dropped
+  "shrink-0 m-0 appearance-none forced-colors:appearance-auto cursor-pointer disabled:cursor-default",
   "border not-checked:not-disabled:hover:bg-fl-hover",
   // filled with the accent itself, so a checked one stands out in either scheme
   "checked:bg-fl-accent checked:not-disabled:hover:bg-fl-accent/85",

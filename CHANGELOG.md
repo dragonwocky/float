@@ -56,6 +56,8 @@
 
 ### Changed
 
+- Checkbox: a `mixed` one has a dash, where it was filled without a mark.
+- Checkbox, Radios: in forced colours, e.g. Windows High Contrast, they're the browser's own, so checked and unchecked differ, where both were drawn alike.
 - Button: pressed in while held; `secondary` has its own text colour, rather than the colour around it.
 - Heading: level 2 is in the display font; level 3 is in the text's colour, not muted.
 - Button: a pressed `secondary` one is filled more, where it was filled less than one that isn't.
