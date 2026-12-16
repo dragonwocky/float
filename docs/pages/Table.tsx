@@ -27,9 +27,9 @@ export default {
     },
     {
       name: "empty",
-      type: "string",
+      type: "JSX.Element",
       default: '"Nothing to show."',
-      description: "Shown when there are no rows.",
+      description: "Shown when there are no rows, e.g. why, and a Button that adds the first.",
     },
     { name: "class", type: "Class", description: "e.g. a max height, so the header sticks." },
   ],

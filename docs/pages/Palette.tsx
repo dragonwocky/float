@@ -31,6 +31,13 @@ export default {
       description: "Shown in its field while it's empty.",
     },
     {
+      name: "empty",
+      type: "JSX.Element",
+      default: '"No results"',
+      description:
+        "Shown when nothing matches what's typed, e.g. a link to ask for what's missing.",
+    },
+    {
       name: "variant",
       type: '"compact"',
       description:

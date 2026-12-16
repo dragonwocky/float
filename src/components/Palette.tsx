@@ -28,6 +28,8 @@ export default function Palette(props: {
   // names its field
   label?: string;
   placeholder?: string;
+  // shown when nothing matches what's typed, e.g. a link to ask for what's missing
+  empty?: JSX.Element;
   // focuses its field when it's drawn; in a Command, it does
   autofocus?: boolean;
   // compact: in the order found, each row ending in its group, rather than under headings
@@ -169,9 +171,9 @@ export default function Palette(props: {
         </div>
       </ScrollArea>
       <Show when={!results().length}>
-        <p role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
-          {words.noResults}
-        </p>
+        <div role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
+          {props.empty ?? words.noResults}
+        </div>
       </Show>
     </div>
   );

@@ -28,12 +28,12 @@
 
 ### Added
 
+- Palette: `empty`, shown when nothing matches what's typed, in place of "No results".
 - Button: `current`, for the current of a set, e.g. a page's number, drawn as a pressed one is and announced as current.
 - Fieldset: several fields under one name, e.g. an address's or a set of checkboxes, named by a legend drawn as a heading; its `hint`, under the legend, and `error` describe them all, and `disabled` disables them.
 - Time: a field for a time of day, typed a part at a time in the reader's own 12 or 24 hour clock, or picked from the browser's list with its clock button; `value` as HH:MM, undefined when empty, and `min`, `max` and `step` in minutes.
 - Locale: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Locale value={{ ... }}>`, a partial `Words`; any left out are the ones around it, or English. `english` has them all, which the Locale page lists, and `useLocale` reads them for an app's own components.
 - Motion: `reduce-motion` on the root, for an in-app setting, turns float's movement off as `prefers-reduced-motion` does, and `motion-safe:`, `motion-reduce:` and `duration` follow it.
-- EmptyState: what's shown where there's nothing yet, e.g. a page with no projects: an `icon` in a tile, its `title`, why, and `actions`, centred.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
 - Modal: `labelledBy` and `describedBy`, the ids of what in it names and describes it, and `role="alertdialog"`.
 - Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
@@ -78,6 +78,7 @@
 
 ### Changed
 
+- Table: `empty` can be anything, e.g. why there are no rows and a Button that adds the first, where it was a string.
 - Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.

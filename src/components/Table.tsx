@@ -46,8 +46,8 @@ export default function Table<T>(props: {
   rows: T[];
   // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
   minRows?: number;
-  // shown in place of rows, when there are none
-  empty?: string;
+  // shown in place of rows, when there are none, e.g. why, and a Button that adds the first
+  empty?: JSX.Element;
   // under it, e.g. "4 of 46 users", and read with it
   caption?: string;
   // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
