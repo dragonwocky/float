@@ -33,7 +33,8 @@ export default function Segmented(
         ref={(el) => ($row = el)}
         style={{ "--fl-indicator": anchor(chosen()) }}
         class={[
-          "relative inline-flex gap-1 p-0.5 rounded-lg border",
+          // as tall as other fields
+          "relative inline-flex h-10 gap-1 p-0.5 rounded-lg border",
           props.error ? dangerEdge : "border-fl-control",
           indicatorClass,
           chosen() < 0 && "before:hidden",
@@ -45,8 +46,8 @@ export default function Segmented(
               data-bone
               style={{ "anchor-name": anchor(i()) }}
               class={[
-                // positioned, so it's drawn over the background
-                "relative px-3 py-1 rounded-md text-sm/4 font-medium cursor-pointer",
+                // positioned, so it's drawn over the background; its row's height, its text centred
+                "relative flex items-center px-4 rounded-md text-sm/4 font-medium cursor-pointer",
                 "text-fl-muted not-has-disabled:hover:text-fl-fg has-checked:text-fl-fg",
                 "not-supports-[position-anchor:--a]:has-checked:bg-fl-selected",
                 "has-disabled:opacity-50 has-disabled:cursor-default",

@@ -26,8 +26,7 @@ export default {
     {
       name: "children",
       type: "(control: Control) => JSX.Element",
-      description:
-        "The control, given `{ id, aria-describedby, aria-invalid }` to spread onto it.",
+      description: "The control, given `{ id, aria-describedby, aria-invalid }` to spread onto it.",
     },
     { name: "class", type: "Class", description: "On its wrapper." },
   ],
