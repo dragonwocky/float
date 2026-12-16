@@ -16,6 +16,13 @@ type Column<T> = {
   header?: boolean;
   // on its cells, e.g. font-mono or tabular-nums
   class?: Class;
+  // "end" lines its heading and cells up on the right, e.g. for amounts
+  align?: "end";
+  // drawn in place of its label in the header, e.g. a Checkbox that selects every row; the
+  // label still names it
+  heading?: JSX.Element;
+  // its cell in a row under the rest, e.g. a total
+  footer?: JSX.Element;
   // its heading is a button that sorts the rows by it; true when setSort sorts them instead
   sort?: ((a: T, b: T) => number) | true;
 };
@@ -30,8 +37,8 @@ const nextSort = (now: Sort | undefined, by: string): Sort | undefined =>
     now?.by !== by ? { by, dir: 1 } : now.dir === 1 ? { by, dir: -1 } : undefined,
   keyOf = (column: { key?: string; label: string }) => column.key ?? column.label;
 
-// rows of values under labelled columns; scrolls in both directions under a sticky header. it has
-// no caption: the section it's in, and its heading, say what it shows
+// rows of values under labelled columns; scrolls in both directions under a sticky header. the
+// section it's in, and its heading, say what it shows; a caption under it says more, e.g. a count
 export default function Table<T>(props: {
   columns: Column<T>[];
   rows: T[];
@@ -39,6 +46,8 @@ export default function Table<T>(props: {
   minRows?: number;
   // shown in place of rows, when there are none
   empty?: string;
+  // under it, e.g. "4 of 46 users", and read with it
+  caption?: string;
   // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
   // cell (or its first), which covers the row; buttons and links in its other cells sit above it
   href?: (row: T) => string;
@@ -73,7 +82,8 @@ export default function Table<T>(props: {
         props.columns.findIndex((column) => column.header),
       ),
     // which way the rows are sorted by a column, if they are
-    dir = (column: Column<T>) => (sort()?.by === keyOf(column) ? sort()?.dir : undefined);
+    dir = (column: Column<T>) => (sort()?.by === keyOf(column) ? sort()?.dir : undefined),
+    footed = () => props.columns.some((column) => column.footer !== undefined);
   return (
     // focusable, so it scrolls with the keyboard
     <div
@@ -86,6 +96,11 @@ export default function Table<T>(props: {
       ]}
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">
+        <Show when={props.caption}>
+          <caption class="caption-bottom px-4 py-3 text-left text-sm text-fl-muted border-t border-fl-border">
+            {props.caption}
+          </caption>
+        </Show>
         <thead class="sticky top-0 z-1">
           <tr>
             <For each={props.columns}>
@@ -93,18 +108,32 @@ export default function Table<T>(props: {
                 <th
                   scope="col"
                   aria-sort={dir(column) && orders[dir(column)!]}
+                  aria-label={column.heading !== undefined ? column.label : undefined}
                   class={[
                     "h-11 py-3 align-middle",
                     tableClass.header,
                     tableClass.inset,
                     tableClass.heading,
+                    column.align === "end" && "text-right",
                   ]}
                 >
-                  <Show when={column.sort} fallback={<span data-bone="text">{column.label}</span>}>
+                  <Show
+                    when={column.sort}
+                    fallback={
+                      <Show
+                        when={column.heading !== undefined}
+                        fallback={<span data-bone="text">{column.label}</span>}
+                      >
+                        {/* a line tall, so it centres as the labels beside it do */}
+                        <span class="flex items-center h-lh">{column.heading}</span>
+                      </Show>
+                    }
+                  >
                     <SortButton
                       label={column.label}
                       dir={dir(column)}
                       onClick={() => setSort(nextSort(sort(), keyOf(column)))}
+                      class={column.align === "end" && "ml-auto"}
                     />
                   </Show>
                 </th>
@@ -145,6 +174,7 @@ export default function Table<T>(props: {
                           // the table scrolls sideways instead
                           "h-11 py-3 align-middle whitespace-nowrap",
                           column.header && "font-medium",
+                          column.align === "end" && "text-right",
                           tableClass.inset,
                           clickable() && at() !== linkAt() && "[&_:is(a,button)]:relative",
                           column.class,
@@ -198,6 +228,27 @@ export default function Table<T>(props: {
             )}
           </For>
         </tbody>
+        <Show when={footed()}>
+          {/* ruled off above, and medium, as a total is */}
+          <tfoot>
+            <tr>
+              <For each={props.columns}>
+                {(column) => (
+                  <td
+                    class={[
+                      "h-11 py-3 align-middle whitespace-nowrap font-medium border-t border-fl-border",
+                      tableClass.inset,
+                      column.align === "end" && "text-right",
+                      column.class,
+                    ]}
+                  >
+                    {column.footer}
+                  </td>
+                )}
+              </For>
+            </tr>
+          </tfoot>
+        </Show>
       </table>
     </div>
   );

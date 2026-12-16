@@ -20,6 +20,7 @@
 
 ### Added
 
+- Table: a `caption` under it, e.g. a count; and for a column, `align: "end"`, lining its heading and cells up on the right, `heading`, drawn in place of its label, e.g. a Checkbox that selects every row, and `footer`, its cell in a row under the rest, e.g. a total.
 - Tabs: `orientation="vertical"`, a column beside the panel, moved through with the up and down arrow keys; a tab's `icon`, before its label; and `disabled` tabs, shown but skipped.
 - ContextMenu: a Menu's items, opened where its `trigger`, e.g. a row, is right-clicked or long-pressed, or under it by the context menu key or Shift+F10.
 - Menu: a Menu among its items is a submenu, opened at their side, and by the right arrow key; a Button with `pressed` is an item that's ticked or not; typing an item's first letters jumps to it.
