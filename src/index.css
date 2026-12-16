@@ -52,6 +52,7 @@
   --color-fl-surface: var(--fl-surface);
   --color-fl-raised: var(--fl-raised);
   --color-fl-border: var(--fl-border);
+  --color-fl-control: var(--fl-control);
   --color-fl-hover: var(--fl-hover);
   --color-fl-header: var(--fl-header);
   --color-fl-selected: var(--fl-selected);
@@ -94,7 +95,8 @@
   --fl-header: color-mix(in oklab, var(--fl-fg) 4%, var(--fl-raised));
   /* 3:1 on any surface, so how far it's scrolled can be seen */
   --fl-scrollbar: var(--fl-subtle);
-  --fl-selected: color-mix(in oklab, var(--fl-fg) 5%, transparent);
+  /* what's chosen or highlighted, e.g. a menu's focused item: 1.25:1, to be seen at a glance */
+  --fl-selected: color-mix(in oklab, var(--fl-fg) 10%, transparent);
   /* behind a modal, dimming the page in either scheme */
   --fl-scrim: oklch(0 0 0 / 60%);
   /* the accent, tinted over the canvas, behind what's chosen or checked; solid, so what's on
@@ -122,6 +124,9 @@
   --fl-surface: color-mix(in oklab, var(--fl-neutral) 7%, white);
   --fl-raised: var(--fl-canvas);
   --fl-border: color-mix(in oklab, var(--fl-neutral) 18%, white);
+  /* a control's edge, e.g. a field's or an unchecked box's: 3:1 on any surface, as WCAG has
+     it, where a card's border is soft */
+  --fl-control: color-mix(in oklab, var(--fl-neutral) 80%, white);
   --fl-fg: color-mix(in oklab, var(--fl-neutral) 25%, black);
   /* fg, muted then subtle, each readable as 14px text on any surface */
   --fl-muted: color-mix(in oklab, var(--fl-neutral) 80%, black);
@@ -147,6 +152,7 @@
     --fl-surface: color-mix(in oklab, var(--fl-neutral) 28%, black);
     --fl-raised: color-mix(in oklab, var(--fl-neutral) 34%, black);
     --fl-border: --alpha(color-mix(in oklab, var(--fl-neutral) 67%, black) / 40%);
+    --fl-control: color-mix(in oklab, var(--fl-neutral) 92%, black);
     --fl-fg: color-mix(in oklab, var(--fl-neutral) 3%, white);
     --fl-muted: color-mix(in oklab, var(--fl-neutral) 60%, white);
     --fl-subtle: color-mix(in oklab, var(--fl-neutral) 85%, white);
@@ -165,8 +171,13 @@
 }
 
 @media (prefers-contrast: more) {
-  :root {
+  :root,
+  .inverse {
     --fl-scrollbar: var(--fl-fg);
+    /* every edge as a control's, and controls' and highlights' stronger still */
+    --fl-border: var(--fl-control);
+    --fl-control: var(--fl-muted);
+    --fl-selected: color-mix(in oklab, var(--fl-fg) 18%, transparent);
   }
 }
 

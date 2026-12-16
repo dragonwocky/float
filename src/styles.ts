@@ -72,7 +72,7 @@ const inputClass = (error?: string) => [
   // filled as a secondary Button, edged faintly; a box around a disabled one doesn't hover
   neutralFill,
   "has-disabled:hover:bg-fl-fg/8",
-  error ? [dangerEdge, "outline-fl-danger"] : "border-fl-border",
+  error ? [dangerEdge, "outline-fl-danger"] : "border-fl-control",
   // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
   "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
   // a colour input's swatch fills it, to its rounded corners inside the border
@@ -156,6 +156,8 @@ const menuItemClass = (danger?: boolean) => [
   "flex items-center gap-3 min-h-9 px-3 rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none",
   "disabled:opacity-50 disabled:cursor-default",
   danger ? "text-fl-danger focus:bg-fl-danger/12" : "focus:bg-fl-selected",
+  // forced colours drop the fill, so the focused one is outlined
+  "forced-colors:focus:outline-solid forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight]",
 ];
 
 // a select's dropdown, in the top layer: drawn and animated as a Menu is
@@ -186,7 +188,7 @@ const checkClass = (error?: string, radio?: boolean) => [
   radio && "checked:bg-[radial-gradient(circle,var(--color-fl-on-accent)_6px,transparent_6.5px)]",
   error
     ? dangerEdge
-    : "border-fl-border not-checked:not-disabled:hover:border-fl-subtle checked:border-transparent",
+    : "border-fl-control not-checked:not-disabled:hover:border-fl-subtle checked:border-transparent",
 ];
 
 // the label beside one, which toggles it too

@@ -34,7 +34,7 @@ export default function Segmented(
           style={{ "--fl-indicator": anchor(chosen()) }}
           class={[
             "relative inline-flex gap-1 p-0.5 rounded-lg border",
-            props.error ? dangerEdge : "border-fl-border",
+            props.error ? dangerEdge : "border-fl-control",
             indicatorClass,
             chosen() < 0 && "before:hidden",
           ]}

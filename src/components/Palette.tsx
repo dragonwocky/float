@@ -139,7 +139,8 @@ export default function Palette(props: {
                     onClick={() => run(row().item)}
                     class={[
                       "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
-                      active() === row().at && "bg-fl-selected",
+                      active() === row().at
+                        && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
                     ]}
                   >
                     <span class="shrink-0 text-fl-muted [&>svg]:size-4">{row().item.icon()}</span>

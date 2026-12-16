@@ -260,7 +260,7 @@ export default function Select(
           "py-2.25 pl-4 pr-2",
           "rounded-md border text-sm/5 cursor-pointer",
           neutralFill,
-          props.error ? dangerEdge : "border-fl-border",
+          props.error ? dangerEdge : "border-fl-control",
         ];
 
   // where the browser can't style a select: a button over a listbox, chosen from as a styled one
@@ -458,7 +458,8 @@ export default function Select(
                           // as a Palette's rows, and a styled select's options
                           "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
                           "aria-disabled:opacity-50 aria-disabled:cursor-default",
-                          active() === option() && "bg-fl-selected",
+                          active() === option()
+                            && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
                         ]}
                       >
                         <Show when={option().icon}>
@@ -497,7 +498,8 @@ export default function Select(
                             // as a Palette's rows, and a styled select's options
                             "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
                             "aria-disabled:opacity-50 aria-disabled:cursor-default",
-                            active() === option() && "bg-fl-selected",
+                            active() === option()
+                              && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
                           ]}
                         >
                           <Show when={option().icon}>
@@ -692,6 +694,7 @@ export default function Select(
                                 "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
                                 "disabled:opacity-50 disabled:cursor-default",
                                 "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
+                                "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
                                 "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
                                 // what enter chooses from the filter
                                 query()
@@ -728,6 +731,7 @@ export default function Select(
                                   "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
                                   "disabled:opacity-50 disabled:cursor-default",
                                   "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
+                                  "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
                                   "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
                                   // what enter chooses from the filter
                                   query()

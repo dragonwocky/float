@@ -92,7 +92,7 @@ export default function FileDrop(
               // dragged over, everything in it is coloured to read on the tint
               over()
                 ? "border-fl-accent bg-fl-tint text-fl-on-tint **:text-fl-on-tint"
-                : ["text-fl-muted", props.error ? dangerEdge : "border-fl-border"],
+                : ["text-fl-muted", props.error ? dangerEdge : "border-fl-control"],
             ]}
           >
             <Upload

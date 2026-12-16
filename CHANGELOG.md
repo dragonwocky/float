@@ -66,6 +66,8 @@
 
 ### Changed
 
+- Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
+- Theme: a new `--fl-control`, at 3:1 on any surface, edges fields, Select, Date, Segmented, FileDrop, and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
 - Avatar: without a picture, the initials of someone's first and last names, on a colour from their name, so people are told apart, where it was one initial on the same grey for everyone. AvatarGroup overlaps them by 3px, clear of their initials.
 - Fields: a hint stays with an error, under it, and the field is described by both, where the error took the hint's place, e.g. hiding a password's rules once it was wrong.
 - Tabs: only the chosen tab is a stop for Tab, as the ARIA tabs pattern has it, where each was; arrow keys move between them.

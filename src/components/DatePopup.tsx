@@ -43,7 +43,7 @@ export default function DatePopup(
               onClick={() => togglePopover($popover)}
               class={[
                 "flex items-center gap-2 w-full h-10 pl-4 rounded-md border",
-                props.error ? dangerEdge : "border-fl-border",
+                props.error ? dangerEdge : "border-fl-control",
                 props.onClear ? "pr-9" : "pr-4",
                 "text-sm/5 text-left cursor-pointer",
                 neutralFill,

@@ -216,7 +216,8 @@ export default function Combobox(
                     // as a Select's options
                     "flex items-center rounded-[calc(var(--radius-lg)-1px)] px-3 py-2 text-sm/5 cursor-pointer",
                     "hover:bg-fl-selected",
-                    active() === i() && "bg-fl-selected",
+                    active() === i()
+                      && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
                   ]}
                 >
                   {/* inside, as truncated text's clip is widened with margins, which would pull
