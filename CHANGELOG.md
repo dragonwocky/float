@@ -63,6 +63,7 @@
 
 ### Changed
 
+- Calendar, Date, DateRange: the days are a grid, one stop for Tab, moved through with the arrow keys, Page Up and Down for months, with Shift for years, and Home and End for the week's ends, where each day was a stop of its own; the month in view is read out as it changes. The week starts on the day it does where the page is read, e.g. Monday in Australia, where it was always Sunday.
 - Tooltip: wraps past 240px, where it ran on in one line, off a narrow screen.
 - Dialog: named and described by its title and description, where it was named by an `aria-label` of its title and had no description; one that isn't `dismissable` is an alert dialog.
 - Checkbox: a `mixed` one has a dash, where it was filled without a mark.
@@ -99,6 +100,7 @@
 
 ### Fixed
 
+- Calendar, Date, DateRange: today is worked out as they're drawn, so a page left open past midnight moves on.
 - Dot: a label's tooltip stays open while it's hovered, so the pointer can move onto it.
 - Tabs: a reload, or a link to a tab's `#id`, scrolls to its tab, which has that id, where it had none to scroll to.
 - Date, DateRange: a chosen day's number is `fl-on-accent`, where it had the text's colour, which could read poorly on the accent.

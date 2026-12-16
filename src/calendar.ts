@@ -10,14 +10,26 @@ const iso = (date: Date) =>
     new Intl.DateTimeFormat(undefined, { month: "long" }).format(new Date(2021, i, 1)),
   ),
   fullDate = new Intl.DateTimeFormat(undefined, { dateStyle: "full" }),
-  // a week from sunday
+  monthYear = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }),
+  // the day a week starts on where the page is read, 0 for sunday, as getDay() counts; sunday
+  // where the browser can't say
+  weekStart = (() => {
+    const locale = new Intl.Locale(navigator.language) as Intl.Locale & {
+      getWeekInfo?: () => { firstDay: number };
+      weekInfo?: { firstDay: number };
+    };
+    return ((locale.getWeekInfo?.() ?? locale.weekInfo)?.firstDay ?? 7) % 7;
+  })(),
+  // a week from its first day; 1 august 2021 was a sunday
   weekday = new Intl.DateTimeFormat(undefined, { weekday: "narrow" }),
-  weekdays = Array.from({ length: 7 }, (_, i) => weekday.format(new Date(2021, 7, 1 + i))),
+  weekdayName = new Intl.DateTimeFormat(undefined, { weekday: "long" }),
+  week = Array.from({ length: 7 }, (_, i) => new Date(2021, 7, 1 + weekStart + i)),
+  weekdays = week.map((date) => ({ short: weekday.format(date), long: weekdayName.format(date) })),
   monthStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1),
-  // a month's days, with a gap for each day before its first
+  // a month's days, with a gap for each day of its first week before its first
   monthDays = (month: Date) => {
     const start = monthStart(month),
-      before = start.getDay(),
+      before = (start.getDay() - weekStart + 7) % 7,
       count = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
     return [
       ...Array.from({ length: before }, () => undefined),
@@ -33,7 +45,8 @@ const iso = (date: Date) =>
       else popover.showPopover();
     }
   },
-  today = iso(new Date());
+  // worked out each time, so a page left open past midnight moves on
+  today = () => iso(new Date());
 
 export {
   fullDate,
@@ -42,8 +55,10 @@ export {
   monthDays,
   months,
   monthStart,
+  monthYear,
   parse,
   today,
   togglePopover,
   weekdays,
+  weekStart,
 };
