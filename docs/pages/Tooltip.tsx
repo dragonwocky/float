@@ -14,9 +14,10 @@ export default {
     },
     {
       name: "side",
-      type: '"bottom" | "right" | "none"',
+      type: '"top" | "bottom" | "left" | "right" | "none"',
       default: '"bottom"',
-      description: "Where it opens; `none` to place it with `class`.",
+      description:
+        "Which side of its trigger it opens on, flipping to the other where there's no room; `none` to place it with `class`.",
     },
     { name: "shortcut", type: "string[]", description: "Keys shown after its text." },
     { name: "children", type: "JSX.Element", description: "A few words." },

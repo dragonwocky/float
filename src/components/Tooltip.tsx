@@ -28,7 +28,7 @@ export default function Tooltip(
   props: ParentProps<{
     id: string;
     // none is placed by its class
-    side?: "top" | "bottom" | "right" | "none";
+    side?: "top" | "bottom" | "left" | "right" | "none";
     shortcut?: string[];
     class?: Class;
   }>,
@@ -45,7 +45,9 @@ export default function Tooltip(
         {
           top: "mb-1.5 open:[position-area:block-start] open:[position-try-fallbacks:flip-block]",
           bottom: "mt-1.5 open:[position-area:block-end] open:[position-try-fallbacks:flip-block]",
+          // a Sidebar item's is clear of the bar's edge, a step beyond its own padding
           right: "ml-5 open:[position-area:inline-end] open:[position-try-fallbacks:flip-inline]",
+          left: "mr-1.5 open:[position-area:inline-start] open:[position-try-fallbacks:flip-inline]",
           none: "",
         }[props.side ?? "bottom"],
         props.shortcut && "pr-1",
