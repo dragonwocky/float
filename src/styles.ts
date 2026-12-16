@@ -85,10 +85,17 @@ const pads = {
 
 // a card on the page, or an overlay above it. its Inners, and components drawn in it, round
 // their corners with rounded-(--fl-inner), so they're concentric with it
-const surfaceClass = (props: { overlay?: boolean; table?: boolean; pad?: keyof typeof pads }) => [
+const surfaceClass = (props: {
+  overlay?: boolean;
+  table?: boolean;
+  inverse?: boolean;
+  pad?: keyof typeof pads;
+}) => [
   "surface rounded-lg bg-fl-raised [--fl-radius:var(--radius-lg)]",
   "[--fl-inner:max(0px,calc(var(--fl-radius)-var(--fl-pad)-var(--fl-edge)))]",
   pads[props.pad ?? "none"],
+  // in the other colour scheme, with its own text colour as what's inherited is the page's
+  props.inverse && "inverse text-fl-fg",
   // a border on the page, or a ring with a shadow above it, never both
   props.overlay
     ? "ring ring-fl-border shadow-xs dark:shadow-md [--fl-edge:0px]"
@@ -101,7 +108,8 @@ const surfaceClass = (props: { overlay?: boolean; table?: boolean; pad?: keyof t
               "in-[.surface]:not-in-[dialog]:border-transparent in-[.surface]:not-in-[dialog]:bg-transparent",
               "in-[[data-bleed]]:rounded-none in-[[data-bleed]]:border-x-0",
             ]
-          : "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
+          : // an inverse one stands out from the card it's in
+            !props.inverse && "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
       ],
 ];
 

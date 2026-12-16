@@ -14,6 +14,13 @@ export default {
       description: "Above the page, as a dialog, menu or tooltip is.",
     },
     {
+      name: "inverse",
+      type: "boolean",
+      default: "false",
+      description:
+        "In the other colour scheme, e.g. dark on a light page, with everything in it drawn to match.",
+    },
+    {
       name: "pad",
       type: '"none" | "tight" | "normal" | "loose"',
       default: '"none"',

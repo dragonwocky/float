@@ -7,6 +7,8 @@ import type { Class } from "../types";
 export default function Surface(
   props: ParentProps<{
     overlay?: boolean;
+    // in the other colour scheme, e.g. dark on a light page
+    inverse?: boolean;
     pad?: keyof typeof pads;
     // a header above what's in it, ruled off, with a note beside it
     title?: string;
@@ -20,7 +22,13 @@ export default function Surface(
       when={props.title}
       fallback={<div class={[surfaceClass(props), "text-sm", props.class]}>{props.children}</div>}
     >
-      <div class={[surfaceClass({ overlay: props.overlay }), "text-sm", props.class]}>
+      <div
+        class={[
+          surfaceClass({ overlay: props.overlay, inverse: props.inverse }),
+          "text-sm",
+          props.class,
+        ]}
+      >
         <div class="flex flex-wrap items-baseline gap-x-3 px-6 py-4 border-b border-fl-border">
           <span class="font-medium">{props.title}</span>
           <span class="text-fl-muted">{props.description}</span>

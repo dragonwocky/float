@@ -27,13 +27,19 @@
 @source "./styles.ts";
 
 /* the device's scheme, until one's chosen, which adds .light or .dark to the root: so it's
-   right before any script runs, and follows the device as it changes */
+   right before any script runs, and follows the device as it changes. within an .inverse, the
+   other one */
 @custom-variant dark {
-  &:where(.dark, .dark *) {
+  &:where(.dark, .dark *:not(.inverse, .inverse *), .light .inverse, .light .inverse *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where(:not(.light, .light *)) {
+    &:where(:not(.light, .light *, .inverse, .inverse *)) {
+      @slot;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    &:where(:root:not(.dark) .inverse, :root:not(.dark) .inverse *) {
       @slot;
     }
   }
@@ -73,7 +79,8 @@
   --fl-accent: #0de0af;
 }
 
-:root {
+:root,
+.inverse {
   /* only its tint is kept, so any base is as readable;
      in oklab, as chromium drops the hue of greys in oklch */
   --fl-neutral: oklab(
@@ -107,7 +114,8 @@
   );
 }
 
-:root {
+:root,
+.inverse {
   color-scheme: light;
   --fl-canvas: color-mix(in oklab, var(--fl-neutral) 3%, white);
   --fl-surface: color-mix(in oklab, var(--fl-neutral) 7%, white);
