@@ -36,7 +36,12 @@ type Option = {
   label: string;
   icon?: () => JSX.Element;
   disabled?: boolean;
+  // the heading it's listed under, with the others of its group, in the order each first appears
+  group?: string;
 };
+
+// a group's heading, as a Menu's
+const groupHeading = "px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted";
 
 // an option's icon or image, a line tall so it centres on its label, and copied into the button
 // a multiple select's last option, which chooses all of them or none
@@ -101,6 +106,16 @@ export default function Select(
         ),
     ),
     matches = (option: (typeof props.options)[number]) => !searchable() || matching().has(option),
+    // the options under each group's heading, in the order each first appears; those without
+    // one first, under none
+    sections = createMemo(() => {
+      const by = new Map<string | undefined, Option[]>([[undefined, []]]);
+      for (const option of options()) {
+        if (!by.has(option.group)) by.set(option.group, []);
+        by.get(option.group)!.push(option);
+      }
+      return [...by].map(([label, options]) => ({ label, options }));
+    }),
     values = createMemo(() => props.values),
     chosen = createMemo(() => options().filter(({ value }) => values()?.includes(value))),
     selected = createMemo(() =>
@@ -422,36 +437,85 @@ export default function Select(
           onKeyDown={onListKeyDown}
           class="outline-none"
         >
-          <For each={options()} keyed={(option) => option.value}>
-            {(option) => (
-              <div
-                id={optionId(option())}
-                role="option"
-                aria-selected={isChosen(option()) ? "true" : "false"}
-                aria-disabled={option().disabled ? "true" : undefined}
-                hidden={!matches(option())}
-                // keeps focus in the filter
-                onPointerDown={(event) => event.preventDefault()}
-                onPointerMove={() => !option().disabled && setActive(option())}
-                onClick={() => pick(option())}
-                class={[
-                  // as a Palette's rows, and a styled select's options
-                  "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
-                  "aria-disabled:opacity-50 aria-disabled:cursor-default",
-                  active() === option() && "bg-fl-selected",
-                ]}
+          <For each={sections()} keyed={(section) => section.label ?? ""}>
+            {(section) => (
+              <Show
+                when={section().label}
+                fallback={
+                  <For each={section().options} keyed={(option) => option.value}>
+                    {(option) => (
+                      <div
+                        id={optionId(option())}
+                        role="option"
+                        aria-selected={isChosen(option()) ? "true" : "false"}
+                        aria-disabled={option().disabled ? "true" : undefined}
+                        hidden={!matches(option())}
+                        // keeps focus in the filter
+                        onPointerDown={(event) => event.preventDefault()}
+                        onPointerMove={() => !option().disabled && setActive(option())}
+                        onClick={() => pick(option())}
+                        class={[
+                          // as a Palette's rows, and a styled select's options
+                          "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
+                          "aria-disabled:opacity-50 aria-disabled:cursor-default",
+                          active() === option() && "bg-fl-selected",
+                        ]}
+                      >
+                        <Show when={option().icon}>
+                          {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                        </Show>
+                        <span class="grow">{option().label}</span>
+                        <span
+                          aria-hidden="true"
+                          class={["text-fl-accent", !isChosen(option()) && "invisible"]}
+                        >
+                          ✓
+                        </span>
+                      </div>
+                    )}
+                  </For>
+                }
               >
-                <Show when={option().icon}>
-                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                </Show>
-                <span class="grow">{option().label}</span>
-                <span
-                  aria-hidden="true"
-                  class={["text-fl-accent", !isChosen(option()) && "invisible"]}
-                >
-                  ✓
-                </span>
-              </div>
+                {(label) => (
+                  <div role="group" aria-label={label()} hidden={!section().options.some(matches)}>
+                    <div aria-hidden="true" class={groupHeading}>
+                      {label()}
+                    </div>
+                    <For each={section().options} keyed={(option) => option.value}>
+                      {(option) => (
+                        <div
+                          id={optionId(option())}
+                          role="option"
+                          aria-selected={isChosen(option()) ? "true" : "false"}
+                          aria-disabled={option().disabled ? "true" : undefined}
+                          hidden={!matches(option())}
+                          // keeps focus in the filter
+                          onPointerDown={(event) => event.preventDefault()}
+                          onPointerMove={() => !option().disabled && setActive(option())}
+                          onClick={() => pick(option())}
+                          class={[
+                            // as a Palette's rows, and a styled select's options
+                            "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 min-h-9 px-3 text-sm/5 text-fl-fg cursor-pointer",
+                            "aria-disabled:opacity-50 aria-disabled:cursor-default",
+                            active() === option() && "bg-fl-selected",
+                          ]}
+                        >
+                          <Show when={option().icon}>
+                            {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                          </Show>
+                          <span class="grow">{option().label}</span>
+                          <span
+                            aria-hidden="true"
+                            class={["text-fl-accent", !isChosen(option()) && "invisible"]}
+                          >
+                            ✓
+                          </span>
+                        </div>
+                      )}
+                    </For>
+                  </div>
+                )}
+              </Show>
             )}
           </For>
         </div>
@@ -609,32 +673,80 @@ export default function Select(
               </Show>
               <Show when={options().length} fallback={<option value="">{props.empty}</option>}>
                 {/* keyed, as replacing the chosen one makes browsers choose the first */}
-                <For each={options()} keyed={(option) => option.value}>
-                  {(option) => (
-                    <option
-                      value={option().value}
-                      selected={
-                        values()?.includes(option().value) ?? option().value === props.value
+                <For each={sections()} keyed={(section) => section.label ?? ""}>
+                  {(section) => (
+                    <Show
+                      when={section().label}
+                      fallback={
+                        <For each={section().options} keyed={(option) => option.value}>
+                          {(option) => (
+                            <option
+                              value={option().value}
+                              selected={
+                                values()?.includes(option().value) ?? option().value === props.value
+                              }
+                              hidden={!matches(option())}
+                              disabled={option().disabled}
+                              class={[
+                                // as a Palette's rows: 36px, rounded as they are, a pixel less than the dropdown
+                                "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
+                                "disabled:opacity-50 disabled:cursor-default",
+                                "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
+                                "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
+                                // what enter chooses from the filter
+                                query()
+                                  && first() === option()
+                                  && "group-has-[input:focus]:bg-fl-selected",
+                                // multiple selects' are checkboxes otherwise
+                                "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
+                              ]}
+                            >
+                              <Show when={option().icon}>
+                                {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                              </Show>
+                              {option().label}
+                            </option>
+                          )}
+                        </For>
                       }
-                      hidden={!matches(option())}
-                      disabled={option().disabled}
-                      class={[
-                        // as a Palette's rows: 36px, rounded as they are, a pixel less than the dropdown
-                        "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
-                        "disabled:opacity-50 disabled:cursor-default",
-                        "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
-                        "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
-                        // what enter chooses from the filter
-                        query() && first() === option() && "group-has-[input:focus]:bg-fl-selected",
-                        // multiple selects' are checkboxes otherwise
-                        "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
-                      ]}
                     >
-                      <Show when={option().icon}>
-                        {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                      </Show>
-                      {option().label}
-                    </option>
+                      {(label) => (
+                        <optgroup label={label()} hidden={!section().options.some(matches)}>
+                          <legend class={groupHeading}>{label()}</legend>
+                          <For each={section().options} keyed={(option) => option.value}>
+                            {(option) => (
+                              <option
+                                value={option().value}
+                                selected={
+                                  values()?.includes(option().value)
+                                  ?? option().value === props.value
+                                }
+                                hidden={!matches(option())}
+                                disabled={option().disabled}
+                                class={[
+                                  // as a Palette's rows: 36px, rounded as they are, a pixel less than the dropdown
+                                  "rounded-[calc(var(--radius-lg)-1px)] flex items-center gap-3 px-3 py-2 text-sm/5 text-fl-fg cursor-pointer",
+                                  "disabled:opacity-50 disabled:cursor-default",
+                                  "not-disabled:hover:bg-fl-selected focus-visible:bg-fl-selected outline-none",
+                                  "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
+                                  // what enter chooses from the filter
+                                  query()
+                                    && first() === option()
+                                    && "group-has-[input:focus]:bg-fl-selected",
+                                  // multiple selects' are checkboxes otherwise
+                                  "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
+                                ]}
+                              >
+                                <Show when={option().icon}>
+                                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                                </Show>
+                                {option().label}
+                              </option>
+                            )}
+                          </For>
+                        </optgroup>
+                      )}
+                    </Show>
                   )}
                 </For>
               </Show>

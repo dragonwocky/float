@@ -21,9 +21,9 @@ export default {
     },
     {
       name: "options",
-      type: "{ value, label, icon?, disabled? }[]",
+      type: "{ value, label, icon?, disabled?, group? }[]",
       description:
-        "What can be chosen. `icon` returns an icon, or a small `<img>`, e.g. a flag, shown before the label, and in the button once it's chosen.",
+        "What can be chosen. `icon` returns an icon, or a small `<img>`, e.g. a flag, shown before the label, and in the button once it's chosen. `group` lists it under that heading, with the rest of its group, in the order each group first appears.",
     },
     { name: "value", type: "string", description: "The chosen option, for picking one." },
     {

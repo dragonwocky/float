@@ -20,6 +20,7 @@
 
 ### Added
 
+- Select: an option's `group`, listing it under that heading with the rest of its group, as a Menu's groups are.
 - Toaster: a toast's `action`, a button beside its message, e.g. Undo, which closes it once clicked; `duration`, closing it after that long, paused while it's hovered or focused; and `toast.promise(promise, { loading, success, error })`, with a Spinner until it's settled, then what came of it.
 - Table: a `caption` under it, e.g. a count; and for a column, `align: "end"`, lining its heading and cells up on the right, `heading`, drawn in place of its label, e.g. a Checkbox that selects every row, and `footer`, its cell in a row under the rest, e.g. a total.
 - Tabs: `orientation="vertical"`, a column beside the panel, moved through with the up and down arrow keys; a tab's `icon`, before its label; and `disabled` tabs, shown but skipped.
