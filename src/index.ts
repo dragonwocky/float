@@ -71,6 +71,8 @@ export { default as Progress } from "./components/Progress";
 export * from "./components/Progress";
 export { default as Radios } from "./components/Radios";
 export * from "./components/Radios";
+export { default as ScrollArea } from "./components/ScrollArea";
+export * from "./components/ScrollArea";
 export { default as Route } from "./components/Route";
 export * from "./components/Route";
 export { default as Search } from "./components/Search";
