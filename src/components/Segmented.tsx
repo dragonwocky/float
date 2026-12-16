@@ -35,7 +35,8 @@ export default function Segmented(
         class={[
           // as tall as other fields
           "relative inline-flex h-10 gap-1 p-0.5 rounded-lg border",
-          props.error ? dangerEdge : "border-fl-control",
+          props.error ? dangerEdge : "border-transparent contrast-more:border-fl-control",
+          "bg-fl-fg/8",
           indicatorClass,
           chosen() < 0 && "before:hidden",
         ]}

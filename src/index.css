@@ -142,8 +142,8 @@
   --fl-surface: color-mix(in oklab, var(--fl-neutral) 7%, white);
   --fl-raised: var(--fl-canvas);
   --fl-border: color-mix(in oklab, var(--fl-neutral) 18%, white);
-  /* a control's edge, e.g. a field's or an unchecked box's: firmer than a card's border, and
-     3:1 with prefers-contrast: more */
+  /* an unchecked box's or a drop zone's edge, firmer than a card's border; a field's too, with
+     prefers-contrast: more, as otherwise it's filled, not edged */
   --fl-control: color-mix(in oklab, var(--fl-neutral) 55%, white);
   --fl-fg: color-mix(in oklab, var(--fl-neutral) 25%, black);
   /* fg, muted then subtle, each readable as 14px text on any surface */

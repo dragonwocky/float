@@ -82,16 +82,14 @@
 
 ### Changed
 
-- ButtonGroup: its fields drop their edges, so they're filled as its Buttons are; an invalid one's edge stays red.
 - Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
-- `--fl-control`, a field's or an unchecked box's edge, is softer: about 2:1 on any surface, from 3:1. With `prefers-contrast: more` it's stronger still, as before.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
 - Table: `empty` can be anything, e.g. why there are no rows and a Button that adds the first, where it was a string.
 - Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
-- Theme: a new `--fl-control`, at 3:1 on any surface, edges fields, Select, Date, Segmented, FileDrop, and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
+- Fields are filled, without an edge, as the page has edges enough in its cards, tables and lists: Input, Textarea, Select, Combobox, Date and Segmented, alone or in a ButtonGroup. An invalid one's edge is red, as before. Theme: a new `--fl-control`, about 2:1 on any surface, edges FileDrop and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1, and fields with `prefers-contrast: more`. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
 - Avatar: without a picture, the initials of someone's first and last names, on a colour from their name, so people are told apart, where it was one initial on the same grey for everyone. AvatarGroup overlaps them by 3px, clear of their initials.
 - Fields: a hint stays with an error, under it, and the field is described by both, where the error took the hint's place, e.g. hiding a password's rules once it was wrong.
 - Tabs: only the chosen tab is a stop for Tab, as the ARIA tabs pattern has it, where each was; arrow keys move between them.

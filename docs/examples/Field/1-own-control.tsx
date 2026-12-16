@@ -17,9 +17,10 @@ export default function OwnControl() {
       {(control) => (
         <div
           class={[
-            "flex items-center gap-1 h-8 px-3 rounded-md border border-fl-border bg-fl-raised dark:bg-transparent text-sm/5",
+            // drawn as float's own fields are: filled, edged only when invalid
+            "flex items-center gap-2 h-10 px-4 rounded-md border border-transparent bg-fl-fg/8 hover:bg-fl-fg/12 text-sm/5 cursor-text",
             "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
-            "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
+            "has-aria-invalid:border-fl-danger has-aria-invalid:outline-fl-danger",
           ]}
         >
           <span aria-hidden="true" class="text-fl-muted">

@@ -20,8 +20,6 @@ export default function ButtonGroup(
       class={[
         // the gap lets what's behind show between them, as a line
         "inline-flex w-fit gap-px",
-        // its fields drop their edges, so they're filled as its Buttons are; an invalid one's stays red
-        "[&_.border-fl-control]:border-transparent",
         // members are its children but tooltips, which are popovers; what's squared is each one's
         // edge, rounded-md, itself or inside it, as an Input's or a Select's is inside its Field
         props.orientation === "vertical"

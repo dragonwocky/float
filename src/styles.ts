@@ -69,10 +69,11 @@ const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
   // the outline covers the border, rather than going around it
   "border focus-visible:-outline-offset-1",
-  // filled as a secondary Button, edged faintly; a box around a disabled one doesn't hover
+  // filled as a secondary Button; a box around a disabled one doesn't hover
   neutralFill,
   "has-disabled:hover:bg-fl-fg/8",
-  error ? [dangerEdge, "outline-fl-danger"] : "border-fl-control",
+  // filled, not edged, as the page has edges enough; an edge only for more contrast, or in red
+  error ? [dangerEdge, "outline-fl-danger"] : "border-transparent contrast-more:border-fl-control",
   // disabled, it fades to half, as every disabled control does; has-, for a field drawn around one
   "disabled:opacity-50 disabled:cursor-default has-disabled:opacity-50 has-disabled:cursor-default",
   // a colour input's swatch fills it, to its rounded corners inside the border
