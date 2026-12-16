@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { createUniqueId, type ParentProps } from "solid-js";
+import { createUniqueId, useContext, type ParentProps } from "solid-js";
 
 import InMenu, { InMenuList } from "./InMenu";
 import { Panel } from "./Popover";
@@ -18,35 +18,99 @@ const native = "focusGroup" in HTMLElement.prototype;
 
 // a list of commands and links, and what the button that opens it needs: Menu's own, or another
 // component's, e.g. a Profile. made once, in that component. it opens beside its anchor's style,
-// the button or what's seen of it, e.g. a Profile's card inside the Sidebar's padding
-const createMenu = (items: () => JSX.Element) => {
+// the button or what's seen of it, e.g. a Profile's card inside the Sidebar's padding. a
+// submenu, in another's list, opens at its side; a ContextMenu has no button, and opens at a
+// point it gives, with show
+const createMenu = (
+  items: () => JSX.Element,
+  options: {
+    // the list a submenu's in, which closes with it once an item's chosen
+    parent?: { close: () => void } | null;
+    point?: () => HTMLElement | undefined;
+    // names it, without a trigger whose text does
+    label?: string;
+  } = {},
+) => {
   const id = createUniqueId();
   let $trigger: HTMLElement | undefined,
     $menu: HTMLElement | undefined,
+    $list: HTMLElement | undefined,
+    // where focus goes back to when it closes, without a trigger, e.g. a ContextMenu's
+    $return: HTMLElement | undefined,
     // only keyboard opens move focus into the menu
-    byPointer = false;
+    byPointer = false,
+    // what's been typed to jump to an item, cleared after a pause
+    typed = "",
+    pause: ReturnType<typeof setTimeout> | undefined;
+  // its own items, not those of a submenu in it
   const entries = () =>
       [...($menu?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter(
-        (item) => !item.hasAttribute("disabled"),
+        (item) => !item.hasAttribute("disabled") && item.closest("[popover]") === $menu,
       ),
-    close = () => {
+    // its own, back to what opened it, e.g. a submenu's, by the left arrow key
+    back = () => {
       $menu?.hidePopover();
-      $trigger?.focus({ focusVisible: false } as FocusOptions);
+      ($trigger ?? $return)?.focus({ focusVisible: false } as FocusOptions);
+    },
+    // once an item's chosen: the menus it's in too, which hide those open in them
+    close = () => (options.parent ? options.parent.close() : back()),
+    // the next item from the focused one whose text starts with what's been typed
+    jump = (all: HTMLElement[], at: number, key: string) => {
+      clearTimeout(pause);
+      pause = setTimeout(() => (typed = ""), 500);
+      typed += key.toLowerCase();
+      // a key pressed again steps through the items it starts
+      const from = typed.length === 1 || typed === key.repeat(typed.length) ? at + 1 : at,
+        query = typed === key.repeat(typed.length) ? key.toLowerCase() : typed;
+      return [...all.slice(from), ...all.slice(0, from)].find((item) =>
+        item.textContent?.trim().toLowerCase().startsWith(query),
+      );
     },
     onKeyDown = (event: KeyboardEvent) => {
       const all = entries(),
         at = all.indexOf(document.activeElement as HTMLElement),
-        last = all.length - 1,
-        next = {
-          Home: 0,
-          End: last,
-          ...(native ? {} : { ArrowDown: at < last ? at + 1 : 0, ArrowUp: at > 0 ? at - 1 : last }),
-        }[event.key];
-      if (next === undefined || at < 0) return;
+        last = all.length - 1;
+      // on the list itself, e.g. a ContextMenu's opened by a click: arrows go to either end
+      if (at < 0 && event.target === event.currentTarget) {
+        const end = { ArrowDown: all[0], Home: all[0], ArrowUp: all[last], End: all[last] }[
+          event.key
+        ];
+        if (end) {
+          event.preventDefault();
+          end.focus();
+        }
+        return;
+      }
+      if (at < 0) return;
+      if (options.parent && event.key === "ArrowLeft") {
+        event.preventDefault();
+        event.stopPropagation();
+        return back();
+      }
+      const printable =
+          event.key.length === 1
+          && event.key !== " "
+          && !event.ctrlKey
+          && !event.metaKey
+          && !event.altKey,
+        next = printable
+          ? jump(all, at, event.key)
+          : all[
+              {
+                Home: 0,
+                End: last,
+                ...(native
+                  ? {}
+                  : { ArrowDown: at < last ? at + 1 : 0, ArrowUp: at > 0 ? at - 1 : last }),
+              }[event.key] ?? -1
+            ];
+      if (!next) return;
       event.preventDefault();
-      all[next]?.focus();
+      next.focus();
     };
 
+  // a submenu's opens with the arrow towards where it opens, as a menu's opens downwards
+  const opener = options.parent ? "ArrowRight" : "ArrowDown";
   const trigger = {
     ref: (el: HTMLElement) => ($trigger = el),
     id: `${id}-trigger`,
@@ -57,8 +121,9 @@ const createMenu = (items: () => JSX.Element) => {
     command: "toggle-popover" as const,
     onPointerDown: () => (byPointer = true),
     onKeyDown: (event: KeyboardEvent) => {
-      if (event.key !== "ArrowDown") return;
+      if (event.key !== opener) return;
       event.preventDefault();
+      event.stopPropagation();
       if ($menu?.matches(":popover-open")) entries()[0]?.focus();
       else $trigger?.click();
     },
@@ -66,38 +131,58 @@ const createMenu = (items: () => JSX.Element) => {
 
   const anchor = { "anchor-name": `--${id}` };
 
+  // opens it without a trigger, e.g. at a ContextMenu's point; focus goes back to from
+  const show = (from: HTMLElement | undefined, pointer: boolean) => {
+    $return = from;
+    byPointer = pointer;
+    if ($menu?.matches(":popover-open")) $menu.hidePopover();
+    $menu?.showPopover();
+    // without a trigger to keep it, focus is on the list, so keys reach it
+    if (pointer) $list?.focus({ focusVisible: false } as FocusOptions);
+  };
+
   // straight after its trigger, so it's read next
   const list = (
     <Panel
       ref={(el) => ($menu = el)}
       id={`${id}-menu`}
       anchor={`--${id}`}
-      trigger={() => $trigger}
+      trigger={() => $trigger ?? options.point?.()}
+      side={options.parent ? "beside" : undefined}
       onToggle={(open) => {
         if (open && !byPointer) entries()[0]?.focus();
+        // closed by a click outside or Escape, without a trigger to go back to
+        else if (!open && !$trigger && $return && !document.activeElement?.closest("[popover]"))
+          $return.focus({ focusVisible: false } as FocusOptions);
         byPointer = false;
       }}
       // padded as a Select's dropdown
       class="p-1.75 min-w-48 max-w-[calc(100vw-1rem)]"
     >
       <div
+        ref={(el) => ($list = el)}
+        tabindex={options.point ? -1 : undefined}
         focusgroup="menu nomemory"
         role={native ? undefined : "menu"}
-        aria-labelledby={`${id}-trigger`}
+        aria-labelledby={options.point ? undefined : `${id}-trigger`}
+        aria-label={options.label}
         onKeyDown={onKeyDown}
-        class="flex flex-col"
+        class="flex flex-col outline-none"
       >
         <InMenuList value={{ close, role: native ? undefined : "menuitem" }}>{items()}</InMenuList>
       </div>
     </Panel>
   );
-  return { trigger, anchor, list };
+  return { trigger, anchor, list, show };
 };
 
 // a list of commands and links, its children, e.g. Buttons, opened by its trigger, a Button, and
-// moved through with arrow keys
+// moved through with arrow keys or by typing an item's first letters. among another's items,
+// it's a submenu, opened at its side
 export default function Menu(props: ParentProps<{ trigger: JSX.Element }>) {
-  const { trigger, anchor, list } = createMenu(() => props.children);
+  const { trigger, anchor, list } = createMenu(() => props.children, {
+    parent: useContext(InMenuList),
+  });
   return (
     <>
       <InMenu value={{ ...trigger, style: anchor }}>{props.trigger}</InMenu>
