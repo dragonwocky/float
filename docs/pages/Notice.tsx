@@ -33,6 +33,13 @@ export default {
       type: "() => void",
       description: "Called as it's dismissed, e.g. to remember not to show it again.",
     },
+    {
+      name: "live",
+      type: "boolean",
+      default: "false",
+      description:
+        "Announced as it appears, e.g. a sync that just failed: a `danger` one interrupts, others wait. Without it, it's read where it's reached, as any text is, for one that's there from the start.",
+    },
     { name: "children", type: "JSX.Element", description: "More detail, and what to do about it." },
     { name: "class", type: "Class", description: "For size and position." },
   ],

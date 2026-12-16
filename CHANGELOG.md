@@ -4,6 +4,7 @@
 
 ### Breaking
 
+- Notice: announced only with `live`, where every one was a status, or an alert for danger, even when it was there from the start. Give `live` to one that appears in answer to something, e.g. a failed sync.
 - Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.
 - Toasts is renamed Toaster: render `<Toaster />`. `toast(message, tone, description)` is now `toast(message, { description })` for neutral, and `toast.info`, `toast.success`, `toast.warning` and `toast.danger` for the tones; each returns what closes it.
 - Fields share one set of props, `FieldProps`: `label`, `hideLabel`, `optional`, `hint` and `error`, spread onto Field. Select is drawn in a Field, so its hint and error are a Field's.

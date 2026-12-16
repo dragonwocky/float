@@ -54,7 +54,13 @@ export default function ConfirmDelete() {
           }
         }}
       >
-        <Show when={failed()}>{(message) => <Notice tone="danger">{message()}</Notice>}</Show>
+        <Show when={failed()}>
+          {(message) => (
+            <Notice tone="danger" live>
+              {message()}
+            </Notice>
+          )}
+        </Show>
         <Input
           label={`Type ${name} to confirm`}
           value={typed()}

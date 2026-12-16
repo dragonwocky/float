@@ -46,6 +46,9 @@ export default function Notice(
     dismissable?: boolean;
     // called as it's dismissed, e.g. to remember not to show it again
     onDismiss?: () => void;
+    // announced as it appears, e.g. a failed sync, as an alert for danger; one that's there from
+    // the start is read where it's reached instead
+    live?: boolean;
     class?: Class;
   }>,
 ) {
@@ -84,8 +87,8 @@ export default function Notice(
   return (
     <Show when={!dismissed()}>
       <div
-        // a danger notice shown later interrupts; any other is read when it's reached
-        role={props.tone === "danger" ? "alert" : "status"}
+        // a live danger notice interrupts; any other live one is read once it's quiet
+        role={props.live ? (props.tone === "danger" ? "alert" : "status") : undefined}
         class={[
           surfaceClass({}),
           props.bleed
