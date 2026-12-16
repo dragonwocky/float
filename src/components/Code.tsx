@@ -27,7 +27,7 @@ console.assert(underlay("a  b\n  c ") === " ·· \n·· ·", "dots only on runs 
 // a block of code, highlighted, with a button to copy it
 export default function Code(
   props: CodeProps & {
-    code: string;
+    value: string;
     // when given, a button toggles an inline diff against this earlier version
     diff?: string;
     // show an otherwise invisible empty line after a trailing newline
@@ -39,18 +39,18 @@ export default function Code(
   const words = useLocale();
   let $code: HTMLElement | undefined;
   const [comparing, setComparing] = createSignal(false),
-    trailingNewline = () => !!props.showTrailingNewline && props.code.endsWith("\n"),
+    trailingNewline = () => !!props.showTrailingNewline && props.value.endsWith("\n"),
     warnings = createWarnings(
-      () => props.code,
+      () => props.value,
       () => [...levelled(props)],
     ),
     // a trailing newline adds no line to a pre
     currentLines = createMemo(
-      () => props.code.replace(/\n$/, "").split("\n").length + Number(trailingNewline()),
+      () => props.value.replace(/\n$/, "").split("\n").length + Number(trailingNewline()),
     ),
     shown = createDiff({
       before: () => props.diff,
-      after: () => props.code,
+      after: () => props.value,
       active: comparing,
       marks: () => props.marks,
     }),
@@ -59,7 +59,7 @@ export default function Code(
     () =>
       [
         comparing(),
-        props.code,
+        props.value,
         warnings.warnings(),
         props.lang,
         props.languages,
@@ -86,6 +86,7 @@ export default function Code(
       // the code's focus outlines the whole card, not its file tabs' or copy button's
       frameClass="has-[[data-code]:focus-visible]:outline-2 -outline-offset-1 outline-fl-accent"
       {...props}
+      code={props.value}
       bleed
       lines={lines()}
       // in the version each line is from, so a removed line and the one added in its place share one
@@ -156,7 +157,7 @@ export default function Code(
                   class="[grid-area:1/1] select-none pointer-events-none"
                   style={{ color: dots }}
                 >
-                  {underlay(props.code)}
+                  {underlay(props.value)}
                 </span>
               </Show>
               <code
@@ -166,7 +167,7 @@ export default function Code(
                   trailingNewline() && "after:block after:h-6 after:select-none after:content-['']",
                 ]}
               >
-                {props.code}
+                {props.value}
               </code>
             </span>
           </pre>

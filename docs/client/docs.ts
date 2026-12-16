@@ -61,7 +61,7 @@ const order = [
   ["Heading", "Title", "Text", "Link", "Bullets", "Numbers", "Kbd", "Code", "Icon"],
   ["Avatar", "AvatarGroup"],
   ["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu"],
-  ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "Search"],
+  ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "SecretInput", "Search"],
   ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
   ["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
   ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],

@@ -13,7 +13,7 @@ export default function Example(props: { example: ExampleType }) {
     id = untrack(() => `${slug(props.example.dir)}-${props.example.name}`);
   return (
     // without a preview, e.g. the shell's own, its code alone
-    <Show when={props.example.render} fallback={<Code code={props.example.source} lang="tsx" />}>
+    <Show when={props.example.render} fallback={<Code value={props.example.source} lang="tsx" />}>
       <Tabs
         label={props.example.title}
         tabs={[
@@ -37,7 +37,7 @@ export default function Example(props: { example: ExampleType }) {
           {
             id: `${id}-code`,
             label: "Code",
-            content: () => <Code code={props.example.source} lang="tsx" />,
+            content: () => <Code value={props.example.source} lang="tsx" />,
           },
         ]}
       />

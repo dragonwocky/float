@@ -32,7 +32,7 @@ export default function DocSection(props: { doc: Doc & { name: string } }) {
             )}
           </Show>
           <Code
-            code={doc().imports ?? `import { ${doc().name} } from "@dragonwocky/float";`}
+            value={doc().imports ?? `import { ${doc().name} } from "@dragonwocky/float";`}
             lang="ts"
             lineNumbers={false}
           />

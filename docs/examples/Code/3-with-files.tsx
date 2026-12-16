@@ -22,7 +22,7 @@ export default function WithFiles() {
       filename={filename()}
       setFilename={setFilename}
       lang={filename() === "Caddyfile" ? undefined : "yaml"}
-      code={files[filename()]}
+      value={files[filename()]}
     />
   );
 }

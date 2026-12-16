@@ -1,4 +1,4 @@
-import { Button, Secret, Stack } from "@dragonwocky/float";
+import { Button, SecretInput, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function RevealAll() {
@@ -7,19 +7,19 @@ export default function RevealAll() {
     [all, setAll] = createSignal(false);
   return (
     <Stack gap="group" class="max-w-sm">
-      <Secret
+      <SecretInput
         label="Stripe key"
         value={stripe()}
         setValue={setStripe}
         revealed={all() || undefined}
       />
-      <Secret
+      <SecretInput
         label="Webhook secret"
         value={webhook()}
         setValue={setWebhook}
         revealed={all() || undefined}
       />
-      <Secret label="New token" placeholder="Paste a token" hint="Shown while it's empty." />
+      <SecretInput label="New token" placeholder="Paste a token" hint="Shown while it's empty." />
       <Button onClick={() => setAll(!all())}>{all() ? "Hide all" : "Reveal all"}</Button>
     </Stack>
   );

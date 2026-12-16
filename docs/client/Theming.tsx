@@ -189,7 +189,7 @@ export default function Theming() {
           </Text>
           <Code
             lang="css"
-            code={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
+            value={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
           />
           <Text>
             Dark mode is worked out from the same two, and follows the device's scheme in the

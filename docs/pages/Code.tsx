@@ -7,7 +7,7 @@ export default {
     "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines.",
   imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/float";',
   props: [
-    { name: "code", type: "string", description: "The code." },
+    { name: "value", type: "string", description: "The code." },
     {
       name: "diff",
       type: "string",

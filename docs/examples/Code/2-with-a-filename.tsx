@@ -10,5 +10,5 @@ const compose = `services:
       - ./Caddyfile:/etc/caddy/Caddyfile`;
 
 export default function WithAFilename() {
-  return <Code lang="yaml" filename="compose.yaml" code={compose} />;
+  return <Code lang="yaml" filename="compose.yaml" value={compose} />;
 }

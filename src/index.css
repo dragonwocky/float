@@ -24,6 +24,7 @@
 @source "./components";
 @source "./bar.tsx";
 @source "./group.tsx";
+@source "./reveal.tsx";
 @source "./code.tsx";
 @source "./highlight.ts";
 @source "./styles.ts";

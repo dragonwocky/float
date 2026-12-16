@@ -86,7 +86,7 @@ export default function GettingStarted() {
               Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
               icons.
             </Text>
-            <Code lang="sh" code={install} lineNumbers={false} />
+            <Code lang="sh" value={install} lineNumbers={false} />
           </Stack>
         </Stack>
       </section>
@@ -103,7 +103,7 @@ export default function GettingStarted() {
               filename={filename()}
               setFilename={setFilename}
               lang={files[filename()].lang}
-              code={files[filename()].code}
+              value={files[filename()].code}
             />
           </Stack>
         </Stack>

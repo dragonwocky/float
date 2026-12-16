@@ -15,7 +15,7 @@ export default function MarksWarningsAndSpaces() {
   return (
     <Code
       lang="yaml"
-      code={service}
+      value={service}
       marks={variables}
       warnings={[
         {

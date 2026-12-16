@@ -8,7 +8,7 @@ export default function CodeNotice() {
           lang="sh"
           filename="~/.bashrc"
           lineNumbers={false}
-          code={'export API_KEY="key_7f3a"'}
+          value={'export API_KEY="key_7f3a"'}
         />
       </Notice>
     </Stack>

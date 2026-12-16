@@ -80,7 +80,7 @@ export * from "./components/Route";
 export { default as Search } from "./components/Search";
 export * from "./components/Search";
 export { default as Secret } from "./components/Secret";
-export * from "./components/Secret";
+export { default as SecretInput } from "./components/SecretInput";
 export { default as Section } from "./components/Section";
 export * from "./components/Section";
 export { default as Segmented } from "./components/Segmented";

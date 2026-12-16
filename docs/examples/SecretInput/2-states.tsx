@@ -1,4 +1,4 @@
-import { Secret, Stack } from "@dragonwocky/float";
+import { SecretInput, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function States() {
@@ -6,7 +6,7 @@ export default function States() {
     [shown, setShown] = createSignal(false);
   return (
     <Stack gap="group" class="max-w-sm">
-      <Secret
+      <SecretInput
         label="GitHub token"
         value={token()}
         setValue={setToken}
@@ -16,14 +16,18 @@ export default function States() {
         revealed={shown()}
         setRevealed={setShown}
       />
-      <Secret label="Signing key" value="sk_9c1d" error="This key was revoked. Paste a new one." />
-      <Secret
+      <SecretInput
+        label="Signing key"
+        value="sk_9c1d"
+        error="This key was revoked. Paste a new one."
+      />
+      <SecretInput
         label="Value"
         revealable={false}
         placeholder="Paste a value"
         hint="Shown only while it's focused."
       />
-      <Secret label="Deploy key" value="dk_33a7" disabled />
+      <SecretInput label="Deploy key" value="dk_33a7" disabled />
     </Stack>
   );
 }
