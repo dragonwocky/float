@@ -23,7 +23,6 @@ export default function YourOwnLanguage() {
       value={vars()}
       setValue={setVars}
       lineNumbers={false}
-      renderSpaces={false}
     />
   );
 }

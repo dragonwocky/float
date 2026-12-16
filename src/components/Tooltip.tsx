@@ -1,8 +1,8 @@
-import { For, Show, type ParentProps } from "solid-js";
+import { Show, type ParentProps } from "solid-js";
 
 import { surfaceClass } from "../styles";
 import type { Class } from "../types";
-import Kbd from "./Kbd";
+import { KbdGroup } from "./Kbd";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -62,9 +62,7 @@ export default function Tooltip(
       {props.children}
       <Show when={props.shortcut}>
         {(keys) => (
-          <span class="flex gap-0.5">
-            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-          </span>
+          <KbdGroup keys={keys()} />
         )}
       </Show>
     </div>

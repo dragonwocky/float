@@ -13,15 +13,13 @@ const MASK = "••••••••";
 const createReveal = (props: {
   revealed?: boolean;
   setRevealed?: (revealed: boolean) => void;
-  revealable?: boolean;
 }) => {
   const [own, setOwn] = createSignal(false),
     revealed = () => props.revealed ?? own();
   return {
     revealed,
     // without a setter, a revealed prop decides alone, so there's no button to press
-    toggles: () =>
-      props.revealable !== false && (props.revealed === undefined || !!props.setRevealed),
+    toggles: () => props.revealed === undefined || !!props.setRevealed,
     toggle: () => {
       const next = !revealed();
       setOwn(next);

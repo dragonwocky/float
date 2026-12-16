@@ -193,13 +193,14 @@ export const withConflicts = (before: string, after: string) => {
 // a change still to resolve, by line: its markers, -1 for one that's missing
 export type Conflict = { open: number; split: number; close: number };
 
-// every change left between markers; a marker out of place is one too, so it's never saved
+// every change left between markers; a stray end is one too, so it's never saved. a lone
+// ======= isn't, as Markdown underlines headings with it
 export const conflictsIn = (code: string): Conflict[] => {
   const lines = code.split("\n"),
     found: Conflict[] = [];
   for (let i = 0; i < lines.length; i++) {
     const opens = lines[i].startsWith(OPEN),
-      stray = lines[i] === SPLIT || lines[i].startsWith(CLOSE);
+      stray = lines[i].startsWith(CLOSE);
     if (!opens && !stray) continue;
     if (stray) {
       found.push({ open: -1, split: -1, close: i });
@@ -230,7 +231,9 @@ export const conflictsIn = (code: string): Conflict[] => {
   );
   console.assert(conflictsIn(merged).length === 2, "finds each change");
   console.assert(
-    conflictsIn("a\n=======\nb").length === 1 && conflictsIn("<<<<<<< x\na").length === 1,
-    "a lone marker, or one with a label, is a conflict too",
+    conflictsIn("a\n>>>>>>>\nb").length === 1 && conflictsIn("<<<<<<< x\na").length === 1,
+    "a stray end, or an open with a label, is a conflict too",
+  );
+  console.assert(conflictsIn("Title\n=======\n").length === 0, "a Markdown heading isn't"
   );
 }

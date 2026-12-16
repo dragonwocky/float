@@ -269,10 +269,14 @@ export default function Canvas(
       centre(items, scale);
     };
   // starts with the items in view
-  createEffect(() => {
-    placed();
-    return untrack(bounds);
-  }, fit);
+  createEffect(
+    () => {
+      placed();
+      return untrack(bounds);
+    },
+    // after the effects run, as fit flushes the zoom before it scrolls, which it can't in one
+    (items) => queueMicrotask(() => fit(items)),
+  );
   return (
     <div
       class={[
@@ -293,7 +297,7 @@ export default function Canvas(
         // for the keys that zoom
         tabindex="0"
         role="group"
-        aria-label={`${props.label}, zoomable`}
+        aria-label={words.zoomable(props.label)}
         onKeyDown={onKeyDown}
         onTouchStart={onTouch}
         onTouchEnd={onTouch}

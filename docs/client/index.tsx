@@ -44,7 +44,7 @@ render(
       <Toaster />
       <Sidebar
         brand={
-          <Stack orientation="horizontal" gap="related" wrap={false} breakpoint="none">
+          <Stack orientation="horizontal" gap="related" wrap={false}>
             <img src={float} alt="float" class="size-4" />
             <Show when={!railed()}>
               <Badge>v{version}</Badge>
@@ -71,7 +71,7 @@ render(
           )}
         </For>
       </Sidebar>
-      <Page restore>
+      <Page>
         <Route pattern="*">
           <NotFound />
         </Route>

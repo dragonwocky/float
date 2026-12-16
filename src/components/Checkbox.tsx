@@ -1,28 +1,25 @@
 import Check from "@lucide/solid/icons/check";
 import Minus from "@lucide/solid/icons/minus";
-import { createUniqueId } from "solid-js";
+import { createUniqueId, Show } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
-import { Beside, described } from "./Field";
+import { Beside, described, Optional, type FieldProps } from "./Field";
 
 // a native checkbox, restyled, with its label beside it, which toggles it too; the icon only
 // draws the tick
-export default function Checkbox(props: {
-  label: string;
-  // for a checkbox whose purpose is clear from where it sits, e.g. selecting a table row
-  hideLabel?: boolean;
-  checked: boolean;
-  // half-ticked: filled with a dash, e.g. selecting all when only some are
-  mixed?: boolean;
-  setChecked?: (checked: boolean) => void;
-  // under its label, as an option's description is in Radios
-  hint?: string;
-  error?: string;
-  disabled?: boolean;
-  name?: string;
-  class?: Class;
-}) {
+export default function Checkbox(
+  // its hint is under its label, as an option's description is in Radios
+  props: FieldProps & {
+    checked: boolean;
+    // half-ticked: filled with a dash, e.g. selecting all when only some are
+    mixed?: boolean;
+    setChecked?: (checked: boolean) => void;
+    disabled?: boolean;
+    name?: string;
+    class?: Class;
+  },
+) {
   const id = createUniqueId();
   return (
     <label data-untrimmed class={["inline-flex", checkLabelClass, props.class]}>
@@ -70,8 +67,11 @@ export default function Checkbox(props: {
         />
       </span>
       <Beside id={id} hint={props.hint} error={props.error}>
-        <span data-bone="text" class={props.hideLabel && "sr-only"}>
-          {props.label}
+        <span class={props.hideLabel && "sr-only"}>
+          <span data-bone="text">{props.label}</span>
+          <Show when={props.optional}>
+            <Optional />
+          </Show>
         </span>
       </Beside>
     </label>

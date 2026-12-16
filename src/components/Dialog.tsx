@@ -1,21 +1,17 @@
-import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
 import type { Class } from "../types";
-import Button from "./Button";
 import Form from "./Form";
 import Heading from "./Heading";
-import Icon from "./Icon";
 import Modal from "./Modal";
 import ScrollArea from "./ScrollArea";
 import Stack from "./Stack";
 import Text from "./Text";
+import Dismiss from "./Dismiss";
 
-// a Modal of a Form: its title, what it's for, its fields, and its actions; named and described
-// by its title and description. one that can't be dismissed is an alert dialog, as it asks for
-// a choice before going on
+// a Modal of a Form; one that can't be dismissed is an alert dialog, as it needs a choice
 export default function Dialog(
   props: ParentProps<{
     open: boolean;
@@ -73,17 +69,12 @@ export default function Dialog(
         {/* after the form, so opening focuses its first field. centred on the title, which Stack
           trims to its capitals, so a cap of its font tall; at the form's edge. closing the
           dialog calls onClose */}
-        <span class="absolute top-6 right-6 flex items-center h-[1cap] font-display text-xl">
-          <Button
-            size="small"
-            label={words.close}
-            onClick={(event) => event.currentTarget.closest("dialog")?.close()}
-          >
-            <Icon>
-              <X />
-            </Icon>
-          </Button>
-        </span>
+        <Dismiss
+          label={words.close}
+          onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+          trimmed
+          class="absolute top-6 right-6 font-display text-xl"
+        />
       </Show>
     </Modal>
   );

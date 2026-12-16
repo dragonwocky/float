@@ -4,9 +4,8 @@ type Rect = { top: number; bottom: number };
 const edge = (popup: Rect, anchor: Rect) =>
   popup.top + popup.bottom >= anchor.top + anchor.bottom ? "top" : "bottom";
 
-// marks which side of its anchor a popup is on, data-side="bottom" or "top", so it slides in
-// from its anchor. a ResizeObserver runs once it's laid out and before it's painted, unlike
-// its toggle event
+// data-side, so a popup slides in from its anchor; a ResizeObserver, as it runs after layout but
+// before paint, which a toggle event doesn't
 const markSide = (popup: HTMLElement, anchor: () => Element | undefined) =>
   new ResizeObserver(() => {
     const $anchor = anchor();

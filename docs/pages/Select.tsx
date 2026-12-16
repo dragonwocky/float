@@ -4,7 +4,7 @@ export default {
   group: "Forms",
   description: "Picks one, or any number, of a list of options, filtered by typing.",
   summary:
-    "Use it for six or more options, or to pick any number with `values`; show fewer as Radios. Typing filters its options, and a multi-select's `clearTo` sets what Clear restores.",
+    "Use it for six or more options, or to pick any number with `values`; show fewer as Radios. Past a dozen options, typing filters them; fewer jump to what's typed, as a native select does. A multi-select's `clearTo` sets what Clear restores.",
   props: [
     { name: "label", type: "string", description: "What's being chosen." },
     {
@@ -48,25 +48,15 @@ export default {
       description: 'What the clear button restores in a multi-select; use "all" for filters.',
     },
     {
-      name: "searchable",
-      type: "boolean",
-      default: "true",
-      description: "Whether the styled picker includes a filter input.",
-    },
-    {
       name: "trigger",
       type: "(selected?: Option) => JSX.Element",
-      description: "Custom contents for the picker trigger, e.g. a sidebar item.",
+      description:
+        "Drawn in place of the field, e.g. a sidebar item, styled by you; hover it with `group-hover:`, as the select is the group.",
     },
     {
-      name: "triggerClass",
-      type: "Class",
-      description: "Classes on the custom trigger and its fallback.",
-    },
-    {
-      name: "pickerClass",
-      type: "Class",
-      description: "Classes on the native picker, when the browser supports styling it.",
+      name: "side",
+      type: '"above"',
+      description: "Opens its options above it, e.g. at the foot of a sidebar; below by default. Either flips where there's no room.",
     },
     {
       name: "aria-keyshortcuts",
@@ -89,7 +79,12 @@ export default {
       type: "() => JSX.Element",
       description: "Before its label, e.g. a filter icon that says what it picks.",
     },
-    { name: "empty", type: "string", description: "Shown, disabled, when there are no options." },
+    {
+      name: "empty",
+      type: "string",
+      default: '"Nothing to show."',
+      description: "Shown, disabled, when there are no options.",
+    },
     {
       name: "hint",
       type: "string",
@@ -104,12 +99,6 @@ export default {
       name: "disabled",
       type: "boolean",
       description: "Fades it to half. It's disabled when there are no options, too.",
-    },
-    {
-      name: "fullWidth",
-      type: "boolean",
-      default: "false",
-      description: "Fills its parent instead of sizing to its contents.",
     },
     { name: "name", type: "string", description: "The name submitted with a form." },
     { name: "class", type: "Class", description: "On its wrapper." },

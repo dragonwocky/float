@@ -15,8 +15,52 @@ export default function ReorderAndActions() {
       rows={items()}
       setRows={setItems}
       blank={() => ({ description: "", quantity: "1", price: "" })}
-      columns="minmax(0, 1fr) 5rem 7rem"
-      headings={["Description", "Qty", "Price"]}
+      columns={[
+        {
+          label: "Description",
+          cell: (item, set, i) => (
+            <Input
+              label={`Description of item ${i + 1}`}
+              hideLabel
+              required
+              placeholder="Add an item"
+              value={item().description}
+              setValue={(description) => set({ ...item(), description })}
+            />
+          ),
+        },
+        {
+          label: "Qty",
+          width: "5rem",
+          cell: (item, set, i) => (
+            <Input
+              label={`Quantity of item ${i + 1}`}
+              hideLabel
+              type="number"
+              min="1"
+              value={item().quantity}
+              setValue={(quantity) => set({ ...item(), quantity })}
+            />
+          ),
+        },
+        {
+          label: "Price",
+          width: "7rem",
+          cell: (item, set, i) => (
+            <Input
+              label={`Price of item ${i + 1}`}
+              hideLabel
+              type="number"
+              min="0"
+              step="0.01"
+              prefix="$"
+              placeholder="0.00"
+              value={item().price}
+              setValue={(price) => set({ ...item(), price })}
+            />
+          ),
+        },
+      ]}
       add="Add item"
       reorder
       actions={(item, i) => (
@@ -41,38 +85,6 @@ export default function ReorderAndActions() {
         </Button>
       )}
       class="max-w-xl"
-    >
-      {(item, set, i) => (
-        <>
-          <Input
-            label={`Description of item ${i + 1}`}
-            hideLabel
-            required
-            placeholder="Add an item"
-            value={item().description}
-            setValue={(description) => set({ ...item(), description })}
-          />
-          <Input
-            label={`Quantity of item ${i + 1}`}
-            hideLabel
-            type="number"
-            min="1"
-            value={item().quantity}
-            setValue={(quantity) => set({ ...item(), quantity })}
-          />
-          <Input
-            label={`Price of item ${i + 1}`}
-            hideLabel
-            type="number"
-            min="0"
-            step="0.01"
-            prefix="$"
-            placeholder="0.00"
-            value={item().price}
-            setValue={(price) => set({ ...item(), price })}
-          />
-        </>
-      )}
-    </TableEditor>
+    />
   );
 }

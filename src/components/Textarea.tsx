@@ -53,7 +53,7 @@ export default function Textarea(
             onChange={valid.onChange}
             onInvalid={valid.onInvalid}
             // as tall as an Input's two lines, inside the box's border
-            class="block w-full px-4 py-2.5 text-sm/6 min-h-[calc(--spacing(20)-2px)] field-sizing-content resize-none bg-transparent text-current outline-none placeholder:text-fl-subtle"
+            class="block w-full px-(--fl-inset) py-2.5 text-sm/6 min-h-[calc(--spacing(20)-2px)] field-sizing-content resize-none bg-transparent text-current outline-none placeholder:text-fl-subtle"
           />
         </ScrollArea>
       )}

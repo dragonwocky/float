@@ -1,13 +1,14 @@
 import { Button, Date, Locale, Pagination, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
-// only what's given changes; the rest stays English
+// only what's given changes; the rest stays English. lang writes the dates in French
 export default function InFrench() {
   const [day, setDay] = createSignal<string>(),
     [page, setPage] = createSignal(2);
   return (
     <Locale
       value={{
+        lang: "fr",
         anyDate: "N'importe quelle date",
         clearDate: "Effacer la date",
         previousMonth: "Mois précédent",

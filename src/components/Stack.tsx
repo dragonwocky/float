@@ -20,14 +20,7 @@ const vertical = {
     start: "items-start",
     center: "items-center",
     end: "items-end",
-    baseline: "items-baseline",
     stretch: "items-stretch",
-  },
-  // full class names, so tailwind generates them; by the width of the nearest container
-  below = {
-    sm: "@max-sm:flex-col @max-sm:items-stretch",
-    md: "@max-md:flex-col @max-md:items-stretch",
-    lg: "@max-lg:flex-col @max-lg:items-stretch",
   };
 
 type Gap = keyof typeof vertical;
@@ -43,8 +36,8 @@ export default function Stack(
     justify?: "between" | "end";
     // false keeps a horizontal stack on one line, shrinking what can shrink
     wrap?: boolean;
-    // a horizontal stack runs down instead when its container is narrower than this; none keeps it across
-    breakpoint?: "none" | keyof typeof below;
+    // a horizontal stack runs down instead when its container is narrower than 24rem
+    responsive?: boolean;
     // recommended for size and position only
     class?: Class;
   }>,
@@ -66,8 +59,7 @@ export default function Stack(
               aligns[props.align ?? "center"],
               props.justify && { between: "justify-between", end: "justify-end" }[props.justify],
               // side by side, its children share the row; stretched down when it runs down
-              props.breakpoint
-                && props.breakpoint !== "none" && ["*:grow", below[props.breakpoint]],
+              props.responsive && "*:grow @max-sm:flex-col @max-sm:items-stretch",
             ]
           : ["flex-col", props.align && aligns[props.align]],
         props.class,

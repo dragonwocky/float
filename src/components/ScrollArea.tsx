@@ -14,9 +14,8 @@ const along = (el: HTMLElement, axis: Axis) =>
     ? { client: el.clientHeight, scroll: el.scrollHeight, at: el.scrollTop }
     : { client: el.clientWidth, scroll: el.scrollWidth, at: el.scrollLeft };
 
-// a box that scrolls, its size set by class, with thin bars drawn over its edge rather than
-// beside it, shown while it's hovered or scrolled, or always; dragged, or clicked to page. the
-// only thing that scrolls: everything else that does is one
+// the only thing that scrolls, so every scrollbar is drawn alike, over the edge rather than
+// beside it
 export default function ScrollArea(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class" | "ref" | "onScroll"> & {
     orientation?: Orientation;
@@ -142,7 +141,10 @@ export default function ScrollArea(
         tabindex={props.label ? 0 : props.tabindex}
         onScroll={onScroll}
         class={[
-          "grow min-h-0 overscroll-contain rounded-[inherit]",
+          "grow min-h-0 rounded-[inherit]",
+          // contained only where it overflows, so a wheel down over a wide table scrolls the page
+          thumbs().y && "overscroll-y-contain",
+          thumbs().x && "overscroll-x-contain",
           // its own bars hidden, as they'd sit beside what's in it
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           props.orientation === "horizontal"
@@ -198,7 +200,8 @@ export default function ScrollArea(
                     }
               }
               class={[
-                "shrink-0 rounded-full bg-(--fl-scrollbar) hover:bg-fl-muted",
+                // 3:1 on any surface, so how far it's scrolled shows
+                "shrink-0 rounded-full bg-fl-subtle contrast-more:bg-fl-fg hover:bg-fl-muted",
                 axis === "y" ? "w-full" : "h-full",
                 "forced-colors:bg-[CanvasText]",
               ]}

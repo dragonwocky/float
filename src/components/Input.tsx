@@ -104,7 +104,7 @@ export default function Input(
                     "h-10",
                     props.type === "color"
                       ? "w-16 cursor-pointer"
-                      : "w-full px-4 py-2.25 text-sm/5",
+                      : "w-full px-(--fl-inset) py-2.25 text-sm/5",
                     props.class,
                   ]
             }
@@ -142,7 +142,7 @@ export default function Input(
               }
               class={[
                 inputClass(valid.error()),
-                "flex items-center gap-2 h-10 w-full px-4 text-sm/5 cursor-text",
+                "flex items-center gap-2 h-10 w-full px-(--fl-inset) text-sm/5 cursor-text",
                 // the input's focus, not a button's beside it, which draws its own
                 "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 outline-fl-accent",
                 props.class,

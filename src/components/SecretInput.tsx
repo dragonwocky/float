@@ -2,33 +2,30 @@ import { createSignal, Show, untrack } from "solid-js";
 
 import { createReveal, MASK, RevealButton } from "../reveal";
 import type { Class } from "../types";
+import type { FieldProps } from "./Field";
 import Input from "./Input";
 
 // a field for a value that's kept out of sight, e.g. an api key: dots until it's revealed with its
 // button, or focused to edit it
-export default function SecretInput(props: {
-  label: string;
-  hideLabel?: boolean;
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  validate?: (value: string) => string | undefined;
-  value?: string;
-  // without it, it keeps what's typed itself, as an Input does
-  setValue?: (value: string) => void;
-  // shown, e.g. by a button that reveals every one; its own button sets it too
-  revealed?: boolean;
-  setRevealed?: (revealed: boolean) => void;
-  // false leaves out its button, so it's shown only while it's focused, e.g. for a value being
-  // added
-  revealable?: boolean;
-  name?: string;
-  required?: boolean;
-  disabled?: boolean;
-  minlength?: number;
-  maxlength?: number;
-  class?: Class;
-}) {
+export default function SecretInput(
+  props: FieldProps & {
+    placeholder?: string;
+    validate?: (value: string) => string | undefined;
+    value?: string;
+    // without it, it keeps what's typed itself, as an Input does
+    setValue?: (value: string) => void;
+    // shown, e.g. by a button that reveals every one; with setRevealed, its own button sets it
+    // too, and without, it has none, e.g. false for a value shown only while it's focused
+    revealed?: boolean;
+    setRevealed?: (revealed: boolean) => void;
+    name?: string;
+    required?: boolean;
+    disabled?: boolean;
+    minlength?: number;
+    maxlength?: number;
+    class?: Class;
+  },
+) {
   const reveal = createReveal(props),
     [typed, setTyped] = createSignal(untrack(() => props.value) ?? ""),
     value = () => (props.setValue ? (props.value ?? "") : typed()),
@@ -46,6 +43,7 @@ export default function SecretInput(props: {
       <Input
         label={props.label}
         hideLabel={props.hideLabel}
+        optional={props.optional}
         hint={props.hint}
         error={props.error}
         validate={props.validate}

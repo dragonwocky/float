@@ -1,4 +1,4 @@
-import { List, ListEmpty, ListRow, Search, Stack } from "@dragonwocky/float";
+import { List, ListEmpty, ListRow, Search, Stack, Text } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import { createSignal, For } from "solid-js";
 
@@ -22,7 +22,16 @@ export default function FilteringAList() {
         setValue={setQuery}
       />
       <List>
-        <For each={shown()} fallback={<ListEmpty>Nothing matches.</ListEmpty>}>
+        <For
+          each={shown()}
+          fallback={
+            <ListEmpty>
+              <Text size="small" tone="muted">
+                Nothing matches.
+              </Text>
+            </ListEmpty>
+          }
+        >
           {(name) => <ListRow>{name}</ListRow>}
         </For>
       </List>

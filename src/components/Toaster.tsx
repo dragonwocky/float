@@ -1,13 +1,12 @@
-import X from "@lucide/solid/icons/x";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
 import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Button from "./Button";
-import Icon from "./Icon";
 import { toneIcons } from "./Notice";
 import Spinner from "./Spinner";
+import Dismiss from "./Dismiss";
 
 type Toast = {
   message: string;
@@ -25,12 +24,10 @@ type ToastAction = { label: string; onClick: () => void };
 type ToastOptions = {
   // with one, the message is its title
   description?: string;
-  // false, it has no close button: it's closed by the function the call returns, e.g. once an
-  // upload it's about has finished
+  // false: closed only by what the call returns, e.g. once an upload ends
   dismissable?: boolean;
   action?: ToastAction;
-  // closes it after this many milliseconds, paused while it's hovered or focused; it stays
-  // otherwise, so it can be read at any pace
+  // paused while hovered or focused; none, it stays, so it's read at any pace
   duration?: number;
 };
 // not yet in typescript's dom types
@@ -39,8 +36,7 @@ type Notifying = Document & { ariaNotify: (message: string, options: object) => 
 const [toasts, setToasts] = createSignal<Toast[]>([]),
   [said, setSaid] = createSignal("");
 
-// says what happened, until it's closed; it must also be shown elsewhere on the page. returns
-// what closes it
+// what happened, which must also show elsewhere, as a toast goes
 const show = (tone: Tone, message: string, options: ToastOptions & { loading?: boolean } = {}) => {
   const from = document.activeElement as HTMLElement | null,
     { description, dismissable = true, action, duration, loading } = options,
@@ -67,8 +63,7 @@ const toast = Object.assign(
     success: (message: string, options?: ToastOptions) => show("success", message, options),
     warning: (message: string, options?: ToastOptions) => show("warning", message, options),
     danger: (message: string, options?: ToastOptions) => show("danger", message, options),
-    // says something's under way, with a Spinner, until it's done: then what came of it, as a
-    // success or a danger toast. returns the promise
+    // a Spinner until it settles, then what came of it
     promise: <T,>(
       promise: Promise<T>,
       messages: {
@@ -165,7 +160,7 @@ export default function Toaster(props: { class?: Class }) {
                 class={[
                   surfaceClass({ overlay: true, pad: "tight" }),
                   // the close button in the corner, its padding around the message
-                  "flex items-start gap-1 text-[0.8125rem]/5",
+                  "flex items-start gap-1 text-sm/5",
                   "motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] duration-150",
                 ]}
               >
@@ -214,13 +209,11 @@ export default function Toaster(props: { class?: Class }) {
                 </Show>
                 {/* centred on the message's first line */}
                 <Show when={toast.dismissable}>
-                  <span class="flex items-center box-content h-lh py-2.5">
-                    <Button size="small" label={words.close} onClick={() => close(toast, $toast!)}>
-                      <Icon>
-                        <X />
-                      </Icon>
-                    </Button>
-                  </span>
+                  <Dismiss
+                    label={words.dismiss}
+                    onClick={() => close(toast, $toast!)}
+                    class="box-content py-2.5"
+                  />
                 </Show>
               </div>
             );

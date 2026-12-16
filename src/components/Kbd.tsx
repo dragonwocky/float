@@ -3,7 +3,7 @@ import ChevronUp from "@lucide/solid/icons/chevron-up";
 import Command from "@lucide/solid/icons/command";
 import Option from "@lucide/solid/icons/option";
 import type { JSX } from "@solidjs/web";
-import { Show, type ParentProps } from "solid-js";
+import { For, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
 import type { Class } from "../types";
@@ -44,3 +44,15 @@ export default function Kbd(props: ParentProps<{ class?: Class }>) {
     </kbd>
   );
 }
+
+// a shortcut's keys, side by side, e.g. [mod, "K"]: as a Button, Palette, Shortcut and Tooltip
+// show them
+function KbdGroup(props: { keys: string[]; class?: Class }) {
+  return (
+    <span class={["inline-flex gap-1", props.class]}>
+      <For each={props.keys}>{(key) => <Kbd>{key}</Kbd>}</For>
+    </span>
+  );
+}
+
+export { KbdGroup };

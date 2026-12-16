@@ -22,8 +22,6 @@ const SPACES = /^ +| {2,}| +$/gm,
 
 // a stretch of the code to underline and explain; detail marks code with backticks
 type Warning = { start: number; end: number; title: string; detail: string };
-// the same, for advice
-type Info = Warning;
 // any of them, as they're shown together: errors in red, warnings in yellow, infos in blue
 type Level = "error" | "warning" | "info";
 type Marked = Warning & { level: Level };
@@ -45,7 +43,7 @@ type CodeProps = {
   // being submitted; a warning or an info doesn't
   errors?: Warning[];
   warnings?: Warning[];
-  infos?: Info[];
+  infos?: Warning[];
   // a gutter of line numbers, on unless false
   lineNumbers?: boolean;
   // shown above the code, inside its border
@@ -222,10 +220,6 @@ function CodeFrame(
     onCompare?: () => void;
     toolbar?: JSX.Element;
     actions?: JSX.Element;
-    // the frame's own, e.g. CodeEditor's focus outline
-    frameClass?: Class;
-    // drawn as a table is, so it runs to a bleed context's edges
-    bleed?: boolean;
     children: JSX.Element;
   },
 ) {
@@ -270,8 +264,11 @@ function CodeFrame(
       <div
         class={[
           "relative text-fl-fg",
-          props.bleed ? [surfaceClass({ table: true }), bleedClass] : surfaceClass({}),
-          props.frameClass,
+          // drawn as a table is, so it runs to a modal form's edges
+          surfaceClass({ table: true }),
+          bleedClass,
+          // the code's focus outlines the card, not its file tabs' or copy button's
+          "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1 outline-fl-accent",
         ]}
       >
         {/* the copy button: in the filename's row, or beside the code without one */}
@@ -385,7 +382,6 @@ export {
   paintCode,
   SPACES,
   type CodeProps,
-  type Info,
   type Marked,
   type Warning,
 };

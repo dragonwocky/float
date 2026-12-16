@@ -13,6 +13,13 @@ export default {
       type: "boolean",
       description: "For screen readers only, when where it sits says what it is.",
     },
+    {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
+    },
     { name: "value", type: "string", description: "What's in it." },
     {
       name: "setValue",
@@ -23,19 +30,12 @@ export default {
       name: "revealed",
       type: "boolean",
       description:
-        "Shown, e.g. by a button that reveals every one. Leave it undefined for its own button to decide.",
+        "Shown, e.g. by a button that reveals every one. Without `setRevealed`, it has no button of its own; leave it undefined for its button to decide.",
     },
     {
       name: "setRevealed",
       type: "(revealed: boolean) => void",
       description: "Called when its button is pressed.",
-    },
-    {
-      name: "revealable",
-      type: "boolean",
-      default: "true",
-      description:
-        "`false` leaves out its button, so it's shown only while it's focused, e.g. in a row that adds a value.",
     },
     {
       name: "name",

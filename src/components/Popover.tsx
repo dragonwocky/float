@@ -19,8 +19,9 @@ function Panel(
     manual?: boolean;
     // a field's: at least as wide as it, and only ever above or below it
     dropdown?: boolean;
-    // at its side, its top level with the anchor's, e.g. a submenu beside its item
-    side?: "beside";
+    // at its side, its top level with the anchor's, e.g. a submenu beside its item; or above it,
+    // flipped below where there's no room
+    side?: "beside" | "above";
     onToggle?: (open: boolean) => void;
     ref?: (el: HTMLElement) => void;
     role?: "dialog";
@@ -53,10 +54,15 @@ function Panel(
         surfaceClass({ overlay: true }),
         "inset-auto m-0 overflow-visible text-fl-fg",
         props.side === "beside"
-          ? // its first item level with the anchor, past its 7px padding
-            "mx-1.75 -my-1.75 [position-area:inline-end_span-block-end] [position-try-fallbacks:flip-inline,flip-block,flip-inline_flip-block]"
+          ? // its first item level with the anchor, past its padding
+            "mx-(--fl-list-pad) -my-(--fl-list-pad) [position-area:inline-end_span-block-end] [position-try-fallbacks:flip-inline,flip-block,flip-inline_flip-block]"
           : props.dropdown
-            ? "my-1 min-w-[anchor-size(width)] [position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block]"
+            ? [
+                "my-1 min-w-[anchor-size(width)] [position-try-fallbacks:flip-block]",
+                props.side === "above"
+                  ? "[position-area:block-start_span-inline-end]"
+                  : "[position-area:block-end_span-inline-end]",
+              ]
             : "my-1 [position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
         popupMotion,
         props.class,

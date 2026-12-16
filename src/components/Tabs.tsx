@@ -53,8 +53,7 @@ export default function Tabs(props: {
       // once the skeleton has been painted, as drawing a panel holds that up
       requestAnimationFrame(() => setTimeout(() => setOpened((prev) => new Set([...prev, id]))));
     },
-    // chosen, so a reload keeps it; replaced, not pushed, so back leaves the page rather than
-    // stepping through its tabs, and without telling the router, which would load the page again
+    // replaced, not pushed, so Back leaves the page; past the router, which would reload it
     choose = (id: string) => {
       open(id);
       history.replaceState(history.state, "", `#${encodeURIComponent(id)}`);
@@ -65,8 +64,7 @@ export default function Tabs(props: {
     chosen = (tab: Tab) => tab.id === current().id,
     // its #id, so a reload, or a link to it, scrolls to it as to any other
     tabId = (tab: Tab) => tab.id,
-    // each tab's own, so a new selection changes which the background follows, rather than moving a
-    // name from one tab to the next, which only slid leftwards
+    // each tab's own name, as moving one name between tabs only slid leftwards
     anchor = (i: number) => `--tab-${uid}-${i}`,
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
 
@@ -83,8 +81,7 @@ export default function Tabs(props: {
     return () => removeEventListener("hashchange", onHash);
   });
 
-  // only the chosen tab is a stop for Tab, so a long row is quick to pass; arrow keys along the
-  // row or column move between tabs, as in the aria tabs pattern, past disabled ones
+  // one Tab stop, so a long row is quick to pass
   const onKeyDown = (event: KeyboardEvent, id: string) => {
     const enabled = props.tabs.filter((tab) => !tab.disabled),
       at = enabled.findIndex((tab) => tab.id === id),

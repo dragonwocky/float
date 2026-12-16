@@ -9,11 +9,10 @@ export default function Secret(props: {
   // what it is, naming its button
   label: string;
   value: string;
-  // shown, e.g. by a button that reveals every one; its own button sets it too
+  // shown, e.g. by a button that reveals every one; with setRevealed, its own button sets it
+  // too, and without, it has none
   revealed?: boolean;
   setRevealed?: (revealed: boolean) => void;
-  // false leaves out its button, e.g. where a button reveals every one
-  revealable?: boolean;
   class?: Class;
 }) {
   const reveal = createReveal(props);

@@ -28,7 +28,7 @@ const tokens = {
   Fills: ["hover", "selected", "tint", "tint-hover"],
   Text: ["fg", "muted", "subtle", "on-tint", "on-accent"],
   "Base, accent and lines": ["base", "accent", "accent-legible", "border", "control", "scrim"],
-  "Info and success": ["info", "info-fill", "success", "success-fill"],
+  "Info and success": ["info", "success", "success-fill"],
   "Warning and danger": ["warning", "warning-fill", "danger", "danger-fill"],
 };
 

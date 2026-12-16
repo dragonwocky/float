@@ -8,7 +8,7 @@ const rows = [
 export default function TableNotice() {
   return (
     <Stack class="max-w-xl">
-      <Notice tone="warning" title="postgres runs at 2 versions" bleed>
+      <Notice tone="warning" title="postgres runs at 2 versions">
         <Table
           rows={rows}
           columns={[

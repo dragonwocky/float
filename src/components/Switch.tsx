@@ -1,24 +1,21 @@
-import { createUniqueId } from "solid-js";
+import { createUniqueId, Show } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
-import { Beside, described } from "./Field";
+import { Beside, described, Optional, type FieldProps } from "./Field";
 
 // a setting that's on or off and takes effect at once; drawn by float, as only some
 // browsers draw a native switch
-export default function Switch(props: {
-  label: string;
-  // for a switch whose purpose is clear from where it sits, e.g. in a table row
-  hideLabel?: boolean;
-  checked: boolean;
-  setChecked?: (checked: boolean) => void;
-  // under its label, as a Checkbox's is
-  hint?: string;
-  error?: string;
-  disabled?: boolean;
-  name?: string;
-  class?: Class;
-}) {
+export default function Switch(
+  // its hint is under its label, as a Checkbox's is
+  props: FieldProps & {
+    checked: boolean;
+    setChecked?: (checked: boolean) => void;
+    disabled?: boolean;
+    name?: string;
+    class?: Class;
+  },
+) {
   const id = createUniqueId();
   return (
     // across its field, with the switch at the end, so a column of them lines up on the right;
@@ -55,8 +52,11 @@ export default function Switch(props: {
         />
       </span>
       <Beside id={id} hint={props.hint} error={props.error}>
-        <span data-bone="text" class={props.hideLabel && "sr-only"}>
-          {props.label}
+        <span class={props.hideLabel && "sr-only"}>
+          <span data-bone="text">{props.label}</span>
+          <Show when={props.optional}>
+            <Optional />
+          </Show>
         </span>
       </Beside>
     </label>

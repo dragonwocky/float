@@ -2,11 +2,13 @@ import { createContext, useContext, type ParentProps } from "solid-js";
 
 // every word float shows or reads out itself, in English; an app sets its own with Locale
 const english = {
+  // dates and file sizes are written in it, as a BCP 47 tag, e.g. "fr"; the browser's if unset
+  lang: undefined as string | undefined,
   // Spinner, Skeleton
   loading: "Loading",
-  // Dialog, toasts
+  // Dialog
   close: "Close",
-  // Notice
+  // Notice, toasts, as both are dismissable
   dismiss: "Dismiss",
   // a field that isn't required
   optional: "Optional",
@@ -53,12 +55,21 @@ const english = {
   // Palette
   searchCommands: "Search commands",
   typeACommand: "Type a command or search...",
-  noResults: "No results",
-  // Table
+  noResults: "No results.",
+  // TableEmpty, ListEmpty, Select
   nothingToShow: "Nothing to show.",
+  // Table's sortable headings
+  sortBy: (label: string, order?: "ascending" | "descending") =>
+    `Sort by ${label.toLowerCase()}${order ? `, ${order}` : ""}`,
   // TableEditor
   selectAllRows: "Select all rows",
   add: "Add",
+  selected: (count: number) => `${count} selected`,
+  moveRow: (row: number) => `Move row ${row}`,
+  selectRow: (row: number) => `Select row ${row}`,
+  removeRow: (row: number) => `Remove row ${row}`,
+  saveRow: (row: number) => `Save row ${row}`,
+  undoRow: (row: number) => `Undo changes to row ${row}`,
   // Sidebar
   theme: "Theme",
   lightTheme: "Light theme",
@@ -77,6 +88,7 @@ const english = {
   zoomToFit: "Zoom to fit",
   zoomOut: "Zoom out",
   zoomIn: "Zoom in",
+  zoomable: (label: string) => `${label}, zoomable`,
   // Code, CodeEditor
   copy: "Copy",
   copyDiff: "Copy diff",
@@ -91,6 +103,10 @@ const english = {
     "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
   keepAbove: "Keep the lines above =======",
   keepBelow: "Keep the lines below =======",
+  // why a CodeEditor's form can't be submitted
+  resolveFirst: (count: number) =>
+    `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.`,
+  fixFirst: (count: number) => `Fix ${count === 1 ? "the error" : `all ${count} errors`} first.`,
   // Shortcut, keys as aria-keyshortcuts names them
   press: (keys: string) => `Press ${keys}`,
   // Kbd's symbols, for screen readers
@@ -100,7 +116,7 @@ const english = {
   control: "Control",
 };
 
-// what Locale's value is made of: each word as a string, or a function of what it's about
+// what Locale's value is made of: each word as a string, or a function of what it's about, and lang
 type Words = typeof english;
 
 const Context = createContext<Words>(english);

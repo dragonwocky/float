@@ -11,10 +11,8 @@ const fills = {
 
 type Fill = keyof typeof fills;
 
-// Progress's and Meter's bar: a Slider's track, filled to a fraction, with the native element,
-// its children, unseen for screen readers, as only some browsers can animate a native bar's fill.
-// without a fraction, it's unknown: a short bar slides across, or the track is faintly filled
-// for reduced motion
+// Progress's and Meter's bar: drawn over the native element, which screen readers keep, as only
+// some browsers animate a native bar's fill
 function Bar(props: { fraction?: number; fill?: Fill; children: JSX.Element }) {
   // whether it went up since it was last drawn: it glides forward, and snaps back, e.g. reset
   const rising = createMemo<{ value: number; up: boolean }>((last) => ({

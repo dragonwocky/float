@@ -4,14 +4,8 @@ export default {
   group: "Shell",
   description: "The page's main content, beside the Sidebar, which scrolls on its own.",
   summary:
-    "Use it once, beside the Sidebar in the Shell, around the app's Routes. Set `fill` for content that runs to its edges, e.g. a map, and `restore` to scroll back to where it was when going back.",
+    "Use it once, beside the Sidebar in the Shell, around the app's Routes. Set `fill` for content that runs to its edges, e.g. a map. Going back and forward, or opened at a `#hash`, it scrolls to where it was, staying there as what's above loads.",
   props: [
-    {
-      name: "restore",
-      type: "boolean",
-      description:
-        "Scrolls back to where it was when going back and forward, or to the `#hash` it's opened at, staying there as what's above loads.",
-    },
     {
       name: "fill",
       type: "boolean",

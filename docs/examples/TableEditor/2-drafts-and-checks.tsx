@@ -16,8 +16,38 @@ export default function DraftsAndChecks() {
       rows={variables()}
       setRows={setVariables}
       blank={() => ({ name: "", value: "" })}
-      columns="minmax(0, 1fr) minmax(0, 2fr)"
-      headings={[{ label: "Name", sort: byName }, "Value"]}
+      columns={[
+        {
+          label: "Name",
+          sort: byName,
+          cell: (variable, set, i) => (
+            <Input
+              label={`Name of variable ${i + 1}`}
+              hideLabel
+              required
+              pattern="[A-Za-z_][A-Za-z0-9_]*"
+              placeholder="Add a name"
+              value={variable().name}
+              setValue={(name) => set({ ...variable(), name })}
+              class="font-mono"
+            />
+          ),
+        },
+        {
+          label: "Value",
+          width: "minmax(0, 2fr)",
+          cell: (variable, set, i) => (
+            <Input
+              label={`Value of variable ${i + 1}`}
+              hideLabel
+              placeholder="Add a value"
+              value={variable().value}
+              setValue={(value) => set({ ...variable(), value })}
+              class="font-mono"
+            />
+          ),
+        },
+      ]}
       add="Add variable"
       drafts
       check={(variable, all, i) =>
@@ -26,29 +56,6 @@ export default function DraftsAndChecks() {
           : undefined
       }
       class="max-w-xl"
-    >
-      {(variable, set, i) => (
-        <>
-          <Input
-            label={`Name of variable ${i + 1}`}
-            hideLabel
-            required
-            pattern="[A-Za-z_][A-Za-z0-9_]*"
-            placeholder="Add a name"
-            value={variable().name}
-            setValue={(name) => set({ ...variable(), name })}
-            class="font-mono"
-          />
-          <Input
-            label={`Value of variable ${i + 1}`}
-            hideLabel
-            placeholder="Add a value"
-            value={variable().value}
-            setValue={(value) => set({ ...variable(), value })}
-            class="font-mono"
-          />
-        </>
-      )}
-    </TableEditor>
+    />
   );
 }

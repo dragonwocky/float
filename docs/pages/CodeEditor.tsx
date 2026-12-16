@@ -53,7 +53,7 @@ export default {
     },
     {
       name: "infos",
-      type: "Info[]",
+      type: "Warning[]",
       description: "The same shape, for advice: in blue.",
     },
     {
@@ -61,12 +61,6 @@ export default {
       type: "boolean",
       default: "true",
       description: "A gutter of line numbers beside the code, which stays put as it scrolls.",
-    },
-    {
-      name: "renderSpaces",
-      type: "boolean",
-      default: "true",
-      description: "Indentation, trailing spaces and runs of them shown as dots.",
     },
     {
       name: "filename",

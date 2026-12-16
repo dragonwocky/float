@@ -13,9 +13,8 @@ const pressed = (event: KeyboardEvent, keys: string[]) =>
     alt: keys.includes("⌥"),
   });
 
-// a Modal opened by a shortcut from anywhere, e.g. a Palette to search the app, or a form to add
-// something; any number of them, each with its own. what's in it is drawn anew each time it
-// opens, and a Palette in it closes it once one of its items is run
+// a Modal opened by its shortcut from anywhere; drawn anew each open, so a Palette in it starts
+// empty, and closes it once one's run
 export default function Command(
   props: ParentProps<{
     // opens or closes it, as Kbd shows the keys, e.g. [mod, "K"]

@@ -26,7 +26,7 @@ export default function Surface(
     <Show
       when={props.title}
       fallback={
-        <div class={[surfaceClass(kind()), pads[props.pad ?? "none"], "text-sm", props.class]}>
+        <div class={[surfaceClass({ ...kind(), pad: props.pad }), "text-sm", props.class]}>
           {props.children}
         </div>
       }

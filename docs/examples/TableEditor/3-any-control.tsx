@@ -28,48 +28,66 @@ export default function AnyControl() {
         starts: "",
         notify: true,
       })}
-      columns="minmax(0, 1fr) 8rem 10rem 5rem"
-      headings={["Email", "Role", "Starts", "Notify"]}
+      columns={[
+        {
+          label: "Email",
+          cell: (member, set, i) => (
+            <Input
+              label={`Email of member ${i + 1}`}
+              hideLabel
+              type="email"
+              required
+              placeholder="name@example.com"
+              value={member().email}
+              setValue={(email) => set({ ...member(), email })}
+            />
+          ),
+        },
+        {
+          label: "Role",
+          width: "8rem",
+          cell: (member, set, i) => (
+            <Select
+              label={`Role of member ${i + 1}`}
+              hideLabel
+              options={roles}
+              value={member().role}
+              setValue={(role) => set({ ...member(), role })}
+            />
+          ),
+        },
+        {
+          label: "Starts",
+          width: "10rem",
+          cell: (member, set, i) => (
+            <Input
+              label={`Start date of member ${i + 1}`}
+              hideLabel
+              type="date"
+              value={member().starts}
+              setValue={(starts) => set({ ...member(), starts })}
+            />
+          ),
+        },
+        {
+          label: "Notify",
+          width: "5rem",
+          cell: (member, set, i) => (
+            <Switch
+              label={`Notify member ${i + 1}`}
+              hideLabel
+              checked={member().notify}
+              setChecked={(notify) => set({ ...member(), notify })}
+            />
+          ),
+        },
+      ]}
       add="Add member"
       hint="Invites are sent to new members."
       error={
         members().some((member) => member.role === "owner") ? undefined : "Keep at least one owner."
       }
       class="max-w-2xl"
-    >
-      {(member, set, i) => (
-        <>
-          <Input
-            label={`Email of member ${i + 1}`}
-            hideLabel
-            type="email"
-            required
-            placeholder="name@example.com"
-            value={member().email}
-            setValue={(email) => set({ ...member(), email })}
-          />
-          <Select
-            label={`Role of member ${i + 1}`}
-            hideLabel
-            options={roles}
-            value={member().role}
-            setValue={(role) => set({ ...member(), role })}
-          />
-          <Input
-            label={`Start date of member ${i + 1}`}
-            hideLabel
-            type="date"
-            value={member().starts}
-            setValue={(starts) => set({ ...member(), starts })}
-          />
-          <Switch
-            label={`Notify member ${i + 1}`}
-            hideLabel
-            checked={member().notify}
-            setChecked={(notify) => set({ ...member(), notify })}
-          />
-        </>
-      )}
-    </TableEditor>
+    />
   );
 }

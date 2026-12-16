@@ -1,6 +1,6 @@
 import { Code, type Mark } from "@dragonwocky/float";
 
-const service = "image: nginx:latest\nenvironment:\n  HOST: ${HOST}  \n";
+const service = "image: nginx:latest\nenvironment:\n  HOST: ${HOST}\n";
 
 // ${NAME} anywhere, inside strings too, coloured as a class name
 const variables = (code: string): Mark[] =>
@@ -10,7 +10,7 @@ const variables = (code: string): Mark[] =>
     type: "class",
   }));
 
-export default function MarksWarningsAndSpaces() {
+export default function MarksAndWarnings() {
   const at = service.indexOf("latest");
   return (
     <Code
@@ -25,8 +25,6 @@ export default function MarksWarningsAndSpaces() {
           detail: "`latest` changes under you: pin a version, e.g. `nginx:1.27`.",
         },
       ]}
-      // the indentation, and the spaces trailing HOST
-      renderSpaces
     />
   );
 }

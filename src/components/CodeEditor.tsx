@@ -12,7 +12,6 @@ import {
   paintCode,
   SPACES,
   type CodeProps,
-  type Info,
   type Marked,
   type Warning,
 } from "../code";
@@ -30,8 +29,6 @@ export default function CodeEditor(
     setValue: (value: string) => void;
     toolbar?: JSX.Element;
     actions?: JSX.Element;
-    // indentation and runs of spaces shown as dots, on unless false
-    renderSpaces?: boolean;
   },
 ) {
   const words = useLocale();
@@ -64,7 +61,6 @@ export default function CodeEditor(
       ],
     ),
     lines = createMemo(() => props.value.split("\n").length),
-    dotted = () => props.renderSpaces ?? true,
     // each line's side of a change, to tint it
     sides = createMemo(() => {
       const found = conflicts();
@@ -113,15 +109,12 @@ export default function CodeEditor(
   // an error stops its form being submitted, as a change left to resolve does; a warning or an
   // info doesn't
   createEffect(
-    () => [conflicts().length, props.errors?.length ?? 0] as const,
-    ([changes, errors]) =>
-      $textarea?.setCustomValidity(
-        changes
-          ? `Resolve ${changes === 1 ? "the change" : `all ${changes} changes`} first.`
-          : errors
-            ? `Fix ${errors === 1 ? "the error" : `all ${errors} errors`} first.`
-            : "",
-      ),
+    () => {
+      const changes = conflicts().length,
+        errors = props.errors?.length ?? 0;
+      return changes ? words.resolveFirst(changes) : errors ? words.fixFirst(errors) : "";
+    },
+    (message) => $textarea?.setCustomValidity(message),
   );
 
   createEffect(
@@ -132,12 +125,12 @@ export default function CodeEditor(
         props.lang,
         props.languages,
         props.marks,
-        dotted(),
       ] as const,
-    ([code, found, lang, languages, marks, dots]) => {
+    ([code, found, lang, languages, marks]) => {
       const node = $pre?.firstChild;
       if (!(node instanceof Text)) return;
-      const painted = paintCode(node, code, { lang, languages, marks, warnings: found, dots });
+      // dotted, as indentation is edited here
+      const painted = paintCode(node, code, { lang, languages, marks, warnings: found, dots: true });
       warnings.setRanges(painted.ranges);
       return painted.clear;
     },
@@ -173,8 +166,6 @@ export default function CodeEditor(
   return (
     <CodeFrame
       {...props}
-      // as TableEditor does, it runs to a modal form's edges
-      bleed
       code={props.value}
       lines={lines()}
       warnings={warnings}
@@ -197,8 +188,6 @@ export default function CodeEditor(
           {props.toolbar}
         </>
       }
-      // the code's, not the file tabs' or copy button's, which have their own
-      frameClass="has-[textarea:focus]:outline-2 -outline-offset-1 outline-fl-accent"
     >
       {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
       <ScrollArea
@@ -229,10 +218,11 @@ export default function CodeEditor(
           class={["absolute inset-0 m-0 pointer-events-none", mono, codePadding(props)]}
         >
           {/* a trailing newline only shows as a line with something after it */}
-          {`${dotted() ? props.value.replace(SPACES, (run) => "·".repeat(run.length)) : props.value}\n`}
+          {`${props.value.replace(SPACES, (run) => "·".repeat(run.length))}\n`}
         </pre>
         <textarea
           ref={(el) => ($textarea = el)}
+          data-code
           aria-label={props.label}
           aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
           spellcheck="false"
@@ -270,4 +260,4 @@ export default function CodeEditor(
   );
 }
 
-export { type Info, type Mark, type Warning };
+export { type Mark, type Warning };

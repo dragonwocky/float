@@ -14,6 +14,19 @@ const functions: Record<string, { type: string; says: string }> = {
     type: "(multiple: boolean) => string",
     says: '"Drop files here, or" or "Drop a file here, or"',
   },
+  sortBy: {
+    type: '(label: string, order?: "ascending" | "descending") => string',
+    says: '"Sort by name, ascending"',
+  },
+  selected: { type: "(count: number) => string", says: '"3 selected"' },
+  moveRow: { type: "(row: number) => string", says: '"Move row 2"' },
+  selectRow: { type: "(row: number) => string", says: '"Select row 2"' },
+  removeRow: { type: "(row: number) => string", says: '"Remove row 2"' },
+  saveRow: { type: "(row: number) => string", says: '"Save row 2"' },
+  undoRow: { type: "(row: number) => string", says: '"Undo changes to row 2"' },
+  zoomable: { type: "(label: string) => string", says: '"Floor plan, zoomable"' },
+  resolveFirst: { type: "(count: number) => string", says: '"Resolve all 2 changes first."' },
+  fixFirst: { type: "(count: number) => string", says: '"Fix the error first."' },
   press: { type: "(keys: string) => string", says: '"Press Control+K"' },
 };
 
@@ -21,7 +34,7 @@ export default {
   group: "Utilities",
   description: "The words float shows and reads out itself, in an app's own language.",
   summary:
-    "Float's components name their own buttons and regions, e.g. Close, Previous month and Loading, in English. Wrap the app, or any part of it, in `Locale` with the words to use instead: any left out are the ones around it, or English. Its `value` is a `Words`, whose every key is listed below with its English; those that take a value, e.g. a page's number, are functions.",
+    "Float's components name their own buttons and regions, e.g. Close, Previous month and Loading, in English. Wrap the app, or any part of it, in `Locale` with the words to use instead: any left out are the ones around it, or English. Its `value` is a `Words`, whose every key is listed below with its English; those that take a value, e.g. a page's number, are functions. Its `lang` sets the language dates and file sizes are written in, and which day a Calendar's week starts on.",
   imports: 'import { english, Locale, useLocale, type Words } from "@dragonwocky/float";',
   props: [
     {
@@ -39,10 +52,18 @@ export default {
       type: "Words",
       description: "Every word, in English: the defaults, listed below.",
     },
-    ...Object.entries(english).map(([key, word]) => ({
+    {
+      name: "lang",
+      type: "string",
+      description:
+        'The language dates and file sizes are written in, e.g. "fr"; the browser\'s if left out.',
+    },
+    ...Object.entries(english)
+      .filter(([key]) => key !== "lang")
+      .map(([key, word]) => ({
       name: key,
-      type: functions[key]?.type ?? "string",
-      description: functions[key] ? `e.g. ${functions[key].says}` : `"${String(word)}"`,
-    })),
+        type: functions[key]?.type ?? "string",
+        description: functions[key] ? `e.g. ${functions[key].says}` : `"${String(word)}"`,
+      })),
   ],
 } satisfies Doc;

@@ -14,7 +14,7 @@ export default function BesideTheSidebar() {
         </SidebarItem>
       </Sidebar>
       {/* the map fills the page to its edges */}
-      <Page restore fill={route().pathname === "/map"}>
+      <Page fill={route().pathname === "/map"}>
         <Route pattern={{ pathname: "/" }}>
           <Title title="Home" />
         </Route>

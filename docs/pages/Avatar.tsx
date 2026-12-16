@@ -23,9 +23,9 @@ export default {
     },
     {
       name: "size",
-      type: '"large"',
+      type: '"small" | "large"',
       description:
-        "40px, beside a name and a line under it, e.g. a comment's author; a line tall otherwise.",
+        "Small is 16px, an icon's size, e.g. a Profile among a Sidebar's links; large is 40px, beside a name and a line under it, e.g. a comment's author; 20px otherwise.",
     },
     { name: "class", type: "Class", description: "For position." },
   ],

@@ -55,10 +55,10 @@ const nameOf = (path: string) =>
 // each group's pages in reading order: what's used together, and a component's parts after it
 const order = [
   ["Shell", "Sidebar", "SidebarGroup", "SidebarItem", "Page", "Command"],
-  ["Route", "Section", "Tabs", "Pagination", "Palette"],
+  ["Route", "Section", "Tabs", "Pagination", "Palette", "PaletteEmpty"],
   ["Stack", "Surface", "SurfaceInner", "Separator", "AspectRatio", "ScrollArea"],
-  ["List", "ListRow", "ListEmpty", "Table", "Canvas", "CanvasLayer", "Profile"],
-  ["Heading", "Title", "Text", "Link", "Bullets", "Numbers", "Kbd", "Code", "Icon"],
+  ["List", "ListRow", "ListEmpty", "Table", "TableEmpty", "Canvas", "CanvasLayer", "Profile"],
+  ["Heading", "Title", "Text", "Link", "Points", "Kbd", "KbdGroup", "Code", "Icon"],
   ["Avatar", "AvatarGroup"],
   ["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu"],
   ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "SecretInput", "Search"],

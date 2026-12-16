@@ -20,7 +20,7 @@ import { bleedClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Checkbox from "./Checkbox";
-import { Notes } from "./Field";
+import { Notes, type FieldProps } from "./Field";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 import { nextSort, SortButton, type Sort } from "./Table";
@@ -28,8 +28,18 @@ import { nextSort, SortButton, type Sort } from "./Table";
 // what a row's edits, error and selection are kept by
 type Key = string | number;
 
-// a column's heading, which sorts the rows shown by it when given a comparison
-type EditorHeading<T> = string | { label: string; sort?: (a: T, b: T) => number };
+// a column, as a Table's: its heading, and each row's field in it
+type EditorColumn<T> = {
+  // over it, for sighted users; screen readers read each field's own label
+  label: string;
+  // a row's field, given a hidden label that says which row, e.g. "Price of item 2"; the add
+  // row's index is rows.length, the row it'll be
+  cell: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
+  // as a grid track, e.g. "5rem"; shares what's left otherwise
+  width?: string;
+  // its heading sorts the rows shown by it
+  sort?: (a: T, b: T) => number;
+};
 
 const fieldsOf = (row: Element | null | undefined) => [
     ...(row?.querySelectorAll<HTMLInputElement>("input:not([data-own] *), select, textarea") ?? []),
@@ -46,47 +56,41 @@ const fieldsOf = (row: Element | null | undefined) => [
     if (from > to && at >= to && at < from) return at + 1;
     return at;
   },
+  // in line with what's typed in a field under it, past the field's border
+  fieldText = "px-[calc(var(--fl-inset)+1px)]",
   // which way a row moves with an arrow key
   steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
 // rows of the same fields, edited in place as a table, with a last row to add another, e.g.
 // an invoice's items or a list of variables; a group, named by its label
-export default function TableEditor<T>(props: {
-  label: string;
-  hideLabel?: boolean;
-  rows: T[];
-  // false, or a promise of it, refuses the change, e.g. when saving it failed, keeping what's typed
-  setRows: (rows: T[]) => unknown;
-  // the add row's values, and so a new row's
-  blank: () => T;
-  // a row's fields, one per column, given hidden labels that say which row, e.g. "Price of
-  // item 2"; the add row's index is rows.length, the row it'll be
-  children: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
-  // the columns' widths, as grid-template-columns, e.g. "1fr 5rem 7rem"; equal by default
-  columns?: string;
-  // over the columns, for sighted users; screen readers read each field's own label
-  headings?: EditorHeading<T>[];
-  // the add button's label
-  add?: string;
-  // why a row can't be added or saved, e.g. a name that's taken; shown under it
-  check?: (row: T, rows: T[], index: number) => string | undefined;
-  // a row's edits wait to be saved, with enter or its save button, or undone, with escape or
-  // its undo button, rather than being set as they're typed
-  drafts?: boolean;
-  // what tells a row apart, e.g. its id, so its edits, error and selection stay with it when rows
-  // change from elsewhere, e.g. filtered, reloaded or sorted; by its index otherwise
-  key?: (row: T) => string;
-  // rows can be moved: dragged by a handle, or with its arrow keys, or alt and the arrow keys
-  reorder?: boolean;
-  // more buttons for a row, before its remove button, e.g. Actions
-  actions?: (row: Accessor<T>, index: number) => JSX.Element;
-  // rows can be selected, and these act on them, in the header in place of the headings
-  bulk?: (selected: number[], clear: () => void) => JSX.Element;
-  hint?: string;
-  error?: string;
-  disabled?: boolean;
-  class?: Class;
-}) {
+export default function TableEditor<T>(
+  props: FieldProps & {
+    rows: T[];
+    // false, or a promise of it, refuses the change, e.g. when saving it failed, keeping what's typed
+    setRows: (rows: T[]) => unknown;
+    // the add row's values, and so a new row's
+    blank: () => T;
+    columns: EditorColumn<T>[];
+    // the add button's label
+    add?: string;
+    // why a row can't be added or saved, e.g. a name that's taken; shown under it
+    check?: (row: T, rows: T[], index: number) => string | undefined;
+    // a row's edits wait to be saved, with enter or its save button, or undone, with escape or
+    // its undo button, rather than being set as they're typed
+    drafts?: boolean;
+    // what tells a row apart, e.g. its id, so its edits, error and selection stay with it when rows
+    // change from elsewhere, e.g. filtered, reloaded or sorted; by its index otherwise
+    key?: (row: T) => string;
+    // rows can be moved: dragged by a handle, or with its arrow keys, or alt and the arrow keys
+    reorder?: boolean;
+    // more buttons for a row, before its remove button, e.g. Actions
+    actions?: (row: Accessor<T>, index: number) => JSX.Element;
+    // rows can be selected, and these act on them, in the header in place of the headings
+    bulk?: (selected: number[], clear: () => void) => JSX.Element;
+    disabled?: boolean;
+    class?: Class;
+  },
+) {
   const words = useLocale();
   // the add row's fields belong to no form, so a form isn't submitted with them, or stopped by them
   const detached = createUniqueId(),
@@ -102,12 +106,10 @@ export default function TableEditor<T>(props: {
     // the row being dragged, and the gap it'd be dropped in, from 0, over the first row
     [dragging, setDragging] = createSignal<number>(),
     [gap, setGap] = createSignal<number>(),
-    headings = () =>
-      (props.headings ?? []).map((one) => (typeof one === "string" ? { label: one } : one)),
     // as many as are before the fields: the checkbox
     lead = () => (props.bulk ? 1 : 0),
-    columns = () =>
-      `${"auto ".repeat(lead())}${props.columns ?? `repeat(${props.headings?.length ?? 1}, minmax(0, 1fr))`} auto`,
+    tracks = () =>
+      `${"auto ".repeat(lead())}${props.columns.map((column) => column.width ?? "minmax(0, 1fr)").join(" ")} auto`,
     // the rows' indices, in the order shown; re-sorted as they're saved, or added and removed
     // when typed into as they're set, so a row isn't moved out from under what's typed
     order = createMemo(() => {
@@ -115,7 +117,7 @@ export default function TableEditor<T>(props: {
       void (props.drafts ? props.rows : props.rows.length);
       return untrack(() => {
         const indices = props.rows.map((_, at) => at),
-          compare = by && headings().find((heading) => heading.label === by.by)?.sort;
+          compare = by && props.columns.find((column) => column.label === by.by)?.sort;
         return compare
           ? indices.sort((a, b) => by.dir * compare(props.rows[a], props.rows[b]))
           : indices;
@@ -124,8 +126,11 @@ export default function TableEditor<T>(props: {
     // moved by hand only in their own order
     movable = () => props.reorder && !sort(),
     keyOf = (at: number): Key => (props.key ? props.key(props.rows[at]) : at),
+    // looked up once a row, rather than searched, so selecting stays quick with many rows
+    chosenKeys = createMemo(() => new Set(chosen())),
+    isChosen = (at: number) => chosenKeys().has(keyOf(at)),
     // as indices; those since gone, e.g. removed elsewhere, drop out
-    selected = () => props.rows.map((_, at) => at).filter((at) => chosen().includes(keyOf(at))),
+    selected = createMemo(() => props.rows.map((_, at) => at).filter(isChosen)),
     clear = () => setChosen([]),
     valueOf = (at: number) => edits().get(keyOf(at)) ?? props.rows[at],
     edited = (at: number) =>
@@ -236,16 +241,16 @@ export default function TableEditor<T>(props: {
       setGap(over(event.clientY));
     },
     row = [
-      // 3px, with a field's 1px border and 12px padding, puts its text 16px in, as a Table's is
+      // a little in, so its ring clears its fields
       "relative col-span-full items-start gap-x-1 px-0.75 py-1.5",
       "grid grid-cols-subgrid",
       // a Switch or Checkbox as a field: centred on the fields' line, under its heading
-      "[&>label]:h-10 [&>label]:items-center [&>label]:pl-4.25",
+      "[&>label]:h-10 [&>label]:items-center [&>label]:pl-[calc(var(--fl-inset)+1px)]",
       // the row's ring is its fields' focus and error, as they're drawn bare
       "ring-inset ring-fl-accent has-[input:focus,textarea:focus]:ring-2",
       "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
       // its fields' notes and its own, in line with the fields' text
-      "[&_[data-note]]:px-4.25",
+      "[&_[data-note]]:px-[calc(var(--fl-inset)+1px)]",
     ],
     // its row is dragged only once its handle is pressed
     grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
@@ -265,6 +270,7 @@ export default function TableEditor<T>(props: {
     <FieldGroup
       label={props.label}
       hideLabel={props.hideLabel}
+      optional={props.optional}
       hint={props.hint}
       error={props.error}
       disabled={props.disabled}
@@ -279,9 +285,7 @@ export default function TableEditor<T>(props: {
         content={props.reorder && "pl-10"}
       >
         <div
-          // the browser's own drag and drop, so the row follows the pointer; escape, or dropping
-          // it elsewhere, cancels it. all of it takes the drop, entering any part of it too, so
-          // the cursor doesn't flash to no-drop between its parts
+          // native drag and drop; every part accepts, so the cursor doesn't flash to no-drop
           onDragEnter={accept}
           onDragOver={accept}
           onDragLeave={(event) => {
@@ -298,7 +302,7 @@ export default function TableEditor<T>(props: {
         >
           <div
             style={{
-              "grid-template-columns": columns(),
+              "grid-template-columns": tracks(),
             }}
             class={[
               ["grid", tableClass.rows],
@@ -309,7 +313,7 @@ export default function TableEditor<T>(props: {
               "[&_[data-bone]:not(select,button,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,button,[type=checkbox])]:outline-none",
             ]}
           >
-            <Show when={props.headings?.length || (props.bulk && props.rows.length)}>
+            <Show when={props.columns.length}>
               {/* padded as a Table's headings are */}
               <div
                 class={[
@@ -338,12 +342,12 @@ export default function TableEditor<T>(props: {
                 <Show
                   when={props.bulk && selected().length}
                   fallback={
-                    <For each={headings()} keyed={false}>
+                    <For each={props.columns} keyed={false}>
                       {(heading) => (
                         <Show
                           when={heading().sort}
                           fallback={
-                            <span aria-hidden="true" class="px-4.25">
+                            <span aria-hidden="true" class={fieldText}>
                               <span data-bone="text">{heading().label}</span>
                             </span>
                           }
@@ -352,7 +356,7 @@ export default function TableEditor<T>(props: {
                             label={heading().label}
                             dir={sort()?.by === heading().label ? sort()?.dir : undefined}
                             onClick={() => setSort((now) => nextSort(now, heading().label))}
-                            class="px-4.25"
+                            class={fieldText}
                           />
                         </Show>
                       )}
@@ -361,9 +365,9 @@ export default function TableEditor<T>(props: {
                 >
                   <div
                     style={{ "grid-column": `${lead() + 1} / -1` }}
-                    class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-4.25 pr-1 font-normal"
+                    class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-[calc(var(--fl-inset)+1px)] pr-1 font-normal"
                   >
-                    <span aria-live="polite">{selected().length} selected</span>
+                    <span aria-live="polite">{words.selected(selected().length)}</span>
                     <div class="ml-auto flex flex-wrap items-center gap-2">
                       {props.bulk?.(selected(), clear)}
                     </div>
@@ -380,7 +384,10 @@ export default function TableEditor<T>(props: {
                 {/* by position, so a row being typed in is kept as its values change */}
                 <For each={order()} keyed={false}>
                   {(at, shown) => {
-                    const value = () => valueOf(at());
+                    // memos, so a change to another row, which makes rows anew, doesn't redraw
+                    // this one's fields or check it again
+                    const value = createMemo(() => valueOf(at())),
+                      error = createMemo(() => errorOf(at()));
                     return (
                       <li
                         // only once its handle is pressed, so text in its fields can be selected
@@ -402,10 +409,8 @@ export default function TableEditor<T>(props: {
                           "group",
                           row,
                           dragging() === at() && "opacity-60",
-                          props.bulk && selected().includes(at())
-                            ? "bg-fl-selected"
-                            : tableClass.hover,
-                          errorOf(at()) && "ring-1 ring-fl-danger",
+                          props.bulk && isChosen(at()) ? "bg-fl-selected" : tableClass.hover,
+                          error() && "ring-1 ring-fl-danger",
                           gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
                           gap() === props.rows.length
                             && shown === props.rows.length - 1 && [
@@ -441,7 +446,7 @@ export default function TableEditor<T>(props: {
                             data-own
                             data-handle
                             disabled={!movable()}
-                            aria-label={`Move row ${shown + 1}`}
+                            aria-label={words.moveRow(shown + 1)}
                             aria-keyshortcuts="ArrowUp ArrowDown"
                             onPointerDown={grip(true)}
                             // pressed and let go without dragging
@@ -462,9 +467,9 @@ export default function TableEditor<T>(props: {
                         <Show when={props.bulk}>
                           <span data-own class="flex items-center justify-center h-10 w-9">
                             <Checkbox
-                              label={`Select row ${shown + 1}`}
+                              label={words.selectRow(shown + 1)}
                               hideLabel
-                              checked={selected().includes(at())}
+                              checked={isChosen(at())}
                               setChecked={(on) =>
                                 setChosen((all) =>
                                   on
@@ -475,7 +480,9 @@ export default function TableEditor<T>(props: {
                             />
                           </span>
                         </Show>
-                        {props.children(value, (next) => set(at(), next), shown)}
+                        <For each={props.columns} keyed={false}>
+                          {(column) => column().cell(value, (next) => set(at(), next), shown)}
+                        </For>
                         {/* save and undo once edited; otherwise shown on hover or focus, as in a
                         table, and always on touch */}
                         <span
@@ -491,7 +498,7 @@ export default function TableEditor<T>(props: {
                                 <Button
                                   size="small"
                                   variant="danger"
-                                  label={`Remove row ${shown + 1}`}
+                                  label={words.removeRow(shown + 1)}
                                   onClick={() => remove(at())}
                                 >
                                   <Icon>
@@ -503,7 +510,7 @@ export default function TableEditor<T>(props: {
                           >
                             <Button
                               size="small"
-                              label={`Save row ${shown + 1}`}
+                              label={words.saveRow(shown + 1)}
                               variant="accent"
                               onClick={() => save(at())}
                             >
@@ -513,7 +520,7 @@ export default function TableEditor<T>(props: {
                             </Button>
                             <Button
                               size="small"
-                              label={`Undo changes to row ${shown + 1}`}
+                              label={words.undoRow(shown + 1)}
                               variant="danger"
                               onClick={() => undo(at())}
                             >
@@ -523,7 +530,7 @@ export default function TableEditor<T>(props: {
                             </Button>
                           </Show>
                         </span>
-                        {note(errorOf(at()))}
+                        {note(error())}
                       </li>
                     );
                   }}
@@ -556,14 +563,18 @@ export default function TableEditor<T>(props: {
                   <Show when={props.bulk}>
                     <span data-own class="w-9" />
                   </Show>
-                  {props.children(
-                    draft,
-                    (next) => {
-                      setAddError(undefined);
-                      setDraft(() => next);
-                    },
-                    props.rows.length,
-                  )}
+                  <For each={props.columns} keyed={false}>
+                    {(column) =>
+                      column().cell(
+                        draft,
+                        (next) => {
+                          setAddError(undefined);
+                          setDraft(() => next);
+                        },
+                        props.rows.length,
+                      )
+                    }
+                  </For>
                   <span data-own data-actions class="flex items-center justify-end h-10">
                     <Button
                       size="small"
@@ -587,4 +598,4 @@ export default function TableEditor<T>(props: {
   );
 }
 
-export { type EditorHeading };
+export { type EditorColumn };

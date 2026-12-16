@@ -3,8 +3,7 @@ import type { ParentProps } from "solid-js";
 import { textTones } from "../styles";
 import type { Class } from "../types";
 
-// sized to its text and a line tall, so it centres on the first line beside it, and inline
-// on the line it's in
+// a line tall, so it centres on the first line beside it
 export default function Icon(
   props: ParentProps<{ label?: string; tone?: keyof typeof textTones; class?: Class }>,
 ) {

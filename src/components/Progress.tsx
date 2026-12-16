@@ -1,20 +1,20 @@
 import { Bar } from "../bar";
 import type { Class } from "../types";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 
 // how far along something is, e.g. an upload, drawn as a Slider's track, with its value
 // beside its label
-export default function Progress(props: {
-  label: string;
-  hideLabel?: boolean;
-  // left out while it's unknown, e.g. before an upload's size is: a bar slides across
-  value?: number;
-  max?: number;
-  // how its value is written; a percentage otherwise
-  format?: (value: number) => string;
-  hint?: string;
-  class?: Class;
-}) {
+// read, not filled in, so without an error or optional
+export default function Progress(
+  props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
+    // left out while it's unknown, e.g. before an upload's size is: a bar slides across
+    value?: number;
+    max?: number;
+    // how its value is written; a percentage otherwise
+    format?: (value: number) => string;
+    class?: Class;
+  },
+) {
   const max = () => props.max ?? 100,
     text = () =>
       props.value === undefined

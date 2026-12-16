@@ -76,15 +76,14 @@ const restoreScroll = (el: HTMLElement) => {
 // the page's main content, which scrolls on its own
 export default function Page(
   props: ParentProps<{
-    // goes back to where it was scrolled to, with the browser's history
-    restore?: boolean;
     // what's in it fills it to its edges, unpadded, e.g. a map; reactive, so a route can set it
     fill?: boolean;
     class?: Class;
   }>,
 ) {
   let $page: HTMLElement | undefined;
-  onSettled(() => (props.restore && $page ? restoreScroll($page) : undefined));
+  // back to where it was scrolled to, or its #hash, as a browser's own page does
+  onSettled(() => ($page ? restoreScroll($page) : undefined));
   return (
     // beside the Sidebar, or under its bar on narrow windows
     <div class="grow min-w-0 min-h-0 m-2 max-md:mt-0 rounded-lg bg-fl-canvas">

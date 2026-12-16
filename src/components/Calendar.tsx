@@ -1,31 +1,19 @@
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import { createMemo, createSignal, createUniqueId, For } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, untrack } from "solid-js";
 
-import {
-  fullDate,
-  iso,
-  monthDays,
-  months,
-  monthStart,
-  monthYear,
-  parse,
-  today,
-  weekdays,
-  weekStart,
-} from "../calendar";
+import { dates, iso, monthStart, parse, today } from "../calendar";
 import { useLocale } from "../locale";
-import { neutralFill } from "../styles";
+import { buttonClass, neutralFill } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
 import Select from "./Select";
 import Stack from "./Stack";
 
-// a month's days, to pick one from, or a range, by setFrom and setTo: the first day pressed, then
-// the last. its days are a grid with one stop for Tab, moved through with the arrow keys, Page Up
-// and Down for months, with Shift for years, and Home and End for the week's ends
+// a month's days, to pick one, or a range with setFrom and setTo; one Tab stop, moved through
+// with the keys the ARIA grid pattern uses
 export default function Calendar(props: {
   label?: string;
   value?: string;
@@ -39,15 +27,17 @@ export default function Calendar(props: {
   max?: string;
   class?: Class;
 }) {
-  const words = useLocale();
+  const words = useLocale(),
+    format = createMemo(() => dates(words.lang));
   const uid = createUniqueId(),
     ranged = () => !!props.setFrom,
-    start = props.from ?? props.value,
+    // the month it opens on; once, so picking a day doesn't page away from the month shown
+    start = untrack(() => props.from ?? props.value),
     [month, setMonth] = createSignal(monthStart(start ? parse(start) : new Date())),
     [hovered, setHovered] = createSignal<string>(),
     // the day the keys last moved to, which Tab reaches while it's in view
     [focused, setFocused] = createSignal<string>(),
-    days = createMemo(() => monthDays(month())),
+    days = createMemo(() => format().monthDays(month())),
     // the first and last months with a day that can be picked
     first = () => (props.min ? monthStart(parse(props.min)) : undefined),
     last = () => (props.max ? monthStart(parse(props.max)) : undefined),
@@ -115,7 +105,7 @@ export default function Calendar(props: {
         // a month or year on, on the same day, or the last of a shorter month
         later = (by: number) =>
           new Date(y, m + by, Math.min(d, new Date(y, m + by + 1, 0).getDate())),
-        column = (date.getDay() - weekStart + 7) % 7,
+        column = (date.getDay() - format().weekStart + 7) % 7,
         to = {
           ArrowLeft: new Date(y, m, d - 1),
           ArrowRight: new Date(y, m, d + 1),
@@ -158,10 +148,9 @@ export default function Calendar(props: {
             <Select
               label={words.month}
               hideLabel
-              searchable={false}
               value={String(month().getMonth())}
               setValue={(at) => show(month().getFullYear(), Number(at))}
-              options={months.map((name, at) => {
+              options={format().months.map((name, at) => {
                 const start = new Date(month().getFullYear(), at, 1),
                   low = first(),
                   high = last();
@@ -172,7 +161,6 @@ export default function Calendar(props: {
                 };
               })}
               trigger={(chosen) => pickerTrigger(chosen?.label)}
-              triggerClass={pickerTriggerClass}
             />
             <Select
               label={words.year}
@@ -181,7 +169,6 @@ export default function Calendar(props: {
               setValue={(year) => show(Number(year), month().getMonth())}
               options={years().map((year) => ({ value: year, label: year }))}
               trigger={(chosen) => pickerTrigger(chosen?.label)}
-              triggerClass={pickerTriggerClass}
             />
           </div>
           <div class="flex items-center -mr-1.5">
@@ -210,13 +197,13 @@ export default function Calendar(props: {
         <Stack gap="default">
           {/* the month and year in view, read out as they change */}
           <div aria-live="polite" class="sr-only">
-            {monthYear.format(month())}
+            {format().monthYear.format(month())}
           </div>
           <div class="grid grid-cols-7 text-xs text-fl-muted text-center" aria-hidden="true">
-            <For each={weekdays}>{(name) => <span>{name.short}</span>}</For>
+            <For each={format().weekdays}>{(name) => <span>{name.short}</span>}</For>
           </div>
           {/* rows of a week, laid out by the grid around them */}
-          <div role="grid" aria-label={monthYear.format(month())} class="grid grid-cols-7 gap-y-1">
+          <div role="grid" aria-label={format().monthYear.format(month())} class="grid grid-cols-7 gap-y-1">
             <For each={Array.from({ length: Math.ceil(days().length / 7) }, (_, row) => row)}>
               {(row) => (
                 <div role="row" class="contents">
@@ -241,7 +228,7 @@ export default function Calendar(props: {
       <button
         type="button"
         id={`${uid}-${iso(date)}`}
-        aria-label={fullDate.format(date)}
+        aria-label={format().fullDate.format(date)}
         aria-pressed={selected(date) ? "true" : "false"}
         aria-current={iso(date) === today() ? "date" : undefined}
         tabindex={iso(date) === stop() ? 0 : -1}
@@ -257,7 +244,7 @@ export default function Calendar(props: {
           "flex items-center justify-center aspect-square text-sm tabular-nums cursor-pointer",
           "focus-visible:-outline-offset-2",
           // faded, as a disabled control is, and inert
-          "disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none",
+          "disabled:cursor-default disabled:opacity-50 disabled:pointer-events-none",
           selected(date) || preview(date)
             ? ["bg-fl-accent text-fl-on-accent font-medium", edges(at)]
             : between(date)
@@ -272,12 +259,10 @@ export default function Calendar(props: {
   }
 }
 
-// a month or year picker's button: its text in the header's weight, with a small chevron
+// a month or year picker's button, drawn as a small ghost Button, with a small chevron
 const pickerTrigger = (label?: string) => (
-    <>
-      <span>{label}</span>
-      <ChevronDown aria-hidden="true" class="size-3.5 shrink-0 text-fl-subtle" />
-    </>
-  ),
-  pickerTriggerClass =
-    "flex items-center gap-1 h-7 px-2 rounded-md text-sm font-medium tabular-nums cursor-pointer not-disabled:hover:bg-fl-hover";
+  <span class={[buttonClass("ghost", false, "small"), "tabular-nums group-hover:bg-fl-hover"]}>
+    <span>{label}</span>
+    <ChevronDown aria-hidden="true" class="size-3.5 shrink-0 text-fl-subtle" />
+  </span>
+);

@@ -89,7 +89,6 @@
   --color-fl-warning: var(--fl-warning);
   --color-fl-warning-fill: var(--fl-warning-fill);
   --color-fl-success-fill: var(--fl-success-fill);
-  --color-fl-info-fill: var(--fl-info-fill);
   --color-fl-danger-fill: var(--fl-danger-fill);
   --color-fl-scrim: var(--fl-scrim);
 }
@@ -98,6 +97,11 @@
   /* every other neutral is mixed from the base: override either to retheme */
   --fl-base: var(--color-mist-500);
   --fl-accent: #0de0af;
+  /* where text starts in a field or a table's cell, and in a menu's list and its rows; what
+     lines up with them is worked out from these */
+  --fl-inset: --spacing(4);
+  --fl-list-pad: --spacing(1.75);
+  --fl-option-pad: --spacing(3);
 }
 
 :root,
@@ -112,8 +116,6 @@
   /* a table's header: towards the text, so darker in the light scheme and lighter in the dark;
      solid, so rows scrolled under a sticky one are hidden */
   --fl-header: color-mix(in oklab, var(--fl-fg) 4%, var(--fl-raised));
-  /* 3:1 on any surface, so how far it's scrolled can be seen */
-  --fl-scrollbar: var(--fl-subtle);
   /* what's chosen or highlighted, e.g. a menu's focused item: 1.25:1, to be seen at a glance */
   --fl-selected: color-mix(in oklab, var(--fl-fg) 10%, transparent);
   /* behind a modal, dimming the page in either scheme */
@@ -155,7 +157,6 @@
   --fl-info: oklch(from var(--color-blue-500) min(l, 0.55) c h);
   --fl-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
   /* each status's fill, for dots and bars, which aren't read: its clear 500 shade */
-  --fl-info-fill: var(--color-blue-500);
   --fl-danger-fill: var(--color-red-500);
   /* text dark enough to read; fills, which aren't read, a clear green, as warning's are yellow */
   --fl-success: oklch(from var(--color-emerald-500) min(l, 0.5) c h);
@@ -180,7 +181,6 @@
     --fl-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
     /* red-400, softer on the dark than red-500 */
     --fl-danger: oklch(from var(--color-red-400) max(l, 0.65) c h);
-    --fl-info-fill: var(--fl-info);
     --fl-danger-fill: var(--fl-danger);
     --fl-success: var(--color-green-500);
     --fl-success-fill: var(--fl-success);
@@ -192,7 +192,6 @@
 @media (prefers-contrast: more) {
   :root,
   .inverse {
-    --fl-scrollbar: var(--fl-fg);
     /* every edge as a control's, and controls' and highlights' stronger still */
     --fl-border: var(--fl-control);
     --fl-control: var(--fl-muted);

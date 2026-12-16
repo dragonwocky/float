@@ -14,12 +14,6 @@ export default {
       description: "An earlier version, compared inline when its action is pressed.",
     },
     {
-      name: "showTrailingNewline",
-      type: "boolean",
-      default: "false",
-      description: "Show the final empty line when the code ends with a newline.",
-    },
-    {
       name: "lang",
       type: "string",
       description:
@@ -49,7 +43,7 @@ export default {
     },
     {
       name: "infos",
-      type: "Info[]",
+      type: "Warning[]",
       description: "The same shape, for advice: in blue.",
     },
     {
@@ -73,12 +67,6 @@ export default {
       type: "boolean",
       default: "true",
       description: "A gutter of line numbers beside the code, which stays put as it scrolls.",
-    },
-    {
-      name: "renderSpaces",
-      type: "boolean",
-      default: "false",
-      description: "Indentation, trailing spaces and runs of them shown as dots.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

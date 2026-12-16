@@ -10,12 +10,10 @@ import Button from "./Button";
 import Field, { type FieldProps } from "./Field";
 import Icon from "./Icon";
 
-const size = new Intl.NumberFormat(undefined, {
-    style: "unit",
-    unit: "kilobyte",
-    maximumFractionDigits: 0,
-  }),
-  sizeOf = (file: File) => size.format(Math.max(1, file.size / 1000));
+const sizeOf = (file: File, lang?: string) =>
+  new Intl.NumberFormat(lang, { style: "unit", unit: "kilobyte", maximumFractionDigits: 0 }).format(
+    Math.max(1, file.size / 1000),
+  );
 
 // whether a file is one the input accepts, as dropping skips the browser's own check:
 // e.g. ".pdf, image/*". only a convenience: what's uploaded is checked where it's received
@@ -84,7 +82,7 @@ export default function FileDrop(
             }}
             class={[
               props.variant === "compact"
-                ? "inline-flex items-center gap-2 h-8 px-3 rounded-md border border-dashed text-sm font-medium cursor-pointer"
+                ? "inline-flex items-center gap-2 h-10 px-4 rounded-md border border-dashed text-sm font-medium cursor-pointer"
                 : "flex flex-col items-center gap-2 px-4 py-8 rounded-md border border-dashed text-center text-sm cursor-pointer",
               // tinted, unlike the fields around it, in either theme; darker hovered
               "bg-fl-hover not-has-disabled:hover:bg-fl-selected transition-colors",
@@ -132,7 +130,7 @@ export default function FileDrop(
                   <li class="flex items-center gap-3 min-h-11 pl-1.5 pr-2 py-1.5 rounded-md border border-fl-border text-sm">
                     <Preview file={file} />
                     <span class="grow truncate">{file.name}</span>
-                    <span class="shrink-0 text-xs tabular-nums text-fl-muted">{sizeOf(file)}</span>
+                    <span class="shrink-0 text-xs tabular-nums text-fl-muted">{sizeOf(file, words.lang)}</span>
                     {/* kept as chosen while it's disabled */}
                     <Show when={!props.disabled}>
                       <Button

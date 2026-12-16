@@ -2,7 +2,7 @@ import X from "@lucide/solid/icons/x";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
 import { useLocale } from "../locale";
-import { inputClass } from "../styles";
+import { activeRowClass, inputClass, listPad, rowClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
 import { Panel } from "./Popover";
@@ -136,12 +136,10 @@ export default function Combobox(
                   type="button"
                   disabled={props.disabled}
                   aria-label={words.remove(value)}
-                  // pressed, it leaves focus where it is, so the field keeps it and its list stays
-                  // as it was
+                  // keeps focus in the field, so its list stays as it was
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={(event) => {
-                    // tabbed to, it's about to go, so focus moves to the field, without opening
-                    // the list, as it's not been asked for
+                    // as it goes, focus moves to the field, without opening a list not asked for
                     const focused = document.activeElement === event.currentTarget;
                     remove(value);
                     if (focused) {
@@ -207,30 +205,20 @@ export default function Combobox(
                 id={`${control.id}-list`}
                 role="listbox"
                 aria-label={props.label}
-                class="p-1.75"
+                class={listPad}
               >
                 <For each={matches()}>
                   {(suggestion, i) => (
                     <li
                       id={`${control.id}-${i()}`}
                       role="option"
-                      // a line tall, as a Select's options are
-                      data-untrimmed
                       aria-selected={active() === i() ? "true" : "false"}
                       // keeps focus in the field
                       onPointerDown={(event) => event.preventDefault()}
                       onClick={() => add(suggestion)}
                       onPointerMove={() => setActive(i())}
-                      class={[
-                        // as a Select's options
-                        "flex items-center rounded-[calc(var(--radius-lg)-1px)] px-3 py-2 text-sm/5 cursor-pointer",
-                        "hover:bg-fl-selected",
-                        active() === i()
-                          && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
-                      ]}
+                      class={[rowClass, active() === i() && activeRowClass]}
                     >
-                      {/* inside, as truncated text's clip is widened with margins, which would pull
-                      the options together */}
                       <span class="truncate">{suggestion}</span>
                     </li>
                   )}

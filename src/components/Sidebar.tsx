@@ -25,6 +25,7 @@ import ScrollArea from "./ScrollArea";
 import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
+import Icon from "./Icon";
 
 const RAIL = 56,
   // released any narrower, it collapses
@@ -114,7 +115,7 @@ function SidebarItem(
           ]}
         >
           <Show when={props.children}>
-            <span class="shrink-0 text-fl-muted [&>svg]:size-4">{props.children}</span>
+            <Icon tone="muted">{props.children}</Icon>
           </Show>
           {/* squeezed out, rather than removed, as the sidebar narrows */}
           <span class={["truncate font-medium", bar() && "hidden"]}>{props.label}</span>
@@ -231,27 +232,21 @@ function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined 
         }
       }}
       options={themes.map((theme) => ({ ...theme, label: words[theme.label] }))}
-      searchable={false}
+      // drawn as an Item beside it
       trigger={(theme) => (
-        <>
-          {theme?.icon?.()}
+        <span
+          class={[
+            "flex items-center gap-3 min-w-0 w-full h-8 rounded-md text-sm font-medium",
+            bar() ? "px-2" : "px-3",
+            "text-fl-muted group-hover:bg-fl-hover group-hover:text-fl-fg",
+          ]}
+        >
+          <Icon tone="muted">{theme?.icon?.()}</Icon>
           <span class={["truncate", (collapsed() || bar()) && "hidden"]}>{theme?.label}</span>
-        </>
+        </span>
       )}
-      triggerClass={[
-        "flex items-center gap-3 min-w-0 w-full h-8 rounded-md text-sm font-medium cursor-pointer",
-        bar() ? "px-2" : "px-3",
-        "text-fl-muted hover:bg-fl-hover hover:text-fl-fg focus-visible:outline-2 outline-fl-accent [&>svg]:size-4 [&>svg]:shrink-0",
-        "peer-hover:bg-fl-hover peer-hover:text-fl-fg peer-focus-visible:outline-2 peer-focus-visible:outline-fl-accent",
-      ]}
-      pickerClass={[
-        // as a Menu's width; it opens upwards, except from the bar, so slides from below
-        "open:[&::picker(select)]:min-w-48",
-        bar()
-          ? "[&::picker(select)]:[position-area:block-end] [&::picker(select)]:[position-try-fallbacks:flip-block]"
-          : "[&::picker(select)]:[position-area:block-start] [&::picker(select)]:[position-try-fallbacks:flip-block]",
-        !bar() && "[&::picker(select)]:[--fl-slide:0.5rem]",
-      ]}
+      // at the foot of the sidebar; from the bar, at the top, below it
+      side={bar() ? undefined : "above"}
       class={["block", bar() ? "pl-0" : "pl-4", props.class]}
     />
   );
@@ -339,9 +334,8 @@ export default function Sidebar(
   // and to the section scrolled to
   createEffect(seenSection, () => void requestAnimationFrame(showCurrent));
 
-  // beside the current link, sliding there from the last as the page changes; groups' links can
-  // all be current, e.g. a group's icon on the rail, so the first shown is. given the link
-  // clicked, it starts before the page it opens is drawn, rather than once it has been
+  // given the link clicked, it slides before the new page draws, not after; the first shown
+  // wins, as a group's links can all be current
   const placeBar = (slide: boolean, clicked?: Element) => {
     if (!$nav || !$bar) return;
     const current =

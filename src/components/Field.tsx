@@ -33,11 +33,14 @@ export default function Field(
     children: (control: Control) => JSX.Element;
   },
 ) {
-  const id = props.id ?? createUniqueId(),
-    describedBy = () => described(id, props),
+  const unique = createUniqueId(),
+    id = () => props.id ?? unique,
+    describedBy = () => described(id(), props),
     // getters, so they stay up to date once spread
     control: Control = {
-      id,
+      get id() {
+        return id();
+      },
       get "aria-describedby"() {
         return describedBy();
       },
@@ -48,13 +51,13 @@ export default function Field(
   return (
     <div class={props.class}>
       <div class="flex items-baseline justify-between gap-3">
-        <Label for={id} optional={props.optional} class={props.hideLabel && "sr-only"}>
+        <Label for={id()} optional={props.optional} class={props.hideLabel && "sr-only"}>
           {props.label}
         </Label>
         {props.aside}
       </div>
       {props.children(control)}
-      <Notes id={id} hint={props.hint} error={props.error} />
+      <Notes id={id()} hint={props.hint} error={props.error} />
     </div>
   );
 }
@@ -150,9 +153,7 @@ function Error(props: ParentProps<{ id: string; class?: Class }>) {
 
 type Validated = HTMLInputElement | HTMLTextAreaElement;
 
-// a control's own error: the browser's checks, e.g. required or pattern, then validate's. shown
-// once it's changed and left, or its form is submitted, then kept up to date as it's typed in;
-// an error given by the caller is shown over it
+// shown once it's left or its form submitted, not while first typing; the caller's error wins
 function validation(
   props: { error?: string; validate?: (value: string) => string | undefined },
   value: () => string | undefined,
@@ -160,28 +161,28 @@ function validation(
   const [found, setFound] = createSignal<string>();
   let $el: Validated | undefined,
     shown = false;
-  const check = (el: Validated) => {
-    el.setCustomValidity(props.validate?.(el.value) ?? "");
+  const check = (el: Validated, validate: typeof props.validate) => {
+    el.setCustomValidity(validate?.(el.value) ?? "");
     if (shown) setFound(el.validity.valid ? undefined : el.validationMessage);
   };
   // also as the value is set from outside, so a form isn't submitted with one that's stale
   createEffect(
     () => [value(), props.validate] as const,
-    () => void ($el && check($el)),
+    ([, validate]) => void ($el && check($el, validate)),
   );
   return {
     error: () => props.error ?? found(),
     ref: (el: Validated) => void ($el = el),
-    onInput: (event: { currentTarget: Validated }) => check(event.currentTarget),
+    onInput: (event: { currentTarget: Validated }) => check(event.currentTarget, props.validate),
     onChange: (event: { currentTarget: Validated }) => {
       shown = true;
-      check(event.currentTarget);
+      check(event.currentTarget, props.validate);
     },
     // shown under it, in place of the browser's bubble; the first is focused, as it would be
     onInvalid: (event: Event & { currentTarget: Validated }) => {
       event.preventDefault();
       shown = true;
-      check(event.currentTarget);
+      check(event.currentTarget, props.validate);
       if (!document.activeElement?.matches(":invalid")) event.currentTarget.focus();
     },
   };

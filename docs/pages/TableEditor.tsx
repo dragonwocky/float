@@ -2,6 +2,7 @@ import type { Doc } from "../client/docs";
 
 export default {
   group: "Forms",
+  imports: 'import { TableEditor, type EditorColumn } from "@dragonwocky/float";',
   description:
     "Rows of the same fields, edited in place as a table, with a last row to add another, e.g. an invoice's items.",
   summary:
@@ -12,6 +13,13 @@ export default {
       name: "hideLabel",
       type: "boolean",
       description: "For screen readers only, when where it sits says what it is.",
+    },
+    {
+      name: "optional",
+      type: "boolean",
+      default: "false",
+      description:
+        'Says it can be left empty, with "Optional" after the label; mark the fewer of required and optional fields.',
     },
     { name: "rows", type: "T[]", description: "Each row's values." },
     {
@@ -32,22 +40,10 @@ export default {
         "What tells a row apart, e.g. its id, so its unsaved edits, error and selection stay with it when `rows` change from elsewhere, e.g. filtered, reloaded or sorted. Without it they're kept by index, which suits rows that only this changes.",
     },
     {
-      name: "children",
-      type: "(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element",
-      description:
-        "A row's fields, one per column, each with a hidden label that says which row, e.g. \"Price of item 2\". The add row's `index` is `rows.length`, the row it'll be.",
-    },
-    {
       name: "columns",
-      type: "string",
+      type: "EditorColumn<T>[]",
       description:
-        'The columns\' widths, as `grid-template-columns`, e.g. "1fr 5rem 7rem". Equal by default.',
-    },
-    {
-      name: "headings",
-      type: "(string | { label: string; sort?: (a: T, b: T) => number })[]",
-      description:
-        "Over the columns, for sighted users; screen readers read each field's label instead. One given `sort` is a button that sorts the rows shown: ascending, descending, then back to their own order, in which alone they can be moved.",
+        'As a Table\'s: each with a `label` over it, for sighted users, and its `cell`, `(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row\'s field, with a hidden label that says which row, e.g. "Price of item 2"; the add row\'s `index` is `rows.length`, the row it\'ll be. A `width`, as a grid track, e.g. "5rem", or it shares what\'s left. One given `sort` has a heading that sorts the rows shown: ascending, descending, then back to their own order, in which alone they can be moved.',
     },
     {
       name: "add",

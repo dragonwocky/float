@@ -1,13 +1,31 @@
 import type { JSX } from "@solidjs/web";
-import { createMemo, createSignal, createUniqueId, For, Show, useContext } from "solid-js";
+import {
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  Show,
+  useContext,
+  type ParentProps,
+} from "solid-js";
 
 import { useLocale } from "../locale";
 import { navigate } from "../router";
-import { surfaceClass } from "../styles";
+import {
+  activeRowClass,
+  emptyClass,
+  emptyTextClass,
+  filterClass,
+  groupHeadingClass,
+  listPad,
+  rowClass,
+  surfaceClass,
+} from "../styles";
 import type { Class } from "../types";
 import InCommand from "./InCommand";
-import Kbd from "./Kbd";
+import { KbdGroup } from "./Kbd";
 import ScrollArea from "./ScrollArea";
+import Icon from "./Icon";
 
 type PaletteItem = {
   group: string;
@@ -20,22 +38,18 @@ type PaletteItem = {
 
 // a search field over what it finds, grouped, which runs one or goes to it; a card in place, or
 // bare in a Command, which it closes once one's run
-export default function Palette(props: {
+export default function Palette(
+  props: ParentProps<{
   // those to show for what's typed
   search: (query: string) => PaletteItem[];
-  // called as one's chosen, before it runs, e.g. to close what it's in
-  onRun?: (item: PaletteItem) => void;
   // names its field
   label?: string;
   placeholder?: string;
-  // shown when nothing matches what's typed, e.g. a link to ask for what's missing
-  empty?: JSX.Element;
-  // focuses its field when it's drawn; in a Command, it does
-  autofocus?: boolean;
   // compact: in the order found, each row ending in its group, rather than under headings
   variant?: "compact";
   class?: Class;
-}) {
+  }>,
+) {
   const words = useLocale();
   const uid = createUniqueId(),
     command = useContext(InCommand),
@@ -66,11 +80,10 @@ export default function Palette(props: {
   const optionId = (i: number) => `${uid}-option-${i}`,
     run = (item: PaletteItem | undefined) => {
       if (!item) return;
-      props.onRun?.(item);
       command?.(item);
       if (!item.href) return item.run?.();
       const href = item.href;
-      // after what onRun does, e.g. closing, so the new page takes focus
+      // after its Command closes, so the new page takes focus
       requestAnimationFrame(() => navigate(href));
     };
 
@@ -100,14 +113,14 @@ export default function Palette(props: {
         placeholder={props.placeholder ?? words.typeACommand}
         spellcheck="false"
         // in a Command, it's drawn as it opens
-        autofocus={props.autofocus ?? !!command}
+        autofocus={!!command}
         value={query()}
         onInput={(event) => {
           setQuery(event.currentTarget.value);
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        class="shrink-0 w-full px-4 pt-3 pb-2.75 bg-transparent border-b border-fl-border outline-none text-sm placeholder:text-fl-subtle"
+        class={filterClass}
       />
       {/* shrinks to fit, e.g. a Command's in a short window */}
       <ScrollArea class="min-h-0 max-h-96">
@@ -116,7 +129,7 @@ export default function Palette(props: {
           role="listbox"
           aria-label={props.label ?? words.searchCommands}
           // relative, so what's positioned in a row, e.g. a hidden label, scrolls in it
-          class="relative p-1.5 [--fl-pad:--spacing(1.5)]"
+          class={["relative", listPad]}
         >
           <For each={sections()} keyed={(section) => section.name}>
             {(section, i) => (
@@ -125,10 +138,7 @@ export default function Palette(props: {
                 aria-labelledby={compact() ? undefined : `${uid}-group-${i()}`}
               >
                 <Show when={!compact()}>
-                  <div
-                    id={`${uid}-group-${i()}`}
-                    class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted"
-                  >
+                  <div id={`${uid}-group-${i()}`} class={groupHeadingClass}>
                     {section().name}
                   </div>
                 </Show>
@@ -144,19 +154,13 @@ export default function Palette(props: {
                       aria-selected={active() === row().at ? "true" : "false"}
                       onPointerMove={() => setActive(row().at)}
                       onClick={() => run(row().item)}
-                      class={[
-                        "flex items-center gap-3 min-h-9 px-3 rounded-(--fl-inner) text-sm cursor-pointer",
-                        active() === row().at
-                          && "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
-                      ]}
+                      class={[rowClass, active() === row().at && activeRowClass]}
                     >
-                      <span class="shrink-0 text-fl-muted [&>svg]:size-4">{row().item.icon()}</span>
+                      <Icon tone="muted">{row().item.icon()}</Icon>
                       <span class="grow truncate">{row().item.label}</span>
                       <Show when={row().item.shortcut}>
                         {(keys) => (
-                          <span class="flex gap-1 pl-6">
-                            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-                          </span>
+                          <KbdGroup keys={keys()} class="pl-6" />
                         )}
                       </Show>
                       <Show when={compact()}>
@@ -170,13 +174,20 @@ export default function Palette(props: {
           </For>
         </div>
       </ScrollArea>
-      <Show when={!results().length}>
-        <div role="status" class="px-3 pb-6 pt-4.5 text-center text-sm text-fl-muted">
-          {props.empty ?? words.noResults}
-        </div>
-      </Show>
+      {/* its PaletteEmpty, or one saying there's nothing */}
+      <Show when={!results().length}>{props.children ?? <PaletteEmpty />}</Show>
     </div>
   );
 }
 
-export type { PaletteItem };
+// shown when nothing matches what's typed, as a ListEmpty is, e.g. a link to ask for what's missing
+function PaletteEmpty(props: ParentProps) {
+  const words = useLocale();
+  return (
+    <div role="status" class={emptyClass}>
+      {props.children ?? <p class={emptyTextClass}>{words.noResults}</p>}
+    </div>
+  );
+}
+
+export { PaletteEmpty, type PaletteItem };

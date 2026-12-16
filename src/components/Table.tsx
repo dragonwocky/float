@@ -1,11 +1,19 @@
 import ArrowDown from "@lucide/solid/icons/arrow-down";
 import ArrowUp from "@lucide/solid/icons/arrow-up";
 import { dynamic, type JSX } from "@solidjs/web";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import {
+  createContext,
+  createMemo,
+  createSignal,
+  For,
+  Show,
+  useContext,
+  type ParentProps,
+} from "solid-js";
 
 import { useLocale } from "../locale";
 import { relative } from "../router";
-import { bleedClass, surfaceClass, tableClass } from "../styles";
+import { bleedClass, emptyClass, emptyTextClass, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import ScrollArea from "./ScrollArea";
 
@@ -41,13 +49,12 @@ const nextSort = (now: Sort | undefined, by: string): Sort | undefined =>
 
 // rows of values under labelled columns; scrolls in both directions under a sticky header. the
 // section it's in, and its heading, say what it shows; a caption under it says more, e.g. a count
-export default function Table<T>(props: {
+export default function Table<T>(
+  props: ParentProps<{
   columns: Column<T>[];
   rows: T[];
   // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
   minRows?: number;
-  // shown in place of rows, when there are none, e.g. why, and a Button that adds the first
-  empty?: JSX.Element;
   // under it, e.g. "4 of 46 users", and read with it
   caption?: string;
   // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
@@ -59,8 +66,8 @@ export default function Table<T>(props: {
   sort?: Sort;
   setSort?: (sort: Sort | undefined) => void;
   class?: Class;
-}) {
-  const words = useLocale();
+  }>,
+) {
   const [ownSort, setOwnSort] = createSignal<Sort>(),
     sort = () => (props.setSort ? props.sort : ownSort()),
     setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),
@@ -97,7 +104,7 @@ export default function Table<T>(props: {
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">
         <Show when={props.caption}>
-          <caption class="caption-bottom px-4 py-3 text-left text-sm text-fl-muted border-t border-fl-border">
+          <caption class="caption-bottom px-(--fl-inset) py-3 text-left text-sm text-fl-muted border-t border-fl-border">
             {props.caption}
           </caption>
         </Show>
@@ -145,12 +152,9 @@ export default function Table<T>(props: {
         <tbody class="[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:h-[calc(--spacing(11)+1px)] [&>tr>*]:border-fl-border">
           <For
             each={rows()}
+            // its TableEmpty, or one saying there's nothing
             fallback={
-              <tr>
-                <td colspan={props.columns.length} class={tableClass.empty}>
-                  {props.empty ?? words.nothingToShow}
-                </td>
-              </tr>
+              <Columns value={() => props.columns.length}>{props.children ?? <TableEmpty />}</Columns>
             }
           >
             {(row) => (
@@ -254,12 +258,30 @@ export default function Table<T>(props: {
   );
 }
 
+// how many columns a TableEmpty spans
+const Columns = createContext<() => number>(() => 1);
+
+// in place of its rows when there are none, as a ListEmpty is, e.g. why, and a Button that adds
+// the first
+function TableEmpty(props: ParentProps) {
+  const words = useLocale(),
+    columns = useContext(Columns);
+  return (
+    <tr>
+      <td colspan={columns()} class={emptyClass}>
+        {props.children ?? <p class={emptyTextClass}>{words.nothingToShow}</p>}
+      </td>
+    </tr>
+  );
+}
+
 // a column's heading: sorts by it, or flips the order, or puts them back in their own
 function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; class?: Class }) {
+  const words = useLocale();
   return (
     <button
       type="button"
-      aria-label={`Sort by ${props.label.toLowerCase()}${props.dir ? `, ${orders[props.dir]}` : ""}`}
+      aria-label={words.sortBy(props.label, props.dir && orders[props.dir])}
       onClick={props.onClick}
       class={[
         "relative flex items-center gap-1 text-left font-medium hover:text-fl-fg cursor-pointer",
@@ -280,4 +302,4 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
   );
 }
 
-export { keyOf, nextSort, SortButton, type Column, type Sort };
+export { keyOf, nextSort, SortButton, TableEmpty, type Column, type Sort };

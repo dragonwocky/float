@@ -10,21 +10,23 @@ export default function Disabled() {
       rows={[{ host: "example.com" }]}
       setRows={() => {}}
       blank={() => ({ host: "" })}
-      columns="minmax(0, 1fr)"
-      headings={["Domain"]}
+      columns={[
+        {
+          label: "Domain",
+          cell: (domain: () => Domain, set, i) => (
+            <Input
+              label={`Domain ${i + 1}`}
+              hideLabel
+              value={domain().host}
+              setValue={(host) => set({ host })}
+            />
+          ),
+        },
+      ]}
       add="Add domain"
       hint="Custom domains are on the Pro plan."
       disabled
       class="max-w-md"
-    >
-      {(domain: () => Domain, set, i) => (
-        <Input
-          label={`Domain ${i + 1}`}
-          hideLabel
-          value={domain().host}
-          setValue={(host) => set({ host })}
-        />
-      )}
-    </TableEditor>
+    />
   );
 }

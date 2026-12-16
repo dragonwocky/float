@@ -1,6 +1,6 @@
 import { createSignal, For } from "solid-js";
 
-import { label, parse } from "../calendar";
+import { dates, parse } from "../calendar";
 import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
@@ -25,7 +25,7 @@ export default function DateField(
   return (
     <DatePopup
       {...props}
-      text={props.value ? label.format(parse(props.value)) : words.anyDate}
+      text={props.value ? dates(words.lang).label.format(parse(props.value)) : words.anyDate}
       clearLabel={words.clearDate}
       onClear={props.value ? () => props.setValue(undefined) : undefined}
       onToggle={(open) => open && setOpened((n) => n + 1)}

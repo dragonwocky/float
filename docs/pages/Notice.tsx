@@ -4,7 +4,7 @@ export default {
   group: "Status",
   description: "A message about a page or section, shown in place for as long as it's true.",
   summary:
-    "Use it for what stays true until something changes, e.g. a read-only page or a failed sync, with a `tone` for how much it matters; use a toast for what just happened.",
+    "Use it for what stays true until something changes, e.g. a read-only page or a failed sync, with a `tone` for how much it matters; use a toast for what just happened. A Table, List, Code or CodeEditor in it runs to its edges.",
   imports: 'import { Notice, type Tone } from "@dragonwocky/float";',
   props: [
     {
@@ -15,13 +15,6 @@ export default {
     },
     { name: "title", type: "string", description: "The message in a few words." },
     {
-      name: "bleed",
-      type: "boolean",
-      default: "false",
-      description:
-        "Mark the body as a bleed context: Float's Table, List, TableEditor, Code and CodeEditor can extend to the notice's inner edges; other children stay within its padding.",
-    },
-    {
       name: "dismissable",
       type: "boolean",
       default: "false",
@@ -31,7 +24,7 @@ export default {
     {
       name: "onDismiss",
       type: "() => void",
-      description: "Called as it's dismissed, e.g. to remember not to show it again.",
+      description: "Called as it's dismissed, e.g. to remember not to show it again. Gives it a close button, as `dismissable` does.",
     },
     {
       name: "live",

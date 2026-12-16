@@ -15,15 +15,14 @@ const hue = (name: string) => {
   return Math.abs(hash) % 360;
 };
 
-// someone's picture, or their initials, on a colour of their own, until it loads or if it fails; a
-// line tall, so it centres on the first line beside it, as an Icon does, or large, 40px, beside a
-// name and a line under it, e.g. a comment's author
+// someone's picture, or their initials, on their own colour; a line tall, so it centres on the
+// line beside it; small is an icon's size, e.g. among a Sidebar's links; large sits beside two lines
 export default function Avatar(props: {
   name: string;
   picture?: string;
   // read out by their name, when it isn't beside it, e.g. alone in a table's cell
   labelled?: boolean;
-  size?: "large";
+  size?: "small" | "large";
   class?: Class;
 }) {
   return (
@@ -42,7 +41,10 @@ export default function Avatar(props: {
         style={{ "--fl-avatar-hue": hue(props.name) }}
         class={[
           "relative flex items-center justify-center rounded-full overflow-clip font-semibold",
-          props.size === "large" ? "size-10 text-sm" : "size-5 text-[0.5625rem] tracking-tight",
+          {
+            small: "size-4 text-[0.625rem]",
+            large: "size-10 text-sm",
+          }[props.size!] ?? "size-5 text-[0.5625rem] tracking-tight",
           // pale with dark text, or deep with light text, in the scheme's own contrast
           "bg-[oklch(0.88_0.07_var(--fl-avatar-hue))] text-[oklch(0.35_0.1_var(--fl-avatar-hue))]",
           "dark:bg-[oklch(0.42_0.09_var(--fl-avatar-hue))] dark:text-[oklch(0.93_0.04_var(--fl-avatar-hue))]",
@@ -67,8 +69,7 @@ export default function Avatar(props: {
   );
 }
 
-// Avatars overlapping in a row, e.g. a project's members, and how many more than max there are.
-// each is cut away where the next overlaps it, so it reads on any background
+// each is cut where the next overlaps, rather than ringed, so it reads on any background
 function AvatarGroup(
   props: ParentProps<{
     // who they are, read out in place of each, e.g. "Ada, Grace and 3 others"

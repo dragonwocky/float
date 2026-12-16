@@ -1,14 +1,14 @@
-import { Bullets } from "@dragonwocky/float";
+import { Points } from "@dragonwocky/float";
 
-export default function Points() {
+export default function InNoOrder() {
   return (
-    <Bullets>
+    <Points>
       {[
         "Invoices are numbered in order, per year.",
         <>
           Amounts are in your <strong>default currency</strong> unless set on the invoice.
         </>,
       ]}
-    </Bullets>
+    </Points>
   );
 }

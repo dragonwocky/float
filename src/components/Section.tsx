@@ -84,7 +84,7 @@ export default function Section(
     setFirst(all[0] === $section);
     setLast(all.at(-1) === $section);
     const within = scope($section!);
-    if (within.tagName === "MAIN") follow(within);
+    if (within.matches("[role=main]")) follow(within);
   });
   return (
     <section

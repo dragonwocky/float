@@ -1,11 +1,22 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { children, Show, type ParentProps } from "solid-js";
 
-import { bleedClass, buttonProps, type ButtonProps, surfaceClass, tableClass } from "../styles";
+import { useLocale } from "../locale";
+import {
+  bleedClass,
+  buttonProps,
+  type ButtonProps,
+  emptyClass,
+  emptyTextClass,
+  surfaceClass,
+  tableClass,
+} from "../styles";
 import type { Class } from "../types";
 import ScrollArea from "./ScrollArea";
+import Icon from "./Icon";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
+  const rows = children(() => props.children).toArray;
   // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
     <ScrollArea
@@ -13,15 +24,22 @@ export default function List(props: ParentProps<{ class?: Class }>) {
       class={[surfaceClass({ table: true }), bleedClass, props.class]}
     >
       <ul role="list" class={tableClass.rows}>
-        {props.children}
+        <Show when={rows().length} fallback={<ListEmpty />}>
+          {rows()}
+        </Show>
       </ul>
     </ScrollArea>
   );
 }
 
-// stands in for its rows when there are none
+// in place of its rows when there are none, as a TableEmpty is
 function ListEmpty(props: ParentProps) {
-  return <li class={tableClass.empty}>{props.children}</li>;
+  const words = useLocale();
+  return (
+    <li class={emptyClass}>
+      {props.children ?? <p class={emptyTextClass}>{words.nothingToShow}</p>}
+    </li>
+  );
 }
 
 // a row of it: a link, a button, or static when given neither href nor onClick
@@ -45,9 +63,7 @@ function ListRow(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>)
         ]}
       >
         <Show when={props.icon}>
-          <span data-bone class="shrink-0 text-fl-muted [&>svg]:size-4">
-            {props.icon}
-          </span>
+          <Icon tone="muted">{props.icon}</Icon>
         </Show>
         <span class="grow">
           <span data-bone="text">{props.children}</span>

@@ -3,7 +3,7 @@ import { Code, Notice, Stack } from "@dragonwocky/float";
 export default function CodeNotice() {
   return (
     <Stack class="max-w-xl">
-      <Notice title="Add this key to your environment" bleed={true}>
+      <Notice title="Add this key to your environment">
         <Code
           lang="sh"
           filename="~/.bashrc"

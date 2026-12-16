@@ -43,8 +43,8 @@ export default function DatePopup(
               onClick={() => togglePopover($popover)}
               class={[
                 inputClass(props.error),
-                "flex items-center gap-2 w-full h-10 pl-4 text-sm/5 text-left cursor-pointer",
-                props.onClear ? "pr-9" : "pr-4",
+                "flex items-center gap-2 w-full h-10 pl-(--fl-inset) text-sm/5 text-left cursor-pointer",
+                props.onClear ? "pr-9" : "pr-(--fl-inset)",
                 "aria-expanded:bg-fl-selected",
               ]}
             >

@@ -17,18 +17,12 @@ export default {
       name: "revealed",
       type: "boolean",
       description:
-        "Shown, e.g. by a button that reveals every one. Leave it undefined for its own button to decide.",
+        "Shown, e.g. by a button that reveals every one. Without `setRevealed`, it has no button of its own; leave it undefined for its button to decide.",
     },
     {
       name: "setRevealed",
       type: "(revealed: boolean) => void",
       description: "Called when its button is pressed.",
-    },
-    {
-      name: "revealable",
-      type: "boolean",
-      default: "true",
-      description: "`false` leaves out its button, e.g. where a button reveals every one.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

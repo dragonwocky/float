@@ -1,6 +1,6 @@
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { dynamic } from "@solidjs/web";
-import { createUniqueId, For, Show, useContext } from "solid-js";
+import { createUniqueId, Show, useContext } from "solid-js";
 
 import { ariaKeys } from "../shortcuts";
 import {
@@ -13,7 +13,7 @@ import {
   type ButtonVariant,
 } from "../styles";
 import InMenu, { InMenuList } from "./InMenu";
-import Kbd from "./Kbd";
+import { KbdGroup } from "./Kbd";
 import Spinner from "./Spinner";
 import Tooltip from "./Tooltip";
 
@@ -103,9 +103,7 @@ export default function Button(
         <Show when={item && props.shortcut}>
           {(keys) => (
             // well clear of its label, however wide the menu is
-            <span class="ml-auto flex gap-1 pl-6">
-              <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
-            </span>
+            <KbdGroup keys={keys()} class="ml-auto pl-6" />
           )}
         </Show>
         {/* at its end, as a Select's chosen option's is; held while unticked, so items line up */}

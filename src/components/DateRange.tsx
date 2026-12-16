@@ -1,6 +1,6 @@
 import { createSignal, For } from "solid-js";
 
-import { label, parse } from "../calendar";
+import { dates, parse } from "../calendar";
 import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Calendar from "./Calendar";
@@ -32,10 +32,10 @@ export default function DateRange(
     range = () => {
       const { from, to } = props;
       if (!from && !to) return words.anyDate;
-      if (from && !to) return label.format(parse(from));
-      if (!from && to) return label.format(parse(to));
-      if (from === to) return label.format(parse(from!));
-      return `${label.format(parse(from!))} – ${label.format(parse(to!))}`;
+      if (from && !to) return dates(words.lang).label.format(parse(from));
+      if (!from && to) return dates(words.lang).label.format(parse(to));
+      if (from === to) return dates(words.lang).label.format(parse(from!));
+      return `${dates(words.lang).label.format(parse(from!))} – ${dates(words.lang).label.format(parse(to!))}`;
     };
   let $popover: HTMLElement | undefined;
   return (

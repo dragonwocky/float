@@ -11,9 +11,7 @@ const onKeydown = (event: KeyboardEvent) => {
   toggleScheme();
 };
 
-// the app's frame, in the page's colours: the Sidebar beside the Page, or above it on narrow
-// windows, under a bar that runs as the page changes. it applies the colour scheme chosen, by
-// importing the theme, and toggles it with ⇧⌘L
+// the app's frame; imports the scheme, so the chosen one applies before anything's drawn
 export default function Shell(props: ParentProps<{ class?: Class }>) {
   onSettled(() => {
     addEventListener("keydown", onKeydown);

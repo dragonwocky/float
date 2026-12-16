@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, useContext, type ParentProps } from "solid-js";
 
+import { groupHeadingClass, listPad } from "../styles";
 import InMenu, { InMenuList } from "./InMenu";
 import { Panel } from "./Popover";
 
@@ -16,11 +17,8 @@ declare module "@solidjs/web" {
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
 
-// a list of commands and links, and what the button that opens it needs: Menu's own, or another
-// component's, e.g. a Profile. made once, in that component. it opens beside its anchor's style,
-// the button or what's seen of it, e.g. a Profile's card inside the Sidebar's padding. a
-// submenu, in another's list, opens at its side; a ContextMenu has no button, and opens at a
-// point it gives, with show
+// what a trigger needs to open a Menu, made once, so a ContextMenu's point or a submenu's side
+// can stand in for a button
 const createMenu = (
   items: () => JSX.Element,
   options: {
@@ -156,8 +154,7 @@ const createMenu = (
           $return.focus({ focusVisible: false } as FocusOptions);
         byPointer = false;
       }}
-      // padded as a Select's dropdown
-      class="p-1.75 min-w-48 max-w-[calc(100vw-1rem)]"
+      class={[listPad, "min-w-48 max-w-[calc(100vw-1rem)]"]}
     >
       <div
         ref={(el) => ($list = el)}
@@ -176,9 +173,7 @@ const createMenu = (
   return { trigger, anchor, list, show };
 };
 
-// a list of commands and links, its children, e.g. Buttons, opened by its trigger, a Button, and
-// moved through with arrow keys or by typing an item's first letters. among another's items,
-// it's a submenu, opened at its side
+// among another's items, it's a submenu, opened at their side
 export default function Menu(props: ParentProps<{ trigger: JSX.Element }>) {
   const { trigger, anchor, list } = createMenu(() => props.children, {
     parent: useContext(InMenuList),
@@ -196,7 +191,7 @@ function MenuGroup(props: ParentProps<{ label: string }>) {
   const id = createUniqueId();
   return (
     <div role="group" aria-labelledby={id} class="flex flex-col">
-      <div id={id} class="px-3 pt-3 pb-1.5 text-xs font-medium text-fl-muted">
+      <div id={id} class={groupHeadingClass}>
         {props.label}
       </div>
       {props.children}

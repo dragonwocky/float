@@ -23,7 +23,7 @@ export default function States() {
       />
       <SecretInput
         label="Value"
-        revealable={false}
+        revealed={false}
         placeholder="Paste a value"
         hint="Shown only while it's focused."
       />

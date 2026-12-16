@@ -15,18 +15,15 @@ export default function Profile(props: {
   // in the Sidebar, collapsed to a rail, only its picture shows, its words still read out
   const collapsed = () => !!useContext(InSidebar)?.();
   return (
-    <span class={["flex min-w-0 items-start gap-3 text-left text-sm/5", props.class]}>
-      {/* sized as a link's icon is, so it lines up with the Sidebar's, on the name's line */}
-      <Avatar
-        name={props.name}
-        picture={props.picture}
-        class="[&>span]:size-4 [&>span]:text-[0.625rem]"
-      />
-      <span class={["flex min-w-0 flex-col gap-1", collapsed() && "sr-only"]}>
-        <span class="block truncate font-medium text-fl-fg">
+    <span class={["flex min-w-0 items-start gap-3 text-left text-sm text-fl-muted", props.class]}>
+      {/* small, so it lines up with a Sidebar link's icon */}
+      <Avatar name={props.name} picture={props.picture} size="small" />
+      {/* untrimmed, so the name centres on the avatar and each line keeps its height */}
+      <span data-untrimmed class={["flex min-w-0 flex-col gap-1", collapsed() && "sr-only"]}>
+        <span class="block truncate font-medium">
           <span data-bone="text">{props.name}</span>
         </span>
-        <span class="block truncate text-xs font-normal text-fl-muted">
+        <span class="block truncate text-xs font-normal">
           <span data-bone="text">{props.email}</span>
         </span>
       </span>

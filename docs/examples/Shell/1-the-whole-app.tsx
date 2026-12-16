@@ -60,7 +60,7 @@ export default function TheWholeApp() {
           </SidebarItem>
         ))}
       </Sidebar>
-      <Page restore>
+      <Page>
         <Route pattern="*">
           <Title title="Not found" description="There's nothing here." />
         </Route>

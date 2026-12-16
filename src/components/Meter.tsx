@@ -1,6 +1,6 @@
 import { Bar, type Fill } from "../bar";
 import type { Class } from "../types";
-import Field from "./Field";
+import Field, { type FieldProps } from "./Field";
 
 // how good a measure is, by how far its value is from the range optimum is in: there, green;
 // next to it, yellow; across from it, red. without low or high, it's the accent
@@ -22,22 +22,22 @@ const fillOf = (props: {
 
 // a measure within a known range, e.g. disk use or a quota, which isn't progress: a native
 // meter, drawn as Progress is, with its value beside its label
-export default function Meter(props: {
-  label: string;
-  hideLabel?: boolean;
-  value: number;
-  min?: number;
-  max?: number;
-  // where it turns from good to bad, as a native meter's: below low and above high are each
-  // a range, and optimum, the middle otherwise, says which is best
-  low?: number;
-  high?: number;
-  optimum?: number;
-  // how its value is written; a percentage otherwise
-  format?: (value: number) => string;
-  hint?: string;
-  class?: Class;
-}) {
+// read, not filled in, so without an error or optional
+export default function Meter(
+  props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
+    value: number;
+    min?: number;
+    max?: number;
+    // where it turns from good to bad, as a native meter's: below low and above high are each
+    // a range, and optimum, the middle otherwise, says which is best
+    low?: number;
+    high?: number;
+    optimum?: number;
+    // how its value is written; a percentage otherwise
+    format?: (value: number) => string;
+    class?: Class;
+  },
+) {
   const min = () => props.min ?? 0,
     max = () => props.max ?? 100,
     fraction = () => (props.value - min()) / (max() - min()),
