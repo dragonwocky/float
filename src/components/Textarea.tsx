@@ -5,7 +5,7 @@ import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
 import ScrollArea from "./ScrollArea";
 
-// prose that may run to several lines; it grows as it's typed into, as an Editor does,
+// prose that may run to several lines; it grows as it's typed into, as a RichEditor does,
 // rather than being dragged larger
 export default function Textarea(
   props: FieldProps & {

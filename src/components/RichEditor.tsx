@@ -1,0 +1,68 @@
+import { createSignal, lazy, Loading, Show } from "solid-js";
+
+import { toComark, type RichText } from "../comark";
+import type { EditorComponent, EditorComponents, EditorProp } from "../rich";
+import { createCodeField } from "./CodeEditor";
+import { asChild, type EditorTabProps } from "./Editor";
+
+// with TipTap, which is large, so it's only loaded once there's formatted text
+const RichField = lazy(() => import("../richfield"));
+
+// Comark, or TipTap's JSON in place of it, never both
+type RichValue =
+  | { value?: string; setValue?: (value: string) => void; json?: never; setJson?: never }
+  | { json?: RichText; setJson?: (json: RichText) => void; value?: never; setValue?: never };
+
+// text as it's read, in an Editor, formatted as it's typed
+export default function RichEditor(
+  props: EditorTabProps
+    & RichValue & {
+      // the app's own, by the names they have in it; read once
+      components?: EditorComponents;
+      // stores an image, and resolves to its address; without it, images are given by address
+      upload?: (file: File) => Promise<string>;
+      placeholder?: string;
+    },
+) {
+  // changes left to resolve are resolved as code, as they can't be drawn as text
+  const code = createCodeField(props),
+    // kept here too, for what the caller doesn't keep
+    [own, setOwn] = createSignal<RichText>(),
+    isJson = () => !!(props.json || props.setJson),
+    json = () => props.json ?? own();
+  return asChild({
+    get name() {
+      return props.name;
+    },
+    get icon() {
+      return props.icon;
+    },
+    text: () => (isJson() ? toComark(json() ?? { type: "doc" }) : code.text()),
+    invalid: code.invalid,
+    toolbar: code.toolbar,
+    view: (field) => (
+      <Show when={!code.conflicts().length} fallback={code.view(field)}>
+        {/* about as tall as it'll be */}
+        <Loading fallback={<div class="min-h-75" />}>
+          <RichField
+            label={field.label}
+            control={field.control}
+            text={isJson() ? undefined : code.text()}
+            setText={code.setText}
+            json={isJson() ? json() : undefined}
+            setJson={(to) => {
+              if (!props.json) setOwn(to);
+              props.setJson?.(to);
+            }}
+            components={props.components}
+            upload={props.upload}
+            placeholder={props.placeholder}
+            disabled={field.disabled}
+          />
+        </Loading>
+      </Show>
+    ),
+  });
+}
+
+export { type EditorComponent, type EditorComponents, type EditorProp };

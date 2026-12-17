@@ -1,4 +1,4 @@
-import { Editor, type Mark } from "@dragonwocky/float";
+import { CodeEditor, Editor, type Mark } from "@dragonwocky/float";
 import { createMemo, createSignal } from "solid-js";
 
 // ${NAME} anywhere, inside strings too, coloured as a class name
@@ -41,16 +41,16 @@ export default function MarksAndWarnings() {
           ];
     });
   return (
-    <Editor
-      label="service.yaml"
-      hideLabel
-      filename="service.yaml"
-      lang="yaml"
-      value={config()}
-      setValue={setConfig}
-      marks={variables}
-      errors={errors()}
-      warnings={warnings()}
-    />
+    <Editor label="service.yaml" hideLabel>
+      <CodeEditor
+        name="service.yaml"
+        lang="yaml"
+        value={config()}
+        setValue={setConfig}
+        marks={variables}
+        errors={errors()}
+        warnings={warnings()}
+      />
+    </Editor>
   );
 }

@@ -1,16 +1,11 @@
-import { Editor } from "@dragonwocky/float";
+import { Editor, RichEditor } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 export default function FormattedText() {
   const [message, setMessage] = createSignal("");
   return (
-    <Editor
-      mode="rich"
-      label="Message"
-      placeholder="Write to your team"
-      hint="Type # for a heading, - for a list or > for a quote."
-      value={message()}
-      setValue={setMessage}
-    />
+    <Editor label="Message" hint="Type # for a heading, - for a list or > for a quote.">
+      <RichEditor placeholder="Write to your team" value={message()} setValue={setMessage} />
+    </Editor>
   );
 }

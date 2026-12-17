@@ -1,358 +1,146 @@
-import { DoubleAltArrowDownIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-down";
-import { DoubleAltArrowUpIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-up";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createMemo, createSignal, For, lazy, Loading, omit, Show } from "solid-js";
+import { children, createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 
-import { conflictsIn, type Conflict } from "../changes";
-import {
-  CodeFrame,
-  codePadding,
-  createWarnings,
-  fileOf,
-  levelled,
-  mono,
-  paintCode,
-  SPACES,
-  type CodeFile,
-  type CodeProps,
-  type Marked,
-  type Warning,
-} from "../code";
-import { toComark, type RichText } from "../comark";
-import type { Mark } from "../highlight";
-import { useLocale } from "../locale";
-import type { EditorComponent, EditorComponents, EditorProp } from "../rich";
-import Button from "./Button";
-import Field, { type FieldProps } from "./Field";
-import Icon from "./Icon";
-import ScrollArea from "./ScrollArea";
+import { Frame } from "../code";
+import type { Class } from "../types";
+import Field, { type Control, type FieldProps } from "./Field";
+import InCode from "./InCode";
 
-// with TipTap, which is large, so it's only loaded once there's formatted text
-const RichField = lazy(() => import("../richfield"));
+// what every child of an Editor takes for its tab
+type EditorTabProps = {
+  // shown above it, inside the border; a tab each when there's more than one
+  name?: string;
+  // before its name, e.g. its tool's logo
+  icon?: JSX.Element;
+};
 
-// text as it's written, e.g. code, or as it's read, in Comark
-type EditorMode = "code" | "rich";
+// what a child gives its Editor, to draw when its tab's shown
+type EditorTab = EditorTabProps & {
+  // what's copied, for one that has text
+  text?: () => string;
+  // why its form can't be submitted, whether its tab's shown or not
+  invalid?: () => string;
+  toolbar?: (disabled?: boolean) => JSX.Element;
+  view: (field: EditorField) => JSX.Element;
+};
 
-// a field for code or formatted text, or both of the same text, on a tab each
+// what an Editor gives the child that's shown
+type EditorField = {
+  label: string;
+  disabled?: boolean;
+  control: Control;
+  // the copy button, beside the first line when there's no row above for it
+  copy: () => JSX.Element;
+};
+
+// a child isn't drawn where it's written, but read by its Editor
+const asChild = (tab: EditorTab) => tab as unknown as JSX.Element;
+
+// a field for code or formatted text, or for several, on a tab each: its children are CodeEditors,
+// RichEditors and EditorViews
 export default function Editor(
-  props: FieldProps
-    & Omit<CodeProps, "files"> & {
-      // code if unset; a file's own wins
-      mode?: EditorMode;
-      // the first is shown, until another's tab is pressed, or filename says which
-      files?: (CodeFile & { mode?: EditorMode })[];
-      value?: string;
-      setValue?: (value: string) => void;
-      // in place of value, formatted text as TipTap's JSON; it has no source, so it's only edited rich
-      json?: RichText;
-      setJson?: (json: RichText) => void;
-      // the app's own, for formatted text, by the names they have in it; read once
-      components?: EditorComponents;
-      // stores an image, and resolves to its address; without it, images are given by address
-      upload?: (file: File) => Promise<string>;
-      placeholder?: string;
-      disabled?: boolean;
-      toolbar?: JSX.Element;
-      actions?: JSX.Element;
-    },
+  props: FieldProps & {
+    children: JSX.Element;
+    // the name of the one shown; unset, it's kept here, from the first
+    tab?: string;
+    setTab?: (name: string) => void;
+    disabled?: boolean;
+    toolbar?: JSX.Element;
+    actions?: JSX.Element;
+    class?: Class;
+  },
 ) {
-  const words = useLocale(),
-    // kept here too, for what the caller doesn't keep
-    [own, setOwn] = createSignal(""),
-    [ownJson, setOwnJson] = createSignal<RichText>(),
-    [ownName, setOwnName] = createSignal<string>(),
-    isJson = () => props.value === undefined && !!(props.json || props.setJson),
-    json = () => props.json ?? ownJson(),
-    text = () => props.value ?? own(),
-    setText = (to: string) => {
-      setOwn(to);
-      props.setValue?.(to);
+  const all = children(() => props.children).toArray,
+    // less what a condition left out, e.g. false
+    tabs = () =>
+      (all() as unknown[]).filter(
+        (child): child is EditorTab => child instanceof Object && "view" in child,
+      ),
+    [own, setOwn] = createSignal<string>(),
+    shown = () => {
+      const name = props.tab ?? own();
+      return tabs().find((tab) => tab.name === name) ?? tabs()[0];
     },
-    filename = () => props.filename ?? ownName() ?? props.files?.[0]?.name,
-    file = () => fileOf(props.files, filename());
-  let $pre: HTMLPreElement | undefined,
-    $textarea: HTMLTextAreaElement | undefined,
-    // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap
-    escaped = false;
-  // changes left between conflict markers, e.g. from withConflicts, which it can't be saved with
-  const conflicts = createMemo(() => conflictsIn(text())),
-    // which are resolved as code, whatever the file shows
-    content = createMemo(
-      () =>
-        !conflicts().length
-        && (!!file()?.content || isJson() || (file()?.mode ?? props.mode) === "rich"),
-    ),
-    starts = createMemo(() => {
-      const at = [0];
-      const code = text();
-      for (let i = 0; i < code.length; i++) if (code[i] === "\n") at.push(i + 1);
-      return at;
-    }),
-    warnings = createWarnings(text, () => [
-      ...levelled(props),
-      ...conflicts().map((conflict): Marked => {
-        const line = conflict.open >= 0 ? conflict.open : conflict.close,
-          start = starts()[line];
-        return {
-          start,
-          end: start + text().split("\n")[line].length,
-          level: "error",
-          title: words.resolveChanges,
-          detail: words.resolveChangesDetail,
-        };
-      }),
-    ]),
-    lines = createMemo(() => text().split("\n").length),
-    // each line's side of a change, to tint it
-    sides = createMemo(() => {
-      const found = conflicts();
-      if (!found.length) return [];
-      const rows: ("before" | "after" | undefined)[] = Array.from({ length: lines() });
-      for (const { open, split, close } of found) {
-        if (open < 0) continue;
-        const end = close < 0 ? lines() - 1 : close;
-        for (let i = open; i <= end; i++) rows[i] = split >= 0 && i > split ? "after" : "before";
-      }
-      return rows;
-    }),
-    // the change the caret's in, else the first that can be resolved by a side
-    [caret, setCaret] = createSignal(0),
-    current = createMemo((): Conflict | undefined => {
-      const whole = conflicts().filter((c) => c.open >= 0 && c.split >= 0 && c.close >= 0),
-        line = starts().findLastIndex((start) => start <= caret());
-      return whole.find((c) => c.open <= line && line <= c.close) ?? whole[0];
-    }),
-    resolving = () => !props.disabled && !!current(),
-    keep = (side: "before" | "after") => {
-      const conflict = current(),
-        el = $textarea;
-      if (!conflict || !el) return;
-      const { open, split, close } = conflict,
-        all = text().split("\n"),
-        kept = side === "before" ? all.slice(open + 1, split) : all.slice(split + 1, close);
-      // only the change's lines are replaced, so undo has the least to put back
-      let from = starts()[open],
-        to = starts()[close] + all[close].length;
-      // with nothing kept, a line break goes too, as resolve's lines do
-      if (!kept.length) {
-        if (close + 1 < all.length) to++;
-        else if (open > 0) from--;
-      }
-      const lines = kept.join("\n");
-      el.focus();
-      el.setSelectionRange(from, to);
-      // execCommand keeps native undo
-      if (!document.execCommand("insertText", false, lines)) {
-        el.setRangeText(lines, from, to, "end");
-        setText(el.value);
-      }
-      setCaret(from);
-    };
-
-  // an error stops its form being submitted, as a change left to resolve does; a warning or an
-  // info doesn't
-  const invalid = createMemo(() => {
-    const changes = conflicts().length,
-      errors = props.errors?.length ?? 0;
-    return changes ? words.resolveFirst(changes) : errors ? words.fixFirst(errors) : "";
-  });
-  createEffect(
-    () => [invalid(), content()] as const,
-    ([message]) => $textarea?.setCustomValidity(message),
-  );
-
-  createEffect(
-    () =>
-      [text(), warnings.warnings(), props.lang, props.languages, props.marks, content()] as const,
-    ([code, found, lang, languages, marks, content]) => {
-      if (content) return;
-      const node = $pre?.firstChild;
-      if (!(node instanceof Text)) return;
-      // dotted, as indentation is edited here
-      const painted = paintCode(node, code, {
-        lang,
-        languages,
-        marks,
-        warnings: found,
-        dots: true,
-      });
-      warnings.setRanges(painted.ranges);
-      return painted.clear;
-    },
-  );
-
-  // keyboard users get the popover by moving the caret into the warning
-  const underCaret = (el: HTMLTextAreaElement) =>
-      document.activeElement === el
-        ? warnings
-            .ranges()
-            .find(
-              ([warning]) => el.selectionStart >= warning.start && el.selectionStart <= warning.end,
-            )
+    // drawn once each, as they're read more than once
+    toolbar = createMemo(() => shown()?.toolbar?.(props.disabled)),
+    files = createMemo(() =>
+      tabs().length > 1
+        ? tabs().map((tab) => ({ name: tab.name ?? "", icon: tab.icon }))
         : undefined,
-    sync = (el: HTMLTextAreaElement, pointer?: { x: number; y: number }) =>
-      warnings.sync((pointer && warnings.underPointer(pointer.x, pointer.y)) ?? underCaret(el));
-
-  const onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => {
-    if (event.key === "Escape") {
-      warnings.hide();
-      return void (escaped = true);
-    }
-    if (event.key !== "Tab" || event.shiftKey || escaped) return void (escaped = false);
-    event.preventDefault();
-    // execCommand keeps native undo; setRangeText is the fallback
-    if (!document.execCommand("insertText", false, "  ")) {
-      const el = event.currentTarget;
-      el.setRangeText("  ", el.selectionStart, el.selectionEnd, "end");
-      setText(el.value);
-    }
-  };
-
+    );
   return (
     <Field {...props}>
       {(control) => (
         <>
-          <CodeFrame
-            {...omit(props, "class")}
-            code={isJson() ? toComark(json() ?? { type: "doc" }) : text()}
+          <Frame
             field={props}
-            filename={filename()}
+            files={files()}
+            filename={shown()?.name}
             setFilename={(name) => {
-              setOwnName(name);
-              props.setFilename?.(name);
+              setOwn(name);
+              props.setTab?.(name);
             }}
-            content={
-              content()
-                ? (file()?.content
-                  ?? (() => (
-                    // about as tall as it'll be
-                    <Loading fallback={<div class="min-h-75" />}>
-                      <RichField
-                        label={props.label}
-                        control={control}
-                        text={isJson() ? undefined : text()}
-                        setText={setText}
-                        json={isJson() ? json() : undefined}
-                        setJson={(to) => {
-                          setOwnJson(to);
-                          props.setJson?.(to);
-                        }}
-                        components={props.components}
-                        upload={props.upload}
-                        placeholder={props.placeholder}
-                        disabled={props.disabled}
-                      />
-                    </Loading>
-                  )))
-                : undefined
-            }
-            lines={lines()}
-            warnings={warnings}
+            copyText={shown()?.text?.()}
             // only when there is one, as it adds a row above
             toolbar={
-              resolving() || props.toolbar ? (
+              toolbar() || props.toolbar ? (
                 <>
-                  <Show when={resolving()}>
-                    <>
-                      <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
-                        <Icon>
-                          <DoubleAltArrowUpIcon />
-                        </Icon>
-                      </Button>
-                      <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
-                        <Icon>
-                          <DoubleAltArrowDownIcon />
-                        </Icon>
-                      </Button>
-                    </>
-                  </Show>
+                  {toolbar()}
                   {props.toolbar}
                 </>
               ) : undefined
             }
+            actions={props.actions}
           >
-            {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
-            <ScrollArea
-              orientation="horizontal"
-              onScroll={warnings.hide}
-              class="rounded-[inherit]"
-              content="relative"
-            >
-              <Show when={sides().length}>
-                <div aria-hidden="true" class="absolute inset-0 pt-3 pointer-events-none">
-                  <For each={sides()}>
-                    {(side) => (
-                      <div
-                        class={[
-                          "h-6",
-                          side === "before" && "bg-fl-danger/10",
-                          side === "after" && "bg-fl-success/10",
-                        ]}
-                      />
-                    )}
-                  </For>
-                </div>
+            {(copy) => (
+              <Show when={shown()} keyed>
+                {(tab) =>
+                  untrack(() =>
+                    tab.view({
+                      get label() {
+                        return props.label;
+                      },
+                      get disabled() {
+                        return props.disabled;
+                      },
+                      control,
+                      copy,
+                    }),
+                  )
+                }
               </Show>
-              {/* the coloured copy the transparent textarea is typed over */}
-              <pre
-                ref={(el) => ($pre = el)}
-                aria-hidden="true"
-                class={["absolute inset-0 m-0 pointer-events-none", mono, codePadding(props)]}
-              >
-                {/* a trailing newline only shows as a line with something after it */}
-                {`${text().replace(SPACES, (run) => "·".repeat(run.length))}\n`}
-              </pre>
-              <textarea
-                ref={(el) => ($textarea = el)}
-                {...control}
-                data-code
-                aria-describedby={
-                  [control["aria-describedby"], warnings.warnings().length && warnings.hint]
-                    .filter(Boolean)
-                    .join(" ") || undefined
-                }
-                placeholder={props.placeholder}
-                disabled={props.disabled}
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-                wrap="off"
-                value={text()}
-                onInput={(event) => {
-                  setText(event.currentTarget.value);
-                  setCaret(event.currentTarget.selectionStart);
-                }}
-                onKeyDown={onKeyDown}
-                onKeyUp={(event) => {
-                  setCaret(event.currentTarget.selectionStart);
-                  if (event.key !== "Escape") sync(event.currentTarget);
-                }}
-                onClick={(event) => {
-                  setCaret(event.currentTarget.selectionStart);
-                  sync(event.currentTarget, { x: event.clientX, y: event.clientY });
-                }}
-                onPointerMove={(event) =>
-                  sync(event.currentTarget, { x: event.clientX, y: event.clientY })
-                }
-                onPointerLeave={warnings.hideSoon}
-                onBlur={warnings.hideSoon}
-                class={[
-                  "relative block m-0 min-w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
-                  mono,
-                  codePadding(props),
-                  "text-transparent placeholder:text-fl-subtle caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
-                ]}
-              />
-            </ScrollArea>
-          </CodeFrame>
-          {/* the code's errors stop its form while its file shows something else too */}
-          <Show when={content() && invalid()}>
-            {(message) => <Invalid label={props.label} message={message()} />}
-          </Show>
+            )}
+          </Frame>
+          {/* what's wrong on another tab stops the form too */}
+          <For each={tabs()}>
+            {(tab) => (
+              <Show when={tab !== shown() && tab.invalid?.()}>
+                {(message) => (
+                  <Invalid
+                    label={props.label}
+                    message={tab.name ? `${tab.name}: ${message()}` : message()}
+                  />
+                )}
+              </Show>
+            )}
+          </For>
         </>
       )}
     </Field>
   );
+}
+
+// a tab of an Editor's that's only looked at, e.g. a Comark of what's written on another
+function EditorView(props: EditorTabProps & { children: JSX.Element }) {
+  return asChild({
+    get name() {
+      return props.name;
+    },
+    get icon() {
+      return props.icon;
+    },
+    view: () => <InCode value={true}>{props.children}</InCode>,
+  });
 }
 
 // a field that's only there to stop its form, and say why
@@ -367,11 +155,4 @@ function Invalid(props: { label: string; message: string }) {
   );
 }
 
-export {
-  type EditorComponent,
-  type EditorComponents,
-  type EditorMode,
-  type EditorProp,
-  type Mark,
-  type Warning,
-};
+export { asChild, EditorView, type EditorField, type EditorTab, type EditorTabProps };

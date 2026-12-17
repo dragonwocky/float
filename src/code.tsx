@@ -3,7 +3,7 @@ import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
 import { GitDiffIcon } from "@solar-icons/solid-v2/bold/git-diff";
 import type { JSX } from "@solidjs/web";
 import type { ShjLanguages } from "rangi";
-import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, Show, useContext } from "solid-js";
 
 import Button from "./components/Button";
 import Icon from "./components/Icon";
@@ -14,7 +14,7 @@ import { useLocale } from "./locale";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
 import type { Class } from "./types";
 
-// what Code and Editor share: their frame, gutter, warnings and dots
+// what Code and CodeEditor share: their gutter, warnings and dots, and the frame that Editor has too
 
 // shown as dots: indentation, trailing spaces and runs, not single spaces between words
 const SPACES = /^ +| {2,}| +$/gm,
@@ -42,8 +42,8 @@ type CodeProps = {
   languages?: ShjLanguages;
   // coloured over the language's tokens, e.g. variables found by the caller
   marks?: (code: string) => Mark[];
-  // found by the caller, which knows what the code is for. in an Editor, an error stops its form
-  // being submitted; a warning or an info doesn't
+  // found by the caller, which knows what the code is for. in a CodeEditor, an error stops its
+  // form being submitted; a warning or an info doesn't
   errors?: Warning[];
   warnings?: Warning[];
   infos?: Warning[];
@@ -211,28 +211,27 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
   };
 }
 
-// the border, the filename or tabs with a copy button, and the gutter beside the code
-function CodeFrame(
-  props: Omit<CodeProps, "lang" | "languages" | "marks" | "errors" | "warnings" | "infos"> & {
-    code: string;
-    lines: number;
-    // each line's number, when they aren't 1 to lines, e.g. a diff's
-    numbers?: number[];
-    // what's copied, when it isn't the code, e.g. a diff's lines
-    copyText?: string;
-    warnings: ReturnType<typeof createWarnings>;
-    // drawn in place of the code, e.g. the file's own
-    content?: () => JSX.Element;
-    // when it's a field's, as an Editor's is
-    field?: { error?: string; disabled?: boolean };
-    comparing?: boolean;
-    onCompare?: () => void;
-    toolbar?: JSX.Element;
-    actions?: JSX.Element;
-    children: JSX.Element;
-  },
-) {
-  const words = useLocale();
+// the border, and the filename or tabs with a copy button above what's in it
+function Frame(props: {
+  // each a tab, filename the one shown
+  files?: CodeFile[];
+  filename?: string;
+  setFilename?: (filename: string) => void;
+  // what's copied; nothing to copy, nor a button for it, if unset
+  copyText?: string;
+  // when it's a field's, as an Editor's is
+  field?: { error?: string; disabled?: boolean };
+  comparing?: boolean;
+  onCompare?: () => void;
+  toolbar?: JSX.Element;
+  actions?: JSX.Element;
+  class?: Class;
+  // given the copy button to draw beside its first line, when there's no row above for it
+  children: (copy: () => JSX.Element) => JSX.Element;
+}) {
+  const words = useLocale(),
+    // in an Editor's, e.g. a Code in an EditorView, it's drawn without its own
+    framed = useContext(InCode);
   // whether copying worked, until it's shown long enough to read
   const [copied, setCopied] = createSignal<boolean>();
   let resetting: ReturnType<typeof setTimeout> | undefined;
@@ -251,7 +250,7 @@ function CodeFrame(
         }
         onClick={async () => {
           // refused without permission, or outside https
-          const done = await navigator.clipboard.writeText(props.copyText ?? props.code).then(
+          const done = await navigator.clipboard.writeText(props.copyText ?? "").then(
             () => true,
             () => false,
           );
@@ -266,7 +265,8 @@ function CodeFrame(
           </Show>
         </Icon>
       </Button>
-    );
+    ),
+    hasCopy = () => props.copyText !== undefined;
   return (
     // the code's lines share line boxes with its background, so none is trimmed
     <div data-untrimmed class={props.class}>
@@ -274,11 +274,15 @@ function CodeFrame(
         data-bone={props.field && ""}
         class={[
           "relative text-fl-fg",
-          // drawn as a table is, so it runs to a modal form's edges
-          surfaceClass({ table: true }),
-          bleedClass,
-          // the code's focus outlines the card, not its file tabs' or copy button's
-          "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1",
+          framed
+            ? "rounded-b-[inherit]"
+            : [
+                // drawn as a table is, so it runs to a modal form's edges
+                surfaceClass({ table: true }),
+                bleedClass,
+                // the code's focus outlines the card, not its file tabs' or copy button's
+                "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1",
+              ],
           props.field?.error ? "border-fl-danger! outline-fl-danger" : "outline-fl-accent",
           props.field?.disabled && "opacity-50",
         ]}
@@ -324,7 +328,7 @@ function CodeFrame(
             </Show>
             <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
               {props.toolbar}
-              <Show when={!props.content && props.onCompare}>
+              <Show when={props.onCompare}>
                 <Button
                   size="small"
                   label={props.comparing ? words.hideDiff : words.showDiff}
@@ -336,45 +340,13 @@ function CodeFrame(
                   </Icon>
                 </Button>
               </Show>
-              {copy()}
+              <Show when={hasCopy()}>{copy()}</Show>
             </div>
           </div>
         </Show>
-        {/* by name, as its files are new objects each time they're read */}
-        <Show when={props.content && (props.filename || "unnamed")} keyed>
-          <InCode value={true}>{untrack(() => props.content?.())}</InCode>
-        </Show>
-        <Show when={!props.content}>
-          <div class="flex rounded-[inherit]">
-            <Show when={props.lineNumbers ?? true}>
-              {/* sized in ch of its own font; the absolute inner adds no height */}
-              <div
-                aria-hidden="true"
-                class={["relative shrink-0 select-none", mono]}
-                style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
-              >
-                <div
-                  class="absolute inset-0 overflow-clip pt-3 pb-3 pl-3 pr-2 text-right"
-                  style={{ color: numbers }}
-                >
-                  {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join(
-                    "\n",
-                  )}
-                </div>
-              </div>
-            </Show>
-            <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
-            {/* its own column, so long lines scroll short of it rather than under it */}
-            <Show when={!header()}>
-              <div class="shrink-0 pt-3 px-2">
-                {/* centred on the first line, as tall as the code's */}
-                <div class="flex items-center h-lh leading-6">{copy()}</div>
-              </div>
-            </Show>
-          </div>
-        </Show>
-        {/* in its frame, so they're inside its outline and clear of a form's actions below */}
-        <Show when={!props.comparing}>{props.warnings.view()}</Show>
+        {props.children(() => (
+          <Show when={!header() && hasCopy()}>{copy()}</Show>
+        ))}
         {props.actions && (
           <div
             class={[
@@ -393,21 +365,64 @@ function CodeFrame(
   );
 }
 
+// code, beside its gutter, with its warnings listed under it
+function CodeBody(props: {
+  lines: number;
+  // each line's number, when they aren't 1 to lines, e.g. a diff's
+  numbers?: number[];
+  lineNumbers?: boolean;
+  warnings: ReturnType<typeof createWarnings>;
+  comparing?: boolean;
+  copy: () => JSX.Element;
+  children: JSX.Element;
+}) {
+  return (
+    <>
+      <div class="flex rounded-[inherit]">
+        <Show when={props.lineNumbers ?? true}>
+          {/* sized in ch of its own font; the absolute inner adds no height */}
+          <div
+            aria-hidden="true"
+            class={["relative shrink-0 select-none", mono]}
+            style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
+          >
+            <div
+              class="absolute inset-0 overflow-clip pt-3 pb-3 pl-3 pr-2 text-right"
+              style={{ color: numbers }}
+            >
+              {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join("\n")}
+            </div>
+          </div>
+        </Show>
+        <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
+        {/* its own column, so long lines scroll short of it rather than under it */}
+        <div class="shrink-0 pt-3 px-2 not-has-[button]:hidden">
+          {/* centred on the first line, as tall as the code's */}
+          <div class="flex items-center h-lh leading-6">{props.copy()}</div>
+        </div>
+      </div>
+      {/* in its frame, so they're inside its outline and clear of a form's actions below */}
+      <Show when={!props.comparing}>{props.warnings.view()}</Show>
+    </>
+  );
+}
+
 // the file whose tab is shown
-const fileOf = <File extends CodeFile>(files: File[] | undefined, filename: string | undefined) =>
+const fileOf = (files: CodeFile[] | undefined, filename: string | undefined) =>
   files?.find((file) => file.name === filename);
 
 // the code's padding, beside the gutter or the border, as much at the end as the start
-const codePadding = (props: CodeProps) => {
+const codePadding = (props: Pick<CodeProps, "lineNumbers">) => {
   const gutter = props.lineNumbers ?? true;
   return ["py-3", gutter ? "pl-2" : "pl-3", gutter ? "pr-2" : "pr-3"];
 };
 
 export {
-  CodeFrame,
+  CodeBody,
   codePadding,
   createWarnings,
   fileOf,
+  Frame,
   levelled,
   mono,
   paintCode,

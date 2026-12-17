@@ -51,11 +51,11 @@ const cell = "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-borde
   // what's in these isn't text
   hidden = new Set(["script", "style", "template", "noscript", "iframe", "object", "svg", "math"]);
 
-// text written in Comark, Markdown with components, as an Editor draws it. it isn't trusted:
+// text written in Comark, Markdown with components, as a RichEditor draws it. it isn't trusted:
 // HTML is kept to tags and attributes that only format text
 export default function Comark(props: {
   value: string;
-  // an app's own, as its Editor has; given only the props they say they have
+  // an app's own, as its RichEditor has; given only the props they say they have
   components?: EditorComponents;
   class?: Class;
 }) {
@@ -74,9 +74,12 @@ export default function Comark(props: {
   });
   return (
     <div class={[richClass.text, framed && "p-4", props.class]}>
-      <Loading>
-        <For each={blocks()}>{(node) => draw(node, untrack(() => props.components) ?? {})}</For>
-      </Loading>
+      {/* a Code among its text is drawn with its own frame */}
+      <InCode value={false}>
+        <Loading>
+          <For each={blocks()}>{(node) => draw(node, untrack(() => props.components) ?? {})}</For>
+        </Loading>
+      </InCode>
     </div>
   );
 }

@@ -1,4 +1,12 @@
-import { Editor, Comark, type EditorComponents, Notice } from "@dragonwocky/float";
+import {
+  CodeEditor,
+  Comark,
+  Editor,
+  type EditorComponents,
+  EditorView,
+  Notice,
+  RichEditor,
+} from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const components: EditorComponents = {
@@ -37,17 +45,13 @@ Node 20 is no longer supported.
 | Free |    500 |
 `);
   return (
-    <Editor
-      label="Post"
-      files={[
-        { name: "Write", mode: "rich" },
-        { name: "post.md" },
-        { name: "Preview", content: () => <Comark value={post()} components={components} /> },
-      ]}
-      lang="md"
-      value={post()}
-      setValue={setPost}
-      components={components}
-    />
+    <Editor label="Post">
+      {/* one text, edited either way */}
+      <RichEditor name="Write" value={post()} setValue={setPost} components={components} />
+      <CodeEditor name="post.md" lang="md" value={post()} setValue={setPost} />
+      <EditorView name="Preview">
+        <Comark value={post()} components={components} />
+      </EditorView>
+    </Editor>
   );
 }

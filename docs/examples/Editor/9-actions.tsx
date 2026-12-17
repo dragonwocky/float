@@ -1,4 +1,4 @@
-import { Button, Editor, Icon, Input, Stack } from "@dragonwocky/float";
+import { Button, CodeEditor, Editor, Icon, Input, Stack } from "@dragonwocky/float";
 import { BracesIcon } from "@solar-icons/solid-v2/bold/braces";
 import { createSignal } from "solid-js";
 
@@ -10,10 +10,6 @@ export default function Actions() {
     <Editor
       label="service.json"
       hideLabel
-      filename="service.json"
-      lang="json"
-      value={code()}
-      setValue={setCode}
       toolbar={
         <Button
           size="small"
@@ -39,6 +35,8 @@ export default function Actions() {
           <Button variant="accent">Save version</Button>
         </Stack>
       }
-    />
+    >
+      <CodeEditor name="service.json" lang="json" value={code()} setValue={setCode} />
+    </Editor>
   );
 }

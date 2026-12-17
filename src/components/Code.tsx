@@ -1,10 +1,11 @@
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 
 import {
-  CodeFrame,
+  CodeBody,
   codePadding,
   createWarnings,
   fileOf,
+  Frame,
   levelled,
   mono,
   paintCode,
@@ -12,6 +13,7 @@ import {
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
 import { useLocale } from "../locale";
+import InCode from "./InCode";
 import ScrollArea from "./ScrollArea";
 
 // a block of code, highlighted, with a button to copy it
@@ -24,8 +26,10 @@ export default function Code(
 ) {
   const words = useLocale();
   let $code: HTMLElement | undefined;
-  const content = createMemo(() => !!fileOf(props.files, props.filename)?.content),
-    [comparing, setComparing] = createSignal(false),
+  const file = () => fileOf(props.files, props.filename),
+    content = createMemo(() => !!file()?.content),
+    [compared, setComparing] = createSignal(false),
+    comparing = () => compared() && !content(),
     // shown as an empty line, as a pre would hide it
     trailingNewline = () => props.value.endsWith("\n"),
     warnings = createWarnings(
@@ -71,82 +75,106 @@ export default function Code(
     },
   );
   return (
-    <CodeFrame
-      {...props}
-      code={props.value}
-      content={fileOf(props.files, props.filename)?.content}
-      lines={lines()}
-      // in the version each line is from, so a removed line and the one added in its place share one
-      numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}
+    <Frame
+      files={props.files}
+      filename={props.filename}
+      setFilename={props.setFilename}
+      class={props.class}
       // what's shown: each line marked kept, removed or added, as a unified diff's are
       copyText={
-        comparing() && !content()
-          ? shown
+        comparing()
+          ? (shown
               .changes()
               ?.map((line) => `${line.sign}${line.text}`)
-              .join("\n")
-          : undefined
+              .join("\n") ?? props.value)
+          : // what's drawn in place of the code may have no text of its own
+            content() && !props.value
+            ? undefined
+            : props.value
       }
-      warnings={warnings}
-      comparing={comparing() && !content()}
-      onCompare={props.diff === undefined ? undefined : () => setComparing((value) => !value)}
+      comparing={comparing()}
+      onCompare={
+        props.diff === undefined || content() ? undefined : () => setComparing((value) => !value)
+      }
     >
-      <Show
-        when={!comparing()}
-        fallback={
-          <ScrollArea
-            orientation="horizontal"
-            tabindex="0"
-            class="rounded-[inherit]"
-            data-code
-            viewport="focus-visible:outline-none"
-          >
-            <pre class={[mono, codePadding(props)]}>
-              <For
-                each={shown.rows()}
-                fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
-              >
-                {(row) => (
-                  <DiffLineView
-                    line={row.line}
-                    lang={props.lang}
-                    languages={props.languages}
-                    marks={row.marks}
-                  />
-                )}
-              </For>
-            </pre>
-          </ScrollArea>
-        }
-      >
-        {/* focusable, so it scrolls with the keyboard */}
-        <ScrollArea
-          orientation="horizontal"
-          tabindex="0"
-          aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
-          onScroll={warnings.hide}
-          class="rounded-[inherit]"
-          data-code
-          viewport="focus-visible:outline-none"
-        >
-          <pre
-            onPointerMove={(event) =>
-              warnings.sync(warnings.underPointer(event.clientX, event.clientY))
-            }
-            onPointerLeave={warnings.hideSoon}
-            class={[mono, codePadding(props)]}
-          >
-            <code
-              ref={(el) => ($code = el)}
-              class={
-                trailingNewline() && "after:block after:h-6 after:select-none after:content-['']"
-              }
+      {(copy) => (
+        // by name, as its files are new objects each time they're read
+        <Show
+          when={content() && props.filename}
+          keyed
+          fallback={
+            <CodeBody
+              lineNumbers={props.lineNumbers}
+              lines={lines()}
+              // in the version each line is from, so a removed line and the one added in its place share one
+              numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}
+              warnings={warnings}
+              comparing={comparing()}
+              copy={copy}
             >
-              {props.value}
-            </code>
-          </pre>
-        </ScrollArea>
-      </Show>
-    </CodeFrame>
+              <Show
+                when={!comparing()}
+                fallback={
+                  <ScrollArea
+                    orientation="horizontal"
+                    tabindex="0"
+                    class="rounded-[inherit]"
+                    data-code
+                    viewport="focus-visible:outline-none"
+                  >
+                    <pre class={[mono, codePadding(props)]}>
+                      <For
+                        each={shown.rows()}
+                        fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
+                      >
+                        {(row) => (
+                          <DiffLineView
+                            line={row.line}
+                            lang={props.lang}
+                            languages={props.languages}
+                            marks={row.marks}
+                          />
+                        )}
+                      </For>
+                    </pre>
+                  </ScrollArea>
+                }
+              >
+                {/* focusable, so it scrolls with the keyboard */}
+                <ScrollArea
+                  orientation="horizontal"
+                  tabindex="0"
+                  aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
+                  onScroll={warnings.hide}
+                  class="rounded-[inherit]"
+                  data-code
+                  viewport="focus-visible:outline-none"
+                >
+                  <pre
+                    onPointerMove={(event) =>
+                      warnings.sync(warnings.underPointer(event.clientX, event.clientY))
+                    }
+                    onPointerLeave={warnings.hideSoon}
+                    class={[mono, codePadding(props)]}
+                  >
+                    <code
+                      ref={(el) => ($code = el)}
+                      class={
+                        trailingNewline()
+                        && "after:block after:h-6 after:select-none after:content-['']"
+                      }
+                    >
+                      {props.value}
+                    </code>
+                  </pre>
+                </ScrollArea>
+              </Show>
+            </CodeBody>
+          }
+        >
+          <InCode value={true}>{untrack(() => file()?.content?.())}</InCode>
+        </Show>
+      )}
+    </Frame>
   );
 }

@@ -1,26 +1,28 @@
-import { Editor } from "@dragonwocky/float";
+import { CodeEditor, Editor } from "@dragonwocky/float";
 import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
 import { createSignal } from "solid-js";
 
 export default function WithFiles() {
-  const [files, setFiles] = createSignal<Record<string, string>>({
-      "index.html": '<link rel="stylesheet" href="style.css">\n<h1>Hello</h1>\n',
-      "style.css": "h1 {\n  color: tomato;\n}\n",
-    }),
-    [filename, setFilename] = createSignal("index.html");
+  const [html, setHtml] = createSignal(
+      '<link rel="stylesheet" href="style.css">\n<h1>Hello</h1>\n',
+    ),
+    [css, setCss] = createSignal("h1 {\n  color: tomato;\n}\n");
   return (
-    <Editor
-      label={filename()}
-      hideLabel
-      files={[
-        { name: "index.html", icon: <img src="/client/float.svg" alt="" /> },
-        { name: "style.css", icon: <PaletteIcon /> },
-      ]}
-      filename={filename()}
-      setFilename={setFilename}
-      lang={filename().split(".").pop()}
-      value={files()[filename()]}
-      setValue={(value) => setFiles((all) => ({ ...all, [filename()]: value }))}
-    />
+    <Editor label="Page">
+      <CodeEditor
+        name="index.html"
+        icon={<img src="/client/float.svg" alt="" />}
+        lang="html"
+        value={html()}
+        setValue={setHtml}
+      />
+      <CodeEditor
+        name="style.css"
+        icon={<PaletteIcon />}
+        lang="css"
+        value={css()}
+        setValue={setCss}
+      />
+    </Editor>
   );
 }

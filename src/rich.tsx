@@ -9,7 +9,7 @@ import { createEffect, createSignal, runWithOwner, type Component, type Owner } 
 
 import { linkClass, richClass } from "./styles";
 
-// what an Editor's formatted text is made of: TipTap's schema, drawn as Float's text is, and an
+// what a RichEditor's formatted text is made of: TipTap's schema, drawn as Float's text is, and an
 // app's components
 
 // one of a component's props, as its settings' field
@@ -120,7 +120,8 @@ const reserved = new Set(
 
 // a component as a node: its props are the node's attributes, copied and pasted as data-*
 const componentNode = (name: string, component: EditorComponent, view: NodeViewRenderer) => {
-  if (reserved.has(name)) throw new Error(`Editor: "${name}" is taken, so rename the component`);
+  if (reserved.has(name))
+    throw new Error(`RichEditor: "${name}" is taken, so rename the component`);
   const inline = component.kind === "inline",
     container = component.kind === "container";
   return Node.create({

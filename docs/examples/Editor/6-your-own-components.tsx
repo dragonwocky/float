@@ -2,8 +2,9 @@ import {
   Badge,
   Code,
   type EditorComponents,
-  Notice,
   Editor,
+  Notice,
+  RichEditor,
   type RichText,
   Segmented,
   Stack,
@@ -62,7 +63,9 @@ export default function YourOwnComponents() {
     [format, setFormat] = createSignal("comark");
   return (
     <Stack gap="group">
-      <Editor mode="rich" label="Email" json={body()} setJson={setBody} components={components} />
+      <Editor label="Email">
+        <RichEditor json={body()} setJson={setBody} components={components} />
+      </Editor>
       <Segmented
         label="Output"
         value={format()}

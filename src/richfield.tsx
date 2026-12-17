@@ -52,7 +52,7 @@ const whole = (href: string) => {
   return /^([\w-]+\.)+[a-z]{2,}([/?#:]|$)/i.test(typed) ? `https://${typed}` : typed;
 };
 
-// an Editor's formatted text, edited as it's read; in a module of its own, so TipTap's only loaded
+// a RichEditor's formatted text, edited as it's read; in a module of its own, so TipTap's only loaded
 // once there's some
 export default function RichField(props: {
   label: string;

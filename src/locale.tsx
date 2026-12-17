@@ -89,7 +89,7 @@ const english = {
   zoomOut: "Zoom out",
   zoomIn: "Zoom in",
   zoomable: (label: string) => `${label}, zoomable`,
-  // Code, Editor
+  // Code, CodeEditor
   copy: "Copy",
   copyDiff: "Copy diff",
   copied: "Copied",
@@ -107,7 +107,7 @@ const english = {
   resolveFirst: (count: number) =>
     `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.`,
   fixFirst: (count: number) => `Fix ${count === 1 ? "the error" : `all ${count} errors`} first.`,
-  // an Editor's formatted text
+  // a RichEditor's formatted text
   formatting: "Formatting",
   textStyle: "Text style",
   paragraph: "Text",

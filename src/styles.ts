@@ -137,7 +137,7 @@ const textTones = {
   danger: "text-fl-danger",
 };
 
-// a link in text, a Link's or an Editor's
+// a link in text, a Link's or a RichEditor's
 const linkClass =
   "text-fl-accent underline underline-offset-2 decoration-1 decoration-fl-accent/40 hover:decoration-fl-accent hover:decoration-2";
 
@@ -206,7 +206,7 @@ const proseListClass =
 // markers in the line, so they start at the text's left edge, with the lines after hung
 const proseItemClass = "before:inline-block before:indent-0 before:text-fl-subtle *:indent-0";
 
-// formatted text, as an Editor edits it and Comark draws it: blocks are a line apart, but for
+// formatted text, as a RichEditor edits it and Comark draws it: blocks are a line apart, but for
 // the first; their text isn't trimmed, as a caret's as tall
 const richGap = "not-first:mt-4 [text-box:normal]",
   richList = `${richGap} pl-6 marker:text-fl-subtle [li>&]:not-first:mt-2`,

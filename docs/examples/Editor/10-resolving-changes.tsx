@@ -1,4 +1,4 @@
-import { Button, Editor, Form, withConflicts } from "@dragonwocky/float";
+import { Button, CodeEditor, Editor, Form, withConflicts } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const deployed = `app.example.com {
@@ -20,15 +20,14 @@ export default function ResolvingChanges() {
       <Editor
         label="Caddyfile"
         hideLabel
-        filename="Caddyfile"
-        value={code()}
-        setValue={setCode}
         actions={
           <Button variant="accent" type="submit">
             Save
           </Button>
         }
-      />
+      >
+        <CodeEditor name="Caddyfile" value={code()} setValue={setCode} />
+      </Editor>
     </Form>
   );
 }
