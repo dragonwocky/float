@@ -27,7 +27,8 @@ import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
 
-const RAIL = 56,
+// an icon link, past the sidebar's padding
+const RAIL = 64,
   // released any narrower, it collapses
   MIN = 120,
   MAX = 400,
@@ -447,7 +448,8 @@ export default function Sidebar(
                 ]
           }
           viewport={bar() && "contents!"}
-          content={bar() ? "contents!" : "flex flex-col gap-1 pt-3 md:pt-1"}
+          // padded from the window's edge, so the accent bar beside the links is clear of it
+          content={bar() ? "contents!" : "flex flex-col gap-1 pt-3 md:pt-1 pl-2"}
         >
           <Show when={props.brand}>
             {/* in line with the links' icons, as an Item is padded */}
