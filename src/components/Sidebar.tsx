@@ -27,8 +27,8 @@ import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
 
-// an icon link, past the sidebar's padding
-const RAIL = 64,
+// an icon link, between the sidebar's padding
+const RAIL = 72,
   // released any narrower, it collapses
   MIN = 120,
   MAX = 400,
@@ -438,8 +438,9 @@ export default function Sidebar(
                 ]
           }
           viewport={bar() && "contents!"}
-          // padded from the window's edge, so the accent bar beside the links is clear of it
-          content={bar() ? "contents!" : "flex flex-col gap-1 pt-3 md:pt-1 pl-2"}
+          // padded from the window's edge, so the accent bar beside the links is clear of it, and
+          // as much from the page's, so they're clear of their scrollbar
+          content={bar() ? "contents!" : "flex flex-col gap-1 pt-3 md:pt-1 px-2"}
         >
           <Show when={props.brand}>
             {/* in line with the links' icons, as an Item is padded */}
@@ -500,7 +501,14 @@ export default function Sidebar(
         </ScrollArea>
         {/* under the links, so they scroll short of it, and so does its bar; as far from them as their
           groups are from each other */}
-        <div class={bar() ? "contents" : "shrink-0 flex flex-col gap-1 pt-3 pb-3 pl-2"}>
+        <div
+          class={
+            bar()
+              ? "contents"
+              : // over the page, as far in as the links, which keep clear of their scrollbar
+                ["shrink-0 flex flex-col gap-1 pt-3 pb-3 pl-2", over() ? "pr-4" : "pr-2"]
+          }
+        >
           <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
           <SidebarItem
             label={collapsed() ? words.expandSidebar : words.collapseSidebar}

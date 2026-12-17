@@ -106,7 +106,7 @@
 - Float's own parts are drawn with its components: Canvas's zoom controls are a column of Buttons, zoom in above zoom out and zoom to fit, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
 - Fields: their text starts `--fl-inset`, 16px, inside their box, as a Table cell's does, where it was a pixel further in, past their border: Input, Textarea, Select, Combobox and the date fields.
 - Sidebar: its footer, the theme and collapse buttons and its `footer`, is under its scrolling links, so they and their scrollbar stop above it, where they ran on under it.
-- Sidebar: padded 8px more from the window's edge, so the accent bar beside the current link is 14px from it, where it was 6px; collapsed, its rail is 64px wide, where it was 56px.
+- Sidebar: padded 8px more on each side, so the accent bar beside the current link is 14px from the window's edge, where it was 6px, and the links and buttons are clear of the page and of their scrollbar; collapsed, its rail is 72px wide, where it was 56px.
 - TableEditor: its checkboxes and buttons are 16px from its edges, as in a Table, where they were 3 to 11px.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
