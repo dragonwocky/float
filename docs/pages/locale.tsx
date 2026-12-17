@@ -27,6 +27,8 @@ const functions: Record<string, { type: string; says: string }> = {
   zoomable: { type: "(label: string) => string", says: '"Floor plan, zoomable"' },
   resolveFirst: { type: "(count: number) => string", says: '"Resolve all 2 changes first."' },
   fixFirst: { type: "(count: number) => string", says: '"Fix the error first."' },
+  heading: { type: "(level: number) => string", says: '"Heading 2"' },
+  edit: { type: "(name: string) => string", says: '"Edit callout"' },
   press: { type: "(keys: string) => string", says: '"Press Control+K"' },
 };
 

@@ -6,7 +6,8 @@ const platform = (
   // the platform's modifier: ⌘ on Apple devices, Ctrl elsewhere
   mod = /mac|darwin|iphone|ipad/.test(platform) ? "⌘" : "Ctrl",
   // not mod, as ⌘[ goes back
-  ctrl = mod === "⌘" ? "⌃" : "Ctrl";
+  ctrl = mod === "⌘" ? "⌃" : "Ctrl",
+  alt = mod === "⌘" ? "⌥" : "Alt";
 
 const names: Record<string, string> = {
     "⌘": "Meta",
@@ -48,4 +49,4 @@ const isShortcut = (
   && event.shiftKey === !!modifiers.shift
   && event.altKey === !!modifiers.alt;
 
-export { ariaKeys, ctrl, isShortcut, mod, press };
+export { alt, ariaKeys, ctrl, isShortcut, mod, press };

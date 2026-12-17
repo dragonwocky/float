@@ -1,0 +1,81 @@
+import {
+  Badge,
+  Code,
+  type EditorComponents,
+  Notice,
+  RichEditor,
+  type RichText,
+  Segmented,
+  Stack,
+  toComark,
+} from "@dragonwocky/float";
+import { createSignal } from "solid-js";
+
+const components: EditorComponents = {
+  callout: {
+    label: "Callout",
+    kind: "container",
+    props: {
+      tone: {
+        label: "Tone",
+        default: "info",
+        options: [
+          { value: "info", label: "Info" },
+          { value: "warning", label: "Warning" },
+        ],
+      },
+    },
+    component: (props) => <Notice tone={props.tone}>{props.children}</Notice>,
+  },
+  mergeField: {
+    label: "Merge field",
+    kind: "inline",
+    props: {
+      field: { label: "Field", hint: "A contact's, e.g. name." },
+      fallback: { label: "If it's empty", optional: true },
+    },
+    component: (props) => <Badge>{props.field}</Badge>,
+  },
+};
+
+const text = (value: string) => ({ type: "text", text: value });
+
+export default function YourOwnComponents() {
+  const [body, setBody] = createSignal<RichText>({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            text("Hi "),
+            { type: "mergeField", attrs: { field: "name", fallback: "there" } },
+            text(", the next release is out on Monday."),
+          ],
+        },
+        {
+          type: "callout",
+          attrs: { tone: "warning" },
+          content: [{ type: "paragraph", content: [text("Update your config first.")] }],
+        },
+      ],
+    }),
+    [format, setFormat] = createSignal("comark");
+  return (
+    <Stack gap="group">
+      <RichEditor label="Email" value={body()} setValue={setBody} components={components} />
+      <Segmented
+        label="Output"
+        value={format()}
+        setValue={setFormat}
+        options={[
+          { value: "comark", label: "Comark" },
+          { value: "json", label: "JSON" },
+        ]}
+      />
+      <Code
+        lang={format() === "json" ? "json" : "md"}
+        value={format() === "json" ? JSON.stringify(body(), null, 2) : toComark(body())}
+      />
+    </Stack>
+  );
+}

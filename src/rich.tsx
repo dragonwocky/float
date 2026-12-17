@@ -1,0 +1,210 @@
+import { render } from "@solidjs/web";
+import { Node, type Extensions, type NodeViewRenderer } from "@tiptap/core";
+import Image from "@tiptap/extension-image";
+import Link from "@tiptap/extension-link";
+import StarterKit from "@tiptap/starter-kit";
+import { createEffect, createSignal, runWithOwner, type Component, type Owner } from "solid-js";
+
+import { linkClass } from "./styles";
+
+// what a RichEditor edits: TipTap's schema, drawn as Float's text is, and an app's components
+
+// one of a component's props, as its settings' field
+type EditorProp = {
+  label: string;
+  hint?: string;
+  // can be left empty
+  optional?: boolean;
+  // string if unset
+  type?: "string" | "number" | "boolean";
+  // a string's choices
+  options?: { value: string; label: string }[];
+  default?: string | number | boolean;
+};
+
+// a component of the app's own, written as ::name{props} in Comark
+type EditorComponent = {
+  // in the Insert menu, e.g. Callout
+  label: string;
+  // a container's children are edited in place, a block has none, and inline sits in a line of text
+  kind: "container" | "block" | "inline";
+  props?: Record<string, EditorProp>;
+  // draws it, given its props, and its children if it's a container
+  component: Component<any>;
+};
+
+type EditorComponents = Record<string, EditorComponent>;
+
+// blocks are a line apart, but for the first; their text isn't trimmed, as the caret's as tall
+const gap = "not-first:mt-4 [text-box:normal]",
+  listClass = `${gap} pl-6 marker:text-fl-subtle [li>&]:not-first:mt-2`;
+
+const base: Extensions = [
+  StarterKit.configure({
+    paragraph: { HTMLAttributes: { class: gap } },
+    heading: {
+      levels: [1, 2, 3],
+      HTMLAttributes: {
+        // as Heading's levels
+        class: [
+          "not-first:mt-8 [text-box:normal] text-balance",
+          "[h1&]:font-display [h1&]:font-bold [h1&]:text-3xl",
+          "[h2&]:font-display [h2&]:font-semibold [h2&]:text-xl",
+          "[h3&]:font-semibold [h3&]:text-lg",
+        ].join(" "),
+      },
+    },
+    bulletList: { HTMLAttributes: { class: `list-disc ${listClass}` } },
+    orderedList: { HTMLAttributes: { class: `list-decimal ${listClass}` } },
+    listItem: { HTMLAttributes: { class: "not-first:mt-2 [text-box:normal]" } },
+    blockquote: {
+      HTMLAttributes: { class: `${gap} border-l-2 border-fl-control pl-4 text-fl-muted` },
+    },
+    codeBlock: {
+      HTMLAttributes: {
+        spellcheck: "false",
+        class: `${gap} rounded-md bg-fl-fg/6 px-4 py-3 font-mono *:[text-box:normal]`,
+      },
+    },
+    horizontalRule: { HTMLAttributes: { class: "my-8 border-fl-border" } },
+    dropcursor: { color: "var(--fl-accent-legible)", width: 2 },
+    // Comark has no underline, and the link's is below
+    underline: false,
+    link: false,
+  }),
+  // its address and title alone, as the rest is up to whatever draws it
+  Link.extend({
+    addAttributes: () => ({ href: { default: null }, title: { default: null } }),
+    renderHTML(props) {
+      return this.parent!({
+        ...props,
+        HTMLAttributes: { ...props.HTMLAttributes, class: linkClass },
+      });
+    },
+  }).configure({ openOnClick: false, defaultProtocol: "https", HTMLAttributes: {} }),
+  Image.extend({
+    addAttributes: () => ({
+      src: { default: null },
+      alt: { default: null },
+      title: { default: null },
+    }),
+  }).configure({
+    HTMLAttributes: { class: "not-first:mt-4 max-w-full rounded-md" },
+  }),
+];
+
+// names that are the editor's own, so a component can't take them
+const reserved = new Set(
+  "doc text paragraph heading bulletList orderedList listItem blockquote codeBlock horizontalRule hardBreak image".split(
+    " ",
+  ),
+);
+
+// a component as a node: its props are the node's attributes, copied and pasted as data-*
+const componentNode = (name: string, component: EditorComponent, view: NodeViewRenderer) => {
+  if (reserved.has(name))
+    throw new Error(`RichEditor: "${name}" is taken, so rename the component`);
+  const inline = component.kind === "inline",
+    container = component.kind === "container";
+  return Node.create({
+    name,
+    group: inline ? "inline" : "block",
+    inline,
+    atom: !container,
+    content: container ? "block+" : "",
+    defining: container,
+    draggable: !container,
+    addAttributes: () =>
+      Object.fromEntries(
+        Object.entries(component.props ?? {}).map(([key, prop]) => [
+          key,
+          {
+            default: prop.default ?? null,
+            parseHTML: (el: HTMLElement) => {
+              const value = el.getAttribute(`data-${key}`);
+              if (value === null) return null;
+              return prop.type === "number"
+                ? Number(value)
+                : prop.type === "boolean"
+                  ? value === "true"
+                  : value;
+            },
+            renderHTML: (attrs: Record<string, unknown>) =>
+              attrs[key] === null ? {} : { [`data-${key}`]: `${attrs[key]}` },
+          },
+        ]),
+      ),
+    parseHTML: () => [{ tag: `[data-component="${name}"]` }],
+    renderHTML: ({ HTMLAttributes }) => {
+      const tag = inline ? "span" : "div",
+        attrs = { ...HTMLAttributes, "data-component": name };
+      return container ? [tag, attrs, 0] : [tag, attrs];
+    },
+    addNodeView: () => view,
+  });
+};
+
+// draws a component with Solid, within owner, so it has the contexts the editor has
+const drawComponent =
+  (component: EditorComponent, owner: Owner | null): NodeViewRenderer =>
+  ({ node }) => {
+    const Drawn = component.component,
+      [attrs, setAttrs] = createSignal<Record<string, any>>(node.attrs),
+      tag = component.kind === "inline" ? "span" : "div",
+      dom = document.createElement(tag),
+      // what's in a container, edited by ProseMirror wherever the component puts its children
+      contentDOM = component.kind === "container" ? document.createElement("div") : undefined;
+    // a container's own parts aren't text to type in
+    const seal = () => {
+      for (let el: HTMLElement | null = contentDOM!; el && el !== dom; el = el.parentElement)
+        for (const beside of el.parentElement?.children ?? [])
+          if (beside !== el && beside instanceof HTMLElement) beside.contentEditable = "false";
+    };
+    if (component.kind !== "inline") dom.className = "not-first:mt-4";
+    if (!contentDOM) {
+      dom.contentEditable = "false";
+      dom.role = "img";
+    }
+    const dispose = runWithOwner(owner, () =>
+      render(() => {
+        createEffect(attrs, (now) => {
+          if (contentDOM) return seal();
+          // named, as what's drawn is inert, so a click selects it rather than using it
+          dom.ariaLabel = [component.label, ...Object.values(now).filter(Boolean)].join(", ");
+        });
+        return contentDOM ? (
+          <Drawn {...attrs()}>{contentDOM}</Drawn>
+        ) : component.kind === "inline" ? (
+          <span inert>
+            <Drawn {...attrs()} />
+          </span>
+        ) : (
+          <div inert>
+            <Drawn {...attrs()} />
+          </div>
+        );
+      }, dom),
+    );
+    return {
+      dom,
+      contentDOM,
+      update: (next) => {
+        if (next.type !== node.type) return false;
+        setAttrs(next.attrs);
+        return true;
+      },
+      // only its content's changes are edits
+      ignoreMutation: (mutation) =>
+        mutation.type !== "selection" && !contentDOM?.contains(mutation.target),
+      destroy: dispose,
+    };
+  };
+
+const extensions = (components: EditorComponents, owner: Owner | null): Extensions => [
+  ...base,
+  ...Object.entries(components).map(([name, component]) =>
+    componentNode(name, component, drawComponent(component, owner)),
+  ),
+];
+
+export { extensions, type EditorComponent, type EditorComponents, type EditorProp };

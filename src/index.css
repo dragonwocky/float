@@ -12,6 +12,7 @@
 @source "./bar.tsx";
 @source "./group.tsx";
 @source "./reveal.tsx";
+@source "./rich.tsx";
 @source "./code.tsx";
 @source "./highlight.ts";
 @source "./styles.ts";

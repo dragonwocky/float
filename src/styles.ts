@@ -137,6 +137,10 @@ const textTones = {
   danger: "text-fl-danger",
 };
 
+// a link in text, a Link's or a RichEditor's
+const linkClass =
+  "text-fl-accent underline underline-offset-2 decoration-1 decoration-fl-accent/40 hover:decoration-fl-accent hover:decoration-2";
+
 // a row of a Menu, Select, Combobox or Palette, a pixel less round than its popup
 const rowShape =
     "flex items-center gap-3 min-h-9 rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none",
@@ -258,6 +262,7 @@ export {
   inputClass,
   fieldInset,
   interestTrigger,
+  linkClass,
   pads,
   proseItemClass,
   proseListClass,
