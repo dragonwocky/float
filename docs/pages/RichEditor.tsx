@@ -5,7 +5,7 @@ export default {
   description:
     "Formatted text in an Editor, with headings, lists, links, images and your own components.",
   summary:
-    "Use it as an Editor's child, for what's read as text, e.g. an email or an article. It's TipTap, drawn as float's text is and loaded when it's first shown. Its value is text in Comark, which is Markdown with components, or TipTap's JSON. Markdown typed into it is formatted, e.g. `**bold**`. A component is written as `::callout{tone=\"info\"}` around its children, or `:merge-field{field=\"name\"}` in a line. Double-click one, or press Enter on it, to change its props. Changes left to resolve between git's conflict markers are shown as code, as in a CodeEditor.",
+    "Use it as an Editor's child, for what's read as text, e.g. an email or an article. It's TipTap, drawn as float's text is and loaded when it's first shown. Its value is text in Comark, which is Markdown with components, or TipTap's JSON. Markdown typed into it is formatted, e.g. `**bold**`, and `/` at a line's start or after a space opens a menu of what the line can be or have put in it, filtered by what's typed after it. A component is written as `::callout{tone=\"info\"}` around its children, or `:merge-field{field=\"name\"}` in a line. Double-click one, or press Enter on it, to change its props. Changes left to resolve between git's conflict markers are shown as code, as in a CodeEditor.",
   imports: 'import { type EditorComponents, RichEditor, type RichText } from "@dragonwocky/float";',
   props: [
     {
@@ -46,7 +46,7 @@ export default {
       name: "components",
       type: "Record<string, EditorComponent>",
       description:
-        "Your own, in its Insert menu, by the names they have in it: `{ label, kind, props, component }`. Read once. A `container`'s children are edited in place, a `block` has none, and `inline` sits in a line of text. `component` draws it, given its props, and its children if it's a container.",
+        "Your own, in its Insert and slash menus, by the names they have in it: `{ label, description?, icon?, kind, props, component }`. `description` is under its label in those menus, and `icon` draws its icon beside it, e.g. `() => <InfoCircleIcon />`; without one, it's a widget's. Read once. A `container`'s children are edited in place, a `block` has none, and `inline` sits in a line of text. `component` draws it, given its props, and its children if it's a container.",
     },
     {
       name: "components.props",

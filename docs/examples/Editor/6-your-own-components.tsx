@@ -10,11 +10,15 @@ import {
   Stack,
   toComark,
 } from "@dragonwocky/float";
+import { InfoCircleIcon } from "@solar-icons/solid-v2/bold/info-circle";
+import { UserIcon } from "@solar-icons/solid-v2/bold/user";
 import { createSignal } from "solid-js";
 
 const components: EditorComponents = {
   callout: {
     label: "Callout",
+    description: "A note set apart from the text.",
+    icon: () => <InfoCircleIcon />,
     kind: "container",
     props: {
       tone: {
@@ -30,6 +34,8 @@ const components: EditorComponents = {
   },
   mergeField: {
     label: "Merge field",
+    description: "A contact's details, filled in as it's sent.",
+    icon: () => <UserIcon />,
     kind: "inline",
     props: {
       field: { label: "Field", hint: "A contact's, e.g. name." },

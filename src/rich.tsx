@@ -1,4 +1,4 @@
-import { render } from "@solidjs/web";
+import { render, type JSX } from "@solidjs/web";
 import { Extension, Node, type Extensions, type NodeViewRenderer } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
 import CodeBlock from "@tiptap/extension-code-block";
@@ -27,8 +27,12 @@ type EditorProp = {
 
 // a component of the app's own, written as ::name{props} in Comark
 type EditorComponent = {
-  // in the Insert menu, e.g. Callout
+  // in the Insert and slash menus, e.g. Callout
   label: string;
+  // under its label in those menus, e.g. A note set apart from the text
+  description?: string;
+  // beside its label in those menus, drawn in each, e.g. () => <InfoCircleIcon />
+  icon?: () => JSX.Element;
   // a container's children are edited in place, a block has none, and inline sits in a line of text
   kind: "container" | "block" | "inline";
   props?: Record<string, EditorProp>;

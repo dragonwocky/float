@@ -1,21 +1,37 @@
 import { AddIcon } from "@solar-icons/solid-v2/bold/add";
 import { CodeIcon } from "@solar-icons/solid-v2/bold/code";
+import { CodeSquareIcon } from "@solar-icons/solid-v2/bold/code-square";
+import { GalleryIcon } from "@solar-icons/solid-v2/bold/gallery";
 import { LinkIcon } from "@solar-icons/solid-v2/bold/link";
 import { ListOrderedIcon } from "@solar-icons/solid-v2/bold/list-ordered";
 import { ListUnorderedIcon } from "@solar-icons/solid-v2/bold/list-unordered";
+import { ParagraphIcon } from "@solar-icons/solid-v2/bold/paragraph";
 import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
 import { QuoteIcon } from "@solar-icons/solid-v2/bold/quote";
+import { SeparatorHorizontalIcon } from "@solar-icons/solid-v2/bold/separator-horizontal";
 import { TextBoldIcon } from "@solar-icons/solid-v2/bold/text-bold";
 import { TextCrossIcon } from "@solar-icons/solid-v2/bold/text-cross";
+import { TextHeadingIcon } from "@solar-icons/solid-v2/bold/text-heading";
 import { TextItalicIcon } from "@solar-icons/solid-v2/bold/text-italic";
 import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
+import { WidgetIcon } from "@solar-icons/solid-v2/bold/widget";
 import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 import type { JSX } from "@solidjs/web";
 import { Editor } from "@tiptap/core";
 import { isAllowedUri } from "@tiptap/extension-link";
 import type { Node as EditorNode } from "@tiptap/pm/model";
-import { NodeSelection, Selection } from "@tiptap/pm/state";
-import { createEffect, createMemo, createSignal, For, getOwner, Show, untrack } from "solid-js";
+import { NodeSelection, Plugin, PluginKey, Selection, type EditorState } from "@tiptap/pm/state";
+import { Decoration, DecorationSet } from "@tiptap/pm/view";
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  getOwner,
+  Show,
+  untrack,
+} from "solid-js";
 
 import { fromComark, toComark, type RichText } from "./comark";
 import Button from "./components/Button";
@@ -24,14 +40,16 @@ import type { Control } from "./components/Field";
 import FileDrop from "./components/FileDrop";
 import Icon from "./components/Icon";
 import Input from "./components/Input";
+import { KbdGroup } from "./components/Kbd";
 import Menu, { MenuItems, MenuTrigger } from "./components/Menu";
+import { Panel } from "./components/Popover";
 import ScrollArea from "./components/ScrollArea";
 import Select from "./components/Select";
 import Switch from "./components/Switch";
 import { useLocale } from "./locale";
 import { extensions, type EditorComponent, type EditorComponents, type EditorProp } from "./rich";
 import { alt, mod } from "./shortcuts";
-import { richClass } from "./styles";
+import { activeRowClass, listPad, richClass, rowClass } from "./styles";
 
 type Attrs = Record<string, any>;
 
@@ -51,6 +69,84 @@ const whole = (href: string) => {
   if (/^[^\s/:@]+@[^\s/:@]+$/.test(typed)) return `mailto:${typed}`;
   return /^([\w-]+\.)+[a-z]{2,}([/?#:]|$)/i.test(typed) ? `https://${typed}` : typed;
 };
+
+// one of what a line can be or have put in it, in the Insert and slash menus
+type Block = {
+  label: string;
+  description?: string;
+  icon: () => JSX.Element;
+  shortcut?: string[];
+  run: () => void;
+};
+
+// its icon and shortcut level with its label's line, above its description
+const blockRowClass = "items-start py-2";
+
+function BlockRow(props: { block: Block }) {
+  return (
+    <>
+      <span class="flex items-center h-lh">
+        <Icon tone="muted">{props.block.icon()}</Icon>
+      </span>
+      <span class="flex flex-col min-w-0">
+        <span class="truncate">{props.block.label}</span>
+        <Show when={props.block.description}>
+          <span class="max-w-56 text-xs text-fl-muted text-pretty">{props.block.description}</span>
+        </Show>
+      </span>
+    </>
+  );
+}
+
+// a slash typed at a line's start or after a space, and what's typed after it, up to the caret
+type Slash = { from: number; to: number; query: string };
+
+const slashKey = new PluginKey<{ found?: Slash; dismissed?: number }>("slash");
+
+const slashAt = ({ selection }: EditorState): Slash | undefined => {
+  const { $from, empty } = selection;
+  if (!empty || $from.parent.type.spec.code || $from.marks().some((mark) => mark.type.spec.code))
+    return;
+  // a line break is a space, and anything else that isn't text a character that isn't
+  const before = $from.parent.textBetween(0, $from.parentOffset, undefined, (leaf) =>
+    leaf.type.name === "hardBreak" ? "\n" : "\ufffc",
+  );
+  const match = /(?:^|\s)\/([^\s/]*)$/.exec(before);
+  if (!match) return;
+  return { from: $from.pos - match[1].length - 1, to: $from.pos, query: match[1] };
+};
+
+// finds the slash, and names it as the anchor of the menu it opens; closed by escape, it stays closed
+// until the slash goes
+const slashPlugin = (anchor: string) =>
+  new Plugin({
+    key: slashKey,
+    state: {
+      init: (): { found?: Slash; dismissed?: number } => ({}),
+      apply: (tr, last, _old, state) => {
+        const found = slashAt(state),
+          dismissed: number | undefined =
+            tr.getMeta(slashKey)
+            ?? (last.dismissed === undefined ? undefined : tr.mapping.map(last.dismissed));
+        if (!found || found.from !== dismissed) return { found };
+        return { dismissed };
+      },
+    },
+    props: {
+      decorations: (state) => {
+        const found = slashKey.getState(state)?.found;
+        return (
+          found
+          && DecorationSet.create(state.doc, [
+            Decoration.inline(found.from, found.to, {
+              "data-slash": "",
+              style: `anchor-name: ${anchor}`,
+            }),
+          ])
+        );
+      },
+    },
+  });
 
 // a RichEditor's formatted text, edited as it's read; in a module of its own, so TipTap's only loaded
 // once there's some
@@ -93,6 +189,7 @@ export default function RichField(props: {
     },
     on = (name: string, attrs?: Attrs) => !!read((now) => now.isActive(name, attrs)),
     chain = () => editor()!.chain().focus();
+  const slashId = createUniqueId();
 
   const attributes = (): Record<string, string> => ({
     class: [
@@ -107,6 +204,11 @@ export default function RichField(props: {
     "data-code": "",
     "aria-label": props.label,
     ...(props.disabled && { "aria-disabled": "true" }),
+    // the slash menu's, as a combobox's
+    ...(matches().length && {
+      "aria-controls": `${slashId}-list`,
+      "aria-activedescendant": `${slashId}-${at()}`,
+    }),
     ...Object.fromEntries(Object.entries({ ...props.control }).filter(([, value]) => value)),
   });
 
@@ -123,6 +225,7 @@ export default function RichField(props: {
             attributes: attributes(),
             handleDoubleClickOn: (_view, _pos, node, pos) => configure(node, pos),
             handleKeyDown: (view, event) => {
+              if (onSlashKey(event)) return true;
               const { selection } = view.state;
               return (
                 event.key === "Enter"
@@ -141,6 +244,7 @@ export default function RichField(props: {
             props.setText?.(text);
           },
         });
+        created.registerPlugin(slashPlugin(`--${slashId}`));
         load(created, props.json);
         setEditor(created);
         created.on("transaction", () => setChanges((count) => count + 1));
@@ -196,13 +300,6 @@ export default function RichField(props: {
       if (!now.trim()) return read();
       void fromComark(now, components).then(read);
       return () => void (stale = true);
-    },
-  );
-  createEffect(
-    () => [editor(), attributes(), !props.disabled] as const,
-    ([now, attributes, editable]) => {
-      now?.setOptions({ editorProps: { ...now.options.editorProps, attributes } });
-      now?.setEditable(editable, false);
     },
   );
 
@@ -315,21 +412,27 @@ export default function RichField(props: {
   const styles = () => [
       {
         label: words.paragraph,
+        description: words.paragraphDescription,
         active: () => !on("heading") && !on("codeBlock") && !on("comark"),
         run: () => chain().setParagraph().run(),
         shortcut: [mod, alt, "0"],
+        icon: () => <ParagraphIcon />,
       },
       ...([1, 2, 3] as const).map((level) => ({
         label: words.heading(level),
+        description: words.headingDescription(level),
         active: () => on("heading", { level }),
         run: () => chain().setHeading({ level }).run(),
         shortcut: [mod, alt, `${level}`],
+        icon: () => <TextHeadingIcon />,
       })),
       {
         label: words.codeBlock,
+        description: words.codeBlockDescription,
         active: () => on("codeBlock"),
         run: () => chain().setCodeBlock().run(),
         shortcut: [mod, alt, "C"],
+        icon: () => <CodeSquareIcon />,
       },
     ],
     toggle = (
@@ -350,6 +453,108 @@ export default function RichField(props: {
         <Icon>{icon}</Icon>
       </Button>
     );
+
+  // what a line can be turned into, or have put in it: the Insert menu's, and a slash's typed in
+  // the text
+  const blocks = (): Block[] => [
+      ...styles(),
+      {
+        label: words.bulletedList,
+        description: words.bulletedListDescription,
+        run: () => chain().toggleBulletList().run(),
+        shortcut: [mod, "⇧", "8"],
+        icon: () => <ListUnorderedIcon />,
+      },
+      {
+        label: words.numberedList,
+        description: words.numberedListDescription,
+        run: () => chain().toggleOrderedList().run(),
+        shortcut: [mod, "⇧", "7"],
+        icon: () => <ListOrderedIcon />,
+      },
+      {
+        label: words.quote,
+        description: words.quoteDescription,
+        run: () => chain().toggleBlockquote().run(),
+        shortcut: [mod, "⇧", "B"],
+        icon: () => <QuoteIcon />,
+      },
+      {
+        label: words.image,
+        description: words.imageDescription,
+        run: () => insert("image"),
+        icon: () => <GalleryIcon />,
+      },
+      {
+        label: words.divider,
+        description: words.dividerDescription,
+        run: () => chain().setHorizontalRule().run(),
+        icon: () => <SeparatorHorizontalIcon />,
+      },
+      ...Object.entries(components).map(([name, component]) => ({
+        label: component.label,
+        description: component.description,
+        run: () => insert(name),
+        icon: component.icon ?? (() => <WidgetIcon />),
+      })),
+    ],
+    slash = createMemo(() =>
+      read((now) =>
+        now.isFocused && !props.disabled ? slashKey.getState(now.state)?.found : undefined,
+      ),
+    ),
+    // by their names, ignoring case and spaces, e.g. /heading2
+    matches = createMemo(() => {
+      const query = slash()?.query.toLowerCase();
+      if (query === undefined) return [];
+      return blocks().filter((block) =>
+        block.label.toLowerCase().replace(/\s/g, "").includes(query),
+      );
+    }),
+    // the row the arrow keys are on, back to the first as what's typed changes
+    [active, setActive] = createSignal({ query: "", at: 0 }),
+    at = () => (active().query === slash()?.query ? active().at : 0),
+    choose = (block: Block) => {
+      const { from, to } = slash()!;
+      chain().deleteRange({ from, to }).run();
+      block.run();
+    },
+    onSlashKey = (event: KeyboardEvent) => {
+      const found = matches(),
+        query = slash()?.query ?? "";
+      if (!found.length) return false;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        setActive({ query, at: (at() + step + found.length) % found.length });
+      } else if (event.key === "Enter" || event.key === "Tab") choose(found[at()]);
+      else if (event.key === "Escape") {
+        // the menu's, not a dialog's around the editor
+        event.stopPropagation();
+        const { view } = editor()!;
+        view.dispatch(view.state.tr.setMeta(slashKey, slash()!.from));
+      } else return false;
+      return true;
+    };
+  // after the slash menu, whose attributes these are too
+  createEffect(
+    () => [editor(), attributes(), !props.disabled] as const,
+    ([now, attributes, editable]) => {
+      now?.setOptions({ editorProps: { ...now.options.editorProps, attributes } });
+      now?.setEditable(editable, false);
+    },
+  );
+  let $slash: HTMLElement | undefined;
+  createEffect(
+    () => matches().length > 0,
+    (shown) => {
+      if (!$slash || shown === $slash.matches(":popover-open")) return;
+      if (shown) $slash.showPopover();
+      else $slash.hidePopover();
+    },
+  );
+  createEffect(at, (i) => {
+    $slash?.querySelector(`#${slashId}-${i}`)?.scrollIntoView({ block: "nearest" });
+  });
 
   return (
     <div inert={!ready()} class="flex flex-col max-h-160 text-sm">
@@ -421,11 +626,11 @@ export default function RichField(props: {
             {words.insert}
           </MenuTrigger>
           <MenuItems label={words.insert}>
-            <Button onClick={() => insert("image")}>{words.image}</Button>
-            <Button onClick={() => chain().setHorizontalRule().run()}>{words.divider}</Button>
-            <For each={Object.entries(components)}>
-              {([name, component]) => (
-                <Button onClick={() => insert(name)}>{component.label}</Button>
+            <For each={blocks()}>
+              {(block) => (
+                <Button shortcut={block.shortcut} onClick={block.run} class={blockRowClass}>
+                  <BlockRow block={block} />
+                </Button>
               )}
             </For>
           </MenuItems>
@@ -477,6 +682,38 @@ export default function RichField(props: {
         </Show>
         <div ref={(el) => ($content = el)} />
       </ScrollArea>
+      <Panel
+        ref={(el) => ($slash = el)}
+        id={`${slashId}-popup`}
+        anchor={`--${slashId}`}
+        trigger={() => $content.querySelector<HTMLElement>("[data-slash]") ?? undefined}
+        manual
+        class="min-w-56 max-h-80 open:flex flex-col"
+      >
+        <ScrollArea class="min-h-0">
+          <ul id={`${slashId}-list`} role="listbox" aria-label={words.insert} class={listPad}>
+            <For each={matches()}>
+              {(block, i) => (
+                <li
+                  id={`${slashId}-${i()}`}
+                  role="option"
+                  aria-selected={at() === i() ? "true" : "false"}
+                  // keeps focus in the text
+                  onPointerDown={(event) => event.preventDefault()}
+                  onClick={() => choose(block)}
+                  onPointerMove={() => setActive({ query: slash()?.query ?? "", at: i() })}
+                  class={[rowClass, blockRowClass, at() === i() && activeRowClass]}
+                >
+                  <BlockRow block={block} />
+                  <Show when={block.shortcut}>
+                    {(keys) => <KbdGroup keys={keys()} class="ml-auto pl-6" />}
+                  </Show>
+                </li>
+              )}
+            </For>
+          </ul>
+        </ScrollArea>
+      </Panel>
       {/* its form is in whichever form the editor's in, which mustn't be sent with it */}
       <div class="contents" onSubmit={(event) => event.stopPropagation()}>
         {/* a dialog each, so none shows what was typed, or was wrong, in the last */}

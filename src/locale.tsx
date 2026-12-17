@@ -126,6 +126,16 @@ const english = {
   insert: "Insert",
   image: "Image",
   divider: "Divider",
+  // under each in the Insert and slash menus
+  paragraphDescription: "Plain text.",
+  headingDescription: (level: number) =>
+    ["A title for the whole text.", "A section's title.", "A title within a section."][level - 1],
+  codeBlockDescription: "Code, shown as it's typed.",
+  bulletedListDescription: "Points in no particular order.",
+  numberedListDescription: "Steps, in order.",
+  quoteDescription: "Words from somewhere else.",
+  imageDescription: "A picture, uploaded or by its address.",
+  dividerDescription: "A line between sections.",
   edit: (name: string) => `Edit ${name.toLowerCase()}`,
   address: "Address",
   addressHint: "Leave it empty to remove the link.",
