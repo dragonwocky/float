@@ -509,7 +509,8 @@ export default function Sidebar(
                 ["shrink-0 flex flex-col gap-1 pt-3 pb-3 pl-2", over() ? "pr-4" : "pr-2"]
           }
         >
-          <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
+          {/* as wide as the items beside it, which safari doesn't make it */}
+          <Theme class={bar() && "ml-auto w-8"} scroll={() => $scroll} />
           <SidebarItem
             label={collapsed() ? words.expandSidebar : words.collapseSidebar}
             shortcut={[ctrl, "["]}
