@@ -3,7 +3,7 @@ import ChevronDown from "@lucide/solid/icons/chevron-down";
 import { createUniqueId, omit, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
-import { inputClass } from "../styles";
+import { fieldInset, inputClass } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { type FieldProps } from "./Field";
@@ -43,8 +43,9 @@ export default function DatePopup(
               onClick={() => togglePopover($popover)}
               class={[
                 inputClass(props.error),
-                "flex items-center gap-2 w-full h-10 pl-(--fl-inset) text-sm/5 text-left cursor-pointer",
-                props.onClear ? "pr-9" : "pr-(--fl-inset)",
+                "flex items-center gap-2 w-full h-10 text-sm/5 text-left cursor-pointer",
+                fieldInset,
+                props.onClear && "pr-9",
                 "aria-expanded:bg-fl-selected",
               ]}
             >

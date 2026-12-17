@@ -104,6 +104,7 @@
 - Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
 - Float's own parts are drawn with its components: Canvas's zoom controls are a column of Buttons, zoom in above zoom out and zoom to fit, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
+- Fields: their text starts `--fl-inset`, 16px, inside their box, as a Table cell's does, where it was a pixel further in, past their border: Input, Textarea, Select, Combobox and the date fields.
 - TableEditor: its checkboxes and buttons are 16px from its edges, as in a Table, where they were 3 to 11px.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.

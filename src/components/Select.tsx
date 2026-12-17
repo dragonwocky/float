@@ -17,6 +17,7 @@ import {
   activeRowClass,
   emptyClass,
   emptyTextClass,
+  fieldInset,
   filterClass,
   groupHeadingClass,
   inputClass,
@@ -280,7 +281,7 @@ export default function Select(
   const fieldClass = () =>
     props.trigger
       ? "border-0 bg-transparent p-0!"
-      : [inputClass(props.error), "py-2.25 pl-(--fl-inset) pr-2 text-sm/5 cursor-pointer"];
+      : [inputClass(props.error), fieldInset, "py-2.25 pr-2 text-sm/5 cursor-pointer"];
 
   // where the browser can't style a select: a button over a listbox, chosen from as a styled one
   // is, with its filter, ticks and select all
@@ -735,7 +736,8 @@ export default function Select(
               <span
                 aria-hidden="true"
                 class={[
-                  "pointer-events-none relative col-start-1 row-start-1 h-10 min-w-0 flex items-center gap-2 py-2.25 pl-(--fl-inset) pr-2 border border-transparent text-sm/5",
+                  "pointer-events-none relative col-start-1 row-start-1 h-10 min-w-0 flex items-center gap-2 py-2.25 pr-2 border border-transparent text-sm/5",
+                  fieldInset,
                   clearable() && "pr-8",
                   !options().length && "text-fl-subtle",
                 ]}

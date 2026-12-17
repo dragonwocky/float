@@ -63,6 +63,9 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
 // no bolder than red, as its error says what's wrong
 const dangerEdge = "border-fl-danger";
 
+// across a field, less its border, so its text starts at --fl-inset, as a table cell's does
+const fieldInset = "px-[calc(var(--fl-inset)-1px)]";
+
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
   // the outline covers the border, rather than going around it
@@ -237,6 +240,7 @@ export {
   checkLabelClass,
   indicatorClass,
   inputClass,
+  fieldInset,
   interestTrigger,
   pads,
   proseItemClass,

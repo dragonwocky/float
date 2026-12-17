@@ -1,6 +1,6 @@
 import { omit } from "solid-js";
 
-import { inputClass } from "../styles";
+import { fieldInset, inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
 import ScrollArea from "./ScrollArea";
@@ -53,7 +53,10 @@ export default function Textarea(
             onChange={valid.onChange}
             onInvalid={valid.onInvalid}
             // as tall as an Input's two lines, inside the box's border
-            class="block w-full px-(--fl-inset) py-2.5 text-sm/6 min-h-[calc(--spacing(20)-2px)] field-sizing-content resize-none bg-transparent text-current outline-none placeholder:text-fl-subtle"
+            class={[
+              fieldInset,
+              "block w-full py-2.5 text-sm/6 min-h-[calc(--spacing(20)-2px)] field-sizing-content resize-none bg-transparent text-current outline-none placeholder:text-fl-subtle",
+            ]}
           />
         </ScrollArea>
       )}

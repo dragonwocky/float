@@ -2,7 +2,7 @@ import Pipette from "@lucide/solid/icons/pipette";
 import type { JSX } from "@solidjs/web";
 import { children, omit, Show } from "solid-js";
 
-import { inputClass } from "../styles";
+import { fieldInset, inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
 
@@ -104,7 +104,7 @@ export default function Input(
                     "h-10",
                     props.type === "color"
                       ? "w-16 cursor-pointer"
-                      : "w-full px-(--fl-inset) py-2.25 text-sm/5",
+                      : ["w-full py-2.25 text-sm/5", fieldInset],
                     props.class,
                   ]
             }
@@ -142,7 +142,8 @@ export default function Input(
               }
               class={[
                 inputClass(valid.error()),
-                "flex items-center gap-2 h-10 w-full px-(--fl-inset) text-sm/5 cursor-text",
+                "flex items-center gap-2 h-10 w-full text-sm/5 cursor-text",
+                fieldInset,
                 // the input's focus, not a button's beside it, which draws its own
                 "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 outline-fl-accent",
                 props.class,

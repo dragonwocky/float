@@ -18,7 +18,7 @@ export default function OwnControl() {
         <div
           class={[
             // drawn as float's own fields are: filled, edged only when invalid
-            "flex items-center gap-2 h-10 px-4 rounded-md border border-transparent bg-fl-fg/8 hover:bg-fl-fg/12 text-sm/5 cursor-text",
+            "flex items-center gap-2 h-10 px-[calc(var(--fl-inset)-1px)] rounded-md border border-transparent bg-fl-fg/8 hover:bg-fl-fg/12 text-sm/5 cursor-text",
             "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
             "has-aria-invalid:border-fl-danger has-aria-invalid:outline-fl-danger",
           ]}

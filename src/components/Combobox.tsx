@@ -121,7 +121,8 @@ export default function Combobox(
           style={{ "anchor-name": `--${control.id}` }}
           class={[
             inputClass(props.error),
-            "flex flex-wrap items-center gap-1.5 min-h-10 px-2 py-1.75 cursor-text",
+            // its values' and input's own 8px padding make up the rest of the inset
+            "flex flex-wrap items-center gap-1.5 min-h-10 px-[calc(var(--fl-inset)-1px-(--spacing(2)))] py-1.75 cursor-text",
             "has-focus-visible:outline-2 has-focus-visible:-outline-offset-1 outline-fl-accent",
           ]}
         >
