@@ -1,3 +1,4 @@
+import Check from "@lucide/solid/icons/check";
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import type { JSX } from "@solidjs/web";
 import {
@@ -27,11 +28,16 @@ import {
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps } from "./Field";
+import Icon from "./Icon";
 import { Panel } from "./Popover";
 import ScrollArea from "./ScrollArea";
 
 // without it, e.g. in Firefox, Select draws its own, as the browser's can't be filtered
 const styled = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
+// an option's ::checkmark can't hold an element, so Check is drawn as an image
+const tick = styled
+  ? `url("data:image/svg+xml,${encodeURIComponent(((<Check />) as Element).outerHTML)}")`
+  : undefined;
 
 // drawn and animated as a Menu is
 const pickerClass = [
@@ -370,9 +376,9 @@ export default function Select(
     >
       <Show when={option().icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
       <span class="grow">{option().label}</span>
-      <span aria-hidden="true" class={["text-fl-accent", !isChosen(option()) && "invisible"]}>
-        ✓
-      </span>
+      <Icon tone="accent" class={!isChosen(option()) && "invisible"}>
+        <Check />
+      </Icon>
     </div>
   );
   const drawn = () => (
@@ -566,9 +572,9 @@ export default function Select(
         "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
         // what enter chooses from the filter
         query() && first() === option() && "group-has-[input:focus]:bg-fl-selected",
-        // a tick at its end; multiple selects' are checkboxes otherwise
-        "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:text-fl-accent [&::checkmark]:appearance-none",
-        "[&::checkmark]:content-['✓'] [&::checkmark]:size-auto [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:[font:inherit] not-checked:[&::checkmark]:invisible",
+        // a tick at its end, Check as a mask, as a multiple select lays out only an option's text
+        "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:appearance-none [&::checkmark]:content-['']",
+        "[&::checkmark]:size-[1.15em] [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:bg-fl-accent [&::checkmark]:[mask:var(--fl-tick)_center/contain_no-repeat] not-checked:[&::checkmark]:invisible",
       ]}
     >
       <Show when={option().icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
@@ -594,6 +600,7 @@ export default function Select(
             <select
               id={id}
               data-bone
+              style={{ "--fl-tick": tick }}
               // before it has options, as single selects start with the first chosen
               ref={(select) => {
                 $select = select;

@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/funnel-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/lora':
         specifier: ^5.3.1
         version: 5.3.1
@@ -271,6 +274,9 @@ packages:
 
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
+
+  '@fontsource-variable/funnel-sans@5.3.1':
+    resolution: {integrity: sha512-7LFRRfP7oJc16Z78xmHuDRD4Q3NmgZhKC+JfVnb/QvsGrWiqEjFsSQiqjTpBn/29BOyd0m1EzxZfKWkTRJ2wMQ==}
 
   '@fontsource-variable/lora@5.3.1':
     resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
@@ -1366,6 +1372,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@fontsource-variable/funnel-sans@5.3.1': {}
 
   '@fontsource-variable/lora@5.3.1': {}
 

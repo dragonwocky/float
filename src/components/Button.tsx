@@ -1,3 +1,4 @@
+import Check from "@lucide/solid/icons/check";
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { dynamic } from "@solidjs/web";
@@ -13,6 +14,7 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from "../styles";
+import Icon from "./Icon";
 import InMenu, { InMenuList } from "./InMenu";
 import { KbdGroup } from "./Kbd";
 import Spinner from "./Spinner";
@@ -119,12 +121,9 @@ export default function Button(
         </Show>
         {/* at its end, as a Select's chosen option's is; held while unticked, so items line up */}
         <Show when={checkable() && !across()}>
-          <span
-            aria-hidden="true"
-            class={["text-fl-accent", !props.shortcut && "ml-auto", !props.pressed && "invisible"]}
-          >
-            ✓
-          </span>
+          <Icon tone="accent" class={[!props.shortcut && "ml-auto", !props.pressed && "invisible"]}>
+            <Check />
+          </Icon>
         </Show>
       </Button>
       <Show when={tipped()}>

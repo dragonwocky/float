@@ -102,6 +102,7 @@
 
 ### Changed
 
+- Body text is Funnel Sans, where it was Inter, bundled as `@fontsource-variable/funnel-sans`. A chosen option's tick, in a Select or a menu, is an icon, where it was a "✓".
 - Pagination: the current page's background slides to the page chosen, as Tabs' and Segmented's do.
 - TableEditor: quick with many rows: selecting looks each row up once, rather than searching, and typing in one row doesn't redraw the others' fields or check them again.
 - Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
