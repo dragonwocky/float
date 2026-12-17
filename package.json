@@ -17,6 +17,7 @@
     "./src/scheme.ts",
     "./src/router.ts",
     "./src/highlight.ts",
+    "./src/viewport.ts",
     "./src/components/Tooltip.tsx"
   ],
   "exports": {

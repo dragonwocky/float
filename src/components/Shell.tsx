@@ -4,6 +4,7 @@ import { duration } from "../motion";
 import { toggleScheme } from "../scheme";
 import { isShortcut } from "../shortcuts";
 import type { Class } from "../types";
+import "../viewport";
 
 const onKeydown = (event: KeyboardEvent) => {
   if (!isShortcut(event, "l", { mod: true, shift: true })) return;
