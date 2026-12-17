@@ -111,7 +111,7 @@ const surfaceClass = (props: {
         props.table
           ? [
               "in-[.surface]:not-in-[:is(dialog,form)]:border-transparent in-[.surface]:not-in-[:is(dialog,form)]:bg-transparent",
-              "in-[[data-bleed]]:rounded-none in-[[data-bleed]]:border-x-0",
+              "in-[.surface_[data-bleed]]:rounded-none in-[.surface_[data-bleed]]:border-x-0",
             ]
           : // an inverse one stands out from the card it's in
             !props.inverse && "in-[.surface]:border-transparent in-[.surface]:bg-transparent",
@@ -230,8 +230,9 @@ const richGap = "not-first:mt-4 [text-box:normal]",
     img: "not-first:mt-4 max-w-full rounded-md",
   };
 
-// in a modal's form, a table runs into the form's padding; "bleed" marks it for the form
-const bleedClass = "bleed in-[[data-bleed]]:-mx-(--fl-bleed)";
+// in a form on a Dialog or card, a table runs into the form's padding, to their edges; "bleed"
+// marks it for the form. a form on the page has no edges to run to
+const bleedClass = "bleed in-[.surface_[data-bleed]]:-mx-(--fl-bleed)";
 
 // shared by tables and table-like lists, so they read as one
 const tableClass = {

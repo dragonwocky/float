@@ -12,7 +12,7 @@
 - Toasts is renamed Toaster: render `<Toaster />`. `toast(message, tone, description)` is now `toast(message, { description })` for neutral, and `toast.info`, `toast.success`, `toast.warning` and `toast.danger` for the tones; each returns what closes it.
 - Fields share one set of props, `FieldProps`: `label`, `hideLabel`, `optional`, `hint` and `error`, spread onto Field. Select is drawn in a Field, so its hint and error are a Field's.
 - An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
-- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog.
+- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog. In a form straight on the page, a Table, List, TableEditor, Code or Editor keeps its border and rounded corners, in line with the form's fields.
 - Switch: across its field, with the switch at the right of its label and hint.
 - Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Editor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
 - Modal no longer scrolls: it's a column that shrinks to the window, so put what may not fit in a ScrollArea. Dialog does this for its form.
@@ -189,6 +189,7 @@
 - Page: it stays on the `#hash` it opened at while the content above it changes size.
 - Title: the tab's title doesn't repeat the site's name when the page's title is the same, e.g. "Float" rather than "Float – Float".
 - Sidebar: the current link is scrolled clear of the footer when the page loads.
+- Code: a diff's `+` and `-` sit beside its lines, not over their first character.
 
 ## 0.3.1 (2026-12-10)
 

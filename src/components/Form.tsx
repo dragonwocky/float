@@ -16,7 +16,7 @@ export default function Form(
   return (
     <form
       method="dialog"
-      // what a table in it runs edge to edge across
+      // what a table in it runs edge to edge across, on a Dialog or card
       data-bleed
       aria-busy={submitting() ? "true" : undefined}
       class={[
@@ -51,10 +51,10 @@ export default function Form(
         class={[
           "p-(--fl-bleed)",
           !props.actions && [
-            "[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note])):has(.bleed)]:-mb-(--fl-bleed)",
-            "[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+            "in-[.surface]:[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note])):has(.bleed)]:-mb-(--fl-bleed)",
+            "in-[.surface]:[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
             // and its corners, so its focus outline isn't cut off by them
-            "[--fl-foot:var(--fl-inner)] [&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:rounded-b-(--fl-foot)",
+            "[--fl-foot:var(--fl-inner)] in-[.surface]:[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:rounded-b-(--fl-foot)",
           ],
         ]}
       >

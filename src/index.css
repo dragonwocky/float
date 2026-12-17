@@ -10,9 +10,11 @@
    variables its styles use */
 @source "./components";
 @source "./bar.tsx";
+@source "./diff.tsx";
 @source "./group.tsx";
 @source "./reveal.tsx";
 @source "./rich.tsx";
+@source "./richfield.tsx";
 @source "./code.tsx";
 @source "./highlight.ts";
 @source "./styles.ts";
