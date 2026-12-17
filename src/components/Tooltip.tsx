@@ -60,11 +60,7 @@ export default function Tooltip(
       ]}
     >
       {props.children}
-      <Show when={props.shortcut}>
-        {(keys) => (
-          <KbdGroup keys={keys()} />
-        )}
-      </Show>
+      <Show when={props.shortcut}>{(keys) => <KbdGroup keys={keys()} />}</Show>
     </div>
   );
 }

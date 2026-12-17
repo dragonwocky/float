@@ -10,10 +10,7 @@ import { useLocale } from "./locale";
 const MASK = "••••••••";
 
 // whether a Secret's shown: its own, or as its revealed prop says, e.g. a reveal-all button's
-const createReveal = (props: {
-  revealed?: boolean;
-  setRevealed?: (revealed: boolean) => void;
-}) => {
+const createReveal = (props: { revealed?: boolean; setRevealed?: (revealed: boolean) => void }) => {
   const [own, setOwn] = createSignal(false),
     revealed = () => props.revealed ?? own();
   return {

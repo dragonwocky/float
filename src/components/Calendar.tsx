@@ -203,7 +203,11 @@ export default function Calendar(props: {
             <For each={format().weekdays}>{(name) => <span>{name.short}</span>}</For>
           </div>
           {/* rows of a week, laid out by the grid around them */}
-          <div role="grid" aria-label={format().monthYear.format(month())} class="grid grid-cols-7 gap-y-1">
+          <div
+            role="grid"
+            aria-label={format().monthYear.format(month())}
+            class="grid grid-cols-7 gap-y-1"
+          >
             <For each={Array.from({ length: Math.ceil(days().length / 7) }, (_, row) => row)}>
               {(row) => (
                 <div role="row" class="contents">

@@ -51,21 +51,21 @@ const nextSort = (now: Sort | undefined, by: string): Sort | undefined =>
 // section it's in, and its heading, say what it shows; a caption under it says more, e.g. a count
 export default function Table<T>(
   props: ParentProps<{
-  columns: Column<T>[];
-  rows: T[];
-  // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
-  minRows?: number;
-  // under it, e.g. "4 of 46 users", and read with it
-  caption?: string;
-  // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
-  // cell (or its first), which covers the row; buttons and links in its other cells sit above it
-  href?: (row: T) => string;
-  // instead, what clicking a row does, by a button in the same place
-  onClick?: (row: T) => void;
-  // given, the rows are sorted by whoever gives them, e.g. a server sorting all of its pages
-  sort?: Sort;
-  setSort?: (sort: Sort | undefined) => void;
-  class?: Class;
+    columns: Column<T>[];
+    rows: T[];
+    // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
+    minRows?: number;
+    // under it, e.g. "4 of 46 users", and read with it
+    caption?: string;
+    // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
+    // cell (or its first), which covers the row; buttons and links in its other cells sit above it
+    href?: (row: T) => string;
+    // instead, what clicking a row does, by a button in the same place
+    onClick?: (row: T) => void;
+    // given, the rows are sorted by whoever gives them, e.g. a server sorting all of its pages
+    sort?: Sort;
+    setSort?: (sort: Sort | undefined) => void;
+    class?: Class;
   }>,
 ) {
   const [ownSort, setOwnSort] = createSignal<Sort>(),
@@ -154,7 +154,9 @@ export default function Table<T>(
             each={rows()}
             // its TableEmpty, or one saying there's nothing
             fallback={
-              <Columns value={() => props.columns.length}>{props.children ?? <TableEmpty />}</Columns>
+              <Columns value={() => props.columns.length}>
+                {props.children ?? <TableEmpty />}
+              </Columns>
             }
           >
             {(row) => (

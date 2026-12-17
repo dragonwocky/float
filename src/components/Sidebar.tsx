@@ -21,11 +21,11 @@ import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
 import type { Class } from "../types";
+import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
-import Icon from "./Icon";
 
 const RAIL = 56,
   // released any narrower, it collapses

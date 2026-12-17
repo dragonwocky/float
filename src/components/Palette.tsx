@@ -22,10 +22,10 @@ import {
   surfaceClass,
 } from "../styles";
 import type { Class } from "../types";
+import Icon from "./Icon";
 import InCommand from "./InCommand";
 import { KbdGroup } from "./Kbd";
 import ScrollArea from "./ScrollArea";
-import Icon from "./Icon";
 
 type PaletteItem = {
   group: string;
@@ -40,14 +40,14 @@ type PaletteItem = {
 // bare in a Command, which it closes once one's run
 export default function Palette(
   props: ParentProps<{
-  // those to show for what's typed
-  search: (query: string) => PaletteItem[];
-  // names its field
-  label?: string;
-  placeholder?: string;
-  // compact: in the order found, each row ending in its group, rather than under headings
-  variant?: "compact";
-  class?: Class;
+    // those to show for what's typed
+    search: (query: string) => PaletteItem[];
+    // names its field
+    label?: string;
+    placeholder?: string;
+    // compact: in the order found, each row ending in its group, rather than under headings
+    variant?: "compact";
+    class?: Class;
   }>,
 ) {
   const words = useLocale();
@@ -159,9 +159,7 @@ export default function Palette(
                       <Icon tone="muted">{row().item.icon()}</Icon>
                       <span class="grow truncate">{row().item.label}</span>
                       <Show when={row().item.shortcut}>
-                        {(keys) => (
-                          <KbdGroup keys={keys()} class="pl-6" />
-                        )}
+                        {(keys) => <KbdGroup keys={keys()} class="pl-6" />}
                       </Show>
                       <Show when={compact()}>
                         <span class="text-xs text-fl-muted">{row().item.group}</span>

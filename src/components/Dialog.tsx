@@ -3,13 +3,13 @@ import { createUniqueId, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
 import type { Class } from "../types";
+import Dismiss from "./Dismiss";
 import Form from "./Form";
 import Heading from "./Heading";
 import Modal from "./Modal";
 import ScrollArea from "./ScrollArea";
 import Stack from "./Stack";
 import Text from "./Text";
-import Dismiss from "./Dismiss";
 
 // a Modal of a Form; one that can't be dismissed is an alert dialog, as it needs a choice
 export default function Dialog(

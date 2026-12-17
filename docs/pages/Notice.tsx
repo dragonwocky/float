@@ -24,7 +24,8 @@ export default {
     {
       name: "onDismiss",
       type: "() => void",
-      description: "Called as it's dismissed, e.g. to remember not to show it again. Gives it a close button, as `dismissable` does.",
+      description:
+        "Called as it's dismissed, e.g. to remember not to show it again. Gives it a close button, as `dismissable` does.",
     },
     {
       name: "live",

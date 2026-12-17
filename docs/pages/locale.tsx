@@ -61,7 +61,7 @@ export default {
     ...Object.entries(english)
       .filter(([key]) => key !== "lang")
       .map(([key, word]) => ({
-      name: key,
+        name: key,
         type: functions[key]?.type ?? "string",
         description: functions[key] ? `e.g. ${functions[key].says}` : `"${String(word)}"`,
       })),

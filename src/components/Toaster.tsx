@@ -4,9 +4,9 @@ import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Button from "./Button";
+import Dismiss from "./Dismiss";
 import { toneIcons } from "./Notice";
 import Spinner from "./Spinner";
-import Dismiss from "./Dismiss";
 
 type Toast = {
   message: string;

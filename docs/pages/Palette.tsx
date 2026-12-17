@@ -28,7 +28,8 @@ export default {
     {
       name: "children",
       type: "JSX.Element",
-      description: "A PaletteEmpty, shown when nothing matches; without one, it says there are no results.",
+      description:
+        "A PaletteEmpty, shown when nothing matches; without one, it says there are no results.",
     },
     {
       name: "variant",

@@ -12,8 +12,8 @@ import {
   tableClass,
 } from "../styles";
 import type { Class } from "../types";
-import ScrollArea from "./ScrollArea";
 import Icon from "./Icon";
+import ScrollArea from "./ScrollArea";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
   const rows = children(() => props.children).toArray;

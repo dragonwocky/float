@@ -130,7 +130,9 @@ export default function FileDrop(
                   <li class="flex items-center gap-3 min-h-11 pl-1.5 pr-2 py-1.5 rounded-md border border-fl-border text-sm">
                     <Preview file={file} />
                     <span class="grow truncate">{file.name}</span>
-                    <span class="shrink-0 text-xs tabular-nums text-fl-muted">{sizeOf(file, words.lang)}</span>
+                    <span class="shrink-0 text-xs tabular-nums text-fl-muted">
+                      {sizeOf(file, words.lang)}
+                    </span>
                     {/* kept as chosen while it's disabled */}
                     <Show when={!props.disabled}>
                       <Button

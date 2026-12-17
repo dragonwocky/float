@@ -8,8 +8,8 @@ import { createSignal, Show, type ParentProps } from "solid-js";
 import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
-import Icon from "./Icon";
 import Dismiss from "./Dismiss";
+import Icon from "./Icon";
 
 // each tone's icon, in its colour; shared with Toaster. none for neutral, as it'd only differ
 // from info by colour

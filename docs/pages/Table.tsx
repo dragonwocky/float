@@ -28,7 +28,8 @@ export default {
     {
       name: "children",
       type: "JSX.Element",
-      description: "A TableEmpty, shown when there are no rows; without one, it says there's nothing to show.",
+      description:
+        "A TableEmpty, shown when there are no rows; without one, it says there's nothing to show.",
     },
     { name: "class", type: "Class", description: "e.g. a max height, so the header sticks." },
   ],

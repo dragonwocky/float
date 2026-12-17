@@ -56,7 +56,8 @@ export default {
     {
       name: "side",
       type: '"above"',
-      description: "Opens its options above it, e.g. at the foot of a sidebar; below by default. Either flips where there's no room.",
+      description:
+        "Opens its options above it, e.g. at the foot of a sidebar; below by default. Either flips where there's no room.",
     },
     {
       name: "aria-keyshortcuts",
