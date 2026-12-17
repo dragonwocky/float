@@ -8,14 +8,7 @@ const initials = (name: string) => {
   return ((words[0]?.[0] ?? "") + (words.length > 1 ? words.at(-1)![0] : "")).toUpperCase();
 };
 
-// a hue from their name, the same each time, so people without pictures are told apart
-const hue = (name: string) => {
-  let hash = 0;
-  for (const char of name) hash = (hash * 31 + char.codePointAt(0)!) | 0;
-  return Math.abs(hash) % 360;
-};
-
-// someone's picture, or their initials, on their own colour; a line tall, so it centres on the
+// someone's picture, or their initials; a line tall, so it centres on the
 // line beside it; small is an icon's size, e.g. among a Sidebar's links; large sits beside two lines
 export default function Avatar(props: {
   name: string;
@@ -38,17 +31,13 @@ export default function Avatar(props: {
     >
       <span
         data-bone
-        style={{ "--fl-avatar-hue": hue(props.name) }}
         class={[
           "relative flex items-center justify-center rounded-full overflow-clip font-semibold",
           {
             small: "size-4 text-[0.625rem]",
             large: "size-10 text-sm",
           }[props.size!] ?? "size-5 text-[0.5625rem] tracking-tight",
-          // pale with dark text, or deep with light text, in the scheme's own contrast
-          "bg-[oklch(0.88_0.07_var(--fl-avatar-hue))] text-[oklch(0.35_0.1_var(--fl-avatar-hue))]",
-          "dark:bg-[oklch(0.42_0.09_var(--fl-avatar-hue))] dark:text-[oklch(0.93_0.04_var(--fl-avatar-hue))]",
-          "forced-colors:border",
+          "bg-fl-selected forced-colors:border",
         ]}
       >
         {/* under the picture, so it shows if that's missing or fails to load */}
