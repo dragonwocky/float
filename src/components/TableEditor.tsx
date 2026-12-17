@@ -108,12 +108,12 @@ export default function TableEditor<T>(
     [gap, setGap] = createSignal<number>(),
     // the add row's index, so its fields are drawn afresh only as rows are added or removed
     count = createMemo(() => props.rows.length),
-    // as many as are before the fields: the checkbox
-    lead = () => (props.bulk ? 1 : 0),
+    // as many as are before the fields: the handle and the checkbox
+    lead = () => (props.reorder ? 1 : 0) + (props.bulk ? 1 : 0),
     // the same for every row, which is its own grid, so a change to one lays out only it: none
     // sized by what's in it, but the actions, as wide as the widest row's
     tracks = () =>
-      `${props.bulk ? "calc(var(--fl-inset) + var(--spacing) * 4.5) " : ""}${props.columns.map((column) => column.width ?? "minmax(0, 1fr)").join(" ")} var(--fl-actions, auto)`,
+      `${props.reorder ? "calc(var(--spacing) * 8) " : ""}${props.bulk ? "calc(var(--fl-inset) + var(--spacing) * 4.5) " : ""}${props.columns.map((column) => column.width ?? "minmax(0, 1fr)").join(" ")} var(--fl-actions, auto)`,
     // the rows' indices, in the order shown; re-sorted as they're saved, or added and removed
     // when typed into as they're set, so a row isn't moved out from under what's typed
     order = createMemo(() => {
@@ -302,13 +302,13 @@ export default function TableEditor<T>(
       disabled={props.disabled}
       class={props.class}
     >
-      {/* too narrow for its columns, it scrolls sideways rather than squashing them; with room
-          to its left for the handles, which sit outside it */}
+      {/* too narrow for its columns, it scrolls sideways rather than squashing them */}
       <ScrollArea
         orientation="horizontal"
-        class={[bleedClass, props.reorder && "-ml-10"]}
+        class={bleedClass}
         viewport="@container"
-        content={props.reorder && "pl-10"}
+        // as wide as it is, rather than its fields' widest, scrolling only below its least width
+        content="w-auto!"
       >
         <div
           // native drag and drop; every part accepts, so the cursor doesn't flash to no-drop
@@ -331,7 +331,7 @@ export default function TableEditor<T>(
             style={{ "--fl-tracks": tracks() }}
             class={[
               tableClass.rows,
-              // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
+              // the rows at its corners are rounded as it is, as it doesn't clip them
               "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
               // fields are bare, so typed text lines up with the headings; the row draws the rest
               "[&_[data-bone]:not(select,button,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,button,[type=checkbox])]:bg-transparent",
@@ -348,6 +348,9 @@ export default function TableEditor<T>(
                   tableClass.heading,
                 ]}
               >
+                <Show when={props.reorder}>
+                  <span />
+                </Show>
                 <Show when={props.bulk}>
                   {/* hidden without rows, but kept, so the headings stay over their columns */}
                   <span
@@ -439,13 +442,15 @@ export default function TableEditor<T>(
                         class={[
                           "group",
                           row,
+                          // off screen, not laid out, so the first draw and each change are quick
+                          "[content-visibility:auto] [contain-intrinsic-size:auto_--spacing(13)]",
                           lifted() && "opacity-60",
                           ticked() ? "bg-fl-selected" : tableClass.hover,
                           error() && "ring-1 ring-fl-danger",
-                          above() && [line, "before:-top-px before:-translate-y-1/2"],
+                          above() && [line, "before:top-0"],
                           below() && [
                             "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
-                            "after:-bottom-px after:translate-y-1/2",
+                            "after:bottom-0",
                           ],
                         ]}
                         onKeyDown={(event) => {
@@ -489,7 +494,7 @@ export default function TableEditor<T>(
                                 $row.querySelector<HTMLElement>("[data-handle]"),
                               );
                             }}
-                            class="absolute right-full top-1.5 mr-[calc(--spacing(2)+1px)] flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
+                            class="ml-2 flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
                           >
                             <GripVertical aria-hidden="true" class="size-4" />
                           </button>
@@ -588,6 +593,9 @@ export default function TableEditor<T>(
                   }}
                   class={[row, addError() && "ring-1 ring-fl-danger"]}
                 >
+                  <Show when={props.reorder}>
+                    <span data-own />
+                  </Show>
                   <Show when={props.bulk}>
                     <span data-own />
                   </Show>

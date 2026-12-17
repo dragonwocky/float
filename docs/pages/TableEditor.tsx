@@ -78,7 +78,7 @@ export default {
       name: "reorder",
       type: "boolean",
       description:
-        "Rows can be moved: dragged by the handle beside each, outside the table to its left, so leave it room there; or with its arrow keys, or alt and the arrow keys from any of their fields.",
+        "Rows can be moved: dragged by the handle at the start of each; or with its arrow keys, or alt and the arrow keys from any of their fields.",
     },
     {
       name: "hint",

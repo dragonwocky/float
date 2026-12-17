@@ -110,7 +110,7 @@
 - Fields: their text starts `--fl-inset`, 16px, inside their box, as a Table cell's does, where it was a pixel further in, past their border: Input, Textarea, Select, Combobox and the date fields.
 - Sidebar: its footer, the theme and collapse buttons and its `footer`, is under its scrolling links, so they and their scrollbar stop above it, where they ran on under it.
 - Sidebar: padded 8px more on each side, so the accent bar beside the current link is 14px from the window's edge, where it was 6px, and the links and buttons are clear of the page and of their scrollbar; collapsed, its rail is 72px wide, where it was 56px.
-- TableEditor: its checkboxes and buttons are 16px from its edges, as in a Table, where they were 3 to 11px.
+- TableEditor: its checkboxes and buttons are 16px from its edges, as in a Table, where they were 3 to 11px. A row's drag handle is inside the table, at the start of the row, where it sat outside it to its left, so the table needs no room there. The table is as wide as it's given, rather than as its fields' widest, and scrolls sideways only below its least width.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
@@ -156,7 +156,7 @@
 ### Fixed
 
 - ControlGroup and Section: they find their last member, or section, without `:has()` on what follows it, which made the browser restyle and lay out everything near them on each change, e.g. 300ms a keystroke beside a TableEditor of 2,000 rows.
-- TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. A column's `width` can't be sized by what's in it, e.g. `auto`.
+- TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. Rows off screen aren't laid out until they're scrolled to. A column's `width` can't be sized by what's in it, e.g. `auto`.
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
 - Code, CodeEditor: without a filename, the copy button is centred on the first line, where it sat 2px above it.
