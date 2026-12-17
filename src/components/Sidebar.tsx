@@ -294,7 +294,6 @@ export default function Sidebar(
   let $aside: HTMLElement | undefined,
     $nav: HTMLElement | undefined,
     $scroll: HTMLDivElement | undefined,
-    $foot: HTMLDivElement | undefined,
     $bar: HTMLDivElement | undefined,
     // where the accent bar is, in the nav's scrolled coordinates
     at: { x: number; y: number; height: number } | undefined,
@@ -365,21 +364,12 @@ export default function Sidebar(
       );
   };
   onSettled(() => {
-    if (!$nav || !$foot) return;
-    let padded = false;
+    if (!$nav) return;
     const current = new MutationObserver(() => placeBar(true)),
-      resized = new ResizeObserver(() => {
-        // links scrolled to, e.g. by focus, stop above the actions rather than under them
-        if ($scroll) $scroll.style.scrollPaddingBottom = `${$foot!.offsetHeight}px`;
-        // again, as the first frame's was before there was room for them
-        if (!padded) showCurrent();
-        padded = true;
-        placeBar(false);
-      });
+      resized = new ResizeObserver(() => placeBar(false));
     // class too, as links are hidden and shown as it collapses
     current.observe($nav, { subtree: true, attributeFilter: ["aria-current", "class"] });
     resized.observe($nav);
-    resized.observe($foot);
     placeBar(false);
     return () => {
       current.disconnect();
@@ -434,15 +424,15 @@ export default function Sidebar(
         aria-modal={over() ? "true" : undefined}
         aria-label={over() ? words.sidebar : undefined}
       >
-        {/* all of it scrolls, so the bar runs its full height; on the bar, nothing does */}
+        {/* the brand and links scroll; on the bar, nothing does */}
         <ScrollArea
           ref={(el) => ($scroll = el)}
           class={
             bar()
               ? "contents!"
               : [
-                  // on desktop, as tall as the Page beside it, which has a margin of 2
-                  "grow min-h-0 md:my-2",
+                  // on desktop, level with the Page beside it, which has a margin of 2
+                  "grow min-h-0 md:mt-2",
                   // its bar out into the page's margin, against the page's edge
                   !over() && "-mr-2",
                 ]
@@ -507,30 +497,24 @@ export default function Sidebar(
               class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
             />
           </nav>
-          {/* over the links as they scroll; as far from them as their groups are from each other */}
-          <div
-            ref={(el) => ($foot = el)}
-            class={
-              bar()
-                ? "contents"
-                : "sticky bottom-0 z-1 shrink-0 flex flex-col gap-1 pt-3 pb-3 md:pb-1 pr-2 bg-fl-canvas"
-            }
-          >
-            <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
-            <SidebarItem
-              label={collapsed() ? words.expandSidebar : words.collapseSidebar}
-              shortcut={[ctrl, "["]}
-              onClick={toggleSidebar}
-              bar
-              class={bar() && "order-first"}
-            >
-              <PanelLeft />
-            </SidebarItem>
-            <Show when={!bar()}>
-              <InSidebar value={collapsed}>{props.footer}</InSidebar>
-            </Show>
-          </div>
         </ScrollArea>
+        {/* under the links, so they scroll short of it, and so does its bar; as far from them as their
+          groups are from each other */}
+        <div class={bar() ? "contents" : "shrink-0 flex flex-col gap-1 pt-3 pb-3 pl-2"}>
+          <Theme class={bar() && "ml-auto"} scroll={() => $scroll} />
+          <SidebarItem
+            label={collapsed() ? words.expandSidebar : words.collapseSidebar}
+            shortcut={[ctrl, "["]}
+            onClick={toggleSidebar}
+            bar
+            class={bar() && "order-first"}
+          >
+            <PanelLeft />
+          </SidebarItem>
+          <Show when={!bar()}>
+            <InSidebar value={collapsed}>{props.footer}</InSidebar>
+          </Show>
+        </div>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
           <button
