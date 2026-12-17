@@ -103,7 +103,7 @@
 - TableEditor: quick with many rows: selecting looks each row up once, rather than searching, and typing in one row doesn't redraw the others' fields or check them again.
 - Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
-- Float's own parts are drawn with its components: Canvas's zoom controls are a ButtonGroup of Buttons, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
+- Float's own parts are drawn with its components: Canvas's zoom controls are a column of Buttons, zoom in above zoom out and zoom to fit, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.

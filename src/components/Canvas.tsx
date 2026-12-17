@@ -343,16 +343,17 @@ export default function Canvas(
       {/* on a solid backing, so the dots don't show through its buttons */}
       <ButtonGroup
         label={words.zoom}
+        orientation="vertical"
         class="absolute bottom-4 right-4 z-20 rounded-md bg-fl-raised"
       >
         <Button
           variant="secondary"
           size="small"
-          label={words.zoomToFit}
-          onClick={() => fit(untrack(bounds))}
+          label={words.zoomIn}
+          onClick={() => zoomTo(zoom() * ZOOM_STEP)}
         >
           <Icon>
-            <Maximize />
+            <Plus />
           </Icon>
         </Button>
         <Button
@@ -368,11 +369,11 @@ export default function Canvas(
         <Button
           variant="secondary"
           size="small"
-          label={words.zoomIn}
-          onClick={() => zoomTo(zoom() * ZOOM_STEP)}
+          label={words.zoomToFit}
+          onClick={() => fit(untrack(bounds))}
         >
           <Icon>
-            <Plus />
+            <Maximize />
           </Icon>
         </Button>
       </ButtonGroup>
