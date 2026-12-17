@@ -11,6 +11,7 @@ import {
   levelled,
   mono,
   paintCode,
+  showsContent,
   SPACES,
   type CodeProps,
   type Marked,
@@ -38,6 +39,8 @@ export default function CodeEditor(
     escaped = false;
   // changes left between conflict markers, e.g. from withConflicts, which it can't be saved with
   const conflicts = createMemo(() => conflictsIn(props.value)),
+    // which are resolved as code, whatever the file shows
+    content = createMemo(() => !conflicts().length && showsContent(props)),
     starts = createMemo(() => {
       const at = [0];
       for (let i = 0; i < props.value.length; i++) if (props.value[i] === "\n") at.push(i + 1);
@@ -108,18 +111,28 @@ export default function CodeEditor(
 
   // an error stops its form being submitted, as a change left to resolve does; a warning or an
   // info doesn't
+  const invalid = createMemo(() => {
+    const changes = conflicts().length,
+      errors = props.errors?.length ?? 0;
+    return changes ? words.resolveFirst(changes) : errors ? words.fixFirst(errors) : "";
+  });
   createEffect(
-    () => {
-      const changes = conflicts().length,
-        errors = props.errors?.length ?? 0;
-      return changes ? words.resolveFirst(changes) : errors ? words.fixFirst(errors) : "";
-    },
-    (message) => $textarea?.setCustomValidity(message),
+    () => [invalid(), content()] as const,
+    ([message]) => $textarea?.setCustomValidity(message),
   );
 
   createEffect(
-    () => [props.value, warnings.warnings(), props.lang, props.languages, props.marks] as const,
-    ([code, found, lang, languages, marks]) => {
+    () =>
+      [
+        props.value,
+        warnings.warnings(),
+        props.lang,
+        props.languages,
+        props.marks,
+        content(),
+      ] as const,
+    ([code, found, lang, languages, marks, content]) => {
+      if (content) return;
       const node = $pre?.firstChild;
       if (!(node instanceof Text)) return;
       // dotted, as indentation is edited here
@@ -163,99 +176,118 @@ export default function CodeEditor(
   };
 
   return (
-    <CodeFrame
-      {...props}
-      code={props.value}
-      lines={lines()}
-      warnings={warnings}
-      toolbar={
-        <>
-          <Show when={current()}>
-            <>
-              <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
-                <Icon>
-                  <DoubleAltArrowUpIcon />
-                </Icon>
-              </Button>
-              <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
-                <Icon>
-                  <DoubleAltArrowDownIcon />
-                </Icon>
-              </Button>
-            </>
-          </Show>
-          {props.toolbar}
-        </>
-      }
-    >
-      {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
-      <ScrollArea
-        orientation="horizontal"
-        onScroll={warnings.hide}
-        class="rounded-[inherit]"
-        content="relative"
+    <>
+      <CodeFrame
+        {...props}
+        code={props.value}
+        content={content()}
+        lines={lines()}
+        warnings={warnings}
+        toolbar={
+          <>
+            <Show when={current()}>
+              <>
+                <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
+                  <Icon>
+                    <DoubleAltArrowUpIcon />
+                  </Icon>
+                </Button>
+                <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
+                  <Icon>
+                    <DoubleAltArrowDownIcon />
+                  </Icon>
+                </Button>
+              </>
+            </Show>
+            {props.toolbar}
+          </>
+        }
       >
-        <Show when={sides().length}>
-          <div aria-hidden="true" class="absolute inset-0 pt-3 pointer-events-none">
-            <For each={sides()}>
-              {(side) => (
-                <div
-                  class={[
-                    "h-6",
-                    side === "before" && "bg-fl-danger/10",
-                    side === "after" && "bg-fl-success/10",
-                  ]}
-                />
-              )}
-            </For>
-          </div>
-        </Show>
-        {/* the coloured copy the transparent textarea is typed over */}
-        <pre
-          ref={(el) => ($pre = el)}
-          aria-hidden="true"
-          class={["absolute inset-0 m-0 pointer-events-none", mono, codePadding(props)]}
+        {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
+        <ScrollArea
+          orientation="horizontal"
+          onScroll={warnings.hide}
+          class="rounded-[inherit]"
+          content="relative"
         >
-          {/* a trailing newline only shows as a line with something after it */}
-          {`${props.value.replace(SPACES, (run) => "·".repeat(run.length))}\n`}
-        </pre>
-        <textarea
-          ref={(el) => ($textarea = el)}
-          data-code
-          aria-label={props.label}
-          aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
-          spellcheck="false"
-          autocapitalize="off"
-          autocomplete="off"
-          wrap="off"
-          value={props.value}
-          onInput={(event) => {
-            props.setValue(event.currentTarget.value);
-            setCaret(event.currentTarget.selectionStart);
-          }}
-          onKeyDown={onKeyDown}
-          onKeyUp={(event) => {
-            setCaret(event.currentTarget.selectionStart);
-            if (event.key !== "Escape") sync(event.currentTarget);
-          }}
-          onClick={(event) => {
-            setCaret(event.currentTarget.selectionStart);
-            sync(event.currentTarget, { x: event.clientX, y: event.clientY });
-          }}
-          onPointerMove={(event) =>
-            sync(event.currentTarget, { x: event.clientX, y: event.clientY })
-          }
-          onPointerLeave={warnings.hideSoon}
-          onBlur={warnings.hideSoon}
-          class={[
-            "relative block m-0 min-w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
-            mono,
-            codePadding(props),
-            "text-transparent caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
-          ]}
-        />
-      </ScrollArea>
-    </CodeFrame>
+          <Show when={sides().length}>
+            <div aria-hidden="true" class="absolute inset-0 pt-3 pointer-events-none">
+              <For each={sides()}>
+                {(side) => (
+                  <div
+                    class={[
+                      "h-6",
+                      side === "before" && "bg-fl-danger/10",
+                      side === "after" && "bg-fl-success/10",
+                    ]}
+                  />
+                )}
+              </For>
+            </div>
+          </Show>
+          {/* the coloured copy the transparent textarea is typed over */}
+          <pre
+            ref={(el) => ($pre = el)}
+            aria-hidden="true"
+            class={["absolute inset-0 m-0 pointer-events-none", mono, codePadding(props)]}
+          >
+            {/* a trailing newline only shows as a line with something after it */}
+            {`${props.value.replace(SPACES, (run) => "·".repeat(run.length))}\n`}
+          </pre>
+          <textarea
+            ref={(el) => ($textarea = el)}
+            data-code
+            aria-label={props.label}
+            aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            wrap="off"
+            value={props.value}
+            onInput={(event) => {
+              props.setValue(event.currentTarget.value);
+              setCaret(event.currentTarget.selectionStart);
+            }}
+            onKeyDown={onKeyDown}
+            onKeyUp={(event) => {
+              setCaret(event.currentTarget.selectionStart);
+              if (event.key !== "Escape") sync(event.currentTarget);
+            }}
+            onClick={(event) => {
+              setCaret(event.currentTarget.selectionStart);
+              sync(event.currentTarget, { x: event.clientX, y: event.clientY });
+            }}
+            onPointerMove={(event) =>
+              sync(event.currentTarget, { x: event.clientX, y: event.clientY })
+            }
+            onPointerLeave={warnings.hideSoon}
+            onBlur={warnings.hideSoon}
+            class={[
+              "relative block m-0 min-w-full min-h-64 field-sizing-content resize-none bg-transparent outline-none",
+              mono,
+              codePadding(props),
+              "text-transparent caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
+            ]}
+          />
+        </ScrollArea>
+      </CodeFrame>
+      {/* the code's errors stop its form while its file shows something else too */}
+      <Show when={content() && invalid()}>
+        {(message) => <Invalid label={props.label} message={message()} />}
+      </Show>
+    </>
+  );
+}
+
+// a field that's only there to stop its form, and say why
+function Invalid(props: { label: string; message: string }) {
+  let $field: HTMLTextAreaElement | undefined;
+  createEffect(
+    () => props.message,
+    (message) => $field?.setCustomValidity(message),
+  );
+  return (
+    <textarea ref={(el) => ($field = el)} aria-label={props.label} tabindex="-1" class="sr-only" />
   );
 }
 

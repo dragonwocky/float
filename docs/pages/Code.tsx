@@ -53,9 +53,9 @@ export default {
     },
     {
       name: "files",
-      type: "{ name: string; icon?: JSX.Element }[]",
+      type: "{ name: string; icon?: JSX.Element; content?: () => JSX.Element }[]",
       description:
-        "Each a tab above the code, `filename` the one shown by its `name`, e.g. a compose file and its Caddyfile, with an `icon` before it, e.g. its tool's logo. Swap the code as it changes.",
+        "Each a tab above the code, `filename` the one shown by its `name`, e.g. a compose file and its Caddyfile, with an `icon` before it, e.g. its tool's logo. Swap the code as it changes. One with `content` shows that in place of the code, e.g. a Comark of the same text.",
     },
     {
       name: "setFilename",

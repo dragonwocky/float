@@ -50,6 +50,8 @@
 - RichEditor: a field for formatted text, with headings, lists, quotes, code, links, images and an app's own `components`, each edited in place, or through a dialog made from its `props`. It's TipTap, which is now a dependency, left out of an app that doesn't use it. Its `value` is TipTap's JSON.
 - `toComark(value)` writes a RichEditor's value as Comark, Markdown with components, e.g. `::callout{tone="info"}`, and `fromComark(text, components)` reads it back. What a RichEditor can't hold, e.g. a table or front matter, is kept as its source. `@dragonwocky/float/comark` has both alone, for a server.
 - Comark: draws text written in Comark, or any Markdown, as a RichEditor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
+- RichEditor: `comark` and `setComark`, to edit text in Comark in place of `value`. It's left as it was written until it's edited.
+- Code and CodeEditor: a file's `content`, shown on its tab in place of the code, e.g. a RichEditor on one tab, its source on another and a Comark on a third.
 - Empty: why there's nothing to show and what to do about it, e.g. no results, a 404 or an error, with a `title`, and a large `icon`, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.

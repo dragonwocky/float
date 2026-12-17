@@ -4,9 +4,8 @@ export default {
   group: "Forms",
   description: "A field for formatted text, which can hold an app's own components.",
   summary:
-    'Use it for text that needs headings, lists, links or images, e.g. an email or an article; use Textarea for plain text. It\'s TipTap, drawn as float\'s text is. Its value is TipTap\'s JSON, to store as it is, and `toComark` writes that as Comark: Markdown with components. Markdown typed into it is formatted, e.g. `**bold**`. A component is written as `::callout{tone="info"}` around its children, or `:merge-field{field="name"}` in a line. Double-click one, or press Enter on it, to change its props.',
-  imports:
-    'import { RichEditor, toComark, type EditorComponents, type RichText } from "@dragonwocky/float";',
+    'Use it for text that needs headings, lists, links or images, e.g. an email or an article; use Textarea for plain text. It\'s TipTap, drawn as float\'s text is. Its value is TipTap\'s JSON, to store as it is, or text in Comark, which is Markdown with components. Given the same text, a CodeEditor can have it on one tab, its source on another and a Comark of it on a third. Markdown typed into it is formatted, e.g. `**bold**`. A component is written as `::callout{tone="info"}` around its children, or `:merge-field{field="name"}` in a line. Double-click one, or press Enter on it, to change its props.',
+  imports: 'import { RichEditor, type EditorComponents, type RichText } from "@dragonwocky/float";',
   props: [
     { name: "label", type: "string", description: "What to write." },
     {
@@ -30,6 +29,17 @@ export default {
       name: "setValue",
       type: "(value: RichText) => void",
       description: "Called as it's edited.",
+    },
+    {
+      name: "comark",
+      type: "string",
+      description:
+        "In place of `value`, the same as text in Comark. It stays as it's written until it's edited, then is written in one style. What can't be held as formatted text, e.g. a table, HTML or a component that isn't in `components`, is kept as its source, in a dashed box that can be typed in.",
+    },
+    {
+      name: "setComark",
+      type: "(comark: string) => void",
+      description: "Called with the text as it's edited.",
     },
     {
       name: "components",

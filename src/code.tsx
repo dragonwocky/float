@@ -3,10 +3,11 @@ import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
 import { GitDiffIcon } from "@solar-icons/solid-v2/bold/git-diff";
 import type { JSX } from "@solidjs/web";
 import type { ShjLanguages } from "rangi";
-import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 
 import Button from "./components/Button";
 import Icon from "./components/Icon";
+import InCode from "./components/InCode";
 import ScrollArea from "./components/ScrollArea";
 import { numbers, paint, type Mark } from "./highlight";
 import { useLocale } from "./locale";
@@ -50,7 +51,8 @@ type CodeProps = {
   filename?: string;
   // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile;
   // an icon before its name, e.g. its tool's logo
-  files?: { name: string; icon?: JSX.Element }[];
+  // given content, a tab shows that in place of the code, e.g. a RichEditor of the same text
+  files?: { name: string; icon?: JSX.Element; content?: () => JSX.Element }[];
   setFilename?: (filename: string) => void;
   class?: Class;
 };
@@ -217,6 +219,8 @@ function CodeFrame(
     // what's copied, when it isn't the code, e.g. a diff's lines
     copyText?: string;
     warnings: ReturnType<typeof createWarnings>;
+    // whether the file's own content is shown, from showsContent
+    content?: boolean;
     comparing?: boolean;
     onCompare?: () => void;
     toolbar?: JSX.Element;
@@ -313,7 +317,7 @@ function CodeFrame(
             </Show>
             <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
               {props.toolbar}
-              <Show when={props.onCompare}>
+              <Show when={!props.content && props.onCompare}>
                 <Button
                   size="small"
                   label={props.comparing ? words.hideDiff : words.showDiff}
@@ -329,31 +333,43 @@ function CodeFrame(
             </div>
           </div>
         </Show>
-        <div class="flex rounded-[inherit]">
-          <Show when={props.lineNumbers ?? true}>
-            {/* sized in ch of its own font; the absolute inner adds no height */}
-            <div
-              aria-hidden="true"
-              class={["relative shrink-0 select-none", mono]}
-              style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
-            >
+        {/* by name, as its files are new objects each time they're read */}
+        <Show when={props.content && props.filename} keyed>
+          {(filename) => (
+            <InCode value={true}>
+              {untrack(() => fileOf({ files: props.files, filename })?.content?.())}
+            </InCode>
+          )}
+        </Show>
+        <Show when={!props.content}>
+          <div class="flex rounded-[inherit]">
+            <Show when={props.lineNumbers ?? true}>
+              {/* sized in ch of its own font; the absolute inner adds no height */}
               <div
-                class="absolute inset-0 overflow-clip pt-3 pb-3 pl-3 pr-2 text-right"
-                style={{ color: numbers }}
+                aria-hidden="true"
+                class={["relative shrink-0 select-none", mono]}
+                style={{ width: `calc(${String(props.lines).length}ch + var(--spacing) * 6)` }}
               >
-                {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join("\n")}
+                <div
+                  class="absolute inset-0 overflow-clip pt-3 pb-3 pl-3 pr-2 text-right"
+                  style={{ color: numbers }}
+                >
+                  {(props.numbers ?? Array.from({ length: props.lines }, (_, i) => i + 1)).join(
+                    "\n",
+                  )}
+                </div>
               </div>
-            </div>
-          </Show>
-          <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
-          {/* its own column, so long lines scroll short of it rather than under it */}
-          <Show when={!header()}>
-            <div class="shrink-0 pt-3 px-2">
-              {/* centred on the first line, as tall as the code's */}
-              <div class="flex items-center h-lh leading-6">{copy()}</div>
-            </div>
-          </Show>
-        </div>
+            </Show>
+            <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
+            {/* its own column, so long lines scroll short of it rather than under it */}
+            <Show when={!header()}>
+              <div class="shrink-0 pt-3 px-2">
+                {/* centred on the first line, as tall as the code's */}
+                <div class="flex items-center h-lh leading-6">{copy()}</div>
+              </div>
+            </Show>
+          </div>
+        </Show>
         {/* in its frame, so they're inside its outline and clear of a form's actions below */}
         <Show when={!props.comparing}>{props.warnings.view()}</Show>
         {props.actions && (
@@ -374,6 +390,12 @@ function CodeFrame(
   );
 }
 
+const fileOf = (props: Pick<CodeProps, "files" | "filename">) =>
+  props.files?.find((file) => file.name === props.filename);
+
+// whether the file shown has content of its own, in place of the code
+const showsContent = (props: CodeProps) => !!fileOf(props)?.content;
+
 // the code's padding, beside the gutter or the border, as much at the end as the start
 const codePadding = (props: CodeProps) => {
   const gutter = props.lineNumbers ?? true;
@@ -387,6 +409,7 @@ export {
   levelled,
   mono,
   paintCode,
+  showsContent,
   SPACES,
   type CodeProps,
   type Marked,

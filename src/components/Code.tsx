@@ -7,6 +7,7 @@ import {
   levelled,
   mono,
   paintCode,
+  showsContent,
   type CodeProps,
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
@@ -23,7 +24,8 @@ export default function Code(
 ) {
   const words = useLocale();
   let $code: HTMLElement | undefined;
-  const [comparing, setComparing] = createSignal(false),
+  const content = createMemo(() => showsContent(props)),
+    [comparing, setComparing] = createSignal(false),
     // shown as an empty line, as a pre would hide it
     trailingNewline = () => props.value.endsWith("\n"),
     warnings = createWarnings(
@@ -50,9 +52,10 @@ export default function Code(
         props.lang,
         props.languages,
         props.marks,
+        content(),
       ] as const,
-    ([isComparing, code, found, lang, languages, marks]) => {
-      if (isComparing) return;
+    ([isComparing, code, found, lang, languages, marks, content]) => {
+      if (isComparing || content) return;
       const node = $code?.firstChild;
       if (!(node instanceof Text)) return;
       // no dots, as it's read and copied rather than indented
@@ -71,12 +74,13 @@ export default function Code(
     <CodeFrame
       {...props}
       code={props.value}
+      content={content()}
       lines={lines()}
       // in the version each line is from, so a removed line and the one added in its place share one
       numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}
       // what's shown: each line marked kept, removed or added, as a unified diff's are
       copyText={
-        comparing()
+        comparing() && !content()
           ? shown
               .changes()
               ?.map((line) => `${line.sign}${line.text}`)
@@ -84,7 +88,7 @@ export default function Code(
           : undefined
       }
       warnings={warnings}
-      comparing={comparing()}
+      comparing={comparing() && !content()}
       onCompare={props.diff === undefined ? undefined : () => setComparing((value) => !value)}
     >
       <Show

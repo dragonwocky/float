@@ -24,19 +24,21 @@ import {
   omit,
   Show,
   untrack,
+  useContext,
 } from "solid-js";
 
-import type { RichText } from "../comark";
+import { fromComark, toComark, type RichText } from "../comark";
 import { useLocale } from "../locale";
 import { extensions, type EditorComponent, type EditorComponents, type EditorProp } from "../rich";
 import { alt, mod } from "../shortcuts";
-import { inputClass } from "../styles";
+import { inputClass, richClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Dialog from "./Dialog";
 import Field, { type Control, type FieldProps } from "./Field";
 import FileDrop from "./FileDrop";
 import Icon from "./Icon";
+import InCode from "./InCode";
 import Input from "./Input";
 import Menu, { MenuItems, MenuTrigger } from "./Menu";
 import ScrollArea from "./ScrollArea";
@@ -62,11 +64,16 @@ const whole = (href: string) => {
   return /^([\w-]+\.)+[a-z]{2,}([/?#:]|$)/i.test(typed) ? `https://${typed}` : typed;
 };
 
-// formatted text, edited as it's read: TipTap's JSON in and out, which toComark writes as Markdown
+// formatted text, edited as it's read. in and out as TipTap's JSON, or as text in Comark, so it can
+// be edited as that too
 export default function RichEditor(
   props: FieldProps & {
     value?: RichText;
     setValue?: (value: RichText) => void;
+    // in place of value: the text stays as it was written until it's edited, and what can't be
+    // held as formatted text, e.g. a table, is kept in it as its source
+    comark?: string;
+    setComark?: (comark: string) => void;
     // the app's own, by the names they have in its value; read once, as the value's made of them
     components?: EditorComponents;
     // stores an image, and resolves to its address; without it, images are given by address
@@ -78,14 +85,22 @@ export default function RichEditor(
 ) {
   const words = useLocale(),
     owner = getOwner(),
+    framed = useContext(InCode),
     components = untrack(() => props.components) ?? {};
   let $content!: HTMLDivElement,
     control!: Control,
     // the value that's shown: the last given in or out
-    shown: RichText | undefined;
+    shown: RichText | undefined,
+    // the Comark that's shown, as it was given, and as what was read from it is written
+    given: string | undefined,
+    written: string | undefined,
+    // the Comark last given in or out
+    text: string | undefined;
   const [editor, setEditor] = createSignal<Editor>(),
     // counts the editor's changes, so what's read from it is read again
     [changes, setChanges] = createSignal(0),
+    // Comark takes a moment to read, and can't be edited before
+    [ready, setReady] = createSignal(untrack(() => props.comark === undefined)),
     read = <T,>(from: (editor: Editor) => T) => {
       changes();
       const now = editor();
@@ -96,13 +111,16 @@ export default function RichEditor(
 
   const attributes = (): Record<string, string> => ({
     class: [
-      "min-h-40 px-[calc(var(--fl-inset)-1px)] py-4 text-sm/relaxed wrap-anywhere outline-none",
+      framed ? "min-h-64 p-4" : "min-h-40 px-[calc(var(--fl-inset)-1px)] py-4",
+      `${richClass.text} outline-none`,
       "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-offset-2",
       "[&_.ProseMirror-selectednode]:outline-fl-accent [&_.ProseMirror-selectednode]:rounded-md",
       "[&_.ProseMirror-gapcursor]:after:border-fl-fg!",
     ].join(" "),
     role: "textbox",
     "aria-multiline": "true",
+    // its frame is outlined, as it is for code
+    ...(framed && { "data-code": "" }),
     "aria-label": props.label,
     ...(props.disabled && { "aria-disabled": "true" }),
     ...Object.fromEntries(Object.entries({ ...control }).filter(([, value]) => value)),
@@ -129,7 +147,15 @@ export default function RichEditor(
               );
             },
           },
-          onUpdate: ({ editor }) => props.setValue?.((shown = editor.getJSON() as RichText)),
+          onUpdate: ({ editor }) => {
+            shown = valueOf(editor);
+            props.setValue?.(shown);
+            if (!props.setComark) return;
+            const now = toComark(shown);
+            // with every change undone, it's as it was; a file still ends in a new line
+            text = now === written ? given! : given!.endsWith("\n") ? `${now}\n` : now;
+            props.setComark(text);
+          },
         });
         load(created, props.value);
         setEditor(created);
@@ -137,6 +163,12 @@ export default function RichEditor(
         return () => created.destroy();
       }),
   );
+
+  const valueOf = (from: Editor) => {
+    const value = from.getJSON() as RichText;
+    if (!value.attrs?.frontmatter) delete value.attrs;
+    return value;
+  };
 
   // shows a value from outside, without giving it back or leaving it to be undone. one that isn't
   // the editor's throws, rather than losing what it doesn't know
@@ -149,6 +181,7 @@ export default function RichEditor(
     shown = value;
     if (next.eq(doc)) return;
     tr.replaceWith(0, doc.content.size, next.content);
+    tr.setDocAttribute("frontmatter", next.attrs.frontmatter);
     into.view.dispatch(
       tr
         .setSelection(Selection.atStart(tr.doc))
@@ -159,7 +192,23 @@ export default function RichEditor(
   createEffect(
     () => [editor(), props.value] as const,
     ([into, value]) => {
-      if (into && value !== shown) load(into, value);
+      if (into && value && value !== shown) load(into, value);
+    },
+  );
+  createEffect(
+    () => [editor(), props.comark] as const,
+    ([into, comark]) => {
+      if (!into || comark === undefined || comark === text) return;
+      let stale = false;
+      text = comark;
+      void fromComark(comark, components).then((value) => {
+        if (stale) return;
+        load(into, value);
+        given = comark;
+        written = toComark(valueOf(into));
+        setReady(true);
+      });
+      return () => void (stale = true);
     },
   );
   createEffect(
@@ -279,7 +328,7 @@ export default function RichEditor(
   const styles = () => [
       {
         label: words.paragraph,
-        active: () => !on("heading") && !on("codeBlock"),
+        active: () => !on("heading") && !on("codeBlock") && !on("comark"),
         run: () => chain().setParagraph().run(),
         shortcut: [mod, alt, "0"],
       },
@@ -316,17 +365,20 @@ export default function RichEditor(
     );
 
   return (
-    <Field {...omit(props, "class")}>
+    <Field {...omit(props, "class")} hideLabel={framed || props.hideLabel}>
       {(given) => {
         control = given;
         return (
           <div
             data-bone
+            inert={!ready()}
             class={[
-              inputClass(props.error),
+              !framed && [
+                inputClass(props.error),
+                "has-[.tiptap:focus-visible]:outline-2 has-[.tiptap:focus-visible]:-outline-offset-1 outline-fl-accent",
+              ],
               "flex flex-col max-h-160 text-sm",
               props.disabled && "opacity-50",
-              "has-[.tiptap:focus-visible]:outline-2 has-[.tiptap:focus-visible]:-outline-offset-1 outline-fl-accent",
               props.class,
             ]}
           >
@@ -341,7 +393,7 @@ export default function RichEditor(
             >
               <Menu>
                 <MenuTrigger size="small" disabled={props.disabled} class="w-34 justify-between">
-                  {styles().find((style) => style.active())?.label}
+                  {styles().find((style) => style.active())?.label ?? words.comark}
                   <Icon>
                     <AltArrowDownIcon />
                   </Icon>
@@ -458,10 +510,15 @@ export default function RichEditor(
               </Show>
             </div>
             <ScrollArea class="min-h-0 rounded-b-[inherit]" content="relative">
-              <Show when={props.placeholder && (!editor() || read((now) => now.isEmpty))}>
+              <Show
+                when={props.placeholder && ready() && (!editor() || read((now) => now.isEmpty))}
+              >
                 <p
                   aria-hidden="true"
-                  class="absolute inset-x-0 top-0 px-[calc(var(--fl-inset)-1px)] py-4 text-sm/relaxed text-fl-subtle pointer-events-none"
+                  class={[
+                    "absolute inset-x-0 top-0 py-4 text-sm/relaxed text-fl-subtle pointer-events-none",
+                    framed ? "px-4" : "px-[calc(var(--fl-inset)-1px)]",
+                  ]}
                 >
                   {props.placeholder}
                 </p>
