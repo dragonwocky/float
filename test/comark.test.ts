@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { toComark, type RichText } from "../src/comark.ts";
+import { fromComark, toComark, type RichText } from "../src/comark.ts";
 
 const text = (value: string, ...marks: string[]): RichText => ({
     type: "text",
@@ -106,4 +106,92 @@ test("toComark writes components, their names in kebab case and their props by t
     write(p(text("Hi"), node("mergeField", undefined, { field: "name" }), node("now"), text("s"))),
     'Hi[]{}:merge-field{field="name"}:now{}s',
   );
+});
+
+const components = {
+  callout: {
+    label: "Callout",
+    kind: "container",
+    props: { tone: { label: "Tone" }, count: { label: "Count", type: "number" } },
+    component: () => null,
+  },
+  mergeField: {
+    label: "Merge field",
+    kind: "inline",
+    props: { field: { label: "Field" } },
+    component: () => null,
+  },
+} as const;
+
+// what it's written as once it's been read
+const back = async (text: string) => toComark(await fromComark(text, components));
+
+test("fromComark reads what toComark writes", async () => {
+  const text = [
+    "# One *two*",
+    'A **bold** [**link**](/x) and `code`,\\\nthen **`both`** :merge-field{field="name"}',
+    "- a\n  1. b\n- c",
+    "> quoted",
+    "```ts\nlet a;\n\n  b();\n```",
+    '![alt](/y.png "T")',
+    "___",
+    "::callout{tone=\"info\" :count='2'}\ninside\n::",
+  ].join("\n\n");
+  const doc = await fromComark(text, components);
+  assert.deepEqual(
+    doc.content!.map((node) => node.type),
+    [
+      "heading",
+      "paragraph",
+      "bulletList",
+      "blockquote",
+      "codeBlock",
+      "image",
+      "horizontalRule",
+      "callout",
+    ],
+  );
+  assert.deepEqual(doc.content!.at(-1)!.attrs, { tone: "info", count: 2 });
+  assert.equal(toComark(doc), text);
+});
+
+test("fromComark writes other Markdown in one style", async () => {
+  assert.equal(
+    await back("Title\n===\n\n* a\n* b\n\n***\n\n__b__ _i_"),
+    "# Title\n\n- a\n- b\n\n___\n\n**b** *i*",
+  );
+  // a link's address can be elsewhere
+  assert.equal(await back("[a][r]\n\n[r]: /x"), "[a](/x)");
+});
+
+test("fromComark keeps what a RichEditor can't hold as its source", async () => {
+  for (const text of [
+    "| a |\n|---|\n| 1 |",
+    "- [x] done\n- [ ] not",
+    "<details>\n<summary>s</summary>\n\nbody\n\n</details>",
+    "> [!NOTE]\n> hi",
+    "## Title {#id}",
+    "#### Four",
+    "a <kbd>K</kbd> b",
+    "a footnote[^1]\n\n[^1]: its note",
+    '::unknown{a="1"}\nhi\n::',
+    '::callout{other="1"}\nhi\n::',
+    '::callout{:tone="bound.value"}\nhi\n::',
+    "::callout\nhi\n\n#slot\nthere\n::",
+    "a\n<<<<<<< before\nb\n=======\nc\n>>>>>>> after",
+  ])
+    assert.equal(await back(text), text);
+  // only that part of a container
+  const doc = await fromComark("::callout\nhi\n\n| a |\n|---|\n| 1 |\n::", components);
+  assert.deepEqual(
+    doc.content![0].content!.map((node) => node.type),
+    ["paragraph", "comark"],
+  );
+});
+
+test("fromComark keeps front matter, and has a paragraph to type in", async () => {
+  const text = "---\ntitle: T # why\n---\n\nhi";
+  assert.equal((await fromComark(text)).attrs!.frontmatter, "---\ntitle: T # why\n---");
+  assert.equal(await back(text), text);
+  assert.deepEqual(await fromComark(""), { type: "doc", content: [{ type: "paragraph" }] });
 });

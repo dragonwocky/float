@@ -46,10 +46,13 @@
     "@fontsource-variable/lora": "^5.3.1",
     "@solar-icons/solid-v2": "^2.2.0",
     "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-code": "^3.35.2",
+    "@tiptap/extension-code-block": "^3.35.2",
     "@tiptap/extension-image": "^3.35.2",
     "@tiptap/extension-link": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/starter-kit": "^3.35.2",
+    "comark": "^0.10.1",
     "interestfor": "^1.0.14",
     "rangi": "^2.2.0"
   },

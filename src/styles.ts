@@ -206,6 +206,30 @@ const proseListClass =
 // markers in the line, so they start at the text's left edge, with the lines after hung
 const proseItemClass = "before:inline-block before:indent-0 before:text-fl-subtle *:indent-0";
 
+// formatted text, as a RichEditor edits it and Comark draws it: blocks are a line apart, but for
+// the first; their text isn't trimmed, as a caret's as tall
+const richGap = "not-first:mt-4 [text-box:normal]",
+  richList = `${richGap} pl-6 marker:text-fl-subtle [li>&]:not-first:mt-2`,
+  richClass = {
+    text: "text-sm/relaxed wrap-anywhere",
+    block: "not-first:mt-4",
+    p: richGap,
+    // as Heading's levels
+    heading: [
+      "not-first:mt-8 [text-box:normal] text-balance font-semibold",
+      "[h1&]:font-display [h1&]:font-bold [h1&]:text-3xl",
+      "[h2&]:font-display [h2&]:text-xl",
+      "[h3&]:text-lg",
+    ].join(" "),
+    ul: `list-disc ${richList}`,
+    ol: `list-decimal ${richList}`,
+    li: "not-first:mt-2 [text-box:normal]",
+    blockquote: `${richGap} border-l-2 border-fl-control pl-4 text-fl-muted`,
+    pre: `${richGap} rounded-md px-4 py-3 font-mono *:[text-box:normal]`,
+    hr: "my-8 border-fl-border",
+    img: "not-first:mt-4 max-w-full rounded-md",
+  };
+
 // in a modal's form, a table runs into the form's padding; "bleed" marks it for the form
 const bleedClass = "bleed in-[[data-bleed]]:-mx-(--fl-bleed)";
 
@@ -263,6 +287,7 @@ export {
   fieldInset,
   interestTrigger,
   linkClass,
+  richClass,
   pads,
   proseItemClass,
   proseListClass,

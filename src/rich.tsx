@@ -1,11 +1,13 @@
 import { render } from "@solidjs/web";
-import { Node, type Extensions, type NodeViewRenderer } from "@tiptap/core";
+import { Extension, Node, type Extensions, type NodeViewRenderer } from "@tiptap/core";
+import Code from "@tiptap/extension-code";
+import CodeBlock from "@tiptap/extension-code-block";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import StarterKit from "@tiptap/starter-kit";
 import { createEffect, createSignal, runWithOwner, type Component, type Owner } from "solid-js";
 
-import { linkClass } from "./styles";
+import { linkClass, richClass } from "./styles";
 
 // what a RichEditor edits: TipTap's schema, drawn as Float's text is, and an app's components
 
@@ -35,43 +37,58 @@ type EditorComponent = {
 
 type EditorComponents = Record<string, EditorComponent>;
 
-// blocks are a line apart, but for the first; their text isn't trimmed, as the caret's as tall
-const gap = "not-first:mt-4 [text-box:normal]",
-  listClass = `${gap} pl-6 marker:text-fl-subtle [li>&]:not-first:mt-2`;
+// code within bold or a link, as Markdown has it; a mark over code is otherwise dropped
+const CodeMark = Code.extend({ excludes: "" }),
+  // text the editor can't hold otherwise, e.g. a table, as fromComark keeps it: typed in as code is
+  Comark = CodeBlock.extend({
+    name: "comark",
+    addAttributes: () => ({}),
+    parseHTML: () => [{ tag: "pre[data-comark]", preserveWhitespace: "full" }],
+    renderHTML() {
+      return ["pre", { ...this.options.HTMLAttributes, "data-comark": "" }, 0];
+    },
+    // the code block's are its own
+    addCommands: () => ({}),
+    addInputRules: () => [],
+    addProseMirrorPlugins: () => [],
+    addKeyboardShortcuts() {
+      return { ...this.parent?.(), "Mod-Alt-c": () => false };
+    },
+  }).configure({
+    HTMLAttributes: {
+      spellcheck: "false",
+      class: `${richClass.pre} border border-dashed border-fl-control text-fl-muted`,
+    },
+  }),
+  // a text's front matter, which isn't shown, but is written back
+  Frontmatter = Extension.create({
+    name: "frontmatter",
+    addGlobalAttributes: () => [
+      { types: ["doc"], attributes: { frontmatter: { default: null, rendered: false } } },
+    ],
+  });
 
 const base: Extensions = [
   StarterKit.configure({
-    paragraph: { HTMLAttributes: { class: gap } },
-    heading: {
-      levels: [1, 2, 3],
-      HTMLAttributes: {
-        // as Heading's levels
-        class: [
-          "not-first:mt-8 [text-box:normal] text-balance",
-          "[h1&]:font-display [h1&]:font-bold [h1&]:text-3xl",
-          "[h2&]:font-display [h2&]:font-semibold [h2&]:text-xl",
-          "[h3&]:font-semibold [h3&]:text-lg",
-        ].join(" "),
-      },
-    },
-    bulletList: { HTMLAttributes: { class: `list-disc ${listClass}` } },
-    orderedList: { HTMLAttributes: { class: `list-decimal ${listClass}` } },
-    listItem: { HTMLAttributes: { class: "not-first:mt-2 [text-box:normal]" } },
-    blockquote: {
-      HTMLAttributes: { class: `${gap} border-l-2 border-fl-control pl-4 text-fl-muted` },
-    },
+    paragraph: { HTMLAttributes: { class: richClass.p } },
+    heading: { levels: [1, 2, 3], HTMLAttributes: { class: richClass.heading } },
+    bulletList: { HTMLAttributes: { class: richClass.ul } },
+    orderedList: { HTMLAttributes: { class: richClass.ol } },
+    listItem: { HTMLAttributes: { class: richClass.li } },
+    blockquote: { HTMLAttributes: { class: richClass.blockquote } },
     codeBlock: {
-      HTMLAttributes: {
-        spellcheck: "false",
-        class: `${gap} rounded-md bg-fl-fg/6 px-4 py-3 font-mono *:[text-box:normal]`,
-      },
+      HTMLAttributes: { spellcheck: "false", class: `${richClass.pre} bg-fl-fg/6` },
     },
-    horizontalRule: { HTMLAttributes: { class: "my-8 border-fl-border" } },
+    horizontalRule: { HTMLAttributes: { class: richClass.hr } },
     dropcursor: { color: "var(--fl-accent-legible)", width: 2 },
-    // Comark has no underline, and the link's is below
+    // Comark has no underline, and the code and link are below
     underline: false,
+    code: false,
     link: false,
   }),
+  CodeMark,
+  Comark,
+  Frontmatter,
   // its address and title alone, as the rest is up to whatever draws it
   Link.extend({
     addAttributes: () => ({ href: { default: null }, title: { default: null } }),
@@ -89,13 +106,13 @@ const base: Extensions = [
       title: { default: null },
     }),
   }).configure({
-    HTMLAttributes: { class: "not-first:mt-4 max-w-full rounded-md" },
+    HTMLAttributes: { class: richClass.img },
   }),
 ];
 
 // names that are the editor's own, so a component can't take them
 const reserved = new Set(
-  "doc text paragraph heading bulletList orderedList listItem blockquote codeBlock horizontalRule hardBreak image".split(
+  "doc text paragraph heading bulletList orderedList listItem blockquote codeBlock horizontalRule hardBreak image comark".split(
     " ",
   ),
 );
@@ -160,7 +177,7 @@ const drawComponent =
         for (const beside of el.parentElement?.children ?? [])
           if (beside !== el && beside instanceof HTMLElement) beside.contentEditable = "false";
     };
-    if (component.kind !== "inline") dom.className = "not-first:mt-4";
+    if (component.kind !== "inline") dom.className = richClass.block;
     if (!contentDOM) {
       dom.contentEditable = "false";
       dom.role = "img";

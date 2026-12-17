@@ -113,6 +113,8 @@ const english = {
   paragraph: "Text",
   heading: (level: number) => `Heading ${level}`,
   codeBlock: "Code block",
+  // a part kept as its source, e.g. a table
+  comark: "Comark",
   bold: "Bold",
   italic: "Italic",
   strikethrough: "Strikethrough",

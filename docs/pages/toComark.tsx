@@ -4,8 +4,8 @@ export default {
   group: "Utilities",
   description: "A RichEditor's value written as Comark: Markdown with components.",
   summary:
-    "Use it to keep or send what's written as text, e.g. in a repository or to a renderer. `@dragonwocky/float/comark` has it alone, needing no browser, so a server can use it. Component names are in kebab case, e.g. `mergeField` is `merge-field`, and props that aren't plain strings are JSON, e.g. `:count='2'`. Parse it with Comark's `autoClose: false`, as finishing what looks incomplete is for text that's still streaming.",
-  imports: 'import { toComark, type RichText } from "@dragonwocky/float/comark";',
+    "Use it to keep or send what's written as text, e.g. in a repository or to a renderer; a RichEditor given `comark` does this itself. `@dragonwocky/float/comark` has it and `fromComark` alone, needing no browser, so a server can use them. Component names are in kebab case, e.g. `mergeField` is `merge-field`, and props that aren't plain strings are JSON, e.g. `:count='2'`. To parse it yourself, set Comark's `autoClose: false`, as finishing what looks incomplete is for text that's still streaming.",
+  imports: 'import { fromComark, toComark, type RichText } from "@dragonwocky/float/comark";',
   props: [
     {
       name: "toComark",
