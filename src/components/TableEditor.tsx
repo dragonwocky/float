@@ -58,6 +58,10 @@ const fieldsOf = (row: Element | null | undefined) => [
   },
   // in line with what's typed in a field under it, past the field's border
   fieldText = "px-[calc(var(--fl-inset)+1px)]",
+  // checkboxes and buttons a Table's inset from the edge, less the row's own 3px
+  checkCell =
+    "flex items-center w-[calc(var(--fl-inset)-(--spacing(0.75))+(--spacing(4.5)))] pl-[calc(var(--fl-inset)-(--spacing(0.75)))]",
+  actionsEdge = "pr-[calc(var(--fl-inset)-(--spacing(0.75)))]",
   // which way a row moves with an arrow key
   steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
@@ -325,7 +329,7 @@ export default function TableEditor<T>(
               >
                 <Show when={props.bulk}>
                   {/* kept empty without rows, so the headings stay over their columns */}
-                  <span class="flex items-center justify-center w-9">
+                  <span class={checkCell}>
                     <Show when={props.rows.length}>
                       <Checkbox
                         label={words.selectAllRows}
@@ -365,7 +369,11 @@ export default function TableEditor<T>(
                 >
                   <div
                     style={{ "grid-column": `${lead() + 1} / -1` }}
-                    class="sticky left-11 w-0 min-w-[min(100%,100cqw-(--spacing(11)))] flex flex-wrap items-center gap-2 pl-[calc(var(--fl-inset)+1px)] pr-1 font-normal"
+                    class={[
+                      "sticky left-[calc(var(--fl-inset)+(--spacing(5.5)))] w-0 min-w-[min(100%,100cqw-var(--fl-inset)-(--spacing(5.5)))]",
+                      "flex flex-wrap items-center gap-2 pl-[calc(var(--fl-inset)+1px)] font-normal",
+                      actionsEdge,
+                    ]}
                   >
                     <span aria-live="polite">{words.selected(selected().length)}</span>
                     <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -465,7 +473,7 @@ export default function TableEditor<T>(
                           </button>
                         </Show>
                         <Show when={props.bulk}>
-                          <span data-own class="flex items-center justify-center h-10 w-9">
+                          <span data-own class={[checkCell, "h-10"]}>
                             <Checkbox
                               label={words.selectRow(shown + 1)}
                               hideLabel
@@ -488,7 +496,7 @@ export default function TableEditor<T>(
                         <span
                           data-own
                           data-actions
-                          class="flex items-center justify-end gap-0.5 h-10"
+                          class={["flex items-center justify-end gap-0.5 h-10", actionsEdge]}
                         >
                           <Show
                             when={edited(at())}
@@ -561,7 +569,7 @@ export default function TableEditor<T>(
                   class={[row, addError() && "ring-1 ring-fl-danger"]}
                 >
                   <Show when={props.bulk}>
-                    <span data-own class="w-9" />
+                    <span data-own class={checkCell} />
                   </Show>
                   <For each={props.columns} keyed={false}>
                     {(column) =>
@@ -575,7 +583,11 @@ export default function TableEditor<T>(
                       )
                     }
                   </For>
-                  <span data-own data-actions class="flex items-center justify-end h-10">
+                  <span
+                    data-own
+                    data-actions
+                    class={["flex items-center justify-end h-10", actionsEdge]}
+                  >
                     <Button
                       size="small"
                       label={props.add ?? words.add}
