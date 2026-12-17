@@ -66,7 +66,7 @@ const order: string[][] = (
       ["Canvas", "CanvasLayer"],
       "Profile",
     ],
-    ["Heading", "Title", "Text", "Link", "Points", ["Kbd", "KbdGroup"], "Code", "Icon"],
+    ["Heading", "Title", "Text", "Link", "Points", ["Kbd", "KbdGroup"], "Code", "Comark", "Icon"],
     [["Avatar", "AvatarGroup"]],
     [
       "Button",
