@@ -17,5 +17,12 @@ export default {
       type: "string",
       description: "Names it, for screen readers, in place of its trigger's name.",
     },
+    {
+      name: "orientation",
+      type: '"vertical" | "horizontal"',
+      default: '"vertical"',
+      description:
+        "A column, or a row, e.g. a toolbar's toggles, moved through with the left and right arrow keys. In a row, an icon's item is square, a ticked one is filled rather than ticked, its shortcut is in its tooltip, a Separator runs up and down, and a submenu opens below its item.",
+    },
   ],
 } satisfies Doc;

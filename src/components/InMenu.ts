@@ -16,7 +16,11 @@ const InMenu = createContext<
 >(null);
 
 // a Button among a Menu's items: drawn as one, and closes it once clicked
-const InMenuList = createContext<{ close: () => void; role?: "menuitem" } | null>(null);
+const InMenuList = createContext<{
+  close: () => void;
+  role?: "menuitem";
+  orientation?: "vertical" | "horizontal";
+} | null>(null);
 
 // what a Menu's or a ContextMenu's parts open and draw
 const MenuContext = createContext<ReturnType<typeof createMenu> | null>(null);

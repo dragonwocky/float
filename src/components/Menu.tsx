@@ -14,6 +14,8 @@ declare module "@solidjs/web" {
   }
 }
 
+type Orientation = "vertical" | "horizontal";
+
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
 
@@ -22,11 +24,15 @@ const native = "focusGroup" in HTMLElement.prototype;
 const createMenu = (
   options: {
     // the list a submenu's in, which closes with it once an item's chosen
-    parent?: { close: () => void } | null;
+    parent?: { close: () => void; orientation?: Orientation } | null;
     point?: () => HTMLElement | undefined;
   } = {},
 ) => {
-  const id = createUniqueId();
+  const id = createUniqueId(),
+    // a submenu of a column opens at its side; of a row, below it, as a menu does
+    beside = !!options.parent && options.parent.orientation !== "horizontal";
+  // whether its items are a row, moved through with the left and right arrow keys
+  let across = () => false;
   let $trigger: HTMLElement | undefined,
     $menu: HTMLElement | undefined,
     $list: HTMLElement | undefined,
@@ -67,9 +73,12 @@ const createMenu = (
         last = all.length - 1;
       // on the list itself, e.g. a ContextMenu's opened by a click: arrows go to either end
       if (at < 0 && event.target === event.currentTarget) {
-        const end = { ArrowDown: all[0], Home: all[0], ArrowUp: all[last], End: all[last] }[
-          event.key
-        ];
+        const end = {
+          [across() ? "ArrowRight" : "ArrowDown"]: all[0],
+          Home: all[0],
+          [across() ? "ArrowLeft" : "ArrowUp"]: all[last],
+          End: all[last],
+        }[event.key];
         if (end) {
           event.preventDefault();
           end.focus();
@@ -77,7 +86,7 @@ const createMenu = (
         return;
       }
       if (at < 0) return;
-      if (options.parent && event.key === "ArrowLeft") {
+      if (beside && event.key === "ArrowLeft") {
         event.preventDefault();
         event.stopPropagation();
         return back();
@@ -96,7 +105,10 @@ const createMenu = (
                 End: last,
                 ...(native
                   ? {}
-                  : { ArrowDown: at < last ? at + 1 : 0, ArrowUp: at > 0 ? at - 1 : last }),
+                  : {
+                      [across() ? "ArrowRight" : "ArrowDown"]: at < last ? at + 1 : 0,
+                      [across() ? "ArrowLeft" : "ArrowUp"]: at > 0 ? at - 1 : last,
+                    }),
               }[event.key] ?? -1
             ];
       if (!next) return;
@@ -105,7 +117,7 @@ const createMenu = (
     };
 
   // a submenu's opens with the arrow towards where it opens, as a menu's opens downwards
-  const opener = options.parent ? "ArrowRight" : "ArrowDown";
+  const opener = beside ? "ArrowRight" : "ArrowDown";
   const trigger = {
     ref: (el: HTMLElement) => ($trigger = el),
     id: `${id}-trigger`,
@@ -137,38 +149,50 @@ const createMenu = (
   };
 
   // its items, named by its label, or by its trigger's text without one
-  const List = (props: ParentProps<{ label?: string }>) => (
-    <Panel
-      ref={(el) => ($menu = el)}
-      id={`${id}-menu`}
-      anchor={`--${id}`}
-      trigger={() => $trigger ?? options.point?.()}
-      side={options.parent ? "beside" : undefined}
-      onToggle={(open) => {
-        if (open && !byPointer) entries()[0]?.focus();
-        // closed by a click outside or Escape, without a trigger to go back to
-        else if (!open && !$trigger && $return && !document.activeElement?.closest("[popover]"))
-          $return.focus({ focusVisible: false } as FocusOptions);
-        byPointer = false;
-      }}
-      class={[listPad, "min-w-48 max-w-[calc(100vw-1rem)]"]}
-    >
-      <div
-        ref={(el) => ($list = el)}
-        tabindex={options.point ? -1 : undefined}
-        focusgroup="menu nomemory"
-        role={native ? undefined : "menu"}
-        aria-labelledby={props.label ? undefined : `${id}-trigger`}
-        aria-label={props.label}
-        onKeyDown={onKeyDown}
-        class="flex flex-col outline-none"
+  const List = (props: ParentProps<{ label?: string; orientation?: Orientation }>) => {
+    across = () => props.orientation === "horizontal";
+    return (
+      <Panel
+        ref={(el) => ($menu = el)}
+        id={`${id}-menu`}
+        anchor={`--${id}`}
+        trigger={() => $trigger ?? options.point?.()}
+        side={beside ? "beside" : undefined}
+        onToggle={(open) => {
+          if (open && !byPointer) entries()[0]?.focus();
+          // closed by a click outside or Escape, without a trigger to go back to
+          else if (!open && !$trigger && $return && !document.activeElement?.closest("[popover]"))
+            $return.focus({ focusVisible: false } as FocusOptions);
+          byPointer = false;
+        }}
+        class={[listPad, !across() && "min-w-48", "max-w-[calc(100vw-1rem)]"]}
       >
-        <InMenuList value={{ close, role: native ? undefined : "menuitem" }}>
-          {props.children}
-        </InMenuList>
-      </div>
-    </Panel>
-  );
+        <div
+          ref={(el) => ($list = el)}
+          tabindex={options.point ? -1 : undefined}
+          focusgroup={across() ? "menu inline nomemory" : "menu nomemory"}
+          role={native ? undefined : "menu"}
+          aria-orientation={across() ? "horizontal" : undefined}
+          aria-labelledby={props.label ? undefined : `${id}-trigger`}
+          aria-label={props.label}
+          onKeyDown={onKeyDown}
+          class={["flex outline-none", across() ? "items-center gap-0.5" : "flex-col"]}
+        >
+          <InMenuList
+            value={{
+              close,
+              role: native ? undefined : "menuitem",
+              get orientation() {
+                return props.orientation;
+              },
+            }}
+          >
+            {props.children}
+          </InMenuList>
+        </div>
+      </Panel>
+    );
+  };
   return { trigger, anchor, List, show };
 };
 
@@ -197,9 +221,19 @@ function MenuTrigger(props: ComponentProps<typeof Button>) {
 }
 
 // a Menu's items, after its MenuTrigger, so they're read next
-function MenuItems(props: ParentProps<{ label?: string }>) {
+function MenuItems(
+  props: ParentProps<{
+    label?: string;
+    // a column, or a row, e.g. a toolbar's toggles
+    orientation?: Orientation;
+  }>,
+) {
   const { List } = useMenu("MenuItems");
-  return <List label={props.label}>{props.children}</List>;
+  return (
+    <List label={props.label} orientation={props.orientation}>
+      {props.children}
+    </List>
+  );
 }
 
 // items under a heading of its label, as a Palette's sections are

@@ -67,9 +67,15 @@ function ContextMenuItems(
   props: ParentProps<{
     // e.g. "Row actions"
     label: string;
+    // a column, or a row, as a Menu's
+    orientation?: "vertical" | "horizontal";
   }>,
 ) {
-  return <MenuItems label={props.label}>{props.children}</MenuItems>;
+  return (
+    <MenuItems label={props.label} orientation={props.orientation}>
+      {props.children}
+    </MenuItems>
+  );
 }
 
 export { ContextMenuItems, ContextMenuTrigger };

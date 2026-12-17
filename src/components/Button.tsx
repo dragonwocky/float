@@ -1,3 +1,4 @@
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { dynamic } from "@solidjs/web";
 import { createUniqueId, Show, useContext } from "solid-js";
@@ -40,9 +41,12 @@ export default function Button(
     item = useContext(InMenuList),
     // in a Menu's list, its shortcut's keys are at its end, as an entry's are, rather than in a
     // tooltip
-    tipped = () => props.label !== undefined || (props.shortcut !== undefined && !item),
+    tipped = () =>
+      props.label !== undefined || (props.shortcut !== undefined && (!item || across())),
     // a toggle among a Menu's items is ticked, rather than pressed
     checkable = () => item && props.pressed !== undefined,
+    // among a row of a Menu's items, e.g. a toolbar's
+    across = () => item?.orientation === "horizontal",
     // among a Menu's items, and opening a Menu of its own: a submenu's
     submenu = () => item && menu;
   return (
@@ -82,7 +86,7 @@ export default function Button(
         }
         class={[
           item
-            ? menuItemClass(props.variant === "danger")
+            ? menuItemClass(props.variant === "danger", across())
             : buttonClass(props.variant, props.label !== undefined, props.size),
           menu && "aria-expanded:bg-fl-selected",
           tipped() && interestTrigger,
@@ -98,16 +102,23 @@ export default function Button(
           </span>
         </Show>
         <Show when={submenu()}>
-          <ChevronRight aria-hidden="true" class="ml-auto size-4 shrink-0 text-fl-muted" />
+          <Show
+            when={across()}
+            fallback={
+              <ChevronRight aria-hidden="true" class="ml-auto size-4 shrink-0 text-fl-muted" />
+            }
+          >
+            <ChevronDown aria-hidden="true" class="size-4 shrink-0 text-fl-muted" />
+          </Show>
         </Show>
-        <Show when={item && props.shortcut}>
+        <Show when={item && !across() && props.shortcut}>
           {(keys) => (
             // well clear of its label, however wide the menu is
             <KbdGroup keys={keys()} class="ml-auto pl-6" />
           )}
         </Show>
         {/* at its end, as a Select's chosen option's is; held while unticked, so items line up */}
-        <Show when={checkable()}>
+        <Show when={checkable() && !across()}>
           <span
             aria-hidden="true"
             class={["text-fl-accent", !props.shortcut && "ml-auto", !props.pressed && "invisible"]}

@@ -138,18 +138,27 @@ const textTones = {
 };
 
 // a row of a Menu, Select, Combobox or Palette, a pixel less round than its popup
-const rowClass =
-  "flex items-center gap-3 min-h-9 px-(--fl-option-pad) rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none";
+const rowShape =
+    "flex items-center gap-3 min-h-9 rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none",
+  rowClass = [rowShape, "px-(--fl-option-pad)"];
 
 // forced colours drop the fill, so the active row is outlined too
 const activeRowClass =
   "bg-fl-selected forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]";
 
-// a Menu's item, focused as the active row; a danger one tinted as a danger Button
-const menuItemClass = (danger?: boolean) => [
-  rowClass,
+// a Menu's item, focused as the active row; a danger one tinted as a danger Button. in a row,
+// an icon's is square, and a ticked one is filled, as a pressed Button is, so focus is outlined
+const menuItemClass = (danger?: boolean, across?: boolean) => [
+  rowShape,
   "disabled:opacity-50 disabled:cursor-default",
-  danger ? "text-fl-danger focus:bg-fl-danger/12" : "focus:bg-fl-selected",
+  danger && "text-fl-danger",
+  across
+    ? [
+        "justify-center min-w-9 px-2.5 aria-checked:bg-fl-selected",
+        danger ? "hover:bg-fl-danger/12" : "hover:bg-fl-hover",
+        "focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 outline-fl-accent",
+      ]
+    : ["px-(--fl-option-pad)", danger ? "focus:bg-fl-danger/12" : "focus:bg-fl-selected"],
   "forced-colors:focus:outline-solid forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight]",
 ];
 
