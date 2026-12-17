@@ -1,5 +1,5 @@
 import { hint, Icon, Tooltip } from "@dragonwocky/float";
-import Info from "@lucide/solid/icons/info";
+import { InfoCircleIcon } from "@solar-icons/solid-v2/bold/info-circle";
 import { createUniqueId } from "solid-js";
 
 export default function OnAnything() {
@@ -8,7 +8,7 @@ export default function OnAnything() {
     <>
       <span role="img" aria-label="Synced an hour ago" {...hint(tip)} class="flex w-fit">
         <Icon tone="muted">
-          <Info />
+          <InfoCircleIcon />
         </Icon>
       </span>
       <Tooltip id={tip} side="top">

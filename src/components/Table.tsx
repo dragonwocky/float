@@ -1,5 +1,5 @@
-import ArrowDown from "@lucide/solid/icons/arrow-down";
-import ArrowUp from "@lucide/solid/icons/arrow-up";
+import { ArrowDownIcon } from "@solar-icons/solid-v2/bold/arrow-down";
+import { ArrowUpIcon } from "@solar-icons/solid-v2/bold/arrow-up";
 import { dynamic, type JSX } from "@solidjs/web";
 import {
   createContext,
@@ -296,9 +296,11 @@ function SortButton(props: { label: string; dir?: 1 | -1; onClick: () => void; c
       {/* kept while unsorted, but hidden, so sorting doesn't shift the heading */}
       <Show
         when={props.dir === -1}
-        fallback={<ArrowUp aria-hidden="true" class={props.dir ? "size-3" : "size-3 invisible"} />}
+        fallback={
+          <ArrowUpIcon aria-hidden="true" class={props.dir ? "size-3" : "size-3 invisible"} />
+        }
       >
-        <ArrowDown aria-hidden="true" class="size-3" />
+        <ArrowDownIcon aria-hidden="true" class="size-3" />
       </Show>
     </button>
   );

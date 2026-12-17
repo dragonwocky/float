@@ -1,6 +1,6 @@
 import { Button, Stack, Title, Icon } from "@dragonwocky/float";
-import Rocket from "@lucide/solid/icons/rocket";
-import Search from "@lucide/solid/icons/search";
+import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
+import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 
 import { setSearching } from "./commands";
 
@@ -11,13 +11,13 @@ export default function NotFound() {
       <Stack orientation="horizontal" gap="related">
         <Button href="/" variant="accent">
           <Icon>
-            <Rocket />
+            <RocketIcon />
           </Icon>
           Getting started
         </Button>
         <Button onClick={() => setSearching(true)}>
           <Icon>
-            <Search />
+            <MagnifierIcon />
           </Icon>
           Search
         </Button>

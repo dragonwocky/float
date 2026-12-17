@@ -1,7 +1,7 @@
-import Moon from "@lucide/solid/icons/moon";
-import PanelLeft from "@lucide/solid/icons/panel-left";
-import Sun from "@lucide/solid/icons/sun";
-import SunMoon from "@lucide/solid/icons/sun-moon";
+import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
+import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
+import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
 import { dynamic, type JSX } from "@solidjs/web";
 import {
   createContext,
@@ -208,9 +208,9 @@ function SidebarGroup(
 }
 
 const themes = [
-  { value: "light", label: "lightTheme", icon: () => <Sun /> },
-  { value: "dark", label: "darkTheme", icon: () => <Moon /> },
-  { value: "system", label: "systemTheme", icon: () => <SunMoon /> },
+  { value: "light", label: "lightTheme", icon: () => <SunIcon /> },
+  { value: "dark", label: "darkTheme", icon: () => <MoonIcon /> },
+  { value: "system", label: "systemTheme", icon: () => <MonitorIcon /> },
 ] as const;
 
 // a Select drawn as an Item: the chosen theme's icon, and its label unless collapsed
@@ -517,7 +517,7 @@ export default function Sidebar(
             bar
             class={bar() && "order-first"}
           >
-            <PanelLeft />
+            <SidebarIcon />
           </SidebarItem>
           <Show when={!bar()}>
             <InSidebar value={collapsed}>{props.footer}</InSidebar>

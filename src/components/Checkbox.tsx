@@ -1,5 +1,6 @@
-import Check from "@lucide/solid/icons/check";
-import Minus from "@lucide/solid/icons/minus";
+// linear, as bold's tick and dash are filled shapes, which can't be stroked heavier
+import { CheckIcon } from "@solar-icons/solid-v2/linear/check";
+import { MinusIcon } from "@solar-icons/solid-v2/linear/minus";
 import { createUniqueId, Show } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
@@ -43,9 +44,9 @@ export default function Checkbox(
             "indeterminate:border-transparent indeterminate:bg-fl-accent",
           ]}
         />
-        <Check
+        <CheckIcon
           aria-hidden="true"
-          stroke-width={3}
+          strokeWidth={3}
           // grows from the centre as it fades in, easing at both ends; only fades with reduced motion
           class={[
             "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
@@ -56,9 +57,9 @@ export default function Checkbox(
           ].join(" ")}
         />
         {/* half-ticked: a dash, so it isn't told from a checked box by the fill alone */}
-        <Minus
+        <MinusIcon
           aria-hidden="true"
-          stroke-width={3}
+          strokeWidth={3}
           class={[
             "pointer-events-none absolute inset-0 m-auto size-3.5 text-fl-on-accent",
             "opacity-0 scale-0 peer-indeterminate:opacity-100 peer-indeterminate:scale-100 motion-reduce:scale-100",

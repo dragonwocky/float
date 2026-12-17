@@ -15,7 +15,7 @@ export default {
     {
       name: "children",
       type: "JSX.Element",
-      description: "An `<svg>` icon, e.g. from `@lucide/solid`.",
+      description: "An `<svg>` icon, e.g. from `@solar-icons/solid-v2`.",
     },
     {
       name: "tone",

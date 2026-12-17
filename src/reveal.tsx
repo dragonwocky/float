@@ -1,5 +1,5 @@
-import Eye from "@lucide/solid/icons/eye";
-import EyeOff from "@lucide/solid/icons/eye-off";
+import { EyeIcon } from "@solar-icons/solid-v2/bold/eye";
+import { EyeClosedIcon } from "@solar-icons/solid-v2/bold/eye-closed";
 import { createSignal, Show } from "solid-js";
 
 import Button from "./components/Button";
@@ -35,8 +35,8 @@ function RevealButton(props: { label: string; revealed: boolean; onClick: () => 
       onClick={() => props.onClick()}
     >
       <Icon>
-        <Show when={props.revealed} fallback={<Eye />}>
-          <EyeOff />
+        <Show when={props.revealed} fallback={<EyeIcon />}>
+          <EyeClosedIcon />
         </Show>
       </Icon>
     </Button>

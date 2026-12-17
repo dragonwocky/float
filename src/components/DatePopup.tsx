@@ -1,5 +1,5 @@
-import CalendarDays from "@lucide/solid/icons/calendar-days";
-import ChevronDown from "@lucide/solid/icons/chevron-down";
+import { CalendarIcon } from "@solar-icons/solid-v2/bold/calendar";
+import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 import { createUniqueId, omit, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
@@ -50,11 +50,11 @@ export default function DatePopup(
               ]}
             >
               <Icon>
-                <CalendarDays />
+                <CalendarIcon />
               </Icon>
               <span class="grow min-w-0 truncate">{props.text}</span>
               <Show when={!props.onClear}>
-                <ChevronDown aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
+                <AltArrowDownIcon aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
               </Show>
             </button>
             <Show when={props.onClear}>

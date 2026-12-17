@@ -1,5 +1,5 @@
 import { Checkbox, Icon, Popover, PopoverContent, PopoverTrigger, Stack } from "@dragonwocky/float";
-import Filter from "@lucide/solid/icons/list-filter";
+import { FilterIcon } from "@solar-icons/solid-v2/bold/filter";
 import { createSignal } from "solid-js";
 
 export default function Filters() {
@@ -9,7 +9,7 @@ export default function Filters() {
     <Popover>
       <PopoverTrigger variant="secondary">
         <Icon>
-          <Filter />
+          <FilterIcon />
         </Icon>
         Filters
       </PopoverTrigger>

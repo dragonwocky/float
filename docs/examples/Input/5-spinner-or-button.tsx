@@ -1,5 +1,5 @@
 import { Button, Icon, Input, Spinner, Stack } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
 import { createSignal } from "solid-js";
 
 export default function SpinnerOrButton() {
@@ -21,7 +21,7 @@ export default function SpinnerOrButton() {
         suffix={
           <Button size="small" label="Copy URL" onClick={() => navigator.clipboard.writeText(url)}>
             <Icon>
-              <Copy />
+              <CopyIcon />
             </Icon>
           </Button>
         }

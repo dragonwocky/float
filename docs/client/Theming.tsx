@@ -14,9 +14,9 @@ import {
   Dot,
   Input,
 } from "@dragonwocky/float";
-import Moon from "@lucide/solid/icons/moon";
-import Sun from "@lucide/solid/icons/sun";
-import SunMoon from "@lucide/solid/icons/sun-moon";
+import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
+import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 
 type RGB = [number, number, number];
@@ -212,9 +212,9 @@ export default function Theming() {
                 <ControlGroup label="Theme">
                   <For
                     each={[
-                      { value: "light" as const, label: "Light", icon: () => <Sun /> },
-                      { value: "dark" as const, label: "Dark", icon: () => <Moon /> },
-                      { value: "system" as const, label: "System", icon: () => <SunMoon /> },
+                      { value: "light" as const, label: "Light", icon: () => <SunIcon /> },
+                      { value: "dark" as const, label: "Dark", icon: () => <MoonIcon /> },
+                      { value: "system" as const, label: "System", icon: () => <MonitorIcon /> },
                     ]}
                   >
                     {(theme) => (

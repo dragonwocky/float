@@ -87,6 +87,8 @@
   --fl-inset: --spacing(4);
   --fl-list-pad: --spacing(1.75);
   --fl-option-pad: --spacing(3);
+  /* a Solar icon's font size, so an em-sized one is its text's, not 24px */
+  --solar-size: 1em;
 }
 
 :root,

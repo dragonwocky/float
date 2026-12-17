@@ -1,4 +1,4 @@
-import CircleExclamationPoint from "@lucide/solid/icons/circle-exclamation-point";
+import { DangerCircleIcon } from "@solar-icons/solid-v2/bold/danger-circle";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, Show, type ParentProps } from "solid-js";
 
@@ -140,12 +140,9 @@ function Error(props: ParentProps<{ id: string; class?: Class }>) {
       data-note
       class={["flex items-baseline gap-1.5 text-sm text-fl-danger", props.class]}
     >
-      {/* its circle, 20 of lucide's 24, from the first line's baseline to its capitals' tops, in
+      {/* its circle, 20 of Solar's 24, from the first line's baseline to its capitals' tops, in
           any font: the svg's bottom is on the baseline, then lowered past the circle's margin */}
-      <CircleExclamationPoint
-        aria-hidden="true"
-        class="shrink-0 size-[1.2cap] relative top-[0.1cap]"
-      />
+      <DangerCircleIcon aria-hidden="true" class="shrink-0 size-[1.2cap] relative top-[0.1cap]" />
       <span>{props.children}</span>
     </p>
   );

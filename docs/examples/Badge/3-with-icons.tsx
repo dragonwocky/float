@@ -1,7 +1,7 @@
 import { Badge, Icon, Stack } from "@dragonwocky/float";
-import GitBranch from "@lucide/solid/icons/git-branch";
-import Globe from "@lucide/solid/icons/globe";
-import Lock from "@lucide/solid/icons/lock";
+import { GitBranchIcon } from "@solar-icons/solid-v2/bold/git-branch";
+import { GlobeIcon } from "@solar-icons/solid-v2/bold/globe";
+import { LockIcon } from "@solar-icons/solid-v2/bold/lock";
 
 // an Icon says its kind at a glance, sized to the badge's text
 export default function WithIcons() {
@@ -9,19 +9,19 @@ export default function WithIcons() {
     <Stack orientation="horizontal" gap="related">
       <Badge>
         <Icon>
-          <GitBranch />
+          <GitBranchIcon />
         </Icon>
         main
       </Badge>
       <Badge>
         <Icon>
-          <Globe />
+          <GlobeIcon />
         </Icon>
         Public
       </Badge>
       <Badge>
         <Icon>
-          <Lock />
+          <LockIcon />
         </Icon>
         Private
       </Badge>

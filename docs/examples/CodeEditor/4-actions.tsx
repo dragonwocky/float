@@ -1,5 +1,5 @@
 import { Button, CodeEditor, Icon, Input, Stack } from "@dragonwocky/float";
-import Braces from "@lucide/solid/icons/braces";
+import { BracesIcon } from "@solar-icons/solid-v2/bold/braces";
 import { createSignal } from "solid-js";
 
 export default function Actions() {
@@ -20,7 +20,7 @@ export default function Actions() {
           onClick={() => setCode(`${JSON.stringify(JSON.parse(code()), null, 2)}\n`)}
         >
           <Icon>
-            <Braces />
+            <BracesIcon />
           </Icon>
         </Button>
       }

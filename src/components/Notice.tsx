@@ -1,7 +1,7 @@
-import CircleCheck from "@lucide/solid/icons/circle-check";
-import CircleX from "@lucide/solid/icons/circle-x";
-import Info from "@lucide/solid/icons/info";
-import TriangleExclamationPoint from "@lucide/solid/icons/triangle-exclamation-point";
+import { CheckCircleIcon } from "@solar-icons/solid-v2/bold/check-circle";
+import { CloseCircleIcon } from "@solar-icons/solid-v2/bold/close-circle";
+import { DangerTriangleIcon } from "@solar-icons/solid-v2/bold/danger-triangle";
+import { InfoCircleIcon } from "@solar-icons/solid-v2/bold/info-circle";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show, type ParentProps } from "solid-js";
 
@@ -16,22 +16,22 @@ import Icon from "./Icon";
 const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
   info: () => (
     <Icon tone="info">
-      <Info />
+      <InfoCircleIcon />
     </Icon>
   ),
   success: () => (
     <Icon tone="success">
-      <CircleCheck />
+      <CheckCircleIcon />
     </Icon>
   ),
   warning: () => (
     <Icon tone="warning">
-      <TriangleExclamationPoint />
+      <DangerTriangleIcon />
     </Icon>
   ),
   danger: () => (
     <Icon tone="danger">
-      <CircleX />
+      <CloseCircleIcon />
     </Icon>
   ),
 };

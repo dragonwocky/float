@@ -9,9 +9,9 @@ import {
   Surface,
   Text,
 } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
-import Pencil from "@lucide/solid/icons/pencil";
-import Trash from "@lucide/solid/icons/trash";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 
 export default function AFile() {
   return (
@@ -27,20 +27,20 @@ export default function AFile() {
       <ContextMenuItems label="report.pdf">
         <Button shortcut={["F2"]} onClick={() => {}}>
           <Icon>
-            <Pencil />
+            <PenIcon />
           </Icon>
           Rename
         </Button>
         <Button shortcut={[mod, "D"]} onClick={() => {}}>
           <Icon>
-            <Copy />
+            <CopyIcon />
           </Icon>
           Duplicate
         </Button>
         <Separator />
         <Button variant="danger" onClick={() => {}}>
           <Icon>
-            <Trash />
+            <TrashBinMinimalisticIcon />
           </Icon>
           Delete
         </Button>

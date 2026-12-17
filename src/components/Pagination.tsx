@@ -1,5 +1,5 @@
-import ChevronLeft from "@lucide/solid/icons/chevron-left";
-import ChevronRight from "@lucide/solid/icons/chevron-right";
+import { AltArrowLeftIcon } from "@solar-icons/solid-v2/linear/alt-arrow-left";
+import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import { createEffect, createUniqueId, For, Show } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -57,7 +57,7 @@ export default function Pagination(props: {
           onClick={() => go(props.page - 1)}
         >
           <Icon>
-            <ChevronLeft />
+            <AltArrowLeftIcon />
           </Icon>
         </Button>
         <For each={pagesShown(props.page, props.pages)}>
@@ -89,7 +89,7 @@ export default function Pagination(props: {
           onClick={() => go(props.page + 1)}
         >
           <Icon>
-            <ChevronRight />
+            <AltArrowRightIcon />
           </Icon>
         </Button>
       </nav>

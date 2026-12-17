@@ -1,4 +1,4 @@
-import Pipette from "@lucide/solid/icons/pipette";
+import { PipetteIcon } from "@solar-icons/solid-v2/bold/pipette";
 import type { JSX } from "@solidjs/web";
 import { children, omit, Show } from "solid-js";
 
@@ -125,7 +125,7 @@ export default function Input(
                     }}
                     class="pointer-events-none absolute inset-0 flex items-center justify-center"
                   >
-                    <Pipette class="size-4" />
+                    <PipetteIcon class="size-4" />
                   </span>
                 </span>
               ) : (

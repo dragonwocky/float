@@ -191,9 +191,9 @@ importers:
       '@fontsource-variable/lora':
         specifier: ^5.3.1
         version: 5.3.1
-      '@lucide/solid':
-        specifier: ^1.88.0
-        version: 1.88.0(solid-js@2.0.4)
+      '@solar-icons/solid-v2':
+        specifier: ^2.2.0
+        version: 2.2.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       interestfor:
         specifier: ^1.0.14
         version: 1.0.14
@@ -659,6 +659,13 @@ packages:
 
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+
+  '@solar-icons/solid-v2@2.2.0':
+    resolution: {integrity: sha512-FSt2FTLxsrEfAgRiT3sb0zCcTn/ckkm+uQl3245tupMf5Bzw1z7+JsqBZSku/JjQtH6ozwH15AosJdwP3IW32g==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
 
   '@solidjs/compiler-darwin-arm64@2.0.3':
     resolution: {integrity: sha512-X0HUNmnrQDayNdnJeXpu96qtHqyHMFAFyOkXN9U4DCc0s+Mx6W30RvyPK7TedMao05osAdr/wWg5ycICxFdRww==}
@@ -1574,6 +1581,11 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.1': {}
+
+  '@solar-icons/solid-v2@2.2.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+    dependencies:
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      solid-js: 2.0.4
 
   '@solidjs/compiler-darwin-arm64@2.0.3':
     optional: true

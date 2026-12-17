@@ -1,5 +1,5 @@
 import { Button, Icon, Menu, MenuItems, MenuTrigger, Separator } from "@dragonwocky/float";
-import Ellipsis from "@lucide/solid/icons/ellipsis";
+import { MenuDotsIcon } from "@solar-icons/solid-v2/bold/menu-dots";
 import { createSignal } from "solid-js";
 
 // a Menu among the items is a submenu, at their side; a pressed Button is ticked or not
@@ -10,7 +10,7 @@ export default function SubmenusAndTicks() {
     <Menu>
       <MenuTrigger label="View options">
         <Icon>
-          <Ellipsis />
+          <MenuDotsIcon />
         </Icon>
       </MenuTrigger>
       <MenuItems>

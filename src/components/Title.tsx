@@ -1,4 +1,4 @@
-import ChevronRight from "@lucide/solid/icons/chevron-right";
+import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import type { JSX } from "@solidjs/web";
 import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
 
@@ -110,7 +110,7 @@ function Chevron() {
     <span class={["flex items-center h-lh text-fl-subtle", crumbClass]}>
       <span class="flex text-2xl">
         <Icon>
-          <ChevronRight />
+          <AltArrowRightIcon />
         </Icon>
       </span>
     </span>

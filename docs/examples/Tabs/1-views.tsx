@@ -15,10 +15,10 @@ import {
   Text,
   Title,
 } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
-import Ellipsis from "@lucide/solid/icons/ellipsis";
-import Pencil from "@lucide/solid/icons/pencil";
-import Trash from "@lucide/solid/icons/trash";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { MenuDotsIcon } from "@solar-icons/solid-v2/bold/menu-dots";
+import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 
 const services = [
     { name: "web", image: "nginx:1.27", status: "Running" },
@@ -35,26 +35,26 @@ export default function Views() {
         <Menu>
           <MenuTrigger label="Project actions">
             <Icon>
-              <Ellipsis />
+              <MenuDotsIcon />
             </Icon>
           </MenuTrigger>
           <MenuItems>
             <Button onClick={() => {}}>
               <Icon>
-                <Pencil />
+                <PenIcon />
               </Icon>
               Rename
             </Button>
             <Button onClick={() => {}}>
               <Icon>
-                <Copy />
+                <CopyIcon />
               </Icon>
               Duplicate
             </Button>
             <Separator />
             <Button variant="danger" onClick={() => {}}>
               <Icon>
-                <Trash />
+                <TrashBinMinimalisticIcon />
               </Icon>
               Delete
             </Button>

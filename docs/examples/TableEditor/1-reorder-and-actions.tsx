@@ -1,5 +1,5 @@
 import { Button, Icon, Input, TableEditor } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
 import { createSignal } from "solid-js";
 
 type Item = { description: string; quantity: string; price: string };
@@ -70,7 +70,7 @@ export default function ReorderAndActions() {
           onClick={() => setItems([...items(), item()])}
         >
           <Icon>
-            <Copy />
+            <CopyIcon />
           </Icon>
         </Button>
       )}

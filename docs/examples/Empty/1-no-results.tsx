@@ -1,10 +1,10 @@
 import { Button, Empty } from "@dragonwocky/float";
-import SearchX from "@lucide/solid/icons/search-x";
+import { MagnifierXIcon } from "@solar-icons/solid-v2/bold/magnifier-x";
 
 export default function NoResults() {
   return (
     <Empty
-      icon={<SearchX />}
+      icon={<MagnifierXIcon />}
       title="No matching invoices"
       description="Nothing matches these filters. Try a wider date range."
       actions={<Button variant="secondary">Clear filters</Button>}

@@ -1,5 +1,5 @@
 import { Badge, List, ListRow, Skeleton } from "@dragonwocky/float";
-import Folder from "@lucide/solid/icons/folder";
+import { FolderIcon } from "@solar-icons/solid-v2/bold/folder";
 import { For } from "solid-js";
 
 export default function Loading() {
@@ -8,7 +8,7 @@ export default function Loading() {
       <List>
         <For each={["Quarterly reports", "Invoices", "Design"]}>
           {(name) => (
-            <ListRow href="#" icon={<Folder />} meta={<Badge>Shared</Badge>}>
+            <ListRow href="#" icon={<FolderIcon />} meta={<Badge>Shared</Badge>}>
               {name}
             </ListRow>
           )}

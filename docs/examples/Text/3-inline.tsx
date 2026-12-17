@@ -1,5 +1,5 @@
 import { Button, Icon, Inline, Stack } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
 
 // beside a toolbar's buttons, where a paragraph can't go
 export default function InlineText() {
@@ -10,7 +10,7 @@ export default function InlineText() {
       </Inline>
       <Button label="Copy">
         <Icon>
-          <Copy />
+          <CopyIcon />
         </Icon>
       </Button>
     </Stack>

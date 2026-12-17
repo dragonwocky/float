@@ -1,5 +1,5 @@
-import ChevronsDown from "@lucide/solid/icons/chevrons-down";
-import ChevronsUp from "@lucide/solid/icons/chevrons-up";
+import { DoubleAltArrowDownIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-down";
+import { DoubleAltArrowUpIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-up";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 
@@ -174,12 +174,12 @@ export default function CodeEditor(
             <>
               <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
                 <Icon>
-                  <ChevronsUp />
+                  <DoubleAltArrowUpIcon />
                 </Icon>
               </Button>
               <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
                 <Icon>
-                  <ChevronsDown />
+                  <DoubleAltArrowDownIcon />
                 </Icon>
               </Button>
             </>

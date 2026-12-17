@@ -1,6 +1,6 @@
 import { Button, Icon, Stack, toast } from "@dragonwocky/float";
-import Plus from "@lucide/solid/icons/plus";
-import Trash from "@lucide/solid/icons/trash";
+import { AddIcon } from "@solar-icons/solid-v2/bold/add";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 
 // from filled to bare, then one that destroys something, and one that can't be pressed
 export default function Variants() {
@@ -12,7 +12,7 @@ export default function Variants() {
         onClick={() => toast("A project would be made here.")}
       >
         <Icon>
-          <Plus />
+          <AddIcon />
         </Icon>
         New project
       </Button>
@@ -20,7 +20,7 @@ export default function Variants() {
       <Button>Share</Button>
       <Button variant="danger">
         <Icon>
-          <Trash />
+          <TrashBinMinimalisticIcon />
         </Icon>
         Delete
       </Button>

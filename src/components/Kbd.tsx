@@ -1,22 +1,37 @@
-import ArrowBigUp from "@lucide/solid/icons/arrow-big-up";
-import ChevronUp from "@lucide/solid/icons/chevron-up";
-import Command from "@lucide/solid/icons/command";
-import Option from "@lucide/solid/icons/option";
+import { CommandIcon } from "@solar-icons/solid-v2/bold/command";
+import IconBase from "@solar-icons/solid-v2/lib/IconBase";
+import { AltArrowUpIcon } from "@solar-icons/solid-v2/linear/alt-arrow-up";
 import type { JSX } from "@solidjs/web";
 import { For, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
 import type { Class } from "../types";
 
+// Solar has no shift or option key, so they're drawn in its bold style
+const ShiftIcon = (props: { class?: string; "aria-hidden"?: "true" }) => (
+  <IconBase
+    {...props}
+    iconName="shift-bold"
+    iconBody='<path d="M12 3.5 3.5 12H8v8h8v-8h4.5L12 3.5Z" stroke-linejoin="round" stroke="currentColor" fill="currentColor"/>'
+  />
+);
+const OptionIcon = (props: { class?: string; "aria-hidden"?: "true" }) => (
+  <IconBase
+    {...props}
+    iconName="option-bold"
+    iconBody='<path d="M3 5h5l8 14h5M15 5h6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>'
+  />
+);
+
 // symbol keys as icons, named for screen readers
 const icons: Record<
   string,
   { icon: () => JSX.Element; label: "command" | "shift" | "option" | "control" }
 > = {
-  "⌘": { icon: () => <Command aria-hidden="true" class="size-3" />, label: "command" },
-  "⇧": { icon: () => <ArrowBigUp aria-hidden="true" class="size-3" />, label: "shift" },
-  "⌥": { icon: () => <Option aria-hidden="true" class="size-3" />, label: "option" },
-  "⌃": { icon: () => <ChevronUp aria-hidden="true" class="size-3" />, label: "control" },
+  "⌘": { icon: () => <CommandIcon aria-hidden="true" class="size-3" />, label: "command" },
+  "⇧": { icon: () => <ShiftIcon aria-hidden="true" class="size-3" />, label: "shift" },
+  "⌥": { icon: () => <OptionIcon aria-hidden="true" class="size-3" />, label: "option" },
+  "⌃": { icon: () => <AltArrowUpIcon aria-hidden="true" class="size-3" />, label: "control" },
 };
 
 export default function Kbd(props: ParentProps<{ class?: Class }>) {

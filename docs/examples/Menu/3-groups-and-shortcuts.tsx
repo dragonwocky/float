@@ -9,12 +9,12 @@ import {
   mod,
   Separator,
 } from "@dragonwocky/float";
-import Copy from "@lucide/solid/icons/copy";
-import Ellipsis from "@lucide/solid/icons/ellipsis";
-import Pencil from "@lucide/solid/icons/pencil";
-import Share from "@lucide/solid/icons/share";
-import Star from "@lucide/solid/icons/star";
-import Trash from "@lucide/solid/icons/trash";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { MenuDotsIcon } from "@solar-icons/solid-v2/bold/menu-dots";
+import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
+import { ShareIcon } from "@solar-icons/solid-v2/bold/share";
+import { StarIcon } from "@solar-icons/solid-v2/bold/star";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 
 // as a Palette's: items under their group's name, with their keys at their end
 export default function GroupsAndShortcuts() {
@@ -22,20 +22,20 @@ export default function GroupsAndShortcuts() {
     <Menu>
       <MenuTrigger label="More actions">
         <Icon>
-          <Ellipsis />
+          <MenuDotsIcon />
         </Icon>
       </MenuTrigger>
       <MenuItems>
         <MenuGroup label="Edit">
           <Button shortcut={["F2"]} onClick={() => {}}>
             <Icon>
-              <Pencil />
+              <PenIcon />
             </Icon>
             Rename
           </Button>
           <Button shortcut={[mod, "D"]} onClick={() => {}}>
             <Icon>
-              <Copy />
+              <CopyIcon />
             </Icon>
             Duplicate
           </Button>
@@ -43,13 +43,13 @@ export default function GroupsAndShortcuts() {
         <MenuGroup label="Share">
           <Button shortcut={[ctrl, "L"]} onClick={() => {}}>
             <Icon>
-              <Share />
+              <ShareIcon />
             </Icon>
             Copy link
           </Button>
           <Button onClick={() => {}}>
             <Icon>
-              <Star />
+              <StarIcon />
             </Icon>
             Add to favourites
           </Button>
@@ -57,7 +57,7 @@ export default function GroupsAndShortcuts() {
         <Separator />
         <Button variant="danger" shortcut={[mod, "⌫"]} onClick={() => {}}>
           <Icon>
-            <Trash />
+            <TrashBinMinimalisticIcon />
           </Icon>
           Delete
         </Button>

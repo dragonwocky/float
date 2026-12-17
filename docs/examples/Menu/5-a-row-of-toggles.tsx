@@ -1,11 +1,11 @@
 import { Button, Icon, Menu, MenuItems, MenuTrigger, Separator } from "@dragonwocky/float";
-import Italic from "@lucide/solid/icons/italic";
-import Strikethrough from "@lucide/solid/icons/strikethrough";
-import AlignCenter from "@lucide/solid/icons/text-align-center";
-import AlignEnd from "@lucide/solid/icons/text-align-end";
-import AlignStart from "@lucide/solid/icons/text-align-start";
-import Type from "@lucide/solid/icons/type";
-import Underline from "@lucide/solid/icons/underline";
+import { TextAlignCenterIcon } from "@solar-icons/solid-v2/bold/text-align-center";
+import { TextAlignLeftIcon } from "@solar-icons/solid-v2/bold/text-align-left";
+import { TextAlignRightIcon } from "@solar-icons/solid-v2/bold/text-align-right";
+import { TextCrossIcon } from "@solar-icons/solid-v2/bold/text-cross";
+import { TextItalicIcon } from "@solar-icons/solid-v2/bold/text-italic";
+import { TextSquareIcon } from "@solar-icons/solid-v2/bold/text-square";
+import { TextUnderlineIcon } from "@solar-icons/solid-v2/bold/text-underline";
 import { createSignal, For } from "solid-js";
 
 // a row of toggles, e.g. text formatting: ticked ones are filled, and each is named in its tooltip
@@ -18,15 +18,15 @@ export default function ARowOfToggles() {
     <Menu>
       <MenuTrigger label="Format">
         <Icon>
-          <Type />
+          <TextSquareIcon />
         </Icon>
       </MenuTrigger>
       <MenuItems orientation="horizontal">
         <For
           each={[
-            { label: "Italic", icon: Italic },
-            { label: "Underline", icon: Underline },
-            { label: "Strikethrough", icon: Strikethrough },
+            { label: "Italic", icon: TextItalicIcon },
+            { label: "Underline", icon: TextUnderlineIcon },
+            { label: "Strikethrough", icon: TextCrossIcon },
           ]}
         >
           {(style) => (
@@ -44,9 +44,9 @@ export default function ARowOfToggles() {
         <Separator />
         <For
           each={[
-            { label: "Left", icon: AlignStart },
-            { label: "Centre", icon: AlignCenter },
-            { label: "Right", icon: AlignEnd },
+            { label: "Left", icon: TextAlignLeftIcon },
+            { label: "Centre", icon: TextAlignCenterIcon },
+            { label: "Right", icon: TextAlignRightIcon },
           ]}
         >
           {(side) => (

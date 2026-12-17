@@ -1,13 +1,23 @@
 import { Palette, type PaletteItem, toast } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import Copy from "@lucide/solid/icons/copy";
-import FileText from "@lucide/solid/icons/file-text";
-import Trash from "@lucide/solid/icons/trash";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { FileTextIcon } from "@solar-icons/solid-v2/bold/file-text";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 
 const items: PaletteItem[] = [
-  { group: "Document", label: "Quarterly report", icon: () => <FileText />, href: "#" },
-  { group: "Action", label: "Duplicate", icon: () => <Copy />, run: () => toast("Duplicated.") },
-  { group: "Action", label: "Delete", icon: () => <Trash />, run: () => toast("Deleted.") },
+  { group: "Document", label: "Quarterly report", icon: () => <FileTextIcon />, href: "#" },
+  {
+    group: "Action",
+    label: "Duplicate",
+    icon: () => <CopyIcon />,
+    run: () => toast("Duplicated."),
+  },
+  {
+    group: "Action",
+    label: "Delete",
+    icon: () => <TrashBinMinimalisticIcon />,
+    run: () => toast("Deleted."),
+  },
 ];
 
 // the best match first, whatever its group, which ends its row

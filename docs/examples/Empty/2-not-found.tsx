@@ -1,10 +1,10 @@
 import { Button, Empty } from "@dragonwocky/float";
-import FileQuestion from "@lucide/solid/icons/file-question";
+import { FileQuestionMarkIcon } from "@solar-icons/solid-v2/bold/file-question-mark";
 
 export default function NotFound() {
   return (
     <Empty
-      icon={<FileQuestion />}
+      icon={<FileQuestionMarkIcon />}
       title="Page not found"
       description="This page was moved or deleted, or the link is wrong."
       actions={

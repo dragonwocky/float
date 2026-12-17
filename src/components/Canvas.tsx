@@ -1,6 +1,6 @@
-import Maximize from "@lucide/solid/icons/maximize";
-import Minus from "@lucide/solid/icons/minus";
-import Plus from "@lucide/solid/icons/plus";
+import { AddIcon } from "@solar-icons/solid-v2/bold/add";
+import { MaximizeIcon } from "@solar-icons/solid-v2/bold/maximize";
+import { MinusIcon } from "@solar-icons/solid-v2/bold/minus";
 import {
   createContext,
   createEffect,
@@ -353,7 +353,7 @@ export default function Canvas(
           onClick={() => zoomTo(zoom() * ZOOM_STEP)}
         >
           <Icon>
-            <Plus />
+            <AddIcon />
           </Icon>
         </Button>
         <Button
@@ -363,7 +363,7 @@ export default function Canvas(
           onClick={() => zoomTo(zoom() / ZOOM_STEP)}
         >
           <Icon>
-            <Minus />
+            <MinusIcon />
           </Icon>
         </Button>
         <Button
@@ -373,7 +373,7 @@ export default function Canvas(
           onClick={() => fit(untrack(bounds))}
         >
           <Icon>
-            <Maximize />
+            <MaximizeIcon />
           </Icon>
         </Button>
       </ControlGroup>

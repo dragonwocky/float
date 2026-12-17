@@ -1,7 +1,7 @@
 import { mod, Profile, relative, Sidebar, SidebarGroup, SidebarItem } from "@dragonwocky/float";
-import House from "@lucide/solid/icons/house";
-import Inbox from "@lucide/solid/icons/inbox";
-import SearchIcon from "@lucide/solid/icons/search";
+import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
+import { InboxIcon } from "@solar-icons/solid-v2/bold/inbox";
+import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
 import { createSignal } from "solid-js";
 
 export default function LinksAndGroups() {
@@ -13,13 +13,13 @@ export default function LinksAndGroups() {
       footer={<Profile name="Ada Lovelace" email="ada@example.com" />}
     >
       <SidebarItem label="Search" shortcut={[mod, "K"]} onClick={() => setSearching(true)} bar>
-        <SearchIcon />
+        <MagnifierIcon />
       </SidebarItem>
       <SidebarItem label="Home" href="#">
-        <House />
+        <HomeIcon />
       </SidebarItem>
       <SidebarItem label="Inbox" href="#">
-        <Inbox />
+        <InboxIcon />
       </SidebarItem>
       <SidebarGroup label="Projects">
         <SidebarItem label="Website" href="#" />

@@ -8,8 +8,8 @@ import {
   Separator,
   toast,
 } from "@dragonwocky/float";
-import LogOut from "@lucide/solid/icons/log-out";
-import UserPen from "@lucide/solid/icons/user-pen";
+import { LogoutIcon } from "@solar-icons/solid-v2/bold/logout";
+import { UserPenIcon } from "@solar-icons/solid-v2/bold/user-pen";
 
 import ada from "../ada-lovelace.jpg";
 
@@ -22,14 +22,14 @@ export default function WithAMenu() {
       <MenuItems>
         <Button href="#" target="_blank">
           <Icon>
-            <UserPen />
+            <UserPenIcon />
           </Icon>
           Edit profile
         </Button>
         <Separator />
         <Button onClick={() => toast("Signed out.")}>
           <Icon>
-            <LogOut />
+            <LogoutIcon />
           </Icon>
           Sign out
         </Button>

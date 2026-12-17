@@ -1,4 +1,4 @@
-import LoaderCircle from "@lucide/solid/icons/loader-circle";
+import { LoaderIcon } from "@solar-icons/solid-v2/bold/loader";
 
 import { useLocale } from "../locale";
 import type { textTones } from "../styles";
@@ -20,7 +20,7 @@ export default function Spinner(props: {
       tone={props.tone}
       class={["[&>svg]:animate-spin motion-reduce:[&>svg]:[animation-duration:3s]", props.class]}
     >
-      <LoaderCircle />
+      <LoaderIcon />
     </Icon>
   );
 }

@@ -14,16 +14,16 @@ import {
   Toaster,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import FolderKanban from "@lucide/solid/icons/folder-kanban";
-import House from "@lucide/solid/icons/house";
-import SearchIcon from "@lucide/solid/icons/search";
-import Settings from "@lucide/solid/icons/settings";
+import { FolderKanbanIcon } from "@solar-icons/solid-v2/bold/folder-kanban";
+import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
+import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
+import { SettingsIcon } from "@solar-icons/solid-v2/bold/settings";
 import { createSignal } from "solid-js";
 
 const pages: PaletteItem[] = [
-  { group: "Pages", label: "Home", href: "#", icon: () => <House /> },
-  { group: "Pages", label: "Projects", href: "#", icon: () => <FolderKanban /> },
-  { group: "Pages", label: "Settings", href: "#", icon: () => <Settings /> },
+  { group: "Pages", label: "Home", href: "#", icon: () => <HomeIcon /> },
+  { group: "Pages", label: "Projects", href: "#", icon: () => <FolderKanbanIcon /> },
+  { group: "Pages", label: "Settings", href: "#", icon: () => <SettingsIcon /> },
 ];
 
 // every page until something's typed, then the best matches first
@@ -52,7 +52,7 @@ export default function TheWholeApp() {
         }
       >
         <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
-          <SearchIcon />
+          <MagnifierIcon />
         </SidebarItem>
         {pages.map((page) => (
           <SidebarItem label={page.label} href={page.href!}>

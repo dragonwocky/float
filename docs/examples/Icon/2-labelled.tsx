@@ -1,12 +1,12 @@
 import { Icon, Text } from "@dragonwocky/float";
-import Lock from "@lucide/solid/icons/lock";
+import { LockIcon } from "@solar-icons/solid-v2/bold/lock";
 
 export default function Labelled() {
   return (
     <Text>
       quarterly-report.pdf{" "}
       <Icon label="Private">
-        <Lock />
+        <LockIcon />
       </Icon>
     </Text>
   );

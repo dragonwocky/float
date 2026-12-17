@@ -8,7 +8,7 @@ export default {
   props: [
     { name: "href", type: "string", description: "Makes it a link." },
     { name: "onClick", type: "(event) => void", description: "Makes it a button." },
-    { name: "icon", type: "JSX.Element", description: "Before its text, e.g. a lucide icon." },
+    { name: "icon", type: "JSX.Element", description: "Before its text, e.g. a Solar icon." },
     { name: "meta", type: "JSX.Element", description: "After its text, e.g. a Badge or a date." },
     { name: "children", type: "JSX.Element", description: "Its text." },
     { name: "class", type: "Class", description: "On the row." },

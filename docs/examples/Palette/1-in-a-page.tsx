@@ -1,20 +1,20 @@
 import { Palette, type PaletteItem, toast } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import BookOpen from "@lucide/solid/icons/book-open";
-import KeyRound from "@lucide/solid/icons/key-round";
-import LifeBuoy from "@lucide/solid/icons/life-buoy";
-import Mail from "@lucide/solid/icons/mail";
+import { BookIcon } from "@solar-icons/solid-v2/bold/book";
+import { HelpIcon } from "@solar-icons/solid-v2/bold/help";
+import { KeyIcon } from "@solar-icons/solid-v2/bold/key";
+import { LetterIcon } from "@solar-icons/solid-v2/bold/letter";
 
 const help: PaletteItem[] = [
-  { group: "Guides", label: "Setting up a project", icon: () => <BookOpen />, href: "#" },
-  { group: "Guides", label: "Rotating an API key", icon: () => <KeyRound />, href: "#" },
+  { group: "Guides", label: "Setting up a project", icon: () => <BookIcon />, href: "#" },
+  { group: "Guides", label: "Rotating an API key", icon: () => <KeyIcon />, href: "#" },
   {
     group: "Support",
     label: "Email support",
-    icon: () => <Mail />,
+    icon: () => <LetterIcon />,
     run: () => toast("Opening a new email to support."),
   },
-  { group: "Support", label: "Service status", icon: () => <LifeBuoy />, href: "#" },
+  { group: "Support", label: "Service status", icon: () => <HelpIcon />, href: "#" },
 ];
 
 // in a help page, rather than over it: every topic until something's typed

@@ -1,6 +1,6 @@
-import Check from "@lucide/solid/icons/check";
-import ChevronDown from "@lucide/solid/icons/chevron-down";
-import ChevronRight from "@lucide/solid/icons/chevron-right";
+import { CheckIcon } from "@solar-icons/solid-v2/bold/check";
+import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
+import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import { dynamic } from "@solidjs/web";
 import { createUniqueId, Show, useContext } from "solid-js";
 
@@ -107,10 +107,10 @@ export default function Button(
           <Show
             when={across()}
             fallback={
-              <ChevronRight aria-hidden="true" class="ml-auto size-4 shrink-0 text-fl-muted" />
+              <AltArrowRightIcon aria-hidden="true" class="ml-auto size-4 shrink-0 text-fl-muted" />
             }
           >
-            <ChevronDown aria-hidden="true" class="size-4 shrink-0 text-fl-muted" />
+            <AltArrowDownIcon aria-hidden="true" class="size-4 shrink-0 text-fl-muted" />
           </Show>
         </Show>
         <Show when={item && !across() && props.shortcut}>
@@ -122,7 +122,7 @@ export default function Button(
         {/* at its end, as a Select's chosen option's is; held while unticked, so items line up */}
         <Show when={checkable() && !across()}>
           <Icon tone="accent" class={[!props.shortcut && "ml-auto", !props.pressed && "invisible"]}>
-            <Check />
+            <CheckIcon />
           </Icon>
         </Show>
       </Button>

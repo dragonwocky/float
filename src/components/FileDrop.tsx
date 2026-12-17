@@ -1,6 +1,6 @@
-import FileIcon from "@lucide/solid/icons/file";
-import Upload from "@lucide/solid/icons/upload";
-import X from "@lucide/solid/icons/x";
+import { CloseIcon } from "@solar-icons/solid-v2/bold/close";
+import { FileIcon } from "@solar-icons/solid-v2/bold/file";
+import { UploadIcon } from "@solar-icons/solid-v2/bold/upload";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -95,7 +95,7 @@ export default function FileDrop(
                 : ["text-fl-muted", props.error ? dangerEdge : "border-fl-control"],
             ]}
           >
-            <Upload
+            <UploadIcon
               aria-hidden="true"
               class={`${props.variant === "compact" ? "size-4" : "size-5"} shrink-0 text-fl-subtle`}
             />
@@ -141,7 +141,7 @@ export default function FileDrop(
                         onClick={() => props.setFiles(props.files.filter((one) => one !== file))}
                       >
                         <Icon>
-                          <X />
+                          <CloseIcon />
                         </Icon>
                       </Button>
                     </Show>

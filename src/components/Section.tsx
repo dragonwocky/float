@@ -1,5 +1,5 @@
-import ArrowDown from "@lucide/solid/icons/arrow-down";
-import ArrowUp from "@lucide/solid/icons/arrow-up";
+import { ArrowDownIcon } from "@solar-icons/solid-v2/bold/arrow-down";
+import { ArrowUpIcon } from "@solar-icons/solid-v2/bold/arrow-up";
 import { createSignal, createUniqueId, onSettled, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -118,7 +118,7 @@ export default function Section(
               onClick={() => go(-1)}
             >
               <Icon>
-                <ArrowUp />
+                <ArrowUpIcon />
               </Icon>
             </Button>
             <Button
@@ -129,7 +129,7 @@ export default function Section(
               onClick={() => go(1)}
             >
               <Icon>
-                <ArrowDown />
+                <ArrowDownIcon />
               </Icon>
             </Button>
           </Stack>

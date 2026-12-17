@@ -1,13 +1,13 @@
 import { Page, Route, route, Shell, Sidebar, SidebarItem, Title } from "@dragonwocky/float";
-import House from "@lucide/solid/icons/house";
-import MapIcon from "@lucide/solid/icons/map";
+import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
+import { MapIcon } from "@solar-icons/solid-v2/bold/map";
 
 export default function BesideTheSidebar() {
   return (
     <Shell>
       <Sidebar>
         <SidebarItem label="Home" href="#">
-          <House />
+          <HomeIcon />
         </SidebarItem>
         <SidebarItem label="Map" href="#">
           <MapIcon />

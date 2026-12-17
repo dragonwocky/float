@@ -1,4 +1,4 @@
-import Clock from "@lucide/solid/icons/clock";
+import { ClockCircleIcon } from "@solar-icons/solid-v2/bold/clock-circle";
 import { omit } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -52,7 +52,7 @@ export default function Time(
           }}
         >
           <Icon>
-            <Clock />
+            <ClockCircleIcon />
           </Icon>
         </Button>
       }

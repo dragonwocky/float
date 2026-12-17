@@ -1,5 +1,5 @@
 import { Button, Icon, Menu, MenuItems, MenuTrigger } from "@dragonwocky/float";
-import ChevronDown from "@lucide/solid/icons/chevron-down";
+import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 
 export default function WithAVariant() {
   return (
@@ -7,7 +7,7 @@ export default function WithAVariant() {
       <MenuTrigger variant="accent">
         New
         <Icon>
-          <ChevronDown />
+          <AltArrowDownIcon />
         </Icon>
       </MenuTrigger>
       <MenuItems>

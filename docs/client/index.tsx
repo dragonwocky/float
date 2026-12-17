@@ -14,9 +14,9 @@ import {
   Title,
   Toaster,
 } from "@dragonwocky/float";
-import PaletteIcon from "@lucide/solid/icons/palette";
-import Rocket from "@lucide/solid/icons/rocket";
-import SearchIcon from "@lucide/solid/icons/search";
+import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
+import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
+import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
@@ -52,10 +52,10 @@ render(
         }
       >
         <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
-          <SearchIcon />
+          <MagnifierIcon />
         </SidebarItem>
         <SidebarItem label="Getting started" href="/">
-          <Rocket />
+          <RocketIcon />
         </SidebarItem>
         <SidebarItem label="Theming" href="/theming">
           <PaletteIcon />

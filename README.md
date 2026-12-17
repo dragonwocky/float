@@ -4,10 +4,10 @@ Float is a layered design system for apps and docs.
 
 ## Install
 
-Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for icons.
+Vite with Solid 2 and Tailwind 4 compiles float from source. Solar is recommended for icons.
 
 ```sh
-pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @lucide/solid
+pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @solar-icons/solid-v2
 pnpm add -D vite @solidjs/vite-plugin @tailwindcss/vite typescript
 ```
 
@@ -71,7 +71,7 @@ export default defineConfig({ plugins: [tailwindcss(), solid()] });
 
 ```tsx
 import { Page, Route, Shell, Sidebar, SidebarItem, Title } from "@dragonwocky/float";
-import House from "@lucide/solid/icons/house";
+import House from "@solar-icons/solid-v2/icons/house";
 import { render } from "@solidjs/web";
 
 render(

@@ -1,4 +1,4 @@
-import X from "@lucide/solid/icons/x";
+import { CloseIcon } from "@solar-icons/solid-v2/bold/close";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -150,7 +150,7 @@ export default function Combobox(
                   }}
                   class="p-0.5 rounded-xs text-fl-muted not-disabled:hover:text-fl-fg cursor-pointer disabled:cursor-default"
                 >
-                  <X aria-hidden="true" class="size-3" />
+                  <CloseIcon aria-hidden="true" class="size-3" />
                 </button>
                 <input type="hidden" name={props.name} value={value} />
               </span>

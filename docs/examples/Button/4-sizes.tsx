@@ -1,5 +1,5 @@
 import { Button, Icon, Stack } from "@dragonwocky/float";
-import Pencil from "@lucide/solid/icons/pencil";
+import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
 
 // an icon alone is as tall as one with text, at either size
 export default function Sizes() {
@@ -9,7 +9,7 @@ export default function Sizes() {
         <Button variant="secondary">Edit</Button>
         <Button variant="secondary" label="Edit">
           <Icon>
-            <Pencil />
+            <PenIcon />
           </Icon>
         </Button>
       </Stack>
@@ -19,7 +19,7 @@ export default function Sizes() {
         </Button>
         <Button variant="secondary" size="small" label="Edit">
           <Icon>
-            <Pencil />
+            <PenIcon />
           </Icon>
         </Button>
       </Stack>

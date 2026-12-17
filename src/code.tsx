@@ -1,6 +1,6 @@
-import Check from "@lucide/solid/icons/check";
-import Copy from "@lucide/solid/icons/copy";
-import GitCompare from "@lucide/solid/icons/git-compare";
+import { CheckIcon } from "@solar-icons/solid-v2/bold/check";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { GitDiffIcon } from "@solar-icons/solid-v2/bold/git-diff";
 import type { JSX } from "@solidjs/web";
 import type { ShjLanguages } from "rangi";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
@@ -252,8 +252,8 @@ function CodeFrame(
         }}
       >
         <Icon>
-          <Show when={copied()} fallback={<Copy />}>
-            <Check />
+          <Show when={copied()} fallback={<CopyIcon />}>
+            <CheckIcon />
           </Show>
         </Icon>
       </Button>
@@ -317,7 +317,7 @@ function CodeFrame(
                   onClick={props.onCompare}
                 >
                   <Icon>
-                    <GitCompare />
+                    <GitDiffIcon />
                   </Icon>
                 </Button>
               </Show>

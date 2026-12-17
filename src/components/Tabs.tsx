@@ -19,7 +19,7 @@ import ScrollArea from "./ScrollArea";
 type Tab = {
   id: string;
   label: string;
-  // before its label, e.g. a lucide icon
+  // before its label, e.g. a Solar icon
   icon?: JSX.Element;
   // shown, but can't be chosen, e.g. a view that's not set up yet
   disabled?: boolean;

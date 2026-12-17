@@ -1,4 +1,4 @@
-import X from "@lucide/solid/icons/x";
+import { CloseIcon } from "@solar-icons/solid-v2/bold/close";
 
 import type { Class } from "../types";
 import Button from "./Button";
@@ -17,7 +17,7 @@ export default function Dismiss(props: {
     <span class={["flex items-center", props.trimmed ? "h-[1cap]" : "h-lh", props.class]}>
       <Button size="small" label={props.label} onClick={props.onClick}>
         <Icon>
-          <X />
+          <CloseIcon />
         </Icon>
       </Button>
     </span>

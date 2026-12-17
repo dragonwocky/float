@@ -1,6 +1,6 @@
-import ChevronDown from "@lucide/solid/icons/chevron-down";
-import ChevronLeft from "@lucide/solid/icons/chevron-left";
-import ChevronRight from "@lucide/solid/icons/chevron-right";
+import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
+import { AltArrowLeftIcon } from "@solar-icons/solid-v2/linear/alt-arrow-left";
+import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import { createMemo, createSignal, createUniqueId, For, untrack } from "solid-js";
 
 import { dates, iso, monthStart, parse, today } from "../calendar";
@@ -179,7 +179,7 @@ export default function Calendar(props: {
               onClick={() => shift(-1)}
             >
               <Icon>
-                <ChevronLeft />
+                <AltArrowLeftIcon />
               </Icon>
             </Button>
             <Button
@@ -189,7 +189,7 @@ export default function Calendar(props: {
               onClick={() => shift(1)}
             >
               <Icon>
-                <ChevronRight />
+                <AltArrowRightIcon />
               </Icon>
             </Button>
           </div>
@@ -267,6 +267,6 @@ export default function Calendar(props: {
 const pickerTrigger = (label?: string) => (
   <span class={[buttonClass("ghost", false, "small"), "tabular-nums group-hover:bg-fl-hover"]}>
     <span>{label}</span>
-    <ChevronDown aria-hidden="true" class="size-3.5 shrink-0 text-fl-subtle" />
+    <AltArrowDownIcon aria-hidden="true" class="size-3.5 shrink-0 text-fl-subtle" />
   </span>
 );

@@ -1,8 +1,8 @@
-import GripVertical from "@lucide/solid/icons/grip-vertical";
-import Plus from "@lucide/solid/icons/plus";
-import Save from "@lucide/solid/icons/save";
-import Trash from "@lucide/solid/icons/trash";
-import Undo from "@lucide/solid/icons/undo-2";
+import { AddIcon } from "@solar-icons/solid-v2/bold/add";
+import { DisketteIcon } from "@solar-icons/solid-v2/bold/diskette";
+import { GripVerticalIcon } from "@solar-icons/solid-v2/bold/grip-vertical";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
+import { UndoLeftIcon } from "@solar-icons/solid-v2/bold/undo-left";
 import type { JSX } from "@solidjs/web";
 import {
   createMemo,
@@ -496,7 +496,7 @@ export default function TableEditor<T>(
                             }}
                             class="ml-2 flex items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible"
                           >
-                            <GripVertical aria-hidden="true" class="size-4" />
+                            <GripVerticalIcon aria-hidden="true" class="size-4" />
                           </button>
                         </Show>
                         <Show when={props.bulk}>
@@ -535,7 +535,7 @@ export default function TableEditor<T>(
                                   onClick={() => remove(at())}
                                 >
                                   <Icon>
-                                    <Trash />
+                                    <TrashBinMinimalisticIcon />
                                   </Icon>
                                 </Button>
                               </span>
@@ -548,7 +548,7 @@ export default function TableEditor<T>(
                               onClick={() => save(at())}
                             >
                               <Icon>
-                                <Save />
+                                <DisketteIcon />
                               </Icon>
                             </Button>
                             <Button
@@ -558,7 +558,7 @@ export default function TableEditor<T>(
                               onClick={() => undo(at())}
                             >
                               <Icon>
-                                <Undo />
+                                <UndoLeftIcon />
                               </Icon>
                             </Button>
                           </Show>
@@ -621,7 +621,7 @@ export default function TableEditor<T>(
                       onClick={() => void add()}
                     >
                       <Icon>
-                        <Plus />
+                        <AddIcon />
                       </Icon>
                     </Button>
                   </span>

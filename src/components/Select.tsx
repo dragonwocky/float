@@ -1,5 +1,5 @@
-import Check from "@lucide/solid/icons/check";
-import ChevronDown from "@lucide/solid/icons/chevron-down";
+import { CheckIcon } from "@solar-icons/solid-v2/bold/check";
+import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -34,9 +34,9 @@ import ScrollArea from "./ScrollArea";
 
 // without it, e.g. in Firefox, Select draws its own, as the browser's can't be filtered
 const styled = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
-// an option's ::checkmark can't hold an element, so Check is drawn as an image
+// an option's ::checkmark can't hold an element, so CheckIcon is drawn as an image
 const tick = styled
-  ? `url("data:image/svg+xml,${encodeURIComponent(((<Check />) as Element).outerHTML)}")`
+  ? `url("data:image/svg+xml,${encodeURIComponent(((<CheckIcon isolated />) as Element).outerHTML)}")`
   : undefined;
 
 // drawn and animated as a Menu is
@@ -279,7 +279,7 @@ export default function Select(
         <span class="shrink-0 text-fl-muted">+{chosen().length - 1}</span>
       </Show>
       <Show when={!clearable()}>
-        <ChevronDown aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
+        <AltArrowDownIcon aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
       </Show>
     </>
   );
@@ -377,7 +377,7 @@ export default function Select(
       <Show when={option().icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
       <span class="grow">{option().label}</span>
       <Icon tone="accent" class={!isChosen(option()) && "invisible"}>
-        <Check />
+        <CheckIcon />
       </Icon>
     </div>
   );
@@ -432,7 +432,7 @@ export default function Select(
               {selected()?.label ?? (options().length ? props.placeholder : empty())}
             </span>
             <Show when={!clearable()}>
-              <ChevronDown aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
+              <AltArrowDownIcon aria-hidden="true" class="size-4 shrink-0 text-fl-subtle" />
             </Show>
           </>
         )}
@@ -572,7 +572,7 @@ export default function Select(
         "forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]",
         // what enter chooses from the filter
         query() && first() === option() && "group-has-[input:focus]:bg-fl-selected",
-        // a tick at its end, Check as a mask, as a multiple select lays out only an option's text
+        // a tick at its end, CheckIcon as a mask, as a multiple select lays out only an option's text
         "[&::checkmark]:order-1 [&::checkmark]:ml-auto [&::checkmark]:appearance-none [&::checkmark]:content-['']",
         "[&::checkmark]:size-[1.15em] [&::checkmark]:m-0 [&::checkmark]:border-0 [&::checkmark]:bg-fl-accent [&::checkmark]:[mask:var(--fl-tick)_center/contain_no-repeat] not-checked:[&::checkmark]:invisible",
       ]}
@@ -682,7 +682,7 @@ export default function Select(
                     </Show>
                     <selectedcontent class="grow min-w-0 flex items-center gap-2 truncate text-left" />
                     <Show when={!clearable()}>
-                      <ChevronDown
+                      <AltArrowDownIcon
                         aria-hidden="true"
                         class="size-4 shrink-0 text-fl-subtle transition motion-reduce:transition-none group-open:rotate-180"
                       />

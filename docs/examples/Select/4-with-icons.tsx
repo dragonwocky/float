@@ -1,8 +1,8 @@
 import { Select } from "@dragonwocky/float";
-import DollarSign from "@lucide/solid/icons/dollar-sign";
-import Euro from "@lucide/solid/icons/euro";
-import JapaneseYen from "@lucide/solid/icons/japanese-yen";
-import PoundSterling from "@lucide/solid/icons/pound-sterling";
+import { DollarIcon } from "@solar-icons/solid-v2/bold/dollar";
+import { EuroIcon } from "@solar-icons/solid-v2/bold/euro";
+import { PoundIcon } from "@solar-icons/solid-v2/bold/pound";
+import { YenIcon } from "@solar-icons/solid-v2/bold/yen";
 import { createSignal } from "solid-js";
 
 export default function WithIcons() {
@@ -13,10 +13,10 @@ export default function WithIcons() {
       value={currency()}
       setValue={setCurrency}
       options={[
-        { value: "aud", label: "Australian dollar", icon: () => <DollarSign /> },
-        { value: "eur", label: "Euro", icon: () => <Euro /> },
-        { value: "gbp", label: "Pound sterling", icon: () => <PoundSterling /> },
-        { value: "jpy", label: "Japanese yen", icon: () => <JapaneseYen /> },
+        { value: "aud", label: "Australian dollar", icon: () => <DollarIcon /> },
+        { value: "eur", label: "Euro", icon: () => <EuroIcon /> },
+        { value: "gbp", label: "Pound sterling", icon: () => <PoundIcon /> },
+        { value: "jpy", label: "Japanese yen", icon: () => <YenIcon /> },
       ]}
       class="max-w-xs"
     />

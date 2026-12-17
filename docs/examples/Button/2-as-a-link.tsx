@@ -1,12 +1,12 @@
 import { Button, Icon } from "@dragonwocky/float";
-import ArrowRight from "@lucide/solid/icons/arrow-right";
+import { ArrowRightIcon } from "@solar-icons/solid-v2/bold/arrow-right";
 
 export default function AsALink() {
   return (
     <Button variant="secondary" href="#">
       All components
       <Icon>
-        <ArrowRight />
+        <ArrowRightIcon />
       </Icon>
     </Button>
   );

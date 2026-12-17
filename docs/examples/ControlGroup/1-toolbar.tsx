@@ -1,7 +1,7 @@
 import { Button, ControlGroup, Icon, Stack } from "@dragonwocky/float";
-import Centre from "@lucide/solid/icons/text-align-center";
-import End from "@lucide/solid/icons/text-align-end";
-import Start from "@lucide/solid/icons/text-align-start";
+import { TextAlignCenterIcon } from "@solar-icons/solid-v2/bold/text-align-center";
+import { TextAlignLeftIcon } from "@solar-icons/solid-v2/bold/text-align-left";
+import { TextAlignRightIcon } from "@solar-icons/solid-v2/bold/text-align-right";
 
 export default function Toolbar() {
   return (
@@ -15,17 +15,17 @@ export default function Toolbar() {
       <ControlGroup label="Alignment">
         <Button variant="secondary" label="Align left">
           <Icon>
-            <Start />
+            <TextAlignLeftIcon />
           </Icon>
         </Button>
         <Button variant="secondary" label="Centre">
           <Icon>
-            <Centre />
+            <TextAlignCenterIcon />
           </Icon>
         </Button>
         <Button variant="secondary" label="Align right">
           <Icon>
-            <End />
+            <TextAlignRightIcon />
           </Icon>
         </Button>
       </ControlGroup>

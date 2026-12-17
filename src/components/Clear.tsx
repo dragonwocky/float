@@ -1,4 +1,4 @@
-import X from "@lucide/solid/icons/x";
+import { CloseIcon } from "@solar-icons/solid-v2/bold/close";
 
 import Button from "./Button";
 import Icon from "./Icon";
@@ -13,7 +13,7 @@ export default function Clear(props: { label: string; onClick: () => void }) {
       class="absolute right-1 top-1/2 -translate-y-1/2"
     >
       <Icon>
-        <X />
+        <CloseIcon />
       </Icon>
     </Button>
   );

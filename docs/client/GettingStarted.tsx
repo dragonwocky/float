@@ -1,7 +1,7 @@
 import { Code, Heading, Stack, Text } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
-const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @lucide/solid
+const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @solar-icons/solid-v2
 pnpm add -D vite @solidjs/vite-plugin @tailwindcss/vite typescript`;
 
 const files: Record<string, { lang: string; code: string }> = {
@@ -51,7 +51,7 @@ export default defineConfig({ plugins: [tailwindcss(), solid()] });`,
   "src/index.tsx": {
     lang: "tsx",
     code: `import { Page, Route, Shell, Sidebar, SidebarItem, Title } from "@dragonwocky/float";
-import House from "@lucide/solid/icons/house";
+import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
 import { render } from "@solidjs/web";
 
 render(
@@ -59,7 +59,7 @@ render(
     <Shell>
       <Sidebar>
         <SidebarItem label="Home" href="/">
-          <House />
+          <HomeIcon />
         </SidebarItem>
       </Sidebar>
       <Page>
@@ -83,7 +83,7 @@ export default function GettingStarted() {
           <Heading level={2}>Install</Heading>
           <Stack gap="group">
             <Text>
-              Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
+              Vite with Solid 2 and Tailwind 4 compiles float from source. Solar is recommended for
               icons.
             </Text>
             <Code lang="sh" value={install} lineNumbers={false} />

@@ -1,7 +1,7 @@
 import { Button, ControlGroup, Icon } from "@dragonwocky/float";
-import Maximize from "@lucide/solid/icons/maximize";
-import Minus from "@lucide/solid/icons/minus";
-import Plus from "@lucide/solid/icons/plus";
+import { AddIcon } from "@solar-icons/solid-v2/bold/add";
+import { MaximizeIcon } from "@solar-icons/solid-v2/bold/maximize";
+import { MinusIcon } from "@solar-icons/solid-v2/bold/minus";
 
 // a canvas's zoom, down its side
 export default function AColumn() {
@@ -9,17 +9,17 @@ export default function AColumn() {
     <ControlGroup label="Zoom" orientation="vertical">
       <Button variant="secondary" label="Zoom in">
         <Icon>
-          <Plus />
+          <AddIcon />
         </Icon>
       </Button>
       <Button variant="secondary" label="Zoom out">
         <Icon>
-          <Minus />
+          <MinusIcon />
         </Icon>
       </Button>
       <Button variant="secondary" label="Fit to screen">
         <Icon>
-          <Maximize />
+          <MaximizeIcon />
         </Icon>
       </Button>
     </ControlGroup>

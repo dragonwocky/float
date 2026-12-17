@@ -7,27 +7,27 @@ import {
   toggleScheme,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import Contrast from "@lucide/solid/icons/contrast";
-import Folder from "@lucide/solid/icons/folder";
-import House from "@lucide/solid/icons/house";
-import Inbox from "@lucide/solid/icons/inbox";
-import SunMoon from "@lucide/solid/icons/sun-moon";
+import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
+import { FolderIcon } from "@solar-icons/solid-v2/bold/folder";
+import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
+import { InboxIcon } from "@solar-icons/solid-v2/bold/inbox";
+import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
 import { createSignal } from "solid-js";
 
 const commands: PaletteItem[] = [
-  { group: "Pages", label: "Home", icon: () => <House />, href: "#" },
-  { group: "Pages", label: "Inbox", icon: () => <Inbox />, href: "#" },
+  { group: "Pages", label: "Home", icon: () => <HomeIcon />, href: "#" },
+  { group: "Pages", label: "Inbox", icon: () => <InboxIcon />, href: "#" },
   {
     group: "Actions",
     label: "Toggle theme",
-    icon: () => <Contrast />,
+    icon: () => <ContrastIcon />,
     run: toggleScheme,
     shortcut: [mod, "⇧", "L"],
   },
   {
     group: "Actions",
     label: "Use system theme",
-    icon: () => <SunMoon />,
+    icon: () => <MonitorIcon />,
     run: () => setScheme("system"),
   },
 ];
@@ -39,7 +39,7 @@ const [projects, setProjects] = createSignal<PaletteItem[]>([]),
       ["Website", "Mobile app"].map((label) => ({
         group: "Projects",
         label,
-        icon: () => <Folder />,
+        icon: () => <FolderIcon />,
         href: "#",
       })),
     );

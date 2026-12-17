@@ -7,14 +7,14 @@ import {
   setScheme,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
-import Contrast from "@lucide/solid/icons/contrast";
-import Moon from "@lucide/solid/icons/moon";
-import PaletteIcon from "@lucide/solid/icons/palette";
-import PanelLeft from "@lucide/solid/icons/panel-left";
-import Rocket from "@lucide/solid/icons/rocket";
-import Shapes from "@lucide/solid/icons/shapes";
-import Sun from "@lucide/solid/icons/sun";
-import SunMoon from "@lucide/solid/icons/sun-moon";
+import { BlocksIcon } from "@solar-icons/solid-v2/bold/blocks";
+import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
+import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
+import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
+import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
+import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
+import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
 import { createSignal } from "solid-js";
 
 import { docPages } from "./docs";
@@ -27,7 +27,7 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
   hrefOf = (page: string, part?: string) => `/${slug(page)}${part ? `#${slug(part)}` : ""}`,
   commands: PaletteItem[] = [
     ...[
-      { label: "Getting started", href: "/", icon: () => <Rocket /> },
+      { label: "Getting started", href: "/", icon: () => <RocketIcon /> },
       { label: "Theming", href: "/theming", icon: () => <PaletteIcon /> },
     ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
     // every component, its parts at their sections of its page
@@ -35,39 +35,39 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
       page.map(({ name }, i) => ({
         group: "Components",
         label: name,
-        icon: () => <Shapes />,
+        icon: () => <BlocksIcon />,
         href: hrefOf(page[0].name, i ? name : undefined),
       })),
     ),
     {
       group: "Actions",
       label: "Toggle theme",
-      icon: () => <Contrast />,
+      icon: () => <ContrastIcon />,
       run: toggleScheme,
       shortcut: [mod, "⇧", "L"],
     },
     {
       group: "Actions",
       label: "Use light theme",
-      icon: () => <Sun />,
+      icon: () => <SunIcon />,
       run: () => setScheme("light"),
     },
     {
       group: "Actions",
       label: "Use dark theme",
-      icon: () => <Moon />,
+      icon: () => <MoonIcon />,
       run: () => setScheme("dark"),
     },
     {
       group: "Actions",
       label: "Use system theme",
-      icon: () => <SunMoon />,
+      icon: () => <MonitorIcon />,
       run: () => setScheme("system"),
     },
     {
       group: "Actions",
       label: "Toggle sidebar",
-      icon: () => <PanelLeft />,
+      icon: () => <SidebarIcon />,
       run: toggleSidebar,
       shortcut: [ctrl, "["],
     },
