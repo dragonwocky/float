@@ -188,6 +188,9 @@ importers:
       '@fontsource-variable/funnel-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/lora':
         specifier: ^5.3.1
         version: 5.3.1
@@ -277,6 +280,9 @@ packages:
 
   '@fontsource-variable/funnel-sans@5.3.1':
     resolution: {integrity: sha512-7LFRRfP7oJc16Z78xmHuDRD4Q3NmgZhKC+JfVnb/QvsGrWiqEjFsSQiqjTpBn/29BOyd0m1EzxZfKWkTRJ2wMQ==}
+
+  '@fontsource-variable/geist-mono@5.3.1':
+    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
 
   '@fontsource-variable/lora@5.3.1':
     resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
@@ -1381,6 +1387,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/funnel-sans@5.3.1': {}
+
+  '@fontsource-variable/geist-mono@5.3.1': {}
 
   '@fontsource-variable/lora@5.3.1': {}
 

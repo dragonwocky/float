@@ -2,6 +2,8 @@
 @import "@fontsource-variable/lora";
 @import "@fontsource-variable/funnel-sans/wght.css";
 @import "@fontsource-variable/funnel-sans/wght-italic.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/geist-mono/wght-italic.css";
 @import "tailwindcss";
 
 /* found even when installed in node_modules, which tailwind skips; highlight.ts for the
@@ -275,6 +277,7 @@
   --radius-lg: 0.625rem;
   --font-display: "Lora Variable", sans-serif;
   --font-sans: "Funnel Sans Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
   --animate-pop: pop 150ms ease;
   --animate-menu-in: menu-in 100ms ease;
 
