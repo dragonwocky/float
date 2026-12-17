@@ -22,19 +22,20 @@ export default function ControlGroup(
         "inline-flex w-fit gap-px",
         // members are its children but tooltips, which are popovers; what's squared is each one's
         // edge, rounded-md, itself or inside it, as an Input's or a Select's is inside its Field
+        // the last member is the last but popovers; not :has(~), which restyles the page on every change
         props.orientation === "vertical"
           ? [
               "flex-col",
               "[&>:not(:first-child)[class~=rounded-md]]:rounded-t-none",
               "[&>:not(:first-child)_[class~=rounded-md]]:rounded-t-none",
-              "[&>:has(~:not([popover]))[class~=rounded-md]]:rounded-b-none",
-              "[&>:has(~:not([popover]))_[class~=rounded-md]]:rounded-b-none",
+              "[&>:not([popover],:nth-last-child(1_of_:not([popover])))[class~=rounded-md]]:rounded-b-none",
+              "[&>:not([popover],:nth-last-child(1_of_:not([popover])))_[class~=rounded-md]]:rounded-b-none",
             ]
           : [
               "[&>:not(:first-child)[class~=rounded-md]]:rounded-l-none",
               "[&>:not(:first-child)_[class~=rounded-md]]:rounded-l-none",
-              "[&>:has(~:not([popover]))[class~=rounded-md]]:rounded-r-none",
-              "[&>:has(~:not([popover]))_[class~=rounded-md]]:rounded-r-none",
+              "[&>:not([popover],:nth-last-child(1_of_:not([popover])))[class~=rounded-md]]:rounded-r-none",
+              "[&>:not([popover],:nth-last-child(1_of_:not([popover])))_[class~=rounded-md]]:rounded-r-none",
             ],
         props.class,
       ]}
