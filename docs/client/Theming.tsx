@@ -182,7 +182,7 @@ export default function Theming() {
       </Text>
       <section>
         <Stack gap="group">
-          <Heading level={3}>Colours</Heading>
+          <Heading level={2}>Colours</Heading>
           <Text>
             Set a base and accent in your CSS, after importing float. Any colour works: the base's
             lightness is ignored, so the neutrals stay as readable.
@@ -195,7 +195,7 @@ export default function Theming() {
             Dark mode is worked out from the same two, and follows the device's scheme in the
             stylesheet alone, so it's right before any script runs. Your own styles can use
             Tailwind's <code>dark:</code> variant, which follows a chosen scheme too. To read or
-            choose one from code, see <Link href="/#scheme">scheme</Link>.
+            choose one from code, see <Link href="/scheme">scheme</Link>.
           </Text>
           <Text>
             On each text colour's swatch, a dot for its lowest contrast on any background, as WCAG

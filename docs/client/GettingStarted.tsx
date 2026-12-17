@@ -80,7 +80,7 @@ export default function GettingStarted() {
     <Stack gap="section">
       <section>
         <Stack gap="group">
-          <Heading level={3}>Install</Heading>
+          <Heading level={2}>Install</Heading>
           <Stack gap="group">
             <Text>
               Vite with Solid 2 and Tailwind 4 compiles float from source. Lucide is recommended for
@@ -92,7 +92,7 @@ export default function GettingStarted() {
       </section>
       <section>
         <Stack gap="group">
-          <Heading level={3}>Set up</Heading>
+          <Heading level={2}>Set up</Heading>
           <Stack gap="group">
             <Text>
               Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
@@ -110,7 +110,7 @@ export default function GettingStarted() {
       </section>
       <section>
         <Stack gap="group">
-          <Heading level={3}>Build with it</Heading>
+          <Heading level={2}>Build with it</Heading>
           <Text>
             Space with Stack, set type with Text and Heading, and group with Surface. Keep{" "}
             <code>class</code> to size and position. Wrap anything in a Skeleton to show it loading.

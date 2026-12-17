@@ -52,42 +52,47 @@ const nameOf = (path: string) =>
     return words.charAt(0).toUpperCase() + words.slice(1);
   };
 
-// each group's pages in reading order: what's used together, and a component's parts after it
-const order = [
-  ["Shell", "Sidebar", "SidebarGroup", "SidebarItem", "Page", "Command"],
-  ["Route", "Section", "Tabs", "Pagination", "Palette", "PaletteEmpty"],
-  ["Stack", "Surface", "SurfaceInner", "Separator", "AspectRatio", "ScrollArea"],
-  ["List", "ListRow", "ListEmpty", "Table", "TableEmpty", "Canvas", "CanvasLayer", "Profile"],
-  ["Heading", "Title", "Text", "Link", "Points", "Kbd", "KbdGroup", "Code", "Icon"],
-  ["Avatar", "AvatarGroup"],
+// each group's pages in reading order, what's used together; a component's parts, and what's
+// used with it, share its page, after it
+const order: string[][] = (
   [
-    "Button",
-    "ControlGroup",
-    "Shortcut",
-    "Menu",
-    "MenuTrigger",
-    "MenuItems",
-    "MenuGroup",
-    "ContextMenu",
-    "ContextMenuTrigger",
-    "ContextMenuItems",
-  ],
-  ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "SecretInput", "Search"],
-  ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
-  ["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
-  ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
-  ["Modal", "Dialog", "Popover", "PopoverTrigger", "PopoverContent", "Tooltip"],
-  ["locale", "motion", "router", "scheme", "shortcuts"],
-].flat();
+    ["Shell", ["Sidebar", "SidebarGroup", "SidebarItem"], "Page", "Command"],
+    ["Route", "Section", "Tabs", "Pagination", ["Palette", "PaletteEmpty"]],
+    ["Stack", ["Surface", "SurfaceInner"], "Separator", "AspectRatio", "ScrollArea"],
+    [
+      ["List", "ListRow", "ListEmpty"],
+      ["Table", "TableEmpty"],
+      ["Canvas", "CanvasLayer"],
+      "Profile",
+    ],
+    ["Heading", "Title", "Text", "Link", "Points", ["Kbd", "KbdGroup"], "Code", "Icon"],
+    [["Avatar", "AvatarGroup"]],
+    [
+      "Button",
+      "ControlGroup",
+      "Shortcut",
+      ["Menu", "MenuTrigger", "MenuItems", "MenuGroup"],
+      ["ContextMenu", "ContextMenuTrigger", "ContextMenuItems"],
+    ],
+    ["Form", "Field", "Fieldset", "Input", "Textarea", ["Secret", "SecretInput"], "Search"],
+    ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
+    [["Date", "DateRange"], "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
+    ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
+    ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
+    ["locale", "motion", "router", "scheme", "shortcuts"],
+  ] as (string | string[])[][]
+)
+  .flat()
+  .map((page) => [page].flat());
 
-const docs = Object.entries(pages)
-    .map(([path, doc]) => {
-      const name = nameOf(path);
-      // a new page is placed by hand, so it's never left at the end unnoticed
-      if (!order.includes(name)) throw new Error(`docs: add ${name} to the pages' order`);
-      return { name, ...doc };
-    })
-    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name)),
+type Docs = (Doc & { name: string })[];
+
+const named = Object.fromEntries(
+    Object.entries(pages).map(([path, doc]) => [nameOf(path), { name: nameOf(path), ...doc }]),
+  ),
+  // a page for each component, with its parts
+  docPages: Docs[] = order.map((names) => names.map((name) => named[name])),
+  docs = docPages.flat(),
   examples = (dir: string): Example[] =>
     Object.keys(rendered)
       .filter((path) => path.split("/").at(-2) === dir)
@@ -99,6 +104,10 @@ const docs = Object.entries(pages)
         render: shell.includes(dir) ? undefined : rendered[path],
         source: sources[path],
       }));
+// a new doc is placed by hand, so it's never left out unnoticed
+for (const name in named)
+  if (!docs.some((doc) => doc.name === name))
+    throw new Error(`docs: add ${name} to the pages' order`);
 
 const groups: Doc["group"][] = [
   "Shell",
@@ -112,4 +121,4 @@ const groups: Doc["group"][] = [
   "Utilities",
 ];
 
-export { docs, examples, groups, type Doc, type Example, type Prop };
+export { docPages, docs, examples, groups, type Doc, type Docs, type Example, type Prop };

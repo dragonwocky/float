@@ -6,7 +6,6 @@ import {
   Palette,
   railed,
   Route,
-  Section,
   Shell,
   Sidebar,
   SidebarGroup,
@@ -22,9 +21,9 @@ import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
 import { version } from "../../package.json";
-import { search, searching, setSearching, slug } from "./commands";
-import { docs, groups } from "./docs";
-import DocSection from "./DocSection";
+import { hrefOf, search, searching, setSearching } from "./commands";
+import DocPage from "./DocPage";
+import { docPages, groups } from "./docs";
 import float from "./float.svg";
 import GettingStarted from "./GettingStarted";
 import NotFound from "./NotFound";
@@ -55,17 +54,17 @@ render(
         <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <SearchIcon />
         </SidebarItem>
-        <SidebarItem label="Getting started" href="/#getting-started">
+        <SidebarItem label="Getting started" href="/">
           <Rocket />
         </SidebarItem>
-        <SidebarItem label="Theming" href="/#theming">
+        <SidebarItem label="Theming" href="/theming">
           <PaletteIcon />
         </SidebarItem>
         <For each={groups}>
           {(group) => (
             <SidebarGroup label={group}>
-              <For each={docs.filter((doc) => doc.group === group)}>
-                {(doc) => <SidebarItem label={doc.name} href={`/#${slug(doc.name)}`} />}
+              <For each={docPages.filter((page) => page[0].group === group)}>
+                {(page) => <SidebarItem label={page[0].name} href={hrefOf(page[0].name)} />}
               </For>
             </SidebarGroup>
           )}
@@ -75,29 +74,28 @@ render(
         <Route pattern="*">
           <NotFound />
         </Route>
-        {/* every guide and component, one after another, in the sidebar's order */}
         <Route pattern={{ pathname: "/" }}>
-          {/* twice a section's gap, so whole components stand apart more than their parts */}
-          <Stack gap="section" class="gap-y-20">
+          <Stack gap="section">
             <Title
               title="Float"
               description="Float is a layered design system for apps and docs."
             />
-            <Section title="Getting started" id="getting-started" natural>
-              <GettingStarted />
-            </Section>
-            <Section title="Theming" id="theming" natural>
-              <Theming />
-            </Section>
-            <For each={groups}>
-              {(group) => (
-                <For each={docs.filter((doc) => doc.group === group)}>
-                  {(doc) => <DocSection doc={doc} />}
-                </For>
-              )}
-            </For>
+            <GettingStarted />
           </Stack>
         </Route>
+        <Route pattern={{ pathname: "/theming{/}?" }}>
+          <Stack gap="section">
+            <Title title="Theming" />
+            <Theming />
+          </Stack>
+        </Route>
+        <For each={docPages}>
+          {(page) => (
+            <Route pattern={{ pathname: `${hrefOf(page[0].name)}{/}?` }}>
+              <DocPage docs={page} />
+            </Route>
+          )}
+        </For>
       </Page>
     </Shell>
   ),

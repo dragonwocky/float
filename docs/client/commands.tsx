@@ -17,23 +17,28 @@ import Sun from "@lucide/solid/icons/sun";
 import SunMoon from "@lucide/solid/icons/sun-moon";
 import { createSignal } from "solid-js";
 
-import { docs } from "./docs";
+import { docPages } from "./docs";
 
 // whether the site's search is open: by its shortcut, the Sidebar's Search, or a 404's button
 const [searching, setSearching] = createSignal(false);
 
 const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
+  // a component's page, or a part's section of it
+  hrefOf = (page: string, part?: string) => `/${slug(page)}${part ? `#${slug(part)}` : ""}`,
   commands: PaletteItem[] = [
     ...[
-      { label: "Getting started", href: "/#getting-started", icon: () => <Rocket /> },
-      { label: "Theming", href: "/#theming", icon: () => <PaletteIcon /> },
+      { label: "Getting started", href: "/", icon: () => <Rocket /> },
+      { label: "Theming", href: "/theming", icon: () => <PaletteIcon /> },
     ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
-    ...docs.map(({ name }) => ({
-      group: "Components",
-      label: name,
-      icon: () => <Shapes />,
-      href: `/#${slug(name)}`,
-    })),
+    // every component, its parts at their sections of its page
+    ...docPages.flatMap((page) =>
+      page.map(({ name }, i) => ({
+        group: "Components",
+        label: name,
+        icon: () => <Shapes />,
+        href: hrefOf(page[0].name, i ? name : undefined),
+      })),
+    ),
     {
       group: "Actions",
       label: "Toggle theme",
@@ -78,4 +83,4 @@ const search = (typed: string) =>
       ).map(({ command }) => command)
     : commands;
 
-export { search, slug, searching, setSearching };
+export { hrefOf, search, slug, searching, setSearching };
