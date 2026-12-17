@@ -225,11 +225,18 @@ const indicatorClass = [
 
 // as a transform, so it's smooth while the main thread is busy, e.g. drawing a tab's panel
 const slide = (row: HTMLElement | undefined, from: number | undefined, to: number) => {
+  if (!row || from === undefined || from === to) return;
+  slideBetween(
+    row,
+    row.children[from]?.getBoundingClientRect(),
+    row.children[to]?.getBoundingClientRect(),
+  );
+};
+
+// from where it was to where it is, e.g. where a page's number was before the numbers shifted
+const slideBetween = (row: HTMLElement, a: DOMRect | undefined, b: DOMRect | undefined) => {
   const ms = duration(200);
-  if (!row || from === undefined || from === to || !ms) return;
-  const a = row.children[from]?.getBoundingClientRect(),
-    b = row.children[to]?.getBoundingClientRect();
-  if (!a || !b) return;
+  if (!a || !b || !ms || (a.left === b.left && a.top === b.top)) return;
   row.animate(
     {
       translate: [`${a.left - b.left}px ${a.top - b.top}px`, "0 0"],
@@ -255,6 +262,7 @@ export {
   proseItemClass,
   proseListClass,
   slide,
+  slideBetween,
   bleedClass,
   dangerEdge,
   menuItemClass,

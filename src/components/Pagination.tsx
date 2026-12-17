@@ -1,9 +1,10 @@
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import { For, Show } from "solid-js";
+import { createEffect, createUniqueId, For, Show } from "solid-js";
 
 import { useLocale } from "../locale";
 import { pagesShown } from "../pagination";
+import { indicatorClass, slideBetween } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -20,15 +21,40 @@ export default function Pagination(props: {
   next?: string;
   class?: Class;
 }) {
-  const words = useLocale();
+  const words = useLocale(),
+    // as Tabs': each number's own, which the background follows
+    uid = createUniqueId(),
+    anchor = (page: number) => `--page-${uid}-${page}`,
+    current = () => $nav?.querySelector("[aria-current]")?.getBoundingClientRect();
+  let $nav: HTMLElement | undefined,
+    // where the current page's number was, before the numbers shift to centre the new one
+    from: DOMRect | undefined;
+  const go = (page: number) => {
+    from = current();
+    props.setPage(page);
+  };
+  createEffect(
+    () => props.page,
+    () => {
+      const was = from;
+      from = undefined;
+      // once the new number is current, before it's drawn
+      requestAnimationFrame(() => $nav && slideBetween($nav, was, current()));
+    },
+  );
   return (
     <Show when={props.pages > 1}>
-      <nav aria-label={props.label} class={["flex items-center justify-end gap-1", props.class]}>
+      <nav
+        ref={(el) => ($nav = el)}
+        aria-label={props.label}
+        style={{ "--fl-indicator": anchor(props.page) }}
+        class={["relative flex items-center justify-end gap-1", indicatorClass, props.class]}
+      >
         <Button
           size="small"
           label={props.previous ?? words.previousPage}
           disabled={props.page <= 1}
-          onClick={() => props.setPage(props.page - 1)}
+          onClick={() => go(props.page - 1)}
         >
           <Icon>
             <ChevronLeft />
@@ -41,15 +67,18 @@ export default function Pagination(props: {
                 …
               </span>
             ) : (
-              <Button
-                size="small"
-                current={props.page === item}
-                onClick={() => props.setPage(item)}
-                class="tabular-nums"
-              >
-                <span class="sr-only">{words.page(item)}</span>
-                <span aria-hidden="true">{item}</span>
-              </Button>
+              // positioned, so it's drawn over the background
+              <span class="relative flex" style={{ "anchor-name": anchor(item) }}>
+                <Button
+                  size="small"
+                  current={props.page === item}
+                  onClick={() => go(item)}
+                  class="tabular-nums supports-[position-anchor:--a]:aria-[current]:bg-transparent"
+                >
+                  <span class="sr-only">{words.page(item)}</span>
+                  <span aria-hidden="true">{item}</span>
+                </Button>
+              </span>
             )
           }
         </For>
@@ -57,7 +86,7 @@ export default function Pagination(props: {
           size="small"
           label={props.next ?? words.nextPage}
           disabled={props.page >= props.pages}
-          onClick={() => props.setPage(props.page + 1)}
+          onClick={() => go(props.page + 1)}
         >
           <Icon>
             <ChevronRight />
