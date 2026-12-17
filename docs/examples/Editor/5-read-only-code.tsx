@@ -1,4 +1,4 @@
-import { Code, CodeEditor, Editor, EditorView } from "@dragonwocky/float";
+import { Code, CodeEditor, Editor } from "@dragonwocky/float";
 import { createMemo, createSignal } from "solid-js";
 
 export default function ReadOnlyCode() {
@@ -11,9 +11,7 @@ export default function ReadOnlyCode() {
   return (
     <Editor label="Variables" hint="One to a line, as NAME=value.">
       <CodeEditor name="vars.env" value={vars()} setValue={setVars} />
-      <EditorView name="vars.json">
-        <Code lang="json" value={json()} />
-      </EditorView>
+      <Code name="vars.json" lang="json" value={json()} />
     </Editor>
   );
 }

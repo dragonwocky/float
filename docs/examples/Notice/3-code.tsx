@@ -4,12 +4,7 @@ export default function CodeNotice() {
   return (
     <Stack class="max-w-xl">
       <Notice title="Add this key to your environment">
-        <Code
-          lang="sh"
-          filename="~/.bashrc"
-          lineNumbers={false}
-          value={'export API_KEY="key_7f3a"'}
-        />
+        <Code lang="sh" name="~/.bashrc" lineNumbers={false} value={'export API_KEY="key_7f3a"'} />
       </Notice>
     </Stack>
   );

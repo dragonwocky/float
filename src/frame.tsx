@@ -1,0 +1,299 @@
+import { CheckIcon } from "@solar-icons/solid-v2/bold/check";
+import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import type { JSX } from "@solidjs/web";
+import {
+  children,
+  createEffect,
+  createMemo,
+  createSignal,
+  For,
+  Show,
+  untrack,
+  useContext,
+  type ParentProps,
+} from "solid-js";
+
+import Button from "./components/Button";
+import type { Control } from "./components/Field";
+import Icon from "./components/Icon";
+import InViewer from "./components/InViewer";
+import ScrollArea from "./components/ScrollArea";
+import { useLocale } from "./locale";
+import { bleedClass, surfaceClass, tableClass } from "./styles";
+import type { Class } from "./types";
+
+// what Viewer and Editor share: their frame, and a tab for each of their children
+
+// what each child takes
+type TabProps = {
+  // shown above it, inside the border, on a tab when there's more than one
+  name?: string;
+  // before its name on its tab, e.g. its tool's logo
+  icon?: JSX.Element;
+};
+
+// what each child gives its parent, to draw when its tab's shown
+type Tab = TabProps & {
+  // what's copied, for one that has text, and the copy button's label, if that isn't Copy
+  text?: () => string | undefined;
+  copyLabel?: () => string | undefined;
+  // why its form can't be submitted, whether its tab's shown or not
+  invalid?: () => string;
+  toolbar?: (disabled?: boolean) => JSX.Element;
+  // given its field, in an Editor, and the copy button to draw beside its first line when there's
+  // no row above for it
+  view: (within: { field?: TabField; copy: () => JSX.Element }) => JSX.Element;
+};
+
+type TabField = { label: string; control: Control; error?: string; disabled?: boolean };
+
+// what an editor's drawn with, which only an Editor has
+const fieldOf = (within: { field?: TabField }) => {
+  if (!within.field) throw new Error("CodeEditor and RichEditor go in an Editor, not a Viewer");
+  return within.field;
+};
+
+// a child isn't drawn where it's written, but read by its parent
+const asChild = (tab: Tab) => tab as unknown as JSX.Element;
+
+type TabbedProps = {
+  // the name of the one shown; unset, it's kept here, from the first
+  tab?: string;
+  setTab?: (name: string) => void;
+  // controls beside the copy button
+  toolbar?: JSX.Element;
+  // a bar of them under it
+  actions?: JSX.Element;
+};
+
+// a frame around children that are Tabs
+function Tabbed(props: ParentProps<TabbedProps & { field?: TabField; class?: Class }>) {
+  const outer = useContext(InViewer);
+  return (
+    <InViewer value="child">
+      <Children {...props} outer={outer} />
+    </InViewer>
+  );
+}
+
+// only its children are within it: what's drawn of them, or in its toolbar, isn't
+function Children(
+  props: ParentProps<TabbedProps & { field?: TabField; class?: Class }> & {
+    outer: "child" | "content" | false;
+  },
+) {
+  const all = children(() => props.children).toArray,
+    // less what a condition left out, e.g. false
+    tabs = createMemo(() =>
+      (all() as unknown[]).filter(
+        (child): child is Tab => child instanceof Object && "view" in child,
+      ),
+    ),
+    [own, setOwn] = createSignal<string>(),
+    shown = () => {
+      const name = props.tab ?? own();
+      return tabs().find((tab) => tab.name === name) ?? tabs()[0];
+    };
+  return (
+    <InViewer value={props.outer}>
+      <Frame
+        tab={shown()}
+        tabs={tabs().length > 1 ? tabs() : undefined}
+        setTab={(name) => {
+          setOwn(name);
+          props.setTab?.(name);
+        }}
+        field={props.field}
+        toolbar={props.toolbar}
+        actions={props.actions}
+        class={props.class}
+      />
+      {/* what's wrong on another tab stops the form too */}
+      <For each={tabs()}>
+        {(tab) => (
+          <Show when={tab !== shown() && tab.invalid?.()}>
+            {(message) => (
+              <Invalid
+                label={props.field?.label}
+                message={tab.name ? `${tab.name}: ${message()}` : message()}
+              />
+            )}
+          </Show>
+        )}
+      </For>
+    </InViewer>
+  );
+}
+
+// the border, and the name or tabs with a copy button above the one that's shown
+function Frame(props: {
+  tab: Tab | undefined;
+  // each a button above it
+  tabs?: Tab[];
+  setTab?: (name: string) => void;
+  // when it's a field's, as an Editor's is
+  field?: TabField;
+  toolbar?: JSX.Element;
+  actions?: JSX.Element;
+  class?: Class;
+}) {
+  const words = useLocale(),
+    // in another's, e.g. a Code in a ViewerTab, it's drawn without its own
+    framed = useContext(InViewer) === "content",
+    copyText = () => props.tab?.text?.(),
+    // drawn once each, as they're read more than once
+    own = createMemo(() => props.tab?.toolbar?.(props.field?.disabled)),
+    buttons = createMemo(() =>
+      props.tabs?.map((tab) => ({ name: tab.name ?? "", icon: tab.icon })),
+    );
+  // whether copying worked, until it's shown long enough to read
+  const [copied, setCopied] = createSignal<boolean>();
+  let resetting: ReturnType<typeof setTimeout> | undefined;
+  const header = () => !!(buttons() || props.tab?.name || own() || props.toolbar),
+    copy = () => (
+      <Button
+        size="small"
+        label={
+          copied() === undefined
+            ? (props.tab?.copyLabel?.() ?? words.copy)
+            : copied()
+              ? words.copied
+              : words.copyFailed
+        }
+        onClick={async () => {
+          // refused without permission, or outside https
+          const done = await navigator.clipboard.writeText(copyText() ?? "").then(
+            () => true,
+            () => false,
+          );
+          setCopied(done);
+          clearTimeout(resetting);
+          resetting = setTimeout(() => setCopied(undefined), 2000);
+        }}
+      >
+        <Icon>
+          <Show when={copied()} fallback={<CopyIcon />}>
+            <CheckIcon />
+          </Show>
+        </Icon>
+      </Button>
+    ),
+    hasCopy = () => copyText() !== undefined;
+  return (
+    // the code's lines share line boxes with its background, so none is trimmed
+    <div data-untrimmed class={props.class}>
+      <div
+        data-bone={props.field && ""}
+        class={[
+          "relative text-fl-fg",
+          framed
+            ? "rounded-b-[inherit]"
+            : [
+                // drawn as a table is, so it runs to a modal form's edges
+                surfaceClass({ table: true }),
+                bleedClass,
+                // the code's focus outlines the card, not its file tabs' or copy button's
+                "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1",
+              ],
+          props.field?.error ? "border-fl-danger! outline-fl-danger" : "outline-fl-accent",
+          props.field?.disabled && "opacity-50",
+        ]}
+      >
+        {/* the copy button: in the name's row, or beside the code without one */}
+        <Show when={header()}>
+          {/* the name's text where a tab's is, so the row's as tall either way */}
+          <div
+            class={[
+              "flex items-center justify-between gap-2 py-1 pr-2 rounded-t-[inherit]",
+              tableClass.header,
+              buttons() ? "pl-1.5" : "pl-3",
+            ]}
+          >
+            <Show
+              when={buttons()}
+              fallback={<p class="truncate font-mono text-xs text-fl-muted">{props.tab?.name}</p>}
+            >
+              {(buttons) => (
+                <ScrollArea orientation="horizontal" class="min-w-0" content="flex gap-1">
+                  <For each={buttons()}>
+                    {(button) => (
+                      <button
+                        type="button"
+                        aria-pressed={button.name === props.tab?.name ? "true" : "false"}
+                        onClick={() => props.setTab?.(button.name)}
+                        class={[
+                          "shrink-0 flex items-center gap-1.5 px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
+                          button.name === props.tab?.name
+                            ? "text-fl-fg bg-fl-selected"
+                            : "text-fl-muted hover:text-fl-fg hover:bg-fl-hover",
+                        ]}
+                      >
+                        <Show when={button.icon}>
+                          <Icon>{button.icon}</Icon>
+                        </Show>
+                        {button.name}
+                      </button>
+                    )}
+                  </For>
+                </ScrollArea>
+              )}
+            </Show>
+            <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
+              {own()}
+              {props.toolbar}
+              <Show when={hasCopy()}>{copy()}</Show>
+            </div>
+          </div>
+        </Show>
+        <Show when={props.tab} keyed>
+          {(tab) =>
+            untrack(() =>
+              tab.view({
+                get field() {
+                  return props.field;
+                },
+                copy: () => <Show when={!header() && hasCopy()}>{copy()}</Show>,
+              }),
+            )
+          }
+        </Show>
+        {props.actions && (
+          <div
+            class={[
+              "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
+              "bg-fl-surface border-fl-border",
+            ]}
+          >
+            {props.actions}
+          </div>
+        )}
+        <span aria-live="polite" class="sr-only">
+          {copied() === undefined ? "" : copied() ? words.copied : words.copyFailed}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// a field that's only there to stop its form, and say why
+function Invalid(props: { label?: string; message: string }) {
+  let $field: HTMLTextAreaElement | undefined;
+  createEffect(
+    () => props.message,
+    (message) => $field?.setCustomValidity(message),
+  );
+  return (
+    <textarea ref={(el) => ($field = el)} aria-label={props.label} tabindex="-1" class="sr-only" />
+  );
+}
+
+export {
+  asChild,
+  fieldOf,
+  Frame,
+  Tabbed,
+  type Tab,
+  type TabbedProps,
+  type TabField,
+  type TabProps,
+};

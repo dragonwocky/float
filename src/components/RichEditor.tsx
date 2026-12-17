@@ -1,9 +1,9 @@
 import { createSignal, lazy, Loading, Show } from "solid-js";
 
 import { toComark, type RichText } from "../comark";
+import { asChild, fieldOf, type TabProps } from "../frame";
 import type { EditorComponent, EditorComponents, EditorProp } from "../rich";
 import { createCodeField } from "./CodeEditor";
-import { asChild, type EditorTabProps } from "./Editor";
 
 // with TipTap, which is large, so it's only loaded once there's formatted text
 const RichField = lazy(() => import("../richfield"));
@@ -15,7 +15,7 @@ type RichValue =
 
 // text as it's read, in an Editor, formatted as it's typed
 export default function RichEditor(
-  props: EditorTabProps
+  props: TabProps
     & RichValue & {
       // the app's own, by the names they have in it; read once
       components?: EditorComponents;
@@ -40,28 +40,31 @@ export default function RichEditor(
     text: () => (isJson() ? toComark(json() ?? { type: "doc" }) : code.text()),
     invalid: code.invalid,
     toolbar: code.toolbar,
-    view: (field) => (
-      <Show when={!code.conflicts().length} fallback={code.view(field)}>
-        {/* about as tall as it'll be */}
-        <Loading fallback={<div class="min-h-75" />}>
-          <RichField
-            label={field.label}
-            control={field.control}
-            text={isJson() ? undefined : code.text()}
-            setText={code.setText}
-            json={isJson() ? json() : undefined}
-            setJson={(to) => {
-              if (!props.json) setOwn(to);
-              props.setJson?.(to);
-            }}
-            components={props.components}
-            upload={props.upload}
-            placeholder={props.placeholder}
-            disabled={field.disabled}
-          />
-        </Loading>
-      </Show>
-    ),
+    view: (within) => {
+      const field = fieldOf(within);
+      return (
+        <Show when={!code.conflicts().length} fallback={code.view(within)}>
+          {/* about as tall as it'll be */}
+          <Loading fallback={<div class="min-h-75" />}>
+            <RichField
+              label={field.label}
+              control={field.control}
+              text={isJson() ? undefined : code.text()}
+              setText={code.setText}
+              json={isJson() ? json() : undefined}
+              setJson={(to) => {
+                if (!props.json) setOwn(to);
+                props.setJson?.(to);
+              }}
+              components={props.components}
+              upload={props.upload}
+              placeholder={props.placeholder}
+              disabled={field.disabled}
+            />
+          </Loading>
+        </Show>
+      );
+    },
   });
 }
 

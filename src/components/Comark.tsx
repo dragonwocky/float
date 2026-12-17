@@ -7,7 +7,7 @@ import { relative } from "../router";
 import { linkClass, richClass, surfaceClass, tableClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Code from "./Code";
-import InCode from "./InCode";
+import InViewer from "./InViewer";
 import Notice from "./Notice";
 import ScrollArea from "./ScrollArea";
 
@@ -59,7 +59,7 @@ export default function Comark(props: {
   components?: EditorComponents;
   class?: Class;
 }) {
-  const framed = useContext(InCode);
+  const framed = useContext(InViewer) === "content";
   let shown: Tree[] = [];
   const blocks = createMemo(async () => {
     const { nodes } = await parse(props.value, true),
@@ -75,11 +75,11 @@ export default function Comark(props: {
   return (
     <div class={[richClass.text, framed && "p-4", props.class]}>
       {/* a Code among its text is drawn with its own frame */}
-      <InCode value={false}>
+      <InViewer value={false}>
         <Loading>
           <For each={blocks()}>{(node) => draw(node, untrack(() => props.components) ?? {})}</For>
         </Loading>
-      </InCode>
+      </InViewer>
     </div>
   );
 }
@@ -104,7 +104,7 @@ const draw = (node: Tree, components: EditorComponents): JSX.Element => {
         <Code
           value={children.map(textOf).join("")}
           lang={attrs.language}
-          filename={attrs.filename}
+          name={attrs.filename}
           lineNumbers={false}
           class={richClass.block}
         />

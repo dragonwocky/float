@@ -11,6 +11,7 @@
 @source "./components";
 @source "./bar.tsx";
 @source "./diff.tsx";
+@source "./frame.tsx";
 @source "./group.tsx";
 @source "./reveal.tsx";
 @source "./rich.tsx";

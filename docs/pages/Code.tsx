@@ -4,7 +4,7 @@ export default {
   group: "Typography",
   description: "A block of code, highlighted, with a button to copy it.",
   summary:
-    "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines.",
+    "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines. Put several in a Viewer for a tab each, or one in an Editor beside what's edited.",
   imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/float";',
   props: [
     { name: "value", type: "string", description: "The code." },
@@ -47,20 +47,15 @@ export default {
       description: "The same shape, for advice: in blue.",
     },
     {
-      name: "filename",
+      name: "name",
       type: "string",
-      description: "Shown above the code, inside its border, with the copy button beside it.",
-    },
-    {
-      name: "files",
-      type: "{ name: string; icon?: JSX.Element; content?: () => JSX.Element }[]",
       description:
-        "Each a tab above the code, `filename` the one shown by its `name`, e.g. a compose file and its Caddyfile, with an `icon` before it, e.g. its tool's logo. Swap the code as it changes. One with `content` shows that in place of the code, e.g. a Comark of the same text.",
+        "Above it, inside the border, e.g. `compose.yaml`; with others in a Viewer or an Editor, on its tab, so each needs one.",
     },
     {
-      name: "setFilename",
-      type: "(filename: string) => void",
-      description: "Called with the tab pressed.",
+      name: "icon",
+      type: "JSX.Element",
+      description: "Before its name on its tab, e.g. its tool's logo.",
     },
     {
       name: "lineNumbers",

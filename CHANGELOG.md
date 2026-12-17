@@ -5,16 +5,16 @@
 ### Breaking
 
 - CodeEditor goes in an Editor, the field around it, which has its `label`, `toolbar`, `actions` and `class`. Its `filename` is now `name`, and the `label` is shown above it, as any field's is; add `hideLabel` where its name says what it is. `<CodeEditor label="compose.yaml" filename="compose.yaml" value={…} actions={…} />` is now `<Editor label="compose.yaml" hideLabel actions={…}><CodeEditor name="compose.yaml" value={…} /></Editor>`. `files` is gone from it: give the Editor a CodeEditor for each, with a `value` and `lang` of its own, and `tab` and `setTab` in place of `filename` and `setFilename`.
-- Code: `files` are `{ name, icon }`, where they were names, so a tab can show an icon before its name, e.g. its tool's logo. `files={["compose.yaml"]}` is now `files={[{ name: "compose.yaml" }]}`.
+- Code: `filename` is now `name`, as on CodeEditor, and `files` and `setFilename` are gone: put a Code for each file in a Viewer, with a `value` and `lang` of its own, so nothing's swapped as the tab changes. `<Code files={["a.yaml", "b"]} filename={file()} setFilename={setFile} value={files[file()]} />` is now `<Viewer><Code name="a.yaml" lang="yaml" value={a} /><Code name="b" value={b} /></Viewer>`.
 - Icons are Solar's, in its bold style with linear chevrons, from `@solar-icons/solid-v2`, where they were Lucide's: `@lucide/solid` is no longer a dependency, so install it yourself if you import it. Solar's are recommended for your own, e.g. `import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier"`; an em-sized one is its text's size, as float sets `--solar-size` to `1em`.
 - Notice: announced only with `live`, where every one was a status, or an alert for danger, even when it was there from the start. Give `live` to one that appears in answer to something, e.g. a failed sync.
 - Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.
 - Toasts is renamed Toaster: render `<Toaster />`. `toast(message, tone, description)` is now `toast(message, { description })` for neutral, and `toast.info`, `toast.success`, `toast.warning` and `toast.danger` for the tones; each returns what closes it.
 - Fields share one set of props, `FieldProps`: `label`, `hideLabel`, `optional`, `hint` and `error`, spread onto Field. Select is drawn in a Field, so its hint and error are a Field's.
 - An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
-- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog. In a form straight on the page, a Table, List, TableEditor, Code or Editor keeps its border and rounded corners, in line with the form's fields.
+- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog. In a form straight on the page, a Table, List, TableEditor, Code, Viewer or Editor keeps its border and rounded corners, in line with the form's fields.
 - Switch: across its field, with the switch at the right of its label and hint.
-- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Editor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
+- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Viewer, Editor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
 - Modal no longer scrolls: it's a column that shrinks to the window, so put what may not fit in a ScrollArea. Dialog does this for its form.
 - Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
@@ -42,7 +42,7 @@
 - ListEmpty: only padded and left-aligned, so what you give it is laid out and styled as you write it, where it was centred in small muted text, e.g. an icon, a heading, a line and a Button in a Stack. For the old look, left-aligned, wrap it in `<Text size="small" tone="muted">`.
 - Stack: `breakpoint` is now `responsive`, a boolean, as only `"sm"` was of use: `breakpoint="sm"` is now `responsive`, and `"md"` and `"lg"` are gone.
 - Bullets and Numbers are one component, Points: `<Bullets>` is now `<Points>`, and `<Numbers>` is `<Points ordered>`.
-- Notice: `bleed` is gone: a Table, List, Code or Editor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
+- Notice: `bleed` is gone: a Table, List, Code, Viewer or Editor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
 - Select: `triggerClass` and `pickerClass` are gone. A custom `trigger` is drawn as it's written, in an unstyled box, and hovered with `group-hover:`; `side="above"` opens its options above it. Calendar's month and year are small ghost Buttons.
 - TableEditor: `columns` are definitions, as a Table's, `{ label, cell, width?, sort? }`, where they were a grid template; `headings` and `children` are gone. `<TableEditor columns="1fr 5rem" headings={["Item", "Qty"]}>{(row, set, i) => <><Input …/><Input …/></>}</TableEditor>` is now `<TableEditor columns={[{ label: "Item", cell: (row, set, i) => <Input …/> }, { label: "Qty", width: "5rem", cell: … }]} />`. `EditorHeading` is now `EditorColumn`.
 
@@ -52,7 +52,7 @@
 - Editor: a field like the rest, with `hideLabel`, `optional`, `hint`, `error` and `disabled`, around any number of CodeEditors and RichEditors, on a tab each, e.g. for a file each, or one text formatted and as its source. An error or a change left to resolve on any tab stops its form being submitted, where only the one shown did. They keep their own `value`, and it keeps which is shown, when they aren't given. CodeEditor has a `placeholder`.
 - `toComark(json)` writes a RichEditor's `json` as Comark, Markdown with components, e.g. `::callout{tone="info"}`, and `fromComark(text, components)` reads it back. What a RichEditor can't hold, e.g. a table or front matter, is kept as its source. `@dragonwocky/float/comark` has both alone, for a server.
 - Comark: draws text written in Comark, or any Markdown, as a RichEditor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
-- EditorView: a tab of an Editor that's only looked at, e.g. a Comark of what's written on another, or a Code, which is drawn without its own frame there. Code's `files` can have `content` too, shown on their tab in place of the code.
+- Viewer: files to read in one frame, on a tab each, with `tab`, `setTab`, `toolbar` and `actions`. Its children are Codes, with an `icon` before their `name`, e.g. a tool's logo, and ViewerTabs of anything else, e.g. a Comark. An Editor takes them too, beside what's edited.
 - Empty: why there's nothing to show and what to do about it, e.g. no results, a 404 or an error, with a `title`, and a large `icon`, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.
@@ -165,7 +165,7 @@
 
 ### Fixed
 
-- Form: a TableEditor, Table, List, Code or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
+- Form: a TableEditor, Table, List, Code, Viewer or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
 - Menu: its items don't submit the form they're in.
 - Code, CodeEditor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
 - Shell: iOS no longer zooms in on a field as it's focused, e.g. a Palette's as it opens. People can still pinch to zoom, there and on Android.
@@ -174,7 +174,7 @@
 - TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. Rows off screen aren't laid out until they're scrolled to. A column's `width` can't be sized by what's in it, e.g. `auto`.
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
-- Code, CodeEditor: without a filename, the copy button is centred on the first line, where it sat 2px above it.
+- Code, CodeEditor: without a name, the copy button is centred on the first line, where it sat 2px above it.
 - Code, CodeEditor: a mark named as a token, e.g. `class`, draws over that token, where it took the token's priority and could vanish under it, e.g. inside a string.
 - CodeEditor: a lone `=======` line isn't a change left unresolved, so Markdown with a heading underlined by one can be saved; a stray `>>>>>>>` still is.
 - FileDrop: `variant="compact"` is 40px tall and padded 16px, as a field is, where it was 32px.

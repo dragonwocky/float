@@ -1,35 +1,38 @@
-import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
+import { GitDiffIcon } from "@solar-icons/solid-v2/bold/git-diff";
+import { createEffect, createMemo, createSignal, For, Show, useContext } from "solid-js";
 
 import {
   CodeBody,
   codePadding,
   createWarnings,
-  fileOf,
-  Frame,
   levelled,
   mono,
   paintCode,
   type CodeProps,
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
+import { asChild, Frame, type Tab, type TabProps } from "../frame";
 import { useLocale } from "../locale";
-import InCode from "./InCode";
+import type { Class } from "../types";
+import Button from "./Button";
+import Icon from "./Icon";
+import InViewer from "./InViewer";
 import ScrollArea from "./ScrollArea";
 
-// a block of code, highlighted, with a button to copy it
+// a block of code, highlighted, with a button to copy it; alone, or a child of a Viewer or an Editor
 export default function Code(
-  props: CodeProps & {
-    value: string;
-    // when given, a button toggles an inline diff against this earlier version
-    diff?: string;
-  },
+  props: CodeProps
+    & TabProps & {
+      value: string;
+      // when given, a button toggles an inline diff against this earlier version
+      diff?: string;
+      // when it's alone
+      class?: Class;
+    },
 ) {
   const words = useLocale();
   let $code: HTMLElement | undefined;
-  const file = () => fileOf(props.files, props.filename),
-    content = createMemo(() => !!file()?.content),
-    [compared, setComparing] = createSignal(false),
-    comparing = () => compared() && !content(),
+  const [comparing, setComparing] = createSignal(false),
     // shown as an empty line, as a pre would hide it
     trailingNewline = () => props.value.endsWith("\n"),
     warnings = createWarnings(
@@ -47,134 +50,134 @@ export default function Code(
       marks: () => props.marks,
     }),
     lines = createMemo(() => (comparing() ? shown.lines() : currentLines()));
-  createEffect(
-    () =>
-      [
-        comparing(),
-        props.value,
-        warnings.warnings(),
-        props.lang,
-        props.languages,
-        props.marks,
-        content(),
-      ] as const,
-    ([isComparing, code, found, lang, languages, marks, content]) => {
-      if (isComparing || content) return;
-      const node = $code?.firstChild;
-      if (!(node instanceof Text)) return;
-      // no dots, as it's read and copied rather than indented
-      const painted = paintCode(node, code, {
-        lang,
-        languages,
-        marks,
-        warnings: found,
-        dots: false,
-      });
-      warnings.setRanges(painted.ranges);
-      return painted.clear;
-    },
-  );
-  return (
-    <Frame
-      files={props.files}
-      filename={props.filename}
-      setFilename={props.setFilename}
-      class={props.class}
-      // what's shown: each line marked kept, removed or added, as a unified diff's are
-      copyText={
-        comparing()
-          ? (shown
-              .changes()
-              ?.map((line) => `${line.sign}${line.text}`)
-              .join("\n") ?? props.value)
-          : // what's drawn in place of the code may have no text of its own
-            content() && !props.value
-            ? undefined
-            : props.value
-      }
-      comparing={comparing()}
-      onCompare={
-        props.diff === undefined || content() ? undefined : () => setComparing((value) => !value)
-      }
-    >
-      {(copy) => (
-        // by name, as its files are new objects each time they're read
+
+  // only while it's shown, as its effect is the code's
+  const view: Tab["view"] = (within) => {
+    createEffect(
+      () =>
+        [
+          comparing(),
+          props.value,
+          warnings.warnings(),
+          props.lang,
+          props.languages,
+          props.marks,
+        ] as const,
+      ([isComparing, code, found, lang, languages, marks]) => {
+        if (isComparing) return;
+        const node = $code?.firstChild;
+        if (!(node instanceof Text)) return;
+        // no dots, as it's read and copied rather than indented
+        const painted = paintCode(node, code, {
+          lang,
+          languages,
+          marks,
+          warnings: found,
+          dots: false,
+        });
+        warnings.setRanges(painted.ranges);
+        return painted.clear;
+      },
+    );
+    return (
+      <CodeBody
+        lineNumbers={props.lineNumbers}
+        lines={lines()}
+        // in the version each line is from, so a removed line and the one added in its place share one
+        numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}
+        warnings={warnings}
+        comparing={comparing()}
+        copy={within.copy}
+      >
         <Show
-          when={content() && props.filename}
-          keyed
+          when={!comparing()}
           fallback={
-            <CodeBody
-              lineNumbers={props.lineNumbers}
-              lines={lines()}
-              // in the version each line is from, so a removed line and the one added in its place share one
-              numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}
-              warnings={warnings}
-              comparing={comparing()}
-              copy={copy}
+            <ScrollArea
+              orientation="horizontal"
+              tabindex="0"
+              class="rounded-[inherit]"
+              data-code
+              viewport="focus-visible:outline-none"
             >
-              <Show
-                when={!comparing()}
-                fallback={
-                  <ScrollArea
-                    orientation="horizontal"
-                    tabindex="0"
-                    class="rounded-[inherit]"
-                    data-code
-                    viewport="focus-visible:outline-none"
-                  >
-                    <pre class={[mono, codePadding(props)]}>
-                      <For
-                        each={shown.rows()}
-                        fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
-                      >
-                        {(row) => (
-                          <DiffLineView
-                            line={row.line}
-                            lang={props.lang}
-                            languages={props.languages}
-                            marks={row.marks}
-                          />
-                        )}
-                      </For>
-                    </pre>
-                  </ScrollArea>
-                }
-              >
-                {/* focusable, so it scrolls with the keyboard */}
-                <ScrollArea
-                  orientation="horizontal"
-                  tabindex="0"
-                  aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
-                  onScroll={warnings.hide}
-                  class="rounded-[inherit]"
-                  data-code
-                  viewport="focus-visible:outline-none"
+              <pre class={[mono, codePadding(props)]}>
+                <For
+                  each={shown.rows()}
+                  fallback={<span class="text-fl-muted">{words.tooMuchChanged}</span>}
                 >
-                  <pre
-                    onPointerMove={(event) =>
-                      warnings.sync(warnings.underPointer(event.clientX, event.clientY))
-                    }
-                    onPointerLeave={warnings.hideSoon}
-                    class={[mono, codePadding(props)]}
-                  >
-                    <code
-                      ref={(el) => ($code = el)}
-                      class={
-                        trailingNewline()
-                        && "after:block after:h-6 after:select-none after:content-['']"
-                      }
-                    >
-                      {props.value}
-                    </code>
-                  </pre>
-                </ScrollArea>
-              </Show>
-            </CodeBody>
+                  {(row) => (
+                    <DiffLineView
+                      line={row.line}
+                      lang={props.lang}
+                      languages={props.languages}
+                      marks={row.marks}
+                    />
+                  )}
+                </For>
+              </pre>
+            </ScrollArea>
           }
         >
-          <InCode value={true}>{untrack(() => file()?.content?.())}</InCode>
+          {/* focusable, so it scrolls with the keyboard */}
+          <ScrollArea
+            orientation="horizontal"
+            tabindex="0"
+            aria-describedby={warnings.warnings().length ? warnings.hint : undefined}
+            onScroll={warnings.hide}
+            class="rounded-[inherit]"
+            data-code
+            viewport="focus-visible:outline-none"
+          >
+            <pre
+              onPointerMove={(event) =>
+                warnings.sync(warnings.underPointer(event.clientX, event.clientY))
+              }
+              onPointerLeave={warnings.hideSoon}
+              class={[mono, codePadding(props)]}
+            >
+              <code
+                ref={(el) => ($code = el)}
+                class={
+                  trailingNewline() && "after:block after:h-6 after:select-none after:content-['']"
+                }
+              >
+                {props.value}
+              </code>
+            </pre>
+          </ScrollArea>
         </Show>
-      )}
-    </Frame>
-  );
+      </CodeBody>
+    );
+  };
+  const tab: Tab = {
+    get name() {
+      return props.name;
+    },
+    get icon() {
+      return props.icon;
+    },
+    // what's shown: each line marked kept, removed or added, as a unified diff's are
+    text: () =>
+      (comparing()
+        ? shown
+            .changes()
+            ?.map((line) => `${line.sign}${line.text}`)
+            .join("\n")
+        : undefined) ?? props.value,
+    copyLabel: () => (comparing() ? words.copyDiff : undefined),
+    toolbar: () =>
+      props.diff === undefined ? undefined : (
+        <Button
+          size="small"
+          label={comparing() ? words.hideDiff : words.showDiff}
+          pressed={comparing()}
+          onClick={() => setComparing((value) => !value)}
+        >
+          <Icon>
+            <GitDiffIcon />
+          </Icon>
+        </Button>
+      ),
+    view,
+  };
+  return useContext(InViewer) === "child" ? asChild(tab) : <Frame tab={tab} class={props.class} />;
 }

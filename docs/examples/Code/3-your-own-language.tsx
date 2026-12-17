@@ -16,7 +16,7 @@ export default function YourOwnLanguage() {
     <Code
       lang="env"
       languages={languages}
-      filename=".env"
+      name=".env"
       value={"# where the app is served\nAPP_URL=https://example.com\nLOG_LEVEL=info"}
     />
   );

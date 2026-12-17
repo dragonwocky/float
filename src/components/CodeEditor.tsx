@@ -15,21 +15,21 @@ import {
   type Marked,
   type Warning,
 } from "../code";
+import { asChild, fieldOf, type Tab, type TabProps } from "../frame";
 import type { Mark } from "../highlight";
 import { useLocale } from "../locale";
 import Button from "./Button";
-import { asChild, type EditorField, type EditorTabProps } from "./Editor";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
-type CodeFieldProps = Omit<CodeProps, "filename" | "setFilename" | "files" | "class"> & {
+type CodeFieldProps = CodeProps & {
   value?: string;
   setValue?: (value: string) => void;
   placeholder?: string;
 };
 
 // text as it's written, in an Editor, highlighted as it's typed
-export default function CodeEditor(props: EditorTabProps & CodeFieldProps) {
+export default function CodeEditor(props: TabProps & CodeFieldProps) {
   const code = createCodeField(props);
   return asChild({
     get name() {
@@ -154,7 +154,8 @@ function createCodeField(props: CodeFieldProps) {
     ) : undefined;
 
   // only while its tab's shown, as its effects are the textarea's
-  const view = (field: EditorField) => {
+  const view: Tab["view"] = (within) => {
+    const field = fieldOf(within);
     createEffect(
       () => invalid(),
       (message) => $textarea?.setCustomValidity(message),
@@ -211,7 +212,7 @@ function createCodeField(props: CodeFieldProps) {
         lineNumbers={props.lineNumbers}
         lines={lines()}
         warnings={warnings}
-        copy={field.copy}
+        copy={within.copy}
       >
         {/* the box scrolls across, rather than the textarea, which grows to fit what's typed */}
         <ScrollArea

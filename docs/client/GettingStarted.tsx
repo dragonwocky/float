@@ -1,5 +1,5 @@
-import { Code, Heading, Stack, Text } from "@dragonwocky/float";
-import { createSignal } from "solid-js";
+import { Code, Heading, Stack, Text, Viewer } from "@dragonwocky/float";
+import { For } from "solid-js";
 
 const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @solar-icons/solid-v2
 pnpm add -D vite @solidjs/vite-plugin @tailwindcss/vite typescript`;
@@ -75,7 +75,6 @@ render(
 };
 
 export default function GettingStarted() {
-  const [filename, setFilename] = createSignal("vite.config.ts");
   return (
     <Stack gap="section">
       <section>
@@ -98,13 +97,11 @@ export default function GettingStarted() {
               Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
               styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
             </Text>
-            <Code
-              files={Object.keys(files).map((name) => ({ name }))}
-              filename={filename()}
-              setFilename={setFilename}
-              lang={files[filename()].lang}
-              value={files[filename()].code}
-            />
+            <Viewer>
+              <For each={Object.entries(files)}>
+                {([name, file]) => <Code name={name} lang={file.lang} value={file.code} />}
+              </For>
+            </Viewer>
           </Stack>
         </Stack>
       </section>
