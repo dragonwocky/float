@@ -1,4 +1,4 @@
-import { CodeEditor, Comark, type EditorComponents, Notice, RichEditor } from "@dragonwocky/float";
+import { Editor, Comark, type EditorComponents, Notice } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 const components: EditorComponents = {
@@ -19,7 +19,7 @@ const components: EditorComponents = {
   },
 };
 
-export default function RichTextAndItsSource() {
+export default function FormattedTextAndItsSource() {
   const [post, setPost] = createSignal(`---
 title: Release notes
 ---
@@ -35,29 +35,19 @@ Node 20 is no longer supported.
 | Plan | Builds |
 | ---- | -----: |
 | Free |    500 |
-`),
-    [filename, setFilename] = createSignal("Write");
+`);
   return (
-    <CodeEditor
+    <Editor
       label="Post"
       files={[
-        {
-          name: "Write",
-          content: () => (
-            <RichEditor label="Post" comark={post()} setComark={setPost} components={components} />
-          ),
-        },
+        { name: "Write", mode: "rich" },
         { name: "post.md" },
-        {
-          name: "Preview",
-          content: () => <Comark value={post()} components={components} />,
-        },
+        { name: "Preview", content: () => <Comark value={post()} components={components} /> },
       ]}
-      filename={filename()}
-      setFilename={setFilename}
       lang="md"
       value={post()}
       setValue={setPost}
+      components={components}
     />
   );
 }

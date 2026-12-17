@@ -1,7 +1,7 @@
 // needs no DOM, Solid or TipTap, so a server can use it
 import type { EditorComponent, EditorComponents, EditorProp } from "./rich";
 
-// a RichEditor's value: TipTap's JSON. a component is a node of its name, its props as attrs
+// an Editor's `json`: TipTap's. a component is a node of its name, its props as attrs
 type RichText = {
   type: string;
   attrs?: Record<string, any>;
@@ -10,7 +10,7 @@ type RichText = {
   text?: string;
 };
 
-// a RichEditor's value as Comark: Markdown, with components as `::name{props}`. what Markdown
+// an Editor's `json` as Comark: Markdown, with components as `::name{props}`. what Markdown
 // can't hold is left out, e.g. empty paragraphs
 const toComark = (doc: RichText) =>
   [doc.attrs?.frontmatter, blocks(doc.content ?? [], 2)].filter(Boolean).join("\n\n");
@@ -336,7 +336,7 @@ const only = (attrs: Record<string, any>, ...allowed: string[]) =>
 const textOf = (node: Tree): string =>
   typeof node === "string" ? node : (node.slice(2) as Tree[]).map(textOf).join("");
 
-// what's in a line, or undefined if a RichEditor can't hold all of it
+// what's in a line, or undefined if an Editor can't hold all of it
 const readInline = (
   nodes: Tree[],
   components: EditorComponents,
@@ -406,7 +406,7 @@ const readBlocks = (nodes: Tree[], components: EditorComponents) => {
   return out;
 };
 
-// a block, or undefined if a RichEditor can't hold all of it
+// a block, or undefined if an Editor can't hold all of it
 const readBlock = (node: Tree, components: EditorComponents): RichText | undefined => {
   if (typeof node === "string" || node[0] === null) return;
   const [tag, attrs, ...children] = node;
@@ -501,7 +501,7 @@ const DEFINITION = /^[\s>*+\-\d.)]*(\[[^\]]+\]:\s*\S.*?)\s*$/;
 
 const FRONTMATTER = /^---[ \t]*\n(?:[^]*?\n)?---[ \t]*(?=\n|$)/;
 
-// text as a RichEditor's value. components are the ones it's edited with: a block that has any
+// text as an Editor's `json`. components are the ones it's edited with: a block that has any
 // other, or that it can't hold, e.g. a table, is kept as it's written, as a comark node, which
 // toComark writes back
 const fromComark = async (given: string, components: EditorComponents = {}): Promise<RichText> => {

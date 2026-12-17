@@ -4,10 +4,10 @@ import {
   CodeFrame,
   codePadding,
   createWarnings,
+  fileOf,
   levelled,
   mono,
   paintCode,
-  showsContent,
   type CodeProps,
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
@@ -24,7 +24,7 @@ export default function Code(
 ) {
   const words = useLocale();
   let $code: HTMLElement | undefined;
-  const content = createMemo(() => showsContent(props)),
+  const content = createMemo(() => !!fileOf(props.files, props.filename)?.content),
     [comparing, setComparing] = createSignal(false),
     // shown as an empty line, as a pre would hide it
     trailingNewline = () => props.value.endsWith("\n"),
@@ -74,7 +74,7 @@ export default function Code(
     <CodeFrame
       {...props}
       code={props.value}
-      content={content()}
+      content={fileOf(props.files, props.filename)?.content}
       lines={lines()}
       // in the version each line is from, so a removed line and the one added in its place share one
       numbers={comparing() ? shown.changes()?.map((line) => line.index + 1) : undefined}

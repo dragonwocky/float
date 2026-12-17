@@ -89,7 +89,7 @@ const english = {
   zoomOut: "Zoom out",
   zoomIn: "Zoom in",
   zoomable: (label: string) => `${label}, zoomable`,
-  // Code, CodeEditor
+  // Code, Editor
   copy: "Copy",
   copyDiff: "Copy diff",
   copied: "Copied",
@@ -103,11 +103,11 @@ const english = {
     "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
   keepAbove: "Keep the lines above =======",
   keepBelow: "Keep the lines below =======",
-  // why a CodeEditor's form can't be submitted
+  // why an Editor's form can't be submitted
   resolveFirst: (count: number) =>
     `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.`,
   fixFirst: (count: number) => `Fix ${count === 1 ? "the error" : `all ${count} errors`} first.`,
-  // RichEditor
+  // an Editor's formatted text
   formatting: "Formatting",
   textStyle: "Text style",
   paragraph: "Text",

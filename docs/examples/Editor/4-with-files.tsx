@@ -1,4 +1,4 @@
-import { CodeEditor } from "@dragonwocky/float";
+import { Editor } from "@dragonwocky/float";
 import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
 import { createSignal } from "solid-js";
 
@@ -9,8 +9,9 @@ export default function WithFiles() {
     }),
     [filename, setFilename] = createSignal("index.html");
   return (
-    <CodeEditor
+    <Editor
       label={filename()}
+      hideLabel
       files={[
         { name: "index.html", icon: <img src="/client/float.svg" alt="" /> },
         { name: "style.css", icon: <PaletteIcon /> },

@@ -4,7 +4,8 @@
 
 ### Breaking
 
-- Code, CodeEditor: `files` are `{ name, icon }`, where they were names, so a tab can show an icon before its name, e.g. its tool's logo. `files={["compose.yaml"]}` is now `files={[{ name: "compose.yaml" }]}`.
+- CodeEditor is now Editor, as it edits formatted text too. Its `label` is shown above it, as any field's is; add `hideLabel` where its filename says what it is. `<CodeEditor label="compose.yaml" … />` is now `<Editor label="compose.yaml" hideLabel … />`.
+- Code, Editor: `files` are `{ name, icon }`, where they were names, so a tab can show an icon before its name, e.g. its tool's logo. `files={["compose.yaml"]}` is now `files={[{ name: "compose.yaml" }]}`.
 - Icons are Solar's, in its bold style with linear chevrons, from `@solar-icons/solid-v2`, where they were Lucide's: `@lucide/solid` is no longer a dependency, so install it yourself if you import it. Solar's are recommended for your own, e.g. `import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier"`; an em-sized one is its text's size, as float sets `--solar-size` to `1em`.
 - Notice: announced only with `live`, where every one was a status, or an alert for danger, even when it was there from the start. Give `live` to one that appears in answer to something, e.g. a failed sync.
 - Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.
@@ -13,7 +14,7 @@
 - An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
 - Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog.
 - Switch: across its field, with the switch at the right of its label and hint.
-- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, CodeEditor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
+- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Editor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
 - Modal no longer scrolls: it's a column that shrinks to the window, so put what may not fit in a ScrollArea. Dialog does this for its form.
 - Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
@@ -22,7 +23,7 @@
 - A component's parts are named for it, and documented on pages of their own: List's `Row` and `Empty` are `ListRow` and `ListEmpty`, Sidebar's `Group` and `Item` are `SidebarGroup` and `SidebarItem`, Canvas's `Layer` is `CanvasLayer`, and Surface's `Inner` is `SurfaceInner`, as AvatarGroup and MenuGroup are already. Each is importable from its own path too, e.g. `@dragonwocky/float/ListRow`, where it was `@dragonwocky/float/List/Row`.
 - Profile is static: its `href`, `onClick`, `target` and menu `children` are gone. Put it in a Button, e.g. `<Button href="/account"><Profile … /></Button>`, or in a Menu's MenuTrigger for a menu. Collapsed in the Sidebar it no longer has a tooltip of their name.
 - Secret is only what's shown: a value read, not edited, to reveal. Its field is SecretInput, where `setValue` is optional, as on Input: without it, it keeps what's typed itself, where a Secret without `setValue` was read-only. `<Secret label value setValue>` is now `<SecretInput label value setValue>`; a read-only `<Secret label value>` stays as it is, and takes only `label`, `value`, `revealed`, `setRevealed` and `class`. `revealable` is gone, on both: give `revealed` without `setRevealed` for no button, e.g. `revealed={false}` for a SecretInput shown only while it's focused.
-- Code: `code` is now `value`, as on CodeEditor.
+- Code: `code` is now `value`, as on Editor.
 - Progress: `tone` is gone; it's always the accent. Say how a task went beside it, e.g. in a Notice or a toast.
 - Field: `group` and `disabled` are gone. For several controls under one name, use a Fieldset, whose legend is a heading, apart from its fields' labels: `<Field group label="Notify me by">{() => …}</Field>` is now `<Fieldset label="Notify me by">…</Fieldset>`, with its controls as children, which no longer get a `control` to spread. Its hint is under its legend.
 
@@ -32,7 +33,7 @@
 - Button and Menu: `accent` is now `variant="accent"`, on the Button, or a Menu's MenuTrigger.
 - Menu: it's made of parts, a MenuTrigger, the Button that opens it, then its MenuItems, so `label`, `variant`, `size` and `class` are gone from Menu: set them on the MenuTrigger, which takes a Button's props. `<Menu items={items} label="More">` is now `<Menu><MenuTrigger label="More">…</MenuTrigger><MenuItems>…</MenuItems></Menu>`. `items` is gone, with its entry objects and the `MenuItem` type: give Buttons, e.g. `<Button href="/settings">` for a link or `variant="danger"`, a `<Separator />` where `"separator"` was, and a `<MenuGroup label>` around a named group, as MenuItems' children.
 - Table: `empty` is gone: give it a TableEmpty, as a List takes a ListEmpty. `<Table … empty="No deployments yet." />` is now `<Table …><TableEmpty><Text size="small" tone="muted">No deployments yet.</Text></TableEmpty></Table>`, left-aligned; a TableEmpty only pads what it's given, as a ListEmpty does.
-- Code: `showTrailingNewline` is gone, as a trailing newline always shows as an empty line. `renderSpaces` is gone from Code and CodeEditor: Code never shows spaces as dots, as it's read and copied, and CodeEditor always does, as indentation is edited there. The `Info` type is gone: `infos` are `Warning`s.
+- Code: `showTrailingNewline` is gone, as a trailing newline always shows as an empty line. `renderSpaces` is gone from Code and Editor: Code never shows spaces as dots, as it's read and copied, and Editor always does, as indentation is edited there. The `Info` type is gone: `infos` are `Warning`s.
 - Select: `searchable` and `fullWidth` are gone. Past a dozen options, typing filters them; fewer jump to what's typed, as a native select does. It's as wide as its options; set a width with `class`.
 - Stack: `breakpoint="none"` and `align="baseline"` are gone; leave `breakpoint` out to keep a stack across.
 - Page: `restore` is gone: it always scrolls back to where it was, going back and forward, or to the `#hash` it's opened at.
@@ -41,17 +42,17 @@
 - ListEmpty: only padded and left-aligned, so what you give it is laid out and styled as you write it, where it was centred in small muted text, e.g. an icon, a heading, a line and a Button in a Stack. For the old look, left-aligned, wrap it in `<Text size="small" tone="muted">`.
 - Stack: `breakpoint` is now `responsive`, a boolean, as only `"sm"` was of use: `breakpoint="sm"` is now `responsive`, and `"md"` and `"lg"` are gone.
 - Bullets and Numbers are one component, Points: `<Bullets>` is now `<Points>`, and `<Numbers>` is `<Points ordered>`.
-- Notice: `bleed` is gone: a Table, List, Code or CodeEditor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
+- Notice: `bleed` is gone: a Table, List, Code or Editor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
 - Select: `triggerClass` and `pickerClass` are gone. A custom `trigger` is drawn as it's written, in an unstyled box, and hovered with `group-hover:`; `side="above"` opens its options above it. Calendar's month and year are small ghost Buttons.
 - TableEditor: `columns` are definitions, as a Table's, `{ label, cell, width?, sort? }`, where they were a grid template; `headings` and `children` are gone. `<TableEditor columns="1fr 5rem" headings={["Item", "Qty"]}>{(row, set, i) => <><Input …/><Input …/></>}</TableEditor>` is now `<TableEditor columns={[{ label: "Item", cell: (row, set, i) => <Input …/> }, { label: "Qty", width: "5rem", cell: … }]} />`. `EditorHeading` is now `EditorColumn`.
 
 ### Added
 
-- RichEditor: a field for formatted text, with headings, lists, quotes, code, links, images and an app's own `components`, each edited in place, or through a dialog made from its `props`. It's TipTap, which is now a dependency, left out of an app that doesn't use it. Its `value` is TipTap's JSON.
-- `toComark(value)` writes a RichEditor's value as Comark, Markdown with components, e.g. `::callout{tone="info"}`, and `fromComark(text, components)` reads it back. What a RichEditor can't hold, e.g. a table or front matter, is kept as its source. `@dragonwocky/float/comark` has both alone, for a server.
-- Comark: draws text written in Comark, or any Markdown, as a RichEditor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
-- RichEditor: `comark` and `setComark`, to edit text in Comark in place of `value`. It's left as it was written until it's edited.
-- Code and CodeEditor: a file's `content`, shown on its tab in place of the code, e.g. a RichEditor on one tab, its source on another and a Comark on a third.
+- Editor: formatted text too, with `mode="rich"`, on all of it or on one of its `files`: headings, lists, quotes, code, links, images and an app's own `components`, each edited in place, or through a dialog made from its `props`. Its `value` is text in Comark, left as it was written until it's edited, so one tab can edit it formatted, another its source, and a third show a Comark of it; or give it `json`, TipTap's, in place of `value`. TipTap is now a dependency, loaded when formatted text is first shown.
+- Editor: a field like the rest, with `hideLabel`, `optional`, `hint`, `error`, `placeholder` and `disabled`. It keeps its own `value`, and which of its `files` is shown, when they aren't given.
+- `toComark(json)` writes an Editor's `json` as Comark, Markdown with components, e.g. `::callout{tone="info"}`, and `fromComark(text, components)` reads it back. What an Editor can't hold, e.g. a table or front matter, is kept as its source. `@dragonwocky/float/comark` has both alone, for a server.
+- Comark: draws text written in Comark, or any Markdown, as an Editor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
+- Code and Editor: a file's `content`, shown on its tab in place of the code, e.g. a Comark of it.
 - Empty: why there's nothing to show and what to do about it, e.g. no results, a 404 or an error, with a `title`, and a large `icon`, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.
@@ -165,16 +166,16 @@
 ### Fixed
 
 - Menu: its items don't submit the form they're in.
-- Code, CodeEditor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
+- Code, Editor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
 - Shell: iOS no longer zooms in on a field as it's focused, e.g. a Palette's as it opens. People can still pinch to zoom, there and on Android.
 - Sidebar: on a narrow window's bar, the theme's button is as wide as the others in Safari, so it's as close to those beside it.
 - ControlGroup and Section: they find their last member, or section, without `:has()` on what follows it, which made the browser restyle and lay out everything near them on each change, e.g. 300ms a keystroke beside a TableEditor of 2,000 rows.
 - TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. Rows off screen aren't laid out until they're scrolled to. A column's `width` can't be sized by what's in it, e.g. `auto`.
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
-- Code, CodeEditor: without a filename, the copy button is centred on the first line, where it sat 2px above it.
-- Code, CodeEditor: a mark named as a token, e.g. `class`, draws over that token, where it took the token's priority and could vanish under it, e.g. inside a string.
-- CodeEditor: a lone `=======` line isn't a change left unresolved, so Markdown with a heading underlined by one can be saved; a stray `>>>>>>>` still is.
+- Code, Editor: without a filename, the copy button is centred on the first line, where it sat 2px above it.
+- Code, Editor: a mark named as a token, e.g. `class`, draws over that token, where it took the token's priority and could vanish under it, e.g. inside a string.
+- Editor: a lone `=======` line isn't a change left unresolved, so Markdown with a heading underlined by one can be saved; a stray `>>>>>>>` still is.
 - FileDrop: `variant="compact"` is 40px tall and padded 16px, as a field is, where it was 32px.
 - Calendar, Date, DateRange: today is worked out as they're drawn, so a page left open past midnight moves on.
 - Dot: a label's tooltip stays open while it's hovered, so the pointer can move onto it.

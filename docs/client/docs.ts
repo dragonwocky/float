@@ -77,15 +77,7 @@ const order: string[][] = (
     ],
     ["Form", "Field", "Fieldset", "Input", "Textarea", ["Secret", "SecretInput"], "Search"],
     ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
-    [
-      ["Date", "DateRange"],
-      "Calendar",
-      "Time",
-      "FileDrop",
-      "CodeEditor",
-      "RichEditor",
-      "TableEditor",
-    ],
+    [["Date", "DateRange"], "Calendar", "Time", "FileDrop", "Editor", "TableEditor"],
     ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
     ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
     [["toComark", "fromComark"], "locale", "motion", "router", "scheme", "shortcuts"],
@@ -105,7 +97,7 @@ const named = Object.fromEntries(
   examples = (dir: string): Example[] =>
     Object.keys(rendered)
       .filter((path) => path.split("/").at(-2) === dir)
-      .sort()
+      .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
       .map((path) => ({
         dir,
         name: nameOf(path),

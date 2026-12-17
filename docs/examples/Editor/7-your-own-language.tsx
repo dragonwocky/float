@@ -1,4 +1,4 @@
-import { CodeEditor } from "@dragonwocky/float";
+import { Editor } from "@dragonwocky/float";
 import type { ShjLanguages } from "rangi";
 import { createSignal } from "solid-js";
 
@@ -16,8 +16,9 @@ const languages: ShjLanguages = {
 export default function YourOwnLanguage() {
   const [vars, setVars] = createSignal("# where the app is served\nAPP_URL=https://example.com\n");
   return (
-    <CodeEditor
-      label=".env"
+    <Editor
+      label="Environment variables"
+      hint="One to a line, as NAME=value."
       lang="env"
       languages={languages}
       value={vars()}

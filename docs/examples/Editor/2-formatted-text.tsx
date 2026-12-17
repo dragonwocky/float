@@ -1,10 +1,11 @@
-import { RichEditor, type RichText } from "@dragonwocky/float";
+import { Editor } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
-export default function AMessage() {
-  const [message, setMessage] = createSignal<RichText>();
+export default function FormattedText() {
+  const [message, setMessage] = createSignal("");
   return (
-    <RichEditor
+    <Editor
+      mode="rich"
       label="Message"
       placeholder="Write to your team"
       hint="Type # for a heading, - for a list or > for a quote."

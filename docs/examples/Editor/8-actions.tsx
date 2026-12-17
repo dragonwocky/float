@@ -1,4 +1,4 @@
-import { Button, CodeEditor, Icon, Input, Stack } from "@dragonwocky/float";
+import { Button, Editor, Icon, Input, Stack } from "@dragonwocky/float";
 import { BracesIcon } from "@solar-icons/solid-v2/bold/braces";
 import { createSignal } from "solid-js";
 
@@ -7,8 +7,9 @@ export default function Actions() {
     [version, setVersion] = createSignal("1.1.1");
 
   return (
-    <CodeEditor
+    <Editor
       label="service.json"
+      hideLabel
       filename="service.json"
       lang="json"
       value={code()}

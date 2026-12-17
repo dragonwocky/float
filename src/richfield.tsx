@@ -15,35 +15,23 @@ import { Editor } from "@tiptap/core";
 import { isAllowedUri } from "@tiptap/extension-link";
 import type { Node as EditorNode } from "@tiptap/pm/model";
 import { NodeSelection, Selection } from "@tiptap/pm/state";
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  For,
-  getOwner,
-  omit,
-  Show,
-  untrack,
-  useContext,
-} from "solid-js";
+import { createEffect, createMemo, createSignal, For, getOwner, Show, untrack } from "solid-js";
 
-import { fromComark, toComark, type RichText } from "../comark";
-import { useLocale } from "../locale";
-import { extensions, type EditorComponent, type EditorComponents, type EditorProp } from "../rich";
-import { alt, mod } from "../shortcuts";
-import { inputClass, richClass } from "../styles";
-import type { Class } from "../types";
-import Button from "./Button";
-import Dialog from "./Dialog";
-import Field, { type Control, type FieldProps } from "./Field";
-import FileDrop from "./FileDrop";
-import Icon from "./Icon";
-import InCode from "./InCode";
-import Input from "./Input";
-import Menu, { MenuItems, MenuTrigger } from "./Menu";
-import ScrollArea from "./ScrollArea";
-import Select from "./Select";
-import Switch from "./Switch";
+import { fromComark, toComark, type RichText } from "./comark";
+import Button from "./components/Button";
+import Dialog from "./components/Dialog";
+import type { Control } from "./components/Field";
+import FileDrop from "./components/FileDrop";
+import Icon from "./components/Icon";
+import Input from "./components/Input";
+import Menu, { MenuItems, MenuTrigger } from "./components/Menu";
+import ScrollArea from "./components/ScrollArea";
+import Select from "./components/Select";
+import Switch from "./components/Switch";
+import { useLocale } from "./locale";
+import { extensions, type EditorComponent, type EditorComponents, type EditorProp } from "./rich";
+import { alt, mod } from "./shortcuts";
+import { richClass } from "./styles";
 
 type Attrs = Record<string, any>;
 
@@ -64,43 +52,40 @@ const whole = (href: string) => {
   return /^([\w-]+\.)+[a-z]{2,}([/?#:]|$)/i.test(typed) ? `https://${typed}` : typed;
 };
 
-// formatted text, edited as it's read. in and out as TipTap's JSON, or as text in Comark, so it can
-// be edited as that too
-export default function RichEditor(
-  props: FieldProps & {
-    value?: RichText;
-    setValue?: (value: RichText) => void;
-    // in place of value: the text stays as it was written until it's edited, and what can't be
-    // held as formatted text, e.g. a table, is kept in it as its source
-    comark?: string;
-    setComark?: (comark: string) => void;
-    // the app's own, by the names they have in its value; read once, as the value's made of them
-    components?: EditorComponents;
-    // stores an image, and resolves to its address; without it, images are given by address
-    upload?: (file: File) => Promise<string>;
-    placeholder?: string;
-    disabled?: boolean;
-    class?: Class;
-  },
-) {
+// an Editor's formatted text, edited as it's read; in a module of its own, so TipTap's only loaded
+// once there's some
+export default function RichField(props: {
+  label: string;
+  control: Control;
+  // as Comark: it stays as it was written until it's edited, and what can't be held as formatted
+  // text, e.g. a table, is kept in it as its source
+  text?: string;
+  setText?: (text: string) => void;
+  // in place of text, as TipTap's JSON
+  json?: RichText;
+  setJson?: (json: RichText) => void;
+  // read once, as the value's made of them
+  components?: EditorComponents;
+  upload?: (file: File) => Promise<string>;
+  placeholder?: string;
+  disabled?: boolean;
+}) {
   const words = useLocale(),
     owner = getOwner(),
-    framed = useContext(InCode),
     components = untrack(() => props.components) ?? {};
   let $content!: HTMLDivElement,
-    control!: Control,
     // the value that's shown: the last given in or out
     shown: RichText | undefined,
-    // the Comark that's shown, as it was given, and as what was read from it is written
+    // the text that's shown, as it was given, and as what was read from it is written
     given: string | undefined,
     written: string | undefined,
-    // the Comark last given in or out
+    // the text last given in or out
     text: string | undefined;
   const [editor, setEditor] = createSignal<Editor>(),
     // counts the editor's changes, so what's read from it is read again
     [changes, setChanges] = createSignal(0),
-    // Comark takes a moment to read, and can't be edited before
-    [ready, setReady] = createSignal(untrack(() => props.comark === undefined)),
+    // text takes a moment to read, and can't be edited before
+    [ready, setReady] = createSignal(untrack(() => !props.text?.trim())),
     read = <T,>(from: (editor: Editor) => T) => {
       changes();
       const now = editor();
@@ -111,8 +96,7 @@ export default function RichEditor(
 
   const attributes = (): Record<string, string> => ({
     class: [
-      framed ? "min-h-64 p-4" : "min-h-40 px-[calc(var(--fl-inset)-1px)] py-4",
-      `${richClass.text} outline-none`,
+      `min-h-64 p-4 ${richClass.text} outline-none`,
       "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-offset-2",
       "[&_.ProseMirror-selectednode]:outline-fl-accent [&_.ProseMirror-selectednode]:rounded-md",
       "[&_.ProseMirror-gapcursor]:after:border-fl-fg!",
@@ -120,10 +104,10 @@ export default function RichEditor(
     role: "textbox",
     "aria-multiline": "true",
     // its frame is outlined, as it is for code
-    ...(framed && { "data-code": "" }),
+    "data-code": "",
     "aria-label": props.label,
     ...(props.disabled && { "aria-disabled": "true" }),
-    ...Object.fromEntries(Object.entries({ ...control }).filter(([, value]) => value)),
+    ...Object.fromEntries(Object.entries({ ...props.control }).filter(([, value]) => value)),
   });
 
   // an effect, as onSettled can't draw the components in it
@@ -149,15 +133,15 @@ export default function RichEditor(
           },
           onUpdate: ({ editor }) => {
             shown = valueOf(editor);
-            props.setValue?.(shown);
-            if (!props.setComark) return;
+            props.setJson?.(shown);
+            if (props.text === undefined) return;
             const now = toComark(shown);
             // with every change undone, it's as it was; a file still ends in a new line
             text = now === written ? given! : given!.endsWith("\n") ? `${now}\n` : now;
-            props.setComark(text);
+            props.setText?.(text);
           },
         });
-        load(created, props.value);
+        load(created, props.json);
         setEditor(created);
         created.on("transaction", () => setChanges((count) => count + 1));
         return () => created.destroy();
@@ -190,24 +174,27 @@ export default function RichEditor(
     );
   };
   createEffect(
-    () => [editor(), props.value] as const,
+    () => [editor(), props.json] as const,
     ([into, value]) => {
       if (into && value && value !== shown) load(into, value);
     },
   );
   createEffect(
-    () => [editor(), props.comark] as const,
-    ([into, comark]) => {
-      if (!into || comark === undefined || comark === text) return;
+    () => [editor(), props.text] as const,
+    ([into, now]) => {
+      if (!into || now === undefined || now === text) return;
       let stale = false;
-      text = comark;
-      void fromComark(comark, components).then((value) => {
+      text = now;
+      const read = (value?: RichText) => {
         if (stale) return;
         load(into, value);
-        given = comark;
+        given = now;
         written = toComark(valueOf(into));
         setReady(true);
-      });
+      };
+      // nothing to read, so it needn't load what reads it
+      if (!now.trim()) return read();
+      void fromComark(now, components).then(read);
       return () => void (stale = true);
     },
   );
@@ -365,186 +352,148 @@ export default function RichEditor(
     );
 
   return (
-    <Field {...omit(props, "class")} hideLabel={framed || props.hideLabel}>
-      {(given) => {
-        control = given;
-        return (
-          <div
-            data-bone
-            inert={!ready()}
-            class={[
-              !framed && [
-                inputClass(props.error),
-                "has-[.tiptap:focus-visible]:outline-2 has-[.tiptap:focus-visible]:-outline-offset-1 outline-fl-accent",
-              ],
-              "flex flex-col max-h-160 text-sm",
-              props.disabled && "opacity-50",
-              props.class,
-            ]}
+    <div inert={!ready()} class="flex flex-col max-h-160 text-sm">
+      <div
+        role="toolbar"
+        aria-label={words.formatting}
+        // the text keeps its focus while its buttons are clicked; a menu takes it, for its keys
+        onMouseDown={(event) => {
+          if (!(event.target as Element).closest("[aria-haspopup]")) event.preventDefault();
+        }}
+        class="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 p-2 border-b border-fl-fg/10"
+      >
+        <Menu>
+          <MenuTrigger size="small" disabled={props.disabled} class="w-34 justify-between">
+            {styles().find((style) => style.active())?.label ?? words.comark}
+            <Icon>
+              <AltArrowDownIcon />
+            </Icon>
+          </MenuTrigger>
+          <MenuItems label={words.textStyle}>
+            <For each={styles()}>
+              {(style) => (
+                <Button pressed={style.active()} shortcut={style.shortcut} onClick={style.run}>
+                  {style.label}
+                </Button>
+              )}
+            </For>
+          </MenuItems>
+        </Menu>
+        <div class="flex items-center gap-1">
+          {toggle(words.bold, "bold", [mod, "B"], <TextBoldIcon />, () =>
+            chain().toggleBold().run(),
+          )}
+          {toggle(words.italic, "italic", [mod, "I"], <TextItalicIcon />, () =>
+            chain().toggleItalic().run(),
+          )}
+          {toggle(words.strikethrough, "strike", [mod, "⇧", "S"], <TextCrossIcon />, () =>
+            chain().toggleStrike().run(),
+          )}
+          {toggle(words.code, "code", [mod, "E"], <CodeIcon />, () => chain().toggleCode().run())}
+          <Button
+            size="small"
+            label={words.link}
+            pressed={on("link")}
+            disabled={props.disabled}
+            onClick={editLink}
           >
-            <div
-              role="toolbar"
-              aria-label={words.formatting}
-              // the text keeps its focus while its buttons are clicked; a menu takes it, for its keys
-              onMouseDown={(event) => {
-                if (!(event.target as Element).closest("[aria-haspopup]")) event.preventDefault();
-              }}
-              class="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 p-2 border-b border-fl-fg/10"
-            >
-              <Menu>
-                <MenuTrigger size="small" disabled={props.disabled} class="w-34 justify-between">
-                  {styles().find((style) => style.active())?.label ?? words.comark}
-                  <Icon>
-                    <AltArrowDownIcon />
-                  </Icon>
-                </MenuTrigger>
-                <MenuItems label={words.textStyle}>
-                  <For each={styles()}>
-                    {(style) => (
-                      <Button
-                        pressed={style.active()}
-                        shortcut={style.shortcut}
-                        onClick={style.run}
-                      >
-                        {style.label}
-                      </Button>
-                    )}
-                  </For>
-                </MenuItems>
-              </Menu>
-              <div class="flex items-center gap-1">
-                {toggle(words.bold, "bold", [mod, "B"], <TextBoldIcon />, () =>
-                  chain().toggleBold().run(),
-                )}
-                {toggle(words.italic, "italic", [mod, "I"], <TextItalicIcon />, () =>
-                  chain().toggleItalic().run(),
-                )}
-                {toggle(words.strikethrough, "strike", [mod, "⇧", "S"], <TextCrossIcon />, () =>
-                  chain().toggleStrike().run(),
-                )}
-                {toggle(words.code, "code", [mod, "E"], <CodeIcon />, () =>
-                  chain().toggleCode().run(),
-                )}
+            <Icon>
+              <LinkIcon />
+            </Icon>
+          </Button>
+        </div>
+        <div class="flex items-center gap-1">
+          {toggle(words.bulletedList, "bulletList", [mod, "⇧", "8"], <ListUnorderedIcon />, () =>
+            chain().toggleBulletList().run(),
+          )}
+          {toggle(words.numberedList, "orderedList", [mod, "⇧", "7"], <ListOrderedIcon />, () =>
+            chain().toggleOrderedList().run(),
+          )}
+          {toggle(words.quote, "blockquote", [mod, "⇧", "B"], <QuoteIcon />, () =>
+            chain().toggleBlockquote().run(),
+          )}
+        </div>
+        <Menu>
+          <MenuTrigger size="small" disabled={props.disabled}>
+            <Icon>
+              <AddIcon />
+            </Icon>
+            {words.insert}
+          </MenuTrigger>
+          <MenuItems label={words.insert}>
+            <Button onClick={() => insert("image")}>{words.image}</Button>
+            <Button onClick={() => chain().setHorizontalRule().run()}>{words.divider}</Button>
+            <For each={Object.entries(components)}>
+              {([name, component]) => (
+                <Button onClick={() => insert(name)}>{component.label}</Button>
+              )}
+            </For>
+          </MenuItems>
+        </Menu>
+        <Show when={!props.disabled && current()}>
+          {(found) => {
+            const name = () => found().node.type.name,
+              label = () => settingsOf(name()).label;
+            return (
+              <div class="flex items-center gap-1 ml-auto">
+                <Show when={configurable(name())}>
+                  <Button
+                    size="small"
+                    label={words.edit(label())}
+                    onClick={() => configure(found().node, found().pos)}
+                  >
+                    <Icon>
+                      <PenIcon />
+                    </Icon>
+                  </Button>
+                </Show>
                 <Button
                   size="small"
-                  label={words.link}
-                  pressed={on("link")}
-                  disabled={props.disabled}
-                  onClick={editLink}
+                  label={words.remove(label().toLowerCase())}
+                  onClick={() => {
+                    const { node, pos } = found();
+                    chain()
+                      .deleteRange({ from: pos, to: pos + node.nodeSize })
+                      .run();
+                  }}
                 >
                   <Icon>
-                    <LinkIcon />
+                    <TrashBinMinimalisticIcon />
                   </Icon>
                 </Button>
               </div>
-              <div class="flex items-center gap-1">
-                {toggle(
-                  words.bulletedList,
-                  "bulletList",
-                  [mod, "⇧", "8"],
-                  <ListUnorderedIcon />,
-                  () => chain().toggleBulletList().run(),
-                )}
-                {toggle(
-                  words.numberedList,
-                  "orderedList",
-                  [mod, "⇧", "7"],
-                  <ListOrderedIcon />,
-                  () => chain().toggleOrderedList().run(),
-                )}
-                {toggle(words.quote, "blockquote", [mod, "⇧", "B"], <QuoteIcon />, () =>
-                  chain().toggleBlockquote().run(),
-                )}
-              </div>
-              <Menu>
-                <MenuTrigger size="small" disabled={props.disabled}>
-                  <Icon>
-                    <AddIcon />
-                  </Icon>
-                  {words.insert}
-                </MenuTrigger>
-                <MenuItems label={words.insert}>
-                  <Button onClick={() => insert("image")}>{words.image}</Button>
-                  <Button onClick={() => chain().setHorizontalRule().run()}>{words.divider}</Button>
-                  <For each={Object.entries(components)}>
-                    {([name, component]) => (
-                      <Button onClick={() => insert(name)}>{component.label}</Button>
-                    )}
-                  </For>
-                </MenuItems>
-              </Menu>
-              <Show when={!props.disabled && current()}>
-                {(found) => {
-                  const name = () => found().node.type.name,
-                    label = () => settingsOf(name()).label;
-                  return (
-                    <div class="flex items-center gap-1 ml-auto">
-                      <Show when={configurable(name())}>
-                        <Button
-                          size="small"
-                          label={words.edit(label())}
-                          onClick={() => configure(found().node, found().pos)}
-                        >
-                          <Icon>
-                            <PenIcon />
-                          </Icon>
-                        </Button>
-                      </Show>
-                      <Button
-                        size="small"
-                        label={words.remove(label().toLowerCase())}
-                        onClick={() => {
-                          const { node, pos } = found();
-                          chain()
-                            .deleteRange({ from: pos, to: pos + node.nodeSize })
-                            .run();
-                        }}
-                      >
-                        <Icon>
-                          <TrashBinMinimalisticIcon />
-                        </Icon>
-                      </Button>
-                    </div>
-                  );
-                }}
-              </Show>
-            </div>
-            <ScrollArea class="min-h-0 rounded-b-[inherit]" content="relative">
-              <Show
-                when={props.placeholder && ready() && (!editor() || read((now) => now.isEmpty))}
-              >
-                <p
-                  aria-hidden="true"
-                  class={[
-                    "absolute inset-x-0 top-0 py-4 text-sm/relaxed text-fl-subtle pointer-events-none",
-                    framed ? "px-4" : "px-[calc(var(--fl-inset)-1px)]",
-                  ]}
-                >
-                  {props.placeholder}
-                </p>
-              </Show>
-              <div ref={(el) => ($content = el)} />
-            </ScrollArea>
-            {/* its form is in whichever form the editor's in, which mustn't be sent with it */}
-            <div class="contents" onSubmit={(event) => event.stopPropagation()}>
-              {/* a dialog each, so none shows what was typed, or was wrong, in the last */}
-              <Show when={settings()} keyed>
-                {(settings) => (
-                  <SettingsDialog
-                    open={open()}
-                    settings={settings}
-                    onClose={() => {
-                      setOpen(false);
-                      editor()?.view.focus();
-                    }}
-                  />
-                )}
-              </Show>
-            </div>
-          </div>
-        );
-      }}
-    </Field>
+            );
+          }}
+        </Show>
+      </div>
+      <ScrollArea class="min-h-0 rounded-b-[inherit]" content="relative">
+        <Show when={props.placeholder && ready() && (!editor() || read((now) => now.isEmpty))}>
+          <p
+            aria-hidden="true"
+            class="absolute inset-x-0 top-0 p-4 text-sm/relaxed text-fl-subtle pointer-events-none"
+          >
+            {props.placeholder}
+          </p>
+        </Show>
+        <div ref={(el) => ($content = el)} />
+      </ScrollArea>
+      {/* its form is in whichever form the editor's in, which mustn't be sent with it */}
+      <div class="contents" onSubmit={(event) => event.stopPropagation()}>
+        {/* a dialog each, so none shows what was typed, or was wrong, in the last */}
+        <Show when={settings()} keyed>
+          {(settings) => (
+            <SettingsDialog
+              open={open()}
+              settings={settings}
+              onClose={() => {
+                setOpen(false);
+                editor()?.view.focus();
+              }}
+            />
+          )}
+        </Show>
+      </div>
+    </div>
   );
 }
 
@@ -661,5 +610,3 @@ function PropField(props: {
     </Show>
   );
 }
-
-export { type EditorComponent, type EditorComponents, type EditorProp };

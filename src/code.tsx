@@ -14,7 +14,7 @@ import { useLocale } from "./locale";
 import { bleedClass, surfaceClass, tableClass } from "./styles";
 import type { Class } from "./types";
 
-// what Code and CodeEditor share: their frame, gutter, warnings and dots
+// what Code and Editor share: their frame, gutter, warnings and dots
 
 // shown as dots: indentation, trailing spaces and runs, not single spaces between words
 const SPACES = /^ +| {2,}| +$/gm,
@@ -32,6 +32,8 @@ const tones: Record<Level, string> = {
   info: "text-fl-info",
 };
 
+type CodeFile = { name: string; icon?: JSX.Element; content?: () => JSX.Element };
+
 // the props both take, other than the code itself
 type CodeProps = {
   // any language rangi knows, e.g. "tsx"; none leaves it plain
@@ -40,7 +42,7 @@ type CodeProps = {
   languages?: ShjLanguages;
   // coloured over the language's tokens, e.g. variables found by the caller
   marks?: (code: string) => Mark[];
-  // found by the caller, which knows what the code is for. in a CodeEditor, an error stops its form
+  // found by the caller, which knows what the code is for. in an Editor, an error stops its form
   // being submitted; a warning or an info doesn't
   errors?: Warning[];
   warnings?: Warning[];
@@ -51,8 +53,8 @@ type CodeProps = {
   filename?: string;
   // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile;
   // an icon before its name, e.g. its tool's logo
-  // given content, a tab shows that in place of the code, e.g. a RichEditor of the same text
-  files?: { name: string; icon?: JSX.Element; content?: () => JSX.Element }[];
+  // given content, a tab shows that in place of the code, e.g. a Comark of the same text
+  files?: CodeFile[];
   setFilename?: (filename: string) => void;
   class?: Class;
 };
@@ -219,8 +221,10 @@ function CodeFrame(
     // what's copied, when it isn't the code, e.g. a diff's lines
     copyText?: string;
     warnings: ReturnType<typeof createWarnings>;
-    // whether the file's own content is shown, from showsContent
-    content?: boolean;
+    // drawn in place of the code, e.g. the file's own
+    content?: () => JSX.Element;
+    // when it's a field's, as an Editor's is
+    field?: { error?: string; disabled?: boolean };
     comparing?: boolean;
     onCompare?: () => void;
     toolbar?: JSX.Element;
@@ -267,13 +271,16 @@ function CodeFrame(
     // the code's lines share line boxes with its background, so none is trimmed
     <div data-untrimmed class={props.class}>
       <div
+        data-bone={props.field && ""}
         class={[
           "relative text-fl-fg",
           // drawn as a table is, so it runs to a modal form's edges
           surfaceClass({ table: true }),
           bleedClass,
           // the code's focus outlines the card, not its file tabs' or copy button's
-          "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1 outline-fl-accent",
+          "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1",
+          props.field?.error ? "border-fl-danger! outline-fl-danger" : "outline-fl-accent",
+          props.field?.disabled && "opacity-50",
         ]}
       >
         {/* the copy button: in the filename's row, or beside the code without one */}
@@ -334,12 +341,8 @@ function CodeFrame(
           </div>
         </Show>
         {/* by name, as its files are new objects each time they're read */}
-        <Show when={props.content && props.filename} keyed>
-          {(filename) => (
-            <InCode value={true}>
-              {untrack(() => fileOf({ files: props.files, filename })?.content?.())}
-            </InCode>
-          )}
+        <Show when={props.content && (props.filename || "unnamed")} keyed>
+          <InCode value={true}>{untrack(() => props.content?.())}</InCode>
         </Show>
         <Show when={!props.content}>
           <div class="flex rounded-[inherit]">
@@ -390,11 +393,9 @@ function CodeFrame(
   );
 }
 
-const fileOf = (props: Pick<CodeProps, "files" | "filename">) =>
-  props.files?.find((file) => file.name === props.filename);
-
-// whether the file shown has content of its own, in place of the code
-const showsContent = (props: CodeProps) => !!fileOf(props)?.content;
+// the file whose tab is shown
+const fileOf = <File extends CodeFile>(files: File[] | undefined, filename: string | undefined) =>
+  files?.find((file) => file.name === filename);
 
 // the code's padding, beside the gutter or the border, as much at the end as the start
 const codePadding = (props: CodeProps) => {
@@ -406,11 +407,12 @@ export {
   CodeFrame,
   codePadding,
   createWarnings,
+  fileOf,
   levelled,
   mono,
   paintCode,
-  showsContent,
   SPACES,
+  type CodeFile,
   type CodeProps,
   type Marked,
   type Warning,

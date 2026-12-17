@@ -119,7 +119,7 @@ function Label(
   return (
     <label
       for={props.for}
-      // browsers focus a label's input, but not an editable element, e.g. a RichEditor's
+      // browsers focus a label's input, but not an editable element, e.g. an Editor's
       onClick={() => {
         const control = typeof props.for === "string" && document.getElementById(props.for);
         if (control && control.isContentEditable) control.focus();

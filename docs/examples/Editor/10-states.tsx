@@ -1,13 +1,14 @@
-import { RichEditor, Stack } from "@dragonwocky/float";
+import { Editor, Stack } from "@dragonwocky/float";
 
 export default function States() {
   return (
     <Stack gap="group">
-      <RichEditor label="Summary" optional error="Keep it under 200 words." />
-      <RichEditor
+      <Editor mode="rich" label="Summary" optional error="Keep it under 200 words." />
+      <Editor
+        mode="rich"
         label="Terms"
         disabled
-        value={{
+        json={{
           type: "doc",
           content: [
             { type: "paragraph", content: [{ type: "text", text: "Set by your organisation." }] },

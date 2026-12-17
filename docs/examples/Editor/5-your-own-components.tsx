@@ -3,7 +3,7 @@ import {
   Code,
   type EditorComponents,
   Notice,
-  RichEditor,
+  Editor,
   type RichText,
   Segmented,
   Stack,
@@ -62,7 +62,7 @@ export default function YourOwnComponents() {
     [format, setFormat] = createSignal("comark");
   return (
     <Stack gap="group">
-      <RichEditor label="Email" value={body()} setValue={setBody} components={components} />
+      <Editor mode="rich" label="Email" json={body()} setJson={setBody} components={components} />
       <Segmented
         label="Output"
         value={format()}
