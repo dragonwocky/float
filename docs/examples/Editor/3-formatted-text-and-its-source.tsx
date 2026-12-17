@@ -5,7 +5,7 @@ import {
   type EditorComponents,
   Notice,
   RichEditor,
-  ViewerTab,
+  View,
 } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
@@ -49,9 +49,9 @@ Node 20 is no longer supported.
       {/* one text, edited either way */}
       <RichEditor name="Write" value={post()} setValue={setPost} components={components} />
       <CodeEditor name="post.md" lang="md" value={post()} setValue={setPost} />
-      <ViewerTab name="Preview">
+      <View name="Preview">
         <Comark value={post()} components={components} />
-      </ViewerTab>
+      </View>
     </Editor>
   );
 }

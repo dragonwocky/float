@@ -13,8 +13,9 @@ import {
 
 import { useLocale } from "../locale";
 import { relative } from "../router";
-import { bleedClass, emptyClass, emptyTextClass, surfaceClass, tableClass } from "../styles";
+import { emptyClass, emptyTextClass, tableClass } from "../styles";
 import type { Class } from "../types";
+import { useTableFrame } from "./InViewer";
 import ScrollArea from "./ScrollArea";
 
 type Column<T> = {
@@ -68,7 +69,8 @@ export default function Table<T>(
     class?: Class;
   }>,
 ) {
-  const [ownSort, setOwnSort] = createSignal<Sort>(),
+  const frame = useTableFrame(),
+    [ownSort, setOwnSort] = createSignal<Sort>(),
     sort = () => (props.setSort ? props.sort : ownSort()),
     setSort = (next: Sort | undefined) => (props.setSort ?? setOwnSort)(next),
     rows = createMemo(() => {
@@ -99,7 +101,7 @@ export default function Table<T>(
     <ScrollArea
       orientation="both"
       tabindex="0"
-      class={[surfaceClass({ table: true }), bleedClass, props.class]}
+      class={[frame.surface, frame.bleed, props.class]}
       viewport="focus-visible:-outline-offset-2"
     >
       <table class="w-full border-separate border-spacing-0 text-sm text-left">

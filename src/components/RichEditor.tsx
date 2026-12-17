@@ -1,7 +1,7 @@
 import { createSignal, lazy, Loading, Show } from "solid-js";
 
 import { toComark, type RichText } from "../comark";
-import { asChild, fieldOf, type TabProps } from "../frame";
+import { asEditor, fieldOf, type TabProps } from "../frame";
 import type { EditorComponent, EditorComponents, EditorProp } from "../rich";
 import { createCodeField } from "./CodeEditor";
 
@@ -30,7 +30,7 @@ export default function RichEditor(
     [own, setOwn] = createSignal<RichText>(),
     isJson = () => !!(props.json || props.setJson),
     json = () => props.json ?? own();
-  return asChild({
+  return asEditor({
     get name() {
       return props.name;
     },

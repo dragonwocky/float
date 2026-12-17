@@ -74,7 +74,7 @@ const order: string[][] = (
       "Points",
       ["Kbd", "KbdGroup"],
       "Code",
-      ["Viewer", "ViewerTab"],
+      ["Viewer", "View"],
       "Comark",
       "Icon",
     ],

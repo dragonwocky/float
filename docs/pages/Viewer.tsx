@@ -4,12 +4,12 @@ export default {
   group: "Typography",
   description: "Files to read in one frame, on a tab each.",
   summary:
-    "Use it to show files that go together, e.g. a compose file and its Caddyfile. Its children are Codes, and ViewerTabs of anything else, e.g. a Comark of one. Use an Editor, which takes the same children, for any that are edited, and Tabs for parts of a page.",
+    "Use it to show files that go together, e.g. a compose file and its Caddyfile. Its children are Codes, and Views of anything else, e.g. a Comark of one. Use an Editor, which takes the same children, for any that are edited, and Tabs for parts of a page.",
   props: [
     {
       name: "children",
       type: "JSX.Element",
-      description: "Codes and ViewerTabs. With more than one, each has a tab, in their order.",
+      description: "Codes and Views. With more than one, each has a tab, in their order.",
     },
     {
       name: "tab",

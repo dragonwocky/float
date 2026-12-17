@@ -17,12 +17,13 @@ import {
 
 import FieldGroup from "../group";
 import { useLocale } from "../locale";
-import { bleedClass, surfaceClass, tableClass } from "../styles";
+import { tableClass } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import Checkbox from "./Checkbox";
 import { Notes, type FieldProps } from "./Field";
 import Icon from "./Icon";
+import { useTableFrame } from "./InViewer";
 import ScrollArea from "./ScrollArea";
 import { nextSort, SortButton, type Sort } from "./Table";
 
@@ -292,6 +293,7 @@ export default function TableEditor<T>(
       </div>
     );
 
+  const frame = useTableFrame();
   return (
     <FieldGroup
       label={props.label}
@@ -305,7 +307,7 @@ export default function TableEditor<T>(
       {/* too narrow for its columns, it scrolls sideways rather than squashing them */}
       <ScrollArea
         orientation="horizontal"
-        class={bleedClass}
+        class={frame.bleed}
         viewport="@container"
         // as wide as it is, rather than its fields' widest, scrolling only below its least width
         content="w-auto!"
@@ -324,7 +326,7 @@ export default function TableEditor<T>(
             event.preventDefault();
             if (to !== undefined) move(from, to > from ? to - 1 : to);
           }}
-          class={[surfaceClass({ table: true }), "min-w-xl text-sm"]}
+          class={[frame.surface, "min-w-xl text-sm"]}
         >
           <div
             ref={(el) => ($table = el)}
@@ -332,7 +334,9 @@ export default function TableEditor<T>(
             class={[
               tableClass.rows,
               // the rows at its corners are rounded as it is, as it doesn't clip them
-              "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
+              "*:last:rounded-b-(--fl-inner)",
+              !frame.framed
+                && "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner)",
               // fields are bare, so typed text lines up with the headings; the row draws the rest
               "[&_[data-bone]:not(select,button,[type=checkbox])]:border-transparent [&_[data-bone]:not(select,button,[type=checkbox])]:bg-transparent",
               "[&_[data-bone]:not(select,button,[type=checkbox])]:ring-0 [&_[data-bone]:not(select,button,[type=checkbox])]:outline-none",

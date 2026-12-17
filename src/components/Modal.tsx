@@ -3,6 +3,7 @@ import { createEffect, type ParentProps } from "solid-js";
 
 import { pads, surfaceClass } from "../styles";
 import type { Class } from "../types";
+import InViewer from "./InViewer";
 
 export default function Modal(
   props: ParentProps<{
@@ -72,7 +73,8 @@ export default function Modal(
           props.class,
         ]}
       >
-        {props.children}
+        {/* what's in it isn't in a View it's opened from */}
+        <InViewer value={false}>{props.children}</InViewer>
       </div>
     </dialog>
   );

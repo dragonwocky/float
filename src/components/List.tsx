@@ -2,27 +2,18 @@ import { dynamic, type JSX } from "@solidjs/web";
 import { children, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
-import {
-  bleedClass,
-  buttonProps,
-  type ButtonProps,
-  emptyClass,
-  emptyTextClass,
-  surfaceClass,
-  tableClass,
-} from "../styles";
+import { buttonProps, type ButtonProps, emptyClass, emptyTextClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
+import { useTableFrame } from "./InViewer";
 import ScrollArea from "./ScrollArea";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
-  const rows = children(() => props.children).toArray;
+  const frame = useTableFrame(),
+    rows = children(() => props.children).toArray;
   // too narrow for its rows, it scrolls sideways rather than squashing them
   return (
-    <ScrollArea
-      orientation="horizontal"
-      class={[surfaceClass({ table: true }), bleedClass, props.class]}
-    >
+    <ScrollArea orientation="horizontal" class={[frame.surface, frame.bleed, props.class]}>
       <ul role="list" class={tableClass.rows}>
         <Show when={rows().length} fallback={<ListEmpty />}>
           {rows()}

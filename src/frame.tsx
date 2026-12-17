@@ -47,14 +47,20 @@ type Tab = TabProps & {
 
 type TabField = { label: string; control: Control; error?: string; disabled?: boolean };
 
-// what an editor's drawn with, which only an Editor has
-const fieldOf = (within: { field?: TabField }) => {
-  if (!within.field) throw new Error("CodeEditor and RichEditor go in an Editor, not a Viewer");
-  return within.field;
-};
-
 // a child isn't drawn where it's written, but read by its parent
 const asChild = (tab: Tab) => tab as unknown as JSX.Element;
+
+// an editor is only drawn by an Editor, whose label it needs
+const misplaced =
+    "CodeEditor and RichEditor go directly in an Editor, not alone or in a View or Viewer",
+  asEditor = (tab: Tab) => {
+    if (useContext(InViewer) !== "child") throw new Error(misplaced);
+    return asChild(tab);
+  },
+  fieldOf = (within: { field?: TabField }) => {
+    if (!within.field) throw new Error(misplaced);
+    return within.field;
+  };
 
 type TabbedProps = {
   // the name of the one shown; unset, it's kept here, from the first
@@ -138,7 +144,7 @@ function Frame(props: {
   class?: Class;
 }) {
   const words = useLocale(),
-    // in another's, e.g. a Code in a ViewerTab, it's drawn without its own
+    // in another's, e.g. a Code in a View, it's drawn without its own
     framed = useContext(InViewer) === "content",
     copyText = () => props.tab?.text?.(),
     // drawn once each, as they're read more than once
@@ -201,10 +207,10 @@ function Frame(props: {
       >
         {/* the copy button: in the name's row, or beside the code without one */}
         <Show when={header()}>
-          {/* the name's text where a tab's is, so the row's as tall either way */}
+          {/* as tall with a name alone as with tabs or buttons, and its border */}
           <div
             class={[
-              "flex items-center justify-between gap-2 py-1 pr-2 rounded-t-[inherit]",
+              "flex items-center justify-between gap-2 min-h-[calc(--spacing(9)+1px)] py-1 pr-2 rounded-t-[inherit]",
               tableClass.header,
               buttons() ? "pl-1.5" : "pl-3",
             ]}
@@ -289,6 +295,7 @@ function Invalid(props: { label?: string; message: string }) {
 
 export {
   asChild,
+  asEditor,
   fieldOf,
   Frame,
   Tabbed,

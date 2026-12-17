@@ -1,4 +1,4 @@
-import { Code, Comark, Viewer, ViewerTab } from "@dragonwocky/float";
+import { Code, Comark, Viewer, View } from "@dragonwocky/float";
 
 const readme = `# Caddy
 
@@ -8,9 +8,9 @@ Serves the app over **HTTPS**, with its certificates renewed for you.
 export default function AnythingElse() {
   return (
     <Viewer>
-      <ViewerTab name="Preview">
+      <View name="Preview">
         <Comark value={readme} />
-      </ViewerTab>
+      </View>
       <Code name="readme.md" lang="md" value={readme} />
     </Viewer>
   );

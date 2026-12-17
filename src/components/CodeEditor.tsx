@@ -15,7 +15,7 @@ import {
   type Marked,
   type Warning,
 } from "../code";
-import { asChild, fieldOf, type Tab, type TabProps } from "../frame";
+import { asEditor, fieldOf, type Tab, type TabProps } from "../frame";
 import type { Mark } from "../highlight";
 import { useLocale } from "../locale";
 import Button from "./Button";
@@ -31,7 +31,7 @@ type CodeFieldProps = CodeProps & {
 // text as it's written, in an Editor, highlighted as it's typed
 export default function CodeEditor(props: TabProps & CodeFieldProps) {
   const code = createCodeField(props);
-  return asChild({
+  return asEditor({
     get name() {
       return props.name;
     },
