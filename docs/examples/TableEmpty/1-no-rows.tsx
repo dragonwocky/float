@@ -1,6 +1,6 @@
-import { Button, Heading, Stack, Table, TableEmpty, Text } from "@dragonwocky/float";
+import { Button, Empty, Table, TableEmpty } from "@dragonwocky/float";
 
-// laid out by you, across every column: here why it's empty, and a way to add the first
+// across every column
 export default function NoRows() {
   return (
     <Table
@@ -11,13 +11,11 @@ export default function NoRows() {
       ]}
     >
       <TableEmpty>
-        <Stack align="start">
-          <Stack gap="related">
-            <Heading level={3}>No deployments yet</Heading>
-            <Text tone="muted">Each push to a branch deploys it, and shows here.</Text>
-          </Stack>
-          <Button variant="secondary">Deploy main</Button>
-        </Stack>
+        <Empty
+          title="No deployments yet"
+          description="Each push to a branch deploys it, and shows here."
+          actions={<Button variant="secondary">Deploy main</Button>}
+        />
       </TableEmpty>
     </Table>
   );

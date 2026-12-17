@@ -62,6 +62,7 @@ const order: string[][] = (
     [
       ["List", "ListRow", "ListEmpty"],
       ["Table", "TableEmpty"],
+      "Empty",
       ["Canvas", "CanvasLayer"],
       "Profile",
     ],

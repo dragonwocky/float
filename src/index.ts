@@ -32,6 +32,7 @@ export { default as DateRange } from "./components/DateRange";
 export * from "./components/DateRange";
 export { default as Dot } from "./components/Dot";
 export * from "./components/Dot";
+export { default as Empty } from "./components/Empty";
 export { default as Field } from "./components/Field";
 export * from "./components/Field";
 export { default as Fieldset } from "./components/Fieldset";
