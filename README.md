@@ -122,6 +122,7 @@ pnpm --dir docs dev
 
 ```sh
 pnpm check  # types
+pnpm test
 pnpm lint
 pnpm fmt
 ```

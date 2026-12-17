@@ -3,21 +3,10 @@ import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { For, Show } from "solid-js";
 
 import { useLocale } from "../locale";
+import { pagesShown } from "../pagination";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
-
-// the first, last and nearby pages, with a gap where the rest are
-const pagesShown = (page: number, pages: number): (number | "…")[] => {
-  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
-  const kept = [...new Set([1, page - 1, page, page + 1, pages])]
-    .filter((i) => i >= 1 && i <= pages)
-    .sort((a, b) => a - b);
-  return kept.flatMap((i, at) => (at && i - kept[at - 1] > 1 ? ["…" as const, i] : [i]));
-};
-
-console.assert(pagesShown(5, 10).join() === "1,…,4,5,6,…,10", "a gap either side");
-console.assert(pagesShown(1, 10).join() === "1,2,…,10", "no page before the first");
 
 // moves between the pages of a table or list, numbered from 1; nothing while there's only one
 export default function Pagination(props: {

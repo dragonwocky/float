@@ -3,6 +3,7 @@ import ChevronsUp from "@lucide/solid/icons/chevrons-up";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 
+import { conflictsIn, type Conflict } from "../changes";
 import {
   CodeFrame,
   codePadding,
@@ -15,7 +16,6 @@ import {
   type Marked,
   type Warning,
 } from "../code";
-import { conflictsIn, type Conflict } from "../diff";
 import type { Mark } from "../highlight";
 import { useLocale } from "../locale";
 import Button from "./Button";
@@ -118,19 +118,18 @@ export default function CodeEditor(
   );
 
   createEffect(
-    () =>
-      [
-        props.value,
-        warnings.warnings(),
-        props.lang,
-        props.languages,
-        props.marks,
-      ] as const,
+    () => [props.value, warnings.warnings(), props.lang, props.languages, props.marks] as const,
     ([code, found, lang, languages, marks]) => {
       const node = $pre?.firstChild;
       if (!(node instanceof Text)) return;
       // dotted, as indentation is edited here
-      const painted = paintCode(node, code, { lang, languages, marks, warnings: found, dots: true });
+      const painted = paintCode(node, code, {
+        lang,
+        languages,
+        marks,
+        warnings: found,
+        dots: true,
+      });
       warnings.setRanges(painted.ranges);
       return painted.clear;
     },
