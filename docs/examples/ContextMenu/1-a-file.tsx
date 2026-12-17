@@ -6,6 +6,7 @@ import {
   Icon,
   mod,
   Separator,
+  Surface,
   Text,
 } from "@dragonwocky/float";
 import Copy from "@lucide/solid/icons/copy";
@@ -16,13 +17,12 @@ export default function AFile() {
   return (
     <ContextMenu>
       <ContextMenuTrigger>
-        {/* focusable, so the context menu key can open it too */}
-        <div
-          tabindex="0"
-          class="max-w-xs rounded-lg border border-dashed border-fl-border p-8 text-center"
-        >
-          <Text tone="muted">Right-click here, or focus it and press Shift+F10.</Text>
-        </div>
+        <Surface pad="loose" class="max-w-xs">
+          {/* focusable, so the context menu key can open it too */}
+          <div tabindex="0">
+            <Text tone="muted">Right-click here, or focus it and press Shift+F10.</Text>
+          </div>
+        </Surface>
       </ContextMenuTrigger>
       <ContextMenuItems label="report.pdf">
         <Button shortcut={["F2"]} onClick={() => {}}>

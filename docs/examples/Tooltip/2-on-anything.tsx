@@ -1,4 +1,4 @@
-import { hint, Tooltip } from "@dragonwocky/float";
+import { hint, Icon, Tooltip } from "@dragonwocky/float";
 import Info from "@lucide/solid/icons/info";
 import { createUniqueId } from "solid-js";
 
@@ -7,7 +7,9 @@ export default function OnAnything() {
   return (
     <>
       <span role="img" aria-label="Synced an hour ago" {...hint(tip)} class="flex w-fit">
-        <Info aria-hidden="true" class="size-4 text-fl-muted" />
+        <Icon tone="muted">
+          <Info />
+        </Icon>
       </span>
       <Tooltip id={tip} side="top">
         Synced an hour ago

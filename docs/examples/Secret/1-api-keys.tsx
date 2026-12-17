@@ -1,15 +1,15 @@
-import { Secret, Stack } from "@dragonwocky/float";
+import { Secret, Stack, Text } from "@dragonwocky/float";
 
 // recorded keys, each beside its name, to reveal and copy
 export default function ApiKeys() {
   return (
-    <Stack gap="group" class="max-w-md text-sm">
+    <Stack gap="group" class="max-w-md">
       <Stack orientation="horizontal" justify="between">
-        <span class="font-medium">Stripe key</span>
+        <Text>Stripe key</Text>
         <Secret label="Stripe key" value="sk_live_4f8ad2c91b" />
       </Stack>
       <Stack orientation="horizontal" justify="between">
-        <span class="font-medium">Session secret</span>
+        <Text>Session secret</Text>
         <Secret label="Session secret" value="a8f1c0de9b7e4d2231f6" />
       </Stack>
     </Stack>
