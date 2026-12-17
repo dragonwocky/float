@@ -1,4 +1,6 @@
 import { Code } from "@dragonwocky/float";
+import { BoxIcon } from "@solar-icons/solid-v2/bold/box";
+import { ServerIcon } from "@solar-icons/solid-v2/bold/server";
 import { createSignal } from "solid-js";
 
 const files: Record<string, string> = {
@@ -18,7 +20,10 @@ export default function WithFiles() {
   const [filename, setFilename] = createSignal("compose.yaml");
   return (
     <Code
-      files={Object.keys(files)}
+      files={[
+        { name: "compose.yaml", icon: <BoxIcon /> },
+        { name: "Caddyfile", icon: <ServerIcon /> },
+      ]}
       filename={filename()}
       setFilename={setFilename}
       lang={filename() === "Caddyfile" ? undefined : "yaml"}

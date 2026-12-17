@@ -48,8 +48,9 @@ type CodeProps = {
   lineNumbers?: boolean;
   // shown above the code, inside its border
   filename?: string;
-  // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile
-  files?: string[];
+  // with files, each is a tab there, filename the one shown, e.g. a compose file and its Caddyfile;
+  // an icon before its name, e.g. its tool's logo
+  files?: { name: string; icon?: JSX.Element }[];
   setFilename?: (filename: string) => void;
   class?: Class;
 };
@@ -291,16 +292,19 @@ function CodeFrame(
                     {(file) => (
                       <button
                         type="button"
-                        aria-pressed={file === props.filename ? "true" : "false"}
-                        onClick={() => props.setFilename?.(file)}
+                        aria-pressed={file.name === props.filename ? "true" : "false"}
+                        onClick={() => props.setFilename?.(file.name)}
                         class={[
-                          "shrink-0 px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
-                          file === props.filename
+                          "shrink-0 flex items-center gap-1.5 px-1.5 py-1.5 rounded-md font-mono text-xs cursor-pointer",
+                          file.name === props.filename
                             ? "text-fl-fg bg-fl-selected"
                             : "text-fl-muted hover:text-fl-fg hover:bg-fl-hover",
                         ]}
                       >
-                        {file}
+                        <Show when={file.icon}>
+                          <Icon>{file.icon}</Icon>
+                        </Show>
+                        {file.name}
                       </button>
                     )}
                   </For>

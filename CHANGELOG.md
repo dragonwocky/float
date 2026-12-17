@@ -4,6 +4,7 @@
 
 ### Breaking
 
+- Code, CodeEditor: `files` are `{ name, icon }`, where they were names, so a tab can show an icon before its name, e.g. its tool's logo. `files={["compose.yaml"]}` is now `files={[{ name: "compose.yaml" }]}`.
 - Icons are Solar's, in its bold style with linear chevrons, from `@solar-icons/solid-v2`, where they were Lucide's: `@lucide/solid` is no longer a dependency, so install it yourself if you import it. Solar's are recommended for your own, e.g. `import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier"`; an em-sized one is its text's size, as float sets `--solar-size` to `1em`.
 - Notice: announced only with `live`, where every one was a status, or an alert for danger, even when it was there from the start. Give `live` to one that appears in answer to something, e.g. a failed sync.
 - Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.

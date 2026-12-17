@@ -99,7 +99,7 @@ export default function GettingStarted() {
               styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
             </Text>
             <Code
-              files={Object.keys(files)}
+              files={Object.keys(files).map((name) => ({ name }))}
               filename={filename()}
               setFilename={setFilename}
               lang={files[filename()].lang}
