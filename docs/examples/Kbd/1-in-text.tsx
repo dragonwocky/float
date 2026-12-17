@@ -1,10 +1,10 @@
-import { Kbd, mod, Text } from "@dragonwocky/float";
+import { Kbd, KbdGroup, mod, Text } from "@dragonwocky/float";
 
+// a key on its own, or a KbdGroup for keys pressed together
 export default function InText() {
   return (
     <Text>
-      Press <Kbd>{mod}</Kbd> <Kbd>K</Kbd> to search, or <Kbd>⇧</Kbd> <Kbd>⌥</Kbd> <Kbd>N</Kbd> for a
-      new page.
+      Press <Kbd>/</Kbd> to search, or <KbdGroup keys={[mod, "⇧", "N"]} /> for a new page.
     </Text>
   );
 }

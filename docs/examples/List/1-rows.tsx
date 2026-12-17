@@ -1,17 +1,20 @@
 import { Badge, List, ListRow } from "@dragonwocky/float";
-import FileText from "@lucide/solid/icons/file-text";
+import Bell from "@lucide/solid/icons/bell";
+import Settings from "@lucide/solid/icons/settings";
+import User from "@lucide/solid/icons/user";
 
+// a link, a button, or neither, for a row only to read
 export default function Rows() {
   return (
     <List class="max-w-xl">
-      <ListRow href="#" icon={<FileText />} meta={<Badge tone="success">Published</Badge>}>
-        Quarterly report
+      <ListRow href="#" icon={<User />} meta="ada@example.com">
+        Account
       </ListRow>
-      <ListRow onClick={() => {}} icon={<FileText />} meta="Edited 2 days ago">
-        Hiring plan
+      <ListRow onClick={() => {}} icon={<Bell />} meta={<Badge>3 new</Badge>}>
+        Notifications
       </ListRow>
-      <ListRow icon={<FileText />} meta="Read only">
-        Brand guidelines
+      <ListRow icon={<Settings />} meta="Managed by your organisation">
+        Workspace settings
       </ListRow>
     </List>
   );

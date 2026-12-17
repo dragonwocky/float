@@ -6,7 +6,7 @@ export default function NoRows() {
   return (
     <List class="max-w-xl">
       <ListEmpty>
-        <Stack align="start">
+        <Stack gap="group" align="start">
           <span class="flex size-10 items-center justify-center rounded-md bg-fl-fg/8">
             <Icon tone="muted">
               <Folder />
