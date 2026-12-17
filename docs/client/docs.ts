@@ -80,7 +80,7 @@ const order: string[][] = (
     [["Date", "DateRange"], "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],
     ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
     ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
-    ["locale", "motion", "router", "scheme", "shortcuts"],
+    ["comark", "locale", "motion", "router", "scheme", "shortcuts"],
   ] as (string | string[])[][]
 )
   .flat()

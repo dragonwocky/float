@@ -25,6 +25,7 @@
       "default": "./src/index.ts"
     },
     "./index.css": "./src/index.css",
+    "./comark": "./src/comark.ts",
     "./motion": "./src/motion.ts",
     "./router": "./src/router.ts",
     "./scheme": "./src/scheme.ts",

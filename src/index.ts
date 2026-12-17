@@ -124,6 +124,7 @@ export * from "./components/Toaster";
 export { default as Tooltip } from "./components/Tooltip";
 export * from "./components/Tooltip";
 export * from "./motion";
+export * from "./comark";
 export * from "./locale";
 export * from "./router";
 export { ctrl, isShortcut, mod } from "./shortcuts";
