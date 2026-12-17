@@ -412,7 +412,7 @@ export default function Select(
           "flex items-center gap-2 max-w-full",
           fieldClass(),
           props.trigger
-            ? "group w-full rounded-md cursor-pointer focus-visible:outline-2 outline-fl-accent"
+            ? "group w-full min-w-0 rounded-md cursor-pointer focus-visible:outline-2 outline-fl-accent"
             : ["h-10 min-w-32", values() && "w-full"],
           "focus-visible:-outline-offset-1 disabled:cursor-default disabled:opacity-50",
           clearable() && "pr-8",
@@ -649,8 +649,9 @@ export default function Select(
                 values()
                   ? "col-start-1 row-start-1 h-10 py-0! w-full text-transparent!"
                   : props.trigger
-                    ? // as tall as its own button, e.g. a Sidebar link's, with its corners
-                      "w-full rounded-md"
+                    ? // as tall as its own button, e.g. a Sidebar link's, with its corners, and no
+                      // wider than its box, as safari would have it
+                      "w-full min-w-0 rounded-md"
                     : "h-10 min-w-32",
                 // replaced by the chevron in the button
                 "group [&::picker-icon]:hidden",

@@ -484,8 +484,9 @@ export default function Sidebar(
             class={[
               "relative flex gap-1",
               // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
+              // and over the theme's, so a touch on one is never the other's
               bar()
-                ? "items-center order-last min-w-0 overflow-x-clip"
+                ? "items-center order-last min-w-0 overflow-x-clip z-1"
                 : "grow shrink-0 flex-col pr-2",
             ]}
           >
