@@ -134,17 +134,6 @@ const textTones = {
   danger: "text-fl-danger",
 };
 
-// quick, so suggestions opened by typing keep up
-const popupMotion = [
-  "open:animate-menu-in duration-100 data-[side=top]:[--fl-slide:0.5rem]",
-  "opacity-0 scale-95 open:opacity-100 open:scale-100",
-  "transition-[opacity,scale,display,overlay] transition-discrete ease-[ease]",
-  "motion-reduce:animate-none motion-reduce:transition-none",
-];
-
-// without it, e.g. in Firefox, Select draws its own, as the browser's can't be filtered
-const styledSelect = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
-
 // a row of a Menu, Select, Combobox or Palette, a pixel less round than its popup
 const rowClass =
   "flex items-center gap-3 min-h-9 px-(--fl-option-pad) rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none";
@@ -176,22 +165,6 @@ const filterClass =
 const emptyClass = "px-(--fl-inset) py-6",
   // what Float says itself when there's nothing, e.g. "Nothing to show"
   emptyTextClass = "text-sm font-normal text-fl-muted";
-
-// drawn and animated as a Menu is
-const pickerClass = [
-  "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
-  // from 95%, faded and from above; out to 95%, faded
-  "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
-  "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
-  "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
-  "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
-  "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
-  // an overlay, ringed as a Menu is; a column, so its filter and select all stay put
-  "open:[&::picker(select)]:flex [&::picker(select)]:flex-col [&::picker(select)]:overflow-hidden",
-  "[&::picker(select)]:p-0 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
-  "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
-  "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
-];
 
 // fills at once, without a transition, so the new state shows straight away
 const checkClass = (error?: string, radio?: boolean) => [
@@ -266,7 +239,6 @@ export {
   inputClass,
   interestTrigger,
   pads,
-  popupMotion,
   proseItemClass,
   proseListClass,
   slide,
@@ -280,8 +252,6 @@ export {
   filterClass,
   emptyClass,
   emptyTextClass,
-  pickerClass,
-  styledSelect,
   surfaceClass,
   tableClass,
   textTones,

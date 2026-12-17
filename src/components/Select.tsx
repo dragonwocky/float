@@ -21,15 +21,32 @@ import {
   groupHeadingClass,
   inputClass,
   listPad,
-  pickerClass as defaultPickerClass,
   rowClass,
-  styledSelect as styled,
 } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps } from "./Field";
 import { Panel } from "./Popover";
 import ScrollArea from "./ScrollArea";
+
+// without it, e.g. in Firefox, Select draws its own, as the browser's can't be filtered
+const styled = typeof CSS !== "undefined" && CSS.supports("appearance", "base-select");
+
+// drawn and animated as a Menu is
+const pickerClass = [
+  "[&::picker(select)]:[appearance:base-select] [&::picker(select)]:my-1",
+  // from 95%, faded and from above; out to 95%, faded
+  "open:[&::picker(select)]:animate-menu-in [&::picker(select)]:opacity-0 [&::picker(select)]:scale-95",
+  "open:[&::picker(select)]:opacity-100 open:[&::picker(select)]:scale-100",
+  "[&::picker(select)]:transition-[opacity,scale,display,overlay] [&::picker(select)]:transition-discrete",
+  "[&::picker(select)]:duration-100 [&::picker(select)]:ease-[ease]",
+  "motion-reduce:[&::picker(select)]:animate-none motion-reduce:[&::picker(select)]:transition-none",
+  // an overlay, ringed as a Menu is; a column, so its filter and select all stay put
+  "open:[&::picker(select)]:flex [&::picker(select)]:flex-col [&::picker(select)]:overflow-hidden",
+  "[&::picker(select)]:p-0 [&::picker(select)]:rounded-lg [&::picker(select)]:border-0",
+  "[&::picker(select)]:ring [&::picker(select)]:ring-fl-border [&::picker(select)]:bg-fl-raised",
+  "[&::picker(select)]:shadow-xs dark:[&::picker(select)]:shadow-md",
+];
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -456,23 +473,23 @@ export default function Select(
       >
         <Show when={searchable()}>
           <input
-              ref={(el) => ($filter = el)}
-              role="combobox"
-              aria-label={words.filterOptions}
-              aria-expanded="true"
-              aria-controls={`${id}-list`}
-              aria-activedescendant={active() ? optionId(active()!) : undefined}
-              placeholder={words.typeToFilter}
-              spellcheck="false"
-              autocomplete="off"
-              value={query()}
-              onInput={(event) => {
-                setQuery(event.currentTarget.value);
-                show(first());
-              }}
-              onKeyDown={onListKeyDown}
-              class={filterClass}
-            />
+            ref={(el) => ($filter = el)}
+            role="combobox"
+            aria-label={words.filterOptions}
+            aria-expanded="true"
+            aria-controls={`${id}-list`}
+            aria-activedescendant={active() ? optionId(active()!) : undefined}
+            placeholder={words.typeToFilter}
+            spellcheck="false"
+            autocomplete="off"
+            value={query()}
+            onInput={(event) => {
+              setQuery(event.currentTarget.value);
+              show(first());
+            }}
+            onKeyDown={onListKeyDown}
+            class={filterClass}
+          />
         </Show>
         <ScrollArea class="min-h-0" content={listPad}>
           <div
@@ -563,22 +580,13 @@ export default function Select(
     <Field
       {...omit(props, "disabled")}
       id={id}
-      class={[
-        "relative",
-        values() && "grid",
-        values() && "w-36 max-w-full",
-        props.class,
-      ]}
+      class={["relative", values() && "grid", values() && "w-36 max-w-full", props.class]}
     >
       {() => (
         <div
           class={[
             "relative max-w-full",
-            values()
-              ? "row-start-2 col-start-1 grid"
-              : props.trigger
-                ? "w-full"
-                : "w-fit",
+            values() ? "row-start-2 col-start-1 grid" : props.trigger ? "w-full" : "w-fit",
           ]}
         >
           <Show when={styled} fallback={drawn()}>
@@ -638,7 +646,7 @@ export default function Select(
                     : "h-10 min-w-32",
                 // replaced by the chevron in the button
                 "group [&::picker-icon]:hidden",
-                defaultPickerClass,
+                pickerClass,
                 // below unless it doesn't fit, rather than on whichever side has more room
                 props.side === "above"
                   ? "[&::picker(select)]:[position-area:block-start] [&::picker(select)]:[position-try-fallbacks:flip-block] [&::picker(select)]:[--fl-slide:0.5rem]"

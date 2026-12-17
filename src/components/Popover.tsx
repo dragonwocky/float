@@ -2,9 +2,17 @@ import type { JSX } from "@solidjs/web";
 import { createUniqueId, type ParentProps } from "solid-js";
 
 import { markSide } from "../origin";
-import { popupMotion, surfaceClass } from "../styles";
+import { surfaceClass } from "../styles";
 import type { Class } from "../types";
 import InMenu from "./InMenu";
+
+// quick, so suggestions opened by typing keep up
+const popupMotion = [
+  "open:animate-menu-in duration-100 data-[side=top]:[--fl-slide:0.5rem]",
+  "opacity-0 scale-95 open:opacity-100 open:scale-100",
+  "transition-[opacity,scale,display,overlay] transition-discrete ease-[ease]",
+  "motion-reduce:animate-none motion-reduce:transition-none",
+];
 
 // a popup beside its anchor, on the top layer: below it, or flipped where there's no room, and
 // sliding in from it. a Menu's, a Select's, a date field's and a Combobox's, and a Popover's
