@@ -56,12 +56,6 @@ const fieldsOf = (row: Element | null | undefined) => [
     if (from > to && at >= to && at < from) return at + 1;
     return at;
   },
-  // in line with what's typed in a field under it, past the field's border
-  fieldText = "px-[calc(var(--fl-inset)+1px)]",
-  // checkboxes and buttons a Table's inset from the edge, less the row's own 3px
-  checkCell =
-    "flex items-center w-[calc(var(--fl-inset)-(--spacing(0.75))+(--spacing(4.5)))] pl-[calc(var(--fl-inset)-(--spacing(0.75)))]",
-  actionsEdge = "pr-[calc(var(--fl-inset)-(--spacing(0.75)))]",
   // which way a row moves with an arrow key
   steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
@@ -245,16 +239,15 @@ export default function TableEditor<T>(
       setGap(over(event.clientY));
     },
     row = [
-      // a little in, so its ring clears its fields
-      "relative col-span-full items-start gap-x-1 px-0.75 py-1.5",
+      "relative col-span-full items-start gap-x-1 py-1.5",
       "grid grid-cols-subgrid",
       // a Switch or Checkbox as a field: centred on the fields' line, under its heading
-      "[&>label]:h-10 [&>label]:items-center [&>label]:pl-[calc(var(--fl-inset)+1px)]",
+      "[&>label]:h-10 [&>label]:items-center [&>label]:pl-(--fl-inset)",
       // the row's ring is its fields' focus and error, as they're drawn bare
       "ring-inset ring-fl-accent has-[input:focus,textarea:focus]:ring-2",
       "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
       // its fields' notes and its own, in line with the fields' text
-      "[&_[data-note]]:px-[calc(var(--fl-inset)+1px)]",
+      "[&_[data-note]]:px-(--fl-inset)",
     ],
     // its row is dragged only once its handle is pressed
     grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
@@ -321,26 +314,24 @@ export default function TableEditor<T>(
               {/* padded as a Table's headings are */}
               <div
                 class={[
-                  "grid grid-cols-subgrid col-span-full items-center gap-x-1 px-0.75",
+                  "grid grid-cols-subgrid col-span-full items-center gap-x-1",
                   tableClass.row,
                   tableClass.header,
                   tableClass.heading,
                 ]}
               >
                 <Show when={props.bulk}>
-                  {/* kept empty without rows, so the headings stay over their columns */}
-                  <span class={checkCell}>
-                    <Show when={props.rows.length}>
-                      <Checkbox
-                        label={words.selectAllRows}
-                        hideLabel
-                        checked={selected().length === props.rows.length}
-                        mixed={selected().length > 0 && selected().length < props.rows.length}
-                        setChecked={(on) =>
-                          setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])
-                        }
-                      />
-                    </Show>
+                  {/* hidden without rows, but kept, so the headings stay over their columns */}
+                  <span
+                    class={["flex items-center pl-(--fl-inset)", !props.rows.length && "invisible"]}
+                  >
+                    <Checkbox
+                      label={words.selectAllRows}
+                      hideLabel
+                      checked={selected().length === props.rows.length}
+                      mixed={selected().length > 0 && selected().length < props.rows.length}
+                      setChecked={(on) => setChosen(on ? props.rows.map((_, at) => keyOf(at)) : [])}
+                    />
                   </span>
                 </Show>
                 <Show
@@ -351,7 +342,7 @@ export default function TableEditor<T>(
                         <Show
                           when={heading().sort}
                           fallback={
-                            <span aria-hidden="true" class={fieldText}>
+                            <span aria-hidden="true" class={tableClass.inset}>
                               <span data-bone="text">{heading().label}</span>
                             </span>
                           }
@@ -360,19 +351,19 @@ export default function TableEditor<T>(
                             label={heading().label}
                             dir={sort()?.by === heading().label ? sort()?.dir : undefined}
                             onClick={() => setSort((now) => nextSort(now, heading().label))}
-                            class={fieldText}
+                            class={tableClass.inset}
                           />
                         </Show>
                       )}
                     </For>
                   }
                 >
+                  {/* stuck past the checkbox column: its inset, the 18px box and the gap */}
                   <div
                     style={{ "grid-column": `${lead() + 1} / -1` }}
                     class={[
                       "sticky left-[calc(var(--fl-inset)+(--spacing(5.5)))] w-0 min-w-[min(100%,100cqw-var(--fl-inset)-(--spacing(5.5)))]",
-                      "flex flex-wrap items-center gap-2 pl-[calc(var(--fl-inset)+1px)] font-normal",
-                      actionsEdge,
+                      "flex flex-wrap items-center gap-2 px-(--fl-inset) font-normal",
                     ]}
                   >
                     <span aria-live="polite">{words.selected(selected().length)}</span>
@@ -473,7 +464,7 @@ export default function TableEditor<T>(
                           </button>
                         </Show>
                         <Show when={props.bulk}>
-                          <span data-own class={[checkCell, "h-10"]}>
+                          <span data-own class="flex items-center h-10 pl-(--fl-inset)">
                             <Checkbox
                               label={words.selectRow(shown + 1)}
                               hideLabel
@@ -496,7 +487,7 @@ export default function TableEditor<T>(
                         <span
                           data-own
                           data-actions
-                          class={["flex items-center justify-end gap-0.5 h-10", actionsEdge]}
+                          class="flex items-center justify-end gap-0.5 h-10 pr-(--fl-inset)"
                         >
                           <Show
                             when={edited(at())}
@@ -569,7 +560,7 @@ export default function TableEditor<T>(
                   class={[row, addError() && "ring-1 ring-fl-danger"]}
                 >
                   <Show when={props.bulk}>
-                    <span data-own class={checkCell} />
+                    <span data-own />
                   </Show>
                   <For each={props.columns} keyed={false}>
                     {(column) =>
@@ -586,7 +577,7 @@ export default function TableEditor<T>(
                   <span
                     data-own
                     data-actions
-                    class={["flex items-center justify-end h-10", actionsEdge]}
+                    class="flex items-center justify-end h-10 pr-(--fl-inset)"
                   >
                     <Button
                       size="small"
