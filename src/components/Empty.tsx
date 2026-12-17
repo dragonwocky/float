@@ -7,10 +7,10 @@ import Icon from "./Icon";
 import Stack from "./Stack";
 import Text from "./Text";
 
-// why there's nothing, and what to do about it, e.g. in a ListEmpty or a TableEmpty
+// why there's nothing to show, and what to do about it, e.g. no results, a 404 or an error
 export default function Empty(props: {
   title: string;
-  // on a tile, filled as an Avatar is
+  // large, above the title
   icon?: JSX.Element;
   description?: JSX.Element;
   // e.g. a Button that adds the first
@@ -20,9 +20,9 @@ export default function Empty(props: {
   return (
     <Stack gap="group" align="start" class={props.class}>
       <Show when={props.icon}>
-        <span class="flex size-10 items-center justify-center rounded-md bg-fl-selected forced-colors:border">
-          <Icon tone="muted">{props.icon}</Icon>
-        </span>
+        <Icon tone="muted" class="text-3xl">
+          {props.icon}
+        </Icon>
       </Show>
       <Stack gap="related">
         <Heading level={3}>{props.title}</Heading>

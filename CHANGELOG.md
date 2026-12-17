@@ -45,7 +45,7 @@
 
 ### Added
 
-- Empty: why there's nothing to show and what to do about it, with a `title`, and an `icon` on a filled tile, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
+- Empty: why there's nothing to show and what to do about it, e.g. no results, a 404 or an error, with a `title`, and a large `icon`, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.
 - SecretInput, Checkbox, Switch, Fieldset, TableEditor: `optional`, as every field takes, with "Optional" after the label: they take `FieldProps`, as Input does.
