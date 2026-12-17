@@ -44,15 +44,17 @@ export default function Form(
       }}
     >
       {/* its fields and text are groups of their own */}
-      {/* a table last in it, with no actions under it, runs to its bottom edge, whose line it
-          shares */}
+      {/* a table last in it, with no actions, hint or error under it, runs to its bottom edge, whose
+          line it shares */}
       <Stack
         gap="group"
         class={[
           "p-(--fl-bleed)",
           !props.actions && [
-            "[&>:last-child:has(.bleed)]:-mb-(--fl-bleed)",
-            "[&>:last-child_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+            "[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note])):has(.bleed)]:-mb-(--fl-bleed)",
+            "[&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:border-b-0",
+            // and its corners, so its focus outline isn't cut off by them
+            "[--fl-foot:var(--fl-inner)] [&>:last-child:not(:has(>[data-note],>[aria-live]>[data-note]))_:is(.bleed.surface,.bleed>.surface)]:rounded-b-(--fl-foot)",
           ],
         ]}
       >

@@ -165,6 +165,7 @@
 
 ### Fixed
 
+- Form: a TableEditor, Table, List, Code or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
 - Menu: its items don't submit the form they're in.
 - Code, Editor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
 - Shell: iOS no longer zooms in on a field as it's focused, e.g. a Palette's as it opens. People can still pinch to zoom, there and on Android.
