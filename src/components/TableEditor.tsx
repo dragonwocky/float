@@ -104,6 +104,8 @@ export default function TableEditor<T>(
     // the row being dragged, and the gap it'd be dropped in, from 0, over the first row
     [dragging, setDragging] = createSignal<number>(),
     [gap, setGap] = createSignal<number>(),
+    // the add row's index, so its fields are drawn afresh only as rows are added or removed
+    count = createMemo(() => props.rows.length),
     // as many as are before the fields: the checkbox
     lead = () => (props.bulk ? 1 : 0),
     tracks = () =>
@@ -386,7 +388,15 @@ export default function TableEditor<T>(
                     // memos, so a change to another row, which makes rows anew, doesn't redraw
                     // this one's fields or check it again
                     const value = createMemo(() => valueOf(at())),
-                      error = createMemo(() => errorOf(at()));
+                      error = createMemo(() => errorOf(at())),
+                      // and so its classes are redrawn only as these flip, not as each drag step
+                      // or selection changes every row
+                      lifted = createMemo(() => dragging() === at()),
+                      ticked = createMemo(() => !!props.bulk && isChosen(at())),
+                      above = createMemo(() => gap() === shown),
+                      below = createMemo(
+                        () => gap() === props.rows.length && shown === props.rows.length - 1,
+                      );
                     return (
                       <li
                         // only once its handle is pressed, so text in its fields can be selected
@@ -407,15 +417,14 @@ export default function TableEditor<T>(
                         class={[
                           "group",
                           row,
-                          dragging() === at() && "opacity-60",
-                          props.bulk && isChosen(at()) ? "bg-fl-selected" : tableClass.hover,
+                          lifted() && "opacity-60",
+                          ticked() ? "bg-fl-selected" : tableClass.hover,
                           error() && "ring-1 ring-fl-danger",
-                          gap() === shown && [line, "before:-top-px before:-translate-y-1/2"],
-                          gap() === props.rows.length
-                            && shown === props.rows.length - 1 && [
-                              "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
-                              "after:-bottom-px after:translate-y-1/2",
-                            ],
+                          above() && [line, "before:-top-px before:-translate-y-1/2"],
+                          below() && [
+                            "after:absolute after:inset-x-0 after:h-0.5 after:bg-fl-accent after:z-1",
+                            "after:-bottom-px after:translate-y-1/2",
+                          ],
                         ]}
                         onKeyDown={(event) => {
                           const target = event.target as HTMLInputElement,
@@ -468,7 +477,7 @@ export default function TableEditor<T>(
                             <Checkbox
                               label={words.selectRow(shown + 1)}
                               hideLabel
-                              checked={isChosen(at())}
+                              checked={ticked()}
                               setChecked={(on) =>
                                 setChosen((all) =>
                                   on
@@ -480,7 +489,9 @@ export default function TableEditor<T>(
                           </span>
                         </Show>
                         <For each={props.columns} keyed={false}>
-                          {(column) => column().cell(value, (next) => set(at(), next), shown)}
+                          {(column) => (
+                            <>{column().cell(value, (next) => set(at(), next), shown)}</>
+                          )}
                         </For>
                         {/* save and undo once edited; otherwise shown on hover or focus, as in a
                         table, and always on touch */}
@@ -563,16 +574,18 @@ export default function TableEditor<T>(
                     <span data-own />
                   </Show>
                   <For each={props.columns} keyed={false}>
-                    {(column) =>
-                      column().cell(
-                        draft,
-                        (next) => {
-                          setAddError(undefined);
-                          setDraft(() => next);
-                        },
-                        props.rows.length,
-                      )
-                    }
+                    {(column) => (
+                      <>
+                        {column().cell(
+                          draft,
+                          (next) => {
+                            setAddError(undefined);
+                            setDraft(() => next);
+                          },
+                          count(),
+                        )}
+                      </>
+                    )}
                   </For>
                   <span
                     data-own
