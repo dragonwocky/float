@@ -44,7 +44,8 @@ const highlight = (type: string, priority: number) => {
     found = new Highlight();
     found.priority = priority;
     CSS.highlights.set(name, found);
-    style.sheet!.insertRule(`::highlight(${name}) { ${looks[type]}; }`);
+    // only where code is, as safari can paint a range over text outside it
+    style.sheet!.insertRule(`:is(pre, code)::highlight(${name}) { ${looks[type]}; }`);
   }
   return found;
 };
