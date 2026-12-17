@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, type ParentProps } from "solid-js";
 
-import { surfaceClass } from "../styles";
+import { pads, surfaceClass } from "../styles";
 import type { Class } from "../types";
 
 export default function Modal(
@@ -17,7 +17,9 @@ export default function Modal(
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
     // false, it's closed only by what's in it: not by a click outside, or Escape
     dismissable?: boolean;
-    // on its panel, which is as big as what's in it: e.g. a width, or padding
+    // its panel's, as a Surface's; none, for what pads itself, e.g. a Dialog
+    pad?: keyof typeof pads;
+    // on its panel, which is as big as what's in it: e.g. a width
     class?: Class;
   }>,
 ) {
@@ -63,7 +65,7 @@ export default function Modal(
     >
       <div
         class={[
-          surfaceClass({ overlay: true }),
+          surfaceClass({ overlay: true, pad: props.pad }),
           // shrinks to the window, leaving max-width to its class; a column, so a ScrollArea in it
           // shrinks to fit and scrolls
           "relative min-w-0 max-h-full flex flex-col",

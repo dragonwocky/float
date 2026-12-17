@@ -7,13 +7,13 @@ const shortcuts = [
   { keys: ["Esc"], does: "Close this" },
 ];
 
-// as big as what's in it, which pads itself
+// as big as what's in it
 export default function Shortcuts() {
   const [open, setOpen] = createSignal(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Keyboard shortcuts</Button>
-      <Modal open={open()} label="Keyboard shortcuts" onClose={() => setOpen(false)} class="p-6">
+      <Modal open={open()} label="Keyboard shortcuts" onClose={() => setOpen(false)} pad="loose">
         <Stack gap="group">
           <Heading level={2}>Keyboard shortcuts</Heading>
           <For each={shortcuts}>
