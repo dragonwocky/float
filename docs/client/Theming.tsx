@@ -1,6 +1,6 @@
 import {
   Button,
-  ButtonGroup,
+  ControlGroup,
   Code,
   Heading,
   Link,
@@ -209,7 +209,7 @@ export default function Theming() {
             actions={
               <>
                 {/* the page's theme, with the sidebar's options: tokens are only on the root */}
-                <ButtonGroup label="Theme">
+                <ControlGroup label="Theme">
                   <For
                     each={[
                       { value: "light" as const, label: "Light", icon: () => <Sun /> },
@@ -229,7 +229,7 @@ export default function Theming() {
                       </Button>
                     )}
                   </For>
-                </ButtonGroup>
+                </ControlGroup>
                 <Button
                   size="small"
                   onClick={() => {

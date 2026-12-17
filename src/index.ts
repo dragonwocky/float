@@ -5,7 +5,7 @@ export { default as Badge } from "./components/Badge";
 export * from "./components/Badge";
 export { default as Button } from "./components/Button";
 export * from "./components/Button";
-export { default as ButtonGroup } from "./components/ButtonGroup";
+export { default as ControlGroup } from "./components/ControlGroup";
 export { default as Canvas } from "./components/Canvas";
 export * from "./components/Canvas";
 export { default as Checkbox } from "./components/Checkbox";

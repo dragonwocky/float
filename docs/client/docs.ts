@@ -60,7 +60,7 @@ const order = [
   ["List", "ListRow", "ListEmpty", "Table", "TableEmpty", "Canvas", "CanvasLayer", "Profile"],
   ["Heading", "Title", "Text", "Link", "Points", "Kbd", "KbdGroup", "Code", "Icon"],
   ["Avatar", "AvatarGroup"],
-  ["Button", "ButtonGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu"],
+  ["Button", "ControlGroup", "Shortcut", "Menu", "MenuGroup", "ContextMenu"],
   ["Form", "Field", "Fieldset", "Input", "Textarea", "Secret", "SecretInput", "Search"],
   ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
   ["Date", "DateRange", "Calendar", "Time", "FileDrop", "CodeEditor", "TableEditor"],

@@ -16,7 +16,7 @@ import { useLocale } from "../locale";
 import { spread, type Box, type Point } from "../spread";
 import type { Class } from "../types";
 import Button from "./Button";
-import ButtonGroup from "./ButtonGroup";
+import ControlGroup from "./ControlGroup";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
@@ -341,7 +341,7 @@ export default function Canvas(
         </div>
       </ScrollArea>
       {/* on a solid backing, so the dots don't show through its buttons */}
-      <ButtonGroup
+      <ControlGroup
         label={words.zoom}
         orientation="vertical"
         class="absolute bottom-4 right-4 z-20 rounded-md bg-fl-raised"
@@ -376,7 +376,7 @@ export default function Canvas(
             <Maximize />
           </Icon>
         </Button>
-      </ButtonGroup>
+      </ControlGroup>
     </div>
   );
 }

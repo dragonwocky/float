@@ -1,9 +1,9 @@
-import { Button, ButtonGroup, Input, Select } from "@dragonwocky/float";
+import { Button, ControlGroup, Input, Select } from "@dragonwocky/float";
 
 // a search with its scope: each field's label hidden, as the group's names them
 export default function WithFields() {
   return (
-    <ButtonGroup label="Search">
+    <ControlGroup label="Search">
       <Select
         label="Scope"
         hideLabel
@@ -16,6 +16,6 @@ export default function WithFields() {
       />
       <Input label="Query" hideLabel type="search" placeholder="Search" />
       <Button variant="secondary">Go</Button>
-    </ButtonGroup>
+    </ControlGroup>
   );
 }

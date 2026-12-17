@@ -61,7 +61,7 @@
 - Button: `loading`, a Spinner over what's in it, which keeps its width, read out as busy, and ignoring clicks while it keeps focus.
 - AvatarGroup: Avatars overlapping in a row, each cut away where the next overlaps it, with how many more than `max` there are, read out as its `label`.
 - Badge: `href`, making it a link, e.g. to everything with that label.
-- ButtonGroup: `orientation="vertical"`, a column, e.g. a toolbar down a canvas's side.
+- ControlGroup: `orientation="vertical"`, a column, e.g. a toolbar down a canvas's side.
 - Select: an option's `group`, listing it under that heading with the rest of its group, as a Menu's groups are.
 - Toaster: a toast's `action`, a button beside its message, e.g. Undo, which closes it once clicked; `duration`, closing it after that long, paused while it's hovered or focused; and `toast.promise(promise, { loading, success, error })`, with a Spinner until it's settled, then what came of it.
 - Table: a `caption` under it, e.g. a count; and for a column, `align: "end"`, lining its heading and cells up on the right, `heading`, drawn in place of its label, e.g. a Checkbox that selects every row, and `footer`, its cell in a row under the rest, e.g. a total.
@@ -82,7 +82,6 @@
 - Calendar, Date, DateRange: the month and year are picked from lists, and `min` and `max` disable the days outside them. Date and DateRange take a `hint`, `error` and `optional`.
 - Menu: a MenuGroup puts its items under its `label`, as a Palette's sections, and a Button among them shows its `shortcut`'s keys at its end.
 - Separator: a line across, between groups of things, e.g. a Menu's items.
-- ButtonGroup: joins Inputs and Selects as well as Buttons.
 - Tooltip: `side="left"`.
 
 - Toaster: a toast's `description` goes under its message, which is then its title, spaced and coloured as a Notice's; `dismissable: false` drops its close button.
@@ -92,7 +91,7 @@
 
 - `fl-on-accent`: black or white, whichever reads better on the accent, for marks on it, such as a checked box's tick.
 - Button: `variant`, one of `accent`, `secondary`, `ghost` (the default) or `danger`; `size="small"`, 28px tall rather than 40px; `label`, for an icon alone; and `pressed`, which makes it a toggle.
-- ButtonGroup: Buttons joined into one, with only its outer corners rounded, named by its `label`.
+- ControlGroup: Buttons, Inputs and Selects joined into one, with only its outer corners rounded, named by its `label`.
 - Dot: children, which it marks on their bottom-right corner; hovering any of them shows its label.
 - Section: `natural`, to keep its own height and scroll freely, rather than being at least as tall as the Page and snapped to.
 - Surface: `title` and `description`, a header ruled off above what's in it, e.g. to frame a demo.
@@ -109,7 +108,7 @@
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
 - Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
-- Fields are filled, without an edge, as the page has edges enough in its cards, tables and lists: Input, Textarea, Select, Combobox, Date and Segmented, alone or in a ButtonGroup. An invalid one's edge is red, as before. Theme: a new `--fl-control`, about 2:1 on any surface, edges FileDrop and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1, and fields with `prefers-contrast: more`. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
+- Fields are filled, without an edge, as the page has edges enough in its cards, tables and lists: Input, Textarea, Select, Combobox, Date and Segmented, alone or in a ControlGroup. An invalid one's edge is red, as before. Theme: a new `--fl-control`, about 2:1 on any surface, edges FileDrop and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1, and fields with `prefers-contrast: more`. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
 - Avatar: without a picture, the initials of someone's first and last names, where it was one initial. AvatarGroup overlaps them by 3px, clear of their initials.
 - Fields: a hint stays with an error, under it, and the field is described by both, where the error took the hint's place, e.g. hiding a password's rules once it was wrong.
 - Tabs: only the chosen tab is a stop for Tab, as the ARIA tabs pattern has it, where each was; arrow keys move between them.

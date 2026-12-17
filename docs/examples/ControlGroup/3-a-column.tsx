@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Icon } from "@dragonwocky/float";
+import { Button, ControlGroup, Icon } from "@dragonwocky/float";
 import Maximize from "@lucide/solid/icons/maximize";
 import Minus from "@lucide/solid/icons/minus";
 import Plus from "@lucide/solid/icons/plus";
@@ -6,7 +6,7 @@ import Plus from "@lucide/solid/icons/plus";
 // a canvas's zoom, down its side
 export default function AColumn() {
   return (
-    <ButtonGroup label="Zoom" orientation="vertical">
+    <ControlGroup label="Zoom" orientation="vertical">
       <Button variant="secondary" label="Zoom in">
         <Icon>
           <Plus />
@@ -22,6 +22,6 @@ export default function AColumn() {
           <Maximize />
         </Icon>
       </Button>
-    </ButtonGroup>
+    </ControlGroup>
   );
 }

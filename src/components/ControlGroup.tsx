@@ -4,7 +4,7 @@ import type { Class } from "../types";
 
 // buttons, inputs and selects joined into one, e.g. a toolbar's or a search with its scope.
 // only its outer corners are rounded
-export default function ButtonGroup(
+export default function ControlGroup(
   props: ParentProps<{
     label?: string;
     // a row, or a column, e.g. a toolbar down a canvas's side
