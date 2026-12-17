@@ -20,7 +20,9 @@ export default function RevealAll() {
         revealed={all() || undefined}
       />
       <SecretInput label="New token" placeholder="Paste a token" hint="Shown while it's empty." />
-      <Button onClick={() => setAll(!all())}>{all() ? "Hide all" : "Reveal all"}</Button>
+      <Button variant="secondary" onClick={() => setAll(!all())}>
+        {all() ? "Hide all" : "Reveal all"}
+      </Button>
     </Stack>
   );
 }

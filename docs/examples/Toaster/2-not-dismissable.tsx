@@ -5,6 +5,7 @@ import { Button, toast } from "@dragonwocky/float";
 export default function NotDismissable() {
   return (
     <Button
+      variant="secondary"
       onClick={() => {
         const close = toast.info("Uploading 3 files…", { dismissable: false });
         setTimeout(() => {

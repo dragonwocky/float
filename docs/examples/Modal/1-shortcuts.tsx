@@ -12,7 +12,9 @@ export default function Shortcuts() {
   const [open, setOpen] = createSignal(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Keyboard shortcuts</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Keyboard shortcuts
+      </Button>
       <Modal open={open()} label="Keyboard shortcuts" onClose={() => setOpen(false)} pad="loose">
         <Stack gap="group">
           <Heading level={2}>Keyboard shortcuts</Heading>

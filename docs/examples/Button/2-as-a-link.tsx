@@ -3,7 +3,7 @@ import ArrowRight from "@lucide/solid/icons/arrow-right";
 
 export default function AsALink() {
   return (
-    <Button href="#">
+    <Button variant="secondary" href="#">
       All components
       <Icon>
         <ArrowRight />

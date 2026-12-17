@@ -21,7 +21,9 @@ export default function InFrench() {
       <Stack gap="group" class="max-w-sm">
         <Date label="Livraison" value={day()} setValue={setDay} />
         <Pagination label="Pages de résultats" page={page()} pages={5} setPage={setPage} />
-        <Button loading>Enregistrer</Button>
+        <Button variant="secondary" loading>
+          Enregistrer
+        </Button>
       </Stack>
     </Locale>
   );
