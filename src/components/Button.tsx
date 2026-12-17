@@ -55,8 +55,11 @@ export default function Button(
     <>
       <Button
         {...buttonProps(props)}
-        // an icon's button is beside a form's fields, e.g. to clear one, so it doesn't submit it
-        type={"href" in props ? undefined : (props.type ?? (props.label ? "button" : undefined))}
+        // an icon's button is beside a form's fields, e.g. to clear one, and a Menu can be among
+        // them, so neither submits it
+        type={
+          "href" in props ? undefined : (props.type ?? (props.label || item ? "button" : undefined))
+        }
         data-bone
         aria-label={props.label}
         aria-pressed={
