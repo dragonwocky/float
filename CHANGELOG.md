@@ -152,6 +152,7 @@
 
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
+- Code, CodeEditor: without a filename, the copy button is centred on the first line, where it sat 2px above it.
 - Code, CodeEditor: a mark named as a token, e.g. `class`, draws over that token, where it took the token's priority and could vanish under it, e.g. inside a string.
 - CodeEditor: a lone `=======` line isn't a change left unresolved, so Markdown with a heading underlined by one can be saved; a stray `>>>>>>>` still is.
 - FileDrop: `variant="compact"` is 40px tall and padded 16px, as a field is, where it was 32px.

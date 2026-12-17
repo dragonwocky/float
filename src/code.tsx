@@ -344,7 +344,10 @@ function CodeFrame(
           <div class="relative grow min-w-0 rounded-[inherit]">{props.children}</div>
           {/* its own column, so long lines scroll short of it rather than under it */}
           <Show when={!header()}>
-            <div class="shrink-0 pt-2 px-2">{copy()}</div>
+            <div class="shrink-0 pt-3 px-2">
+              {/* centred on the first line, as tall as the code's */}
+              <div class="flex items-center h-lh leading-6">{copy()}</div>
+            </div>
           </Show>
         </div>
         {/* in its frame, so they're inside its outline and clear of a form's actions below */}
