@@ -18,28 +18,33 @@ const colour = (pick: (theme: ShjTheme) => string | undefined) =>
 const numbers = "var(--color-fl-subtle)",
   dots = `color-mix(in oklab, ${numbers} 50%, transparent)`;
 
-// from the theme objects, so not expressible as tailwind classes; added once, for every block
-const style = document.createElement("style");
-style.textContent = [
-  ...(Object.keys(github.dark.tokens) as ShjToken[]).map(
-    (type) => `::highlight(fl-code-${type}) { color: ${colour((theme) => theme.tokens[type])}; }`,
+// each type's look, from the theme objects, so not expressible as tailwind classes
+const looks: Record<string, string> = {
+  ...Object.fromEntries(
+    (Object.keys(github.dark.tokens) as ShjToken[]).map((type) => [
+      type,
+      `color: ${colour((theme) => theme.tokens[type])}`,
+    ]),
   ),
-  `::highlight(fl-code-cmnt) { color: ${numbers}; }`,
+  cmnt: `color: ${numbers}`,
   // solid red: github-dark's error colour reads as amber, and wavy as a spelling error
-  "::highlight(fl-code-error) { text-decoration: underline solid var(--color-fl-danger) 2px; }",
-  "::highlight(fl-code-warning) { text-decoration: underline solid var(--color-fl-warning-fill) 2px; }",
-  "::highlight(fl-code-info) { text-decoration: underline solid var(--color-fl-info) 2px; }",
-  `::highlight(fl-code-space) { color: ${dots}; }`,
-].join("\n");
+  error: "text-decoration: underline solid var(--color-fl-danger) 2px",
+  warning: "text-decoration: underline solid var(--color-fl-warning-fill) 2px",
+  info: "text-decoration: underline solid var(--color-fl-info) 2px",
+  space: `color: ${dots}`,
+};
+const style = document.createElement("style");
 document.head.append(style);
 
-// highlights are page-wide, so each block adds and removes only its own ranges
+// page-wide, so each block adds and removes its own ranges; per priority, so marks beat tokens
 const highlight = (type: string, priority: number) => {
-  let found = CSS.highlights.get(`fl-code-${type}`);
+  const name = `fl-code-${type}-${priority}`;
+  let found = CSS.highlights.get(name);
   if (!found) {
     found = new Highlight();
     found.priority = priority;
-    CSS.highlights.set(`fl-code-${type}`, found);
+    CSS.highlights.set(name, found);
+    style.sheet!.insertRule(`::highlight(${name}) { ${looks[type]}; }`);
   }
   return found;
 };
