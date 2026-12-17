@@ -5,6 +5,8 @@ import {
   List,
   ListRow,
   Menu,
+  MenuItems,
+  MenuTrigger,
   Separator,
   Skeleton,
   Stack,
@@ -30,34 +32,33 @@ export default function Views() {
   return (
     <Stack gap="group">
       <Title title="Website" parents={[{ label: "Projects", href: "#" }]}>
-        <Menu
-          trigger={
-            <Button label="Project actions">
+        <Menu>
+          <MenuTrigger label="Project actions">
+            <Icon>
+              <Ellipsis />
+            </Icon>
+          </MenuTrigger>
+          <MenuItems>
+            <Button onClick={() => {}}>
               <Icon>
-                <Ellipsis />
+                <Pencil />
               </Icon>
+              Rename
             </Button>
-          }
-        >
-          <Button onClick={() => {}}>
-            <Icon>
-              <Pencil />
-            </Icon>
-            Rename
-          </Button>
-          <Button onClick={() => {}}>
-            <Icon>
-              <Copy />
-            </Icon>
-            Duplicate
-          </Button>
-          <Separator />
-          <Button variant="danger" onClick={() => {}}>
-            <Icon>
-              <Trash />
-            </Icon>
-            Delete
-          </Button>
+            <Button onClick={() => {}}>
+              <Icon>
+                <Copy />
+              </Icon>
+              Duplicate
+            </Button>
+            <Separator />
+            <Button variant="danger" onClick={() => {}}>
+              <Icon>
+                <Trash />
+              </Icon>
+              Delete
+            </Button>
+          </MenuItems>
         </Menu>
       </Title>
       <Tabs

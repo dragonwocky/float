@@ -8,20 +8,9 @@ export default {
   shortcuts: [{ keys: ["Shift", "F10"], does: "Opens it from what's focused" }],
   props: [
     {
-      name: "trigger",
-      type: "JSX.Element",
-      description: "What's right-clicked to open it, e.g. a row.",
-    },
-    { name: "label", type: "string", description: 'Names it, for screen readers, e.g. "File".' },
-    {
       name: "children",
       type: "JSX.Element",
-      description: "Its items, as a Menu's: Buttons, Separators, MenuGroups and submenus.",
-    },
-    {
-      name: "class",
-      type: "Class",
-      description: "On the trigger's wrapper, which otherwise isn't drawn.",
+      description: "Its ContextMenuTrigger, then its ContextMenuItems.",
     },
   ],
 } satisfies Doc;

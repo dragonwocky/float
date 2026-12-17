@@ -1,8 +1,8 @@
-import type { JSX } from "@solidjs/web";
-import { createUniqueId, useContext, type ParentProps } from "solid-js";
+import { createUniqueId, useContext, type ComponentProps, type ParentProps } from "solid-js";
 
 import { groupHeadingClass, listPad } from "../styles";
-import InMenu, { InMenuList } from "./InMenu";
+import Button from "./Button";
+import InMenu, { InMenuList, MenuContext } from "./InMenu";
 import { Panel } from "./Popover";
 
 declare module "@solidjs/web" {
@@ -17,16 +17,13 @@ declare module "@solidjs/web" {
 // browsers with focusgroup move between the items with arrow keys, and give them their roles
 const native = "focusGroup" in HTMLElement.prototype;
 
-// what a trigger needs to open a Menu, made once, so a ContextMenu's point or a submenu's side
-// can stand in for a button
+// what a trigger needs to open a Menu, and its list, made once, so a ContextMenu's point or a
+// submenu's side can stand in for a button
 const createMenu = (
-  items: () => JSX.Element,
   options: {
     // the list a submenu's in, which closes with it once an item's chosen
     parent?: { close: () => void } | null;
     point?: () => HTMLElement | undefined;
-    // names it, without a trigger whose text does
-    label?: string;
   } = {},
 ) => {
   const id = createUniqueId();
@@ -139,8 +136,8 @@ const createMenu = (
     if (pointer) $list?.focus({ focusVisible: false } as FocusOptions);
   };
 
-  // straight after its trigger, so it's read next
-  const list = (
+  // its items, named by its label, or by its trigger's text without one
+  const List = (props: ParentProps<{ label?: string }>) => (
     <Panel
       ref={(el) => ($menu = el)}
       id={`${id}-menu`}
@@ -161,29 +158,48 @@ const createMenu = (
         tabindex={options.point ? -1 : undefined}
         focusgroup="menu nomemory"
         role={native ? undefined : "menu"}
-        aria-labelledby={options.point ? undefined : `${id}-trigger`}
-        aria-label={options.label}
+        aria-labelledby={props.label ? undefined : `${id}-trigger`}
+        aria-label={props.label}
         onKeyDown={onKeyDown}
         class="flex flex-col outline-none"
       >
-        <InMenuList value={{ close, role: native ? undefined : "menuitem" }}>{items()}</InMenuList>
+        <InMenuList value={{ close, role: native ? undefined : "menuitem" }}>
+          {props.children}
+        </InMenuList>
       </div>
     </Panel>
   );
-  return { trigger, anchor, list, show };
+  return { trigger, anchor, List, show };
 };
 
-// among another's items, it's a submenu, opened at their side
-export default function Menu(props: ParentProps<{ trigger: JSX.Element }>) {
-  const { trigger, anchor, list } = createMenu(() => props.children, {
-    parent: useContext(InMenuList),
-  });
+// a part used outside its parent says so, rather than drawing what can't open
+const useMenu = (part: string) => {
+  const menu = useContext(MenuContext);
+  if (!menu) throw new Error(`${part} goes in a Menu or a ContextMenu`);
+  return menu;
+};
+
+// its MenuTrigger and MenuItems, its children; among another's items, it's a submenu, opened at
+// their side
+export default function Menu(props: ParentProps) {
+  const menu = createMenu({ parent: useContext(InMenuList) });
+  return <MenuContext value={menu}>{props.children}</MenuContext>;
+}
+
+// the Button that opens its Menu, styled and labelled as any other
+function MenuTrigger(props: ComponentProps<typeof Button>) {
+  const menu = useMenu("MenuTrigger");
   return (
-    <>
-      <InMenu value={{ ...trigger, style: anchor }}>{props.trigger}</InMenu>
-      {list}
-    </>
+    <InMenu value={{ ...menu.trigger, style: menu.anchor }}>
+      <Button {...props} />
+    </InMenu>
   );
+}
+
+// a Menu's items, after its MenuTrigger, so they're read next
+function MenuItems(props: ParentProps<{ label?: string }>) {
+  const { List } = useMenu("MenuItems");
+  return <List label={props.label}>{props.children}</List>;
 }
 
 // items under a heading of its label, as a Palette's sections are
@@ -199,4 +215,4 @@ function MenuGroup(props: ParentProps<{ label: string }>) {
   );
 }
 
-export { createMenu, MenuGroup };
+export { createMenu, MenuGroup, MenuItems, MenuTrigger };

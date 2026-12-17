@@ -1,63 +1,75 @@
-import type { JSX } from "@solidjs/web";
-import type { ParentProps } from "solid-js";
+import { createContext, useContext, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
-import { createMenu } from "./Menu";
+import { MenuContext } from "./InMenu";
+import { createMenu, MenuItems } from "./Menu";
 
-// a Menu's items, its children, opened where its trigger, e.g. a row or a card, is
-// right-clicked, long-pressed, or given the context menu key or Shift+F10 while focused
-export default function ContextMenu(
-  props: ParentProps<{
-    // what's right-clicked to open it
-    trigger: JSX.Element;
-    // names it, for screen readers, e.g. "Row actions"
-    label: string;
-    // on the trigger's wrapper, which is otherwise not drawn
-    class?: Class;
-  }>,
-) {
+// where a ContextMenu opens, and what opens it there
+const ContextMenuPoint = createContext<{ open: (event: MouseEvent) => void } | null>(null);
+
+// its ContextMenuTrigger and ContextMenuItems, its children: a Menu's items, opened where the
+// trigger, e.g. a row or a card, is right-clicked, long-pressed, or given the context menu key or
+// Shift+F10 while focused
+export default function ContextMenu(props: ParentProps) {
   let $point: HTMLElement | undefined;
-  const { anchor, list, show } = createMenu(() => props.children, {
-    point: () => $point,
-    get label() {
-      return props.label;
-    },
-  });
+  const menu = createMenu({ point: () => $point }),
+    open = (event: MouseEvent) => {
+      event.preventDefault();
+      // a key opens it under what's focused, and moves focus into it, as a Menu's does
+      const pointer =
+          event.button === 2
+          || ["mouse", "pen", "touch"].includes((event as PointerEvent).pointerType),
+        from = document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
+        rect = (event.target as HTMLElement).getBoundingClientRect();
+      // set here, not through a signal, so it's moved before it opens there; then
+      // corrected by where it lands, as a transformed ancestor moves what's fixed in it
+      const x = pointer ? event.clientX : rect.left,
+        y = pointer ? event.clientY : rect.bottom,
+        $at = $point!;
+      $at.style.left = `${x}px`;
+      $at.style.top = `${y}px`;
+      const landed = $at.getBoundingClientRect();
+      $at.style.left = `${2 * x - landed.left}px`;
+      $at.style.top = `${2 * y - landed.top}px`;
+      menu.show(from, pointer);
+    };
   return (
-    <>
-      <div
-        class={props.class ?? "contents"}
-        onContextMenu={(event: MouseEvent) => {
-          event.preventDefault();
-          // a key opens it under what's focused, and moves focus into it, as a Menu's does
-          const pointer =
-              event.button === 2
-              || ["mouse", "pen", "touch"].includes((event as PointerEvent).pointerType),
-            from =
-              document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
-            rect = (event.target as HTMLElement).getBoundingClientRect();
-          // set here, not through a signal, so it's moved before it opens there; then
-          // corrected by where it lands, as a transformed ancestor moves what's fixed in it
-          const x = pointer ? event.clientX : rect.left,
-            y = pointer ? event.clientY : rect.bottom,
-            $at = $point!;
-          $at.style.left = `${x}px`;
-          $at.style.top = `${y}px`;
-          const landed = $at.getBoundingClientRect();
-          $at.style.left = `${2 * x - landed.left}px`;
-          $at.style.top = `${2 * y - landed.top}px`;
-          show(from, pointer);
-        }}
-      >
-        {props.trigger}
-      </div>
+    <MenuContext value={menu}>
+      <ContextMenuPoint value={{ open }}>{props.children}</ContextMenuPoint>
       {/* where it was clicked, which it opens beside */}
       <span
         ref={(el) => ($point = el)}
         aria-hidden="true"
-        style={{ ...anchor, position: "fixed" }}
+        style={{ ...menu.anchor, position: "fixed" }}
       />
-      {list}
-    </>
+    </MenuContext>
   );
 }
+
+// what's right-clicked to open its ContextMenu, e.g. a row or a card
+function ContextMenuTrigger(
+  props: ParentProps<{
+    // on its wrapper, which is otherwise not drawn
+    class?: Class;
+  }>,
+) {
+  const point = useContext(ContextMenuPoint);
+  if (!point) throw new Error("ContextMenuTrigger goes in a ContextMenu");
+  return (
+    <div class={props.class ?? "contents"} onContextMenu={point.open}>
+      {props.children}
+    </div>
+  );
+}
+
+// a ContextMenu's items, as a Menu's are, named by its label, as there's no button's text to
+function ContextMenuItems(
+  props: ParentProps<{
+    // e.g. "Row actions"
+    label: string;
+  }>,
+) {
+  return <MenuItems label={props.label}>{props.children}</MenuItems>;
+}
+
+export { ContextMenuItems, ContextMenuTrigger };

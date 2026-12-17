@@ -1,9 +1,15 @@
-import type { JSX } from "@solidjs/web";
-import { createUniqueId, type ParentProps } from "solid-js";
+import {
+  createContext,
+  createUniqueId,
+  useContext,
+  type ComponentProps,
+  type ParentProps,
+} from "solid-js";
 
 import { markSide } from "../origin";
 import { surfaceClass } from "../styles";
 import type { Class } from "../types";
+import Button from "./Button";
 import InMenu from "./InMenu";
 
 // quick, so suggestions opened by typing keep up
@@ -81,46 +87,78 @@ function Panel(
   );
 }
 
-// anything, its children, e.g. filters or a short form, opened beside its trigger, a Button
-export default function Popover(
+// a Popover's parts, to open and draw it
+const PopoverContext = createContext<{
+  id: string;
+  ref: (el: HTMLElement) => HTMLElement;
+  trigger: () => HTMLElement | undefined;
+} | null>(null);
+
+const usePopover = (part: string) => {
+  const popover = useContext(PopoverContext);
+  if (!popover) throw new Error(`${part} goes in a Popover`);
+  return popover;
+};
+
+// its PopoverTrigger and PopoverContent, its children: anything, e.g. filters or a short form,
+// opened beside a Button
+export default function Popover(props: ParentProps) {
+  let $trigger: HTMLElement | undefined;
+  return (
+    <PopoverContext
+      value={{
+        id: createUniqueId(),
+        ref: (el) => ($trigger = el),
+        trigger: () => $trigger,
+      }}
+    >
+      {props.children}
+    </PopoverContext>
+  );
+}
+
+// the Button that opens its Popover, styled and labelled as any other
+function PopoverTrigger(props: ComponentProps<typeof Button>) {
+  const popover = usePopover("PopoverTrigger");
+  return (
+    <InMenu
+      value={{
+        ref: popover.ref,
+        type: "button",
+        "aria-haspopup": "dialog",
+        "aria-expanded": "false",
+        commandfor: `${popover.id}-popover`,
+        command: "toggle-popover",
+        style: { "anchor-name": `--${popover.id}` },
+      }}
+    >
+      <Button {...props} />
+    </InMenu>
+  );
+}
+
+// what a Popover opens, after its PopoverTrigger, so it's read next
+function PopoverContent(
   props: ParentProps<{
     // names it, for screen readers
     label: string;
-    trigger: JSX.Element;
     // its size, e.g. w-72; it's padded 16px
     class?: Class;
   }>,
 ) {
-  const id = createUniqueId();
-  let $trigger: HTMLElement | undefined;
+  const popover = usePopover("PopoverContent");
   return (
-    <>
-      <InMenu
-        value={{
-          ref: (el: HTMLElement) => ($trigger = el),
-          type: "button",
-          "aria-haspopup": "dialog",
-          "aria-expanded": "false",
-          commandfor: `${id}-popover`,
-          command: "toggle-popover",
-          style: { "anchor-name": `--${id}` },
-        }}
-      >
-        {props.trigger}
-      </InMenu>
-      {/* straight after its trigger, so it's read next */}
-      <Panel
-        id={`${id}-popover`}
-        anchor={`--${id}`}
-        trigger={() => $trigger}
-        role="dialog"
-        aria-label={props.label}
-        class={["p-4", props.class]}
-      >
-        {props.children}
-      </Panel>
-    </>
+    <Panel
+      id={`${popover.id}-popover`}
+      anchor={`--${popover.id}`}
+      trigger={popover.trigger}
+      role="dialog"
+      aria-label={props.label}
+      class={["p-4", props.class]}
+    >
+      {props.children}
+    </Panel>
   );
 }
 
-export { Panel };
+export { Panel, PopoverContent, PopoverTrigger };

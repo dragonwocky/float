@@ -1,4 +1,4 @@
-import { Button, Icon, Menu, Separator } from "@dragonwocky/float";
+import { Button, Icon, Menu, MenuItems, MenuTrigger, Separator } from "@dragonwocky/float";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import { createSignal } from "solid-js";
 
@@ -7,28 +7,30 @@ export default function SubmenusAndTicks() {
   const [wrap, setWrap] = createSignal(true),
     [minimap, setMinimap] = createSignal(false);
   return (
-    <Menu
-      trigger={
-        <Button label="View options">
-          <Icon>
-            <Ellipsis />
-          </Icon>
+    <Menu>
+      <MenuTrigger label="View options">
+        <Icon>
+          <Ellipsis />
+        </Icon>
+      </MenuTrigger>
+      <MenuItems>
+        <Button pressed={wrap()} onClick={() => setWrap(!wrap())}>
+          Word wrap
         </Button>
-      }
-    >
-      <Button pressed={wrap()} onClick={() => setWrap(!wrap())}>
-        Word wrap
-      </Button>
-      <Button pressed={minimap()} onClick={() => setMinimap(!minimap())}>
-        Minimap
-      </Button>
-      <Separator />
-      <Menu trigger={<Button>Export as</Button>}>
-        <Button onClick={() => {}}>PDF</Button>
-        <Button onClick={() => {}}>Markdown</Button>
-        <Button onClick={() => {}}>Plain text</Button>
-      </Menu>
-      <Button disabled>Print</Button>
+        <Button pressed={minimap()} onClick={() => setMinimap(!minimap())}>
+          Minimap
+        </Button>
+        <Separator />
+        <Menu>
+          <MenuTrigger>Export as</MenuTrigger>
+          <MenuItems>
+            <Button onClick={() => {}}>PDF</Button>
+            <Button onClick={() => {}}>Markdown</Button>
+            <Button onClick={() => {}}>Plain text</Button>
+          </MenuItems>
+        </Menu>
+        <Button disabled>Print</Button>
+      </MenuItems>
     </Menu>
   );
 }
