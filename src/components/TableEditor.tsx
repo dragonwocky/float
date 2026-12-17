@@ -9,6 +9,7 @@ import {
   createSignal,
   createUniqueId,
   For,
+  onCleanup,
   Show,
   untrack,
   type Accessor,
@@ -35,7 +36,8 @@ type EditorColumn<T> = {
   // a row's field, given a hidden label that says which row, e.g. "Price of item 2"; the add
   // row's index is rows.length, the row it'll be
   cell: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
-  // as a grid track, e.g. "5rem"; shares what's left otherwise
+  // as a grid track, e.g. "5rem", not sized by what's in it, as each row is its own grid; shares
+  // what's left otherwise
   width?: string;
   // its heading sorts the rows shown by it
   sort?: (a: T, b: T) => number;
@@ -108,8 +110,10 @@ export default function TableEditor<T>(
     count = createMemo(() => props.rows.length),
     // as many as are before the fields: the checkbox
     lead = () => (props.bulk ? 1 : 0),
+    // the same for every row, which is its own grid, so a change to one lays out only it: none
+    // sized by what's in it, but the actions, as wide as the widest row's
     tracks = () =>
-      `${"auto ".repeat(lead())}${props.columns.map((column) => column.width ?? "minmax(0, 1fr)").join(" ")} auto`,
+      `${props.bulk ? "calc(var(--fl-inset) + var(--spacing) * 4.5) " : ""}${props.columns.map((column) => column.width ?? "minmax(0, 1fr)").join(" ")} var(--fl-actions, auto)`,
     // the rows' indices, in the order shown; re-sorted as they're saved, or added and removed
     // when typed into as they're set, so a row isn't moved out from under what's typed
     order = createMemo(() => {
@@ -138,10 +142,31 @@ export default function TableEditor<T>(
     errorOf = (at: number) =>
       errors().get(keyOf(at))
       ?? (props.drafts ? undefined : props.check?.(props.rows[at], props.rows, at));
-  let $rows: HTMLUListElement | undefined,
+  let $table: HTMLDivElement | undefined,
+    $rows: HTMLUListElement | undefined,
     $add: HTMLDivElement | undefined,
     // the row being dragged, from the start, before it's dimmed
     dragged: number | undefined;
+
+  // the widest row's actions, measured as they're drawn, are the actions column's width
+  const widths = new Map<Element, number>(),
+    measured = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const width = entry.borderBoxSize[0]?.inlineSize;
+        // a removed row's are reported as nothing
+        if (entry.target.isConnected && width) widths.set(entry.target, width);
+        else {
+          measured.unobserve(entry.target);
+          widths.delete(entry.target);
+        }
+      }
+      // only as it changes, as each change lays out every row
+      const widest = `${Math.max(0, ...widths.values())}px`;
+      if ($table && $table.style.getPropertyValue("--fl-actions") !== widest)
+        $table.style.setProperty("--fl-actions", widest);
+    }),
+    measure = ($el: HTMLElement) => measured.observe($el);
+  onCleanup(() => measured.disconnect());
 
   // what's kept by index follows its row; by key, it already does
   const remap = (to: (at: number) => number | undefined) => {
@@ -241,8 +266,8 @@ export default function TableEditor<T>(
       setGap(over(event.clientY));
     },
     row = [
-      "relative col-span-full items-start gap-x-1 py-1.5",
-      "grid grid-cols-subgrid",
+      "relative items-start gap-x-1 py-1.5",
+      "grid grid-cols-(--fl-tracks)",
       // a Switch or Checkbox as a field: centred on the fields' line, under its heading
       "[&>label]:h-10 [&>label]:items-center [&>label]:pl-(--fl-inset)",
       // the row's ring is its fields' focus and error, as they're drawn bare
@@ -256,6 +281,8 @@ export default function TableEditor<T>(
       const $row = event.currentTarget.closest("li");
       if ($row) $row.draggable = on;
     },
+    // as wide as its buttons, which the column is measured to fit, at its end
+    actionsClass = "justify-self-end w-max flex items-center gap-0.5 h-10 pr-(--fl-inset)",
     // the line between two rows that a dragged one would be dropped on
     line = "before:absolute before:inset-x-0 before:h-0.5 before:bg-fl-accent before:z-1",
     // a row's own error, or the new row's, drawn as a field's
@@ -300,11 +327,10 @@ export default function TableEditor<T>(
           class={[surfaceClass({ table: true }), "min-w-xl text-sm"]}
         >
           <div
-            style={{
-              "grid-template-columns": tracks(),
-            }}
+            ref={(el) => ($table = el)}
+            style={{ "--fl-tracks": tracks() }}
             class={[
-              ["grid", tableClass.rows],
+              tableClass.rows,
               // the rows at its corners are rounded as it is, as it doesn't clip them, to leave the handles outside
               "*:first:rounded-t-(--fl-inner) [&>ul:first-child>li:first-child]:rounded-t-(--fl-inner) *:last:rounded-b-(--fl-inner)",
               // fields are bare, so typed text lines up with the headings; the row draws the rest
@@ -316,7 +342,7 @@ export default function TableEditor<T>(
               {/* padded as a Table's headings are */}
               <div
                 class={[
-                  "grid grid-cols-subgrid col-span-full items-center gap-x-1",
+                  "grid grid-cols-(--fl-tracks) items-center gap-x-1",
                   tableClass.row,
                   tableClass.header,
                   tableClass.heading,
@@ -377,11 +403,7 @@ export default function TableEditor<T>(
               </div>
             </Show>
             <Show when={props.rows.length}>
-              <ul
-                ref={(el) => ($rows = el)}
-                role="list"
-                class={["grid grid-cols-subgrid col-span-full", tableClass.rows]}
-              >
+              <ul ref={(el) => ($rows = el)} role="list" class={tableClass.rows}>
                 {/* by position, so a row being typed in is kept as its values change */}
                 <For each={order()} keyed={false}>
                   {(at, shown) => {
@@ -495,11 +517,7 @@ export default function TableEditor<T>(
                         </For>
                         {/* save and undo once edited; otherwise shown on hover or focus, as in a
                         table, and always on touch */}
-                        <span
-                          data-own
-                          data-actions
-                          class="flex items-center justify-end gap-0.5 h-10 pr-(--fl-inset)"
-                        >
+                        <span ref={measure} data-own data-actions class={actionsClass}>
                           <Show
                             when={edited(at())}
                             fallback={
@@ -587,11 +605,7 @@ export default function TableEditor<T>(
                       </>
                     )}
                   </For>
-                  <span
-                    data-own
-                    data-actions
-                    class="flex items-center justify-end h-10 pr-(--fl-inset)"
-                  >
+                  <span ref={measure} data-own data-actions class={actionsClass}>
                     <Button
                       size="small"
                       label={props.add ?? words.add}

@@ -156,7 +156,7 @@
 ### Fixed
 
 - ControlGroup and Section: they find their last member, or section, without `:has()` on what follows it, which made the browser restyle and lay out everything near them on each change, e.g. 300ms a keystroke beside a TableEditor of 2,000 rows.
-- TableEditor: selecting a row, or dragging one, redraws only the rows it changes, not every row; its columns, and the add row's index, follow changes to them.
+- TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. A column's `width` can't be sized by what's in it, e.g. `auto`.
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
 - Code, CodeEditor: without a filename, the copy button is centred on the first line, where it sat 2px above it.

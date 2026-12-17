@@ -43,7 +43,7 @@ export default {
       name: "columns",
       type: "EditorColumn<T>[]",
       description:
-        "As a Table's: each with a `label` over it, for sighted users, and its `cell`, `(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row's field, with a hidden label that says which row, e.g. \"Price of item 2\"; the add row's `index` is `rows.length`, the row it'll be. A `width`, as a grid track, e.g. \"5rem\", or it shares what's left. One given `sort` has a heading that sorts the rows shown: ascending, descending, then back to their own order, in which alone they can be moved.",
+        'As a Table\'s: each with a `label` over it, for sighted users, and its `cell`, `(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row\'s field, with a hidden label that says which row, e.g. "Price of item 2"; the add row\'s `index` is `rows.length`, the row it\'ll be. A `width`, as a grid track, e.g. "5rem" or "minmax(0, 2fr)", but not one sized by its fields, e.g. "auto", as each row is laid out on its own; or it shares what\'s left. One given `sort` has a heading that sorts the rows shown: ascending, descending, then back to their own order, in which alone they can be moved.',
     },
     {
       name: "add",
