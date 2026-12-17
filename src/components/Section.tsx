@@ -98,7 +98,8 @@ export default function Section(
         !props.natural && [
           "snap-start min-h-[100cqh]",
           // before another, the Page's bottom padding too, so the next starts out of sight
-          "[&:has(~[data-fl-section])]:min-h-[calc(100cqh+var(--fl-page-pad,0px))]",
+          // not :has(~), which restyles the page on every change
+          "[&:not(:nth-last-child(1_of_[data-fl-section]))]:min-h-[calc(100cqh+var(--fl-page-pad,0px))]",
         ],
         props.class,
       ]}
