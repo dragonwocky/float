@@ -6,11 +6,22 @@ import { createSignal, For, onCleanup, Show, type Component } from "solid-js";
 import { hrefOf, isUtility } from "./commands";
 import { docs, examples } from "./docs";
 
-// each component with its first example to show, not a type's or a utility's page
+// a preview made for the grid, where its first example doesn't show it, e.g. an overlay that's
+// only seen once it's opened, in docs/previews by the component's name
+const previews: Record<string, Component | undefined> = import.meta.glob<Component>(
+  "../previews/*.tsx",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+
+// each component with something to show, not a type's or a utility's page
 const shown = docs.flatMap((doc) => {
-  const example = examples(doc.name).find((one) => one.render);
-  return !isUtility(doc.name) && !doc.imports?.startsWith("import type") && example
-    ? [{ doc, example }]
+  const render =
+    previews[`../previews/${doc.name}.tsx`] ?? examples(doc.name).find((one) => one.render)?.render;
+  return !isUtility(doc.name) && !doc.imports?.startsWith("import type") && render
+    ? [{ doc, render }]
     : [];
 });
 
@@ -72,7 +83,7 @@ export default function Components() {
               }
               class="h-full flex flex-col transition-colors group-hover:border-fl-subtle"
             >
-              <Fitted render={item.example.render!} />
+              <Fitted render={item.render} />
               <div class="border-t border-fl-border px-6 py-4">
                 <Text size="small" tone="muted">
                   {item.doc.description}

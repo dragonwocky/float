@@ -1,6 +1,6 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["vite/client"] },
-  "include": ["client", "examples", "pages"],
+  "include": ["client", "examples", "pages", "previews"],
   "exclude": ["node_modules", "**/*.test.ts"]
 }
