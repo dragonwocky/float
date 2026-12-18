@@ -134,7 +134,7 @@ export default function Editors() {
         </Step>
         <Step
           title="Merges"
-          text="Given the current version as `merge`, a CodeEditor shows each change in `value` to keep or drop, and its value is given once all are. [diff](/utilities/diff) reads a diff, e.g. git's, as its two versions, and [splitMerge](/utilities/splitmerge) a file with conflict markers."
+          text="Given the current version as `merge`, a CodeEditor shows each change in `value` to keep or drop, and its value is given once all are. [diff](/utilities/diff)'s `splitDiff` reads a diff, e.g. git's, as its two versions, and `splitMerge` a file with conflict markers."
         >
           <Shown title="A merge in code" untitled />
         </Step>
@@ -152,7 +152,7 @@ export default function Editors() {
         </Step>
         <Step
           title="Comark"
-          text="Its value is Comark, Markdown with components. Write its JSON as Comark with [comark](/utilities/comark), read Comark as JSON with [fromComark](/utilities/fromcomark), and draw it with [Markdown](/reference/markdown)."
+          text="Its value is Comark, Markdown with components. Write its JSON as Comark, and read Comark as JSON, with [comark](/utilities/comark), and draw it with [Markdown](/reference/markdown)."
         />
       </Part>
       <Part
