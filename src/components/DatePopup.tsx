@@ -10,7 +10,7 @@ import Field, { type FieldProps } from "./Field";
 import Icon from "./Icon";
 import { Panel } from "./Popover";
 
-// Date and DateRange's field: a button showing what's chosen, which opens the calendar below it
+// DateInput and DateRangeInput's field: a button showing what's chosen, which opens the calendar below it
 export default function DatePopup(
   props: ParentProps<
     FieldProps & {
@@ -36,6 +36,8 @@ export default function DatePopup(
               {...control}
               ref={(el) => ($trigger = el)}
               type="button"
+              // a field's box, drawn bare in an editor's row
+              data-field
               aria-haspopup="dialog"
               aria-expanded="false"
               commandfor={`${id}-calendar`}

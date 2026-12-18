@@ -5,6 +5,9 @@ import type { Doc } from "../client/docs";
 // each word that's a function: what it's given, and what it says in English
 const functions: Record<string, { type: string; says: string }> = {
   page: { type: "(page: number) => string", says: '"Page 2"' },
+  timeFrom: { type: "(time: string) => string", says: '"Choose 09:00 or later"' },
+  timeUntil: { type: "(time: string) => string", says: '"Choose 17:00 or earlier"' },
+  timeStep: { type: "(step: number) => string", says: '"Choose a time in steps of 15 minutes"' },
   reveal: { type: "(label: string) => string", says: '"Reveal password"' },
   hide: { type: "(label: string) => string", says: '"Hide password"' },
   clear: { type: "(label: string) => string", says: '"Clear region"' },
@@ -21,10 +24,11 @@ const functions: Record<string, { type: string; says: string }> = {
   selected: { type: "(count: number) => string", says: '"3 selected"' },
   moveRow: { type: "(row: number) => string", says: '"Move row 2"' },
   selectRow: { type: "(row: number) => string", says: '"Select row 2"' },
-  removeRow: { type: "(row: number) => string", says: '"Remove row 2"' },
-  saveRow: { type: "(row: number) => string", says: '"Save row 2"' },
-  undoRow: { type: "(row: number) => string", says: '"Undo changes to row 2"' },
   zoomable: { type: "(label: string) => string", says: '"Floor plan, zoomable"' },
+  keepSide: {
+    type: "(keep: string, from: number, to: number) => string",
+    says: '"Keep current, lines 4 to 6"',
+  },
   resolveFirst: { type: "(count: number) => string", says: '"Resolve all 2 changes first."' },
   fixFirst: { type: "(count: number) => string", says: '"Fix the error first."' },
   heading: { type: "(level: number) => string", says: '"Heading 2"' },

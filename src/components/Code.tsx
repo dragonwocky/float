@@ -11,15 +11,15 @@ import {
   type CodeProps,
 } from "../code";
 import { createDiff, DiffLineView } from "../diff";
-import { asChild, Frame, type Tab, type TabProps } from "../frame";
+import { asChild, FrameBox, type Tab, type TabProps } from "../frame";
 import { useLocale } from "../locale";
 import type { Class } from "../types";
 import Button from "./Button";
 import Icon from "./Icon";
-import InViewer from "./InViewer";
+import InFrame from "./InFrame";
 import ScrollArea from "./ScrollArea";
 
-// a block of code, highlighted, with a button to copy it; alone, or a child of a Viewer or an Editor
+// a block of code, highlighted, with a button to copy it; alone, or a child of a Frame or an Editor
 export default function Code(
   props: CodeProps
     & TabProps & {
@@ -164,7 +164,7 @@ export default function Code(
             .join("\n")
         : undefined) ?? props.value,
     copyLabel: () => (comparing() ? words.copyDiff : undefined),
-    toolbar: () =>
+    actions: () =>
       props.diff === undefined ? undefined : (
         <Button
           size="small"
@@ -179,5 +179,9 @@ export default function Code(
       ),
     view,
   };
-  return useContext(InViewer) === "child" ? asChild(tab) : <Frame tab={tab} class={props.class} />;
+  return useContext(InFrame) === "child" ? (
+    asChild(tab)
+  ) : (
+    <FrameBox tab={tab} class={props.class} />
+  );
 }

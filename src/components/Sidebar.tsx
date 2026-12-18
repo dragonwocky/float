@@ -8,6 +8,7 @@ import {
   createEffect,
   createSignal,
   createUniqueId,
+  onCleanup,
   onSettled,
   Show,
   type ParentProps,
@@ -27,6 +28,15 @@ import { seenSection } from "./Section";
 import Select from "./Select";
 import Tooltip from "./Tooltip";
 
+// on a wide window, whether it's collapsed and how wide it is: the app's, given to Sidebar, which
+// is drawn once, so its props are read through it; or kept in the browser's storage
+let own: {
+  collapsed?: () => boolean;
+  setCollapsed?: (collapsed: boolean) => void;
+  width?: () => number;
+  setWidth?: (width: number) => void;
+} = {};
+
 // an icon link, between the sidebar's padding
 const RAIL = 72,
   // released any narrower, it collapses
@@ -38,24 +48,43 @@ const RAIL = 72,
   // when it's any narrower, it's a bar above the page, and opens over it
   wide = matchMedia("(min-width: 48rem)"),
   [narrow, setNarrow] = createSignal(!wide.matches),
-  [collapsed, setCollapsed] = createSignal(
-    !wide.matches || stored.get("fl-sidebar-collapsed") === "true",
+  // on a wide window, whether it's collapsed and how wide it is: the app's, given to Sidebar, or
+  // kept in the browser's storage
+
+  [storedCollapsed, setStoredCollapsed] = createSignal(
+    stored.get("fl-sidebar-collapsed") === "true",
   ),
+  [storedWidth, setStoredWidth] = createSignal(Number(stored.get("fl-sidebar-width")) || 224),
+  // on a narrow window, whether it's open over the page, apart from either
+  [opened, setOpened] = createSignal(false),
+  // its width as it's dragged, until it's settled
+  [dragged, setDragged] = createSignal<number>(),
+  collapsed = () =>
+    dragged() === undefined && (narrow() ? !opened() : (own.collapsed ?? storedCollapsed)()),
+  width = () => dragged() ?? (own.width ?? storedWidth)(),
   // collapsed to a bar above the page, rather than a rail beside it
   bar = () => narrow() && collapsed(),
   // collapsed to a rail beside the page, too narrow for more than an icon, e.g. a brand's version
   railed = () => !narrow() && collapsed(),
-  savedWidth = () => Number(stored.get("fl-sidebar-width")) || 224,
-  [width, setWidth] = createSignal(savedWidth()),
   collapse = (to: boolean) => {
-    if (wide.matches) stored.set("fl-sidebar-collapsed", `${to}`);
-    setCollapsed(to);
+    if (narrow()) return setOpened(!to);
+    const set = own.setCollapsed;
+    if (set) return set(to);
+    stored.set("fl-sidebar-collapsed", `${to}`);
+    setStoredCollapsed(to);
   },
   toggleSidebar = () => collapse(!collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
-    if (to >= MIN) stored.set("fl-sidebar-width", `${clamp(to)}`);
-    setWidth(savedWidth());
+    if (to >= MIN) {
+      const set = own.setWidth;
+      if (set) set(clamp(to));
+      else {
+        stored.set("fl-sidebar-width", `${clamp(to)}`);
+        setStoredWidth(clamp(to));
+      }
+    }
+    setDragged(undefined);
     collapse(to < MIN);
   };
 
@@ -79,12 +108,17 @@ function SidebarItem(
     active = () => {
       if (props.current) return true;
       if (!("href" in props)) return false;
+      const [before, hash] = props.href.split("#"),
+        [page, query] = before.split("?");
+      // a link to a tab, e.g. /settings?tab=billing, is while it's open
+      const params = new URLSearchParams(query);
+      for (const [name, value] of params)
+        if (route().searchParams.get(name) !== value) return false;
       // a link to a Section, e.g. /#billing, is while it's the one in view
-      const [page, hash] = props.href.split("#");
       if (hash !== undefined) return (!page || route().pathname === page) && seenSection() === hash;
       // without trailing slashes, so the root's is "", which no other page is under
       const path = route().pathname.replace(/\/$/, ""),
-        href = props.href.replace(/\/$/, "");
+        href = page.replace(/\/$/, "");
       return path === href || (!!href && path.startsWith(`${href}/`));
     };
   return (
@@ -260,10 +294,28 @@ export default function Sidebar(
     footer?: JSX.Element;
     // names its links' landmark
     label?: string;
+    // on a wide window, whether it's collapsed to a rail, and its width in px; the app's with
+    // either given, in place of the browser's storage
+    collapsed?: boolean;
+    setCollapsed?: (collapsed: boolean) => void;
+    width?: number;
+    setWidth?: (width: number) => void;
     class?: Class;
   }>,
 ) {
   const words = useLocale();
+  own = {
+    collapsed:
+      props.collapsed === undefined && !props.setCollapsed ? undefined : () => !!props.collapsed,
+    get setCollapsed() {
+      return props.setCollapsed;
+    },
+    width: props.width === undefined && !props.setWidth ? undefined : () => props.width ?? 224,
+    get setWidth() {
+      return props.setWidth;
+    },
+  };
+  onCleanup(() => (own = {}));
   const // open over the page, which it makes inert, as a dialog would
     over = () => narrow() && !collapsed(),
     id = createUniqueId(),
@@ -303,7 +355,7 @@ export default function Sidebar(
     grab: number | undefined,
     max = MAX,
     // a drag's release also fires a click
-    dragged = false;
+    moved = false;
   // reads no layout, which would be worked out twice a frame: clientX and clientY rather than
   // offsetX and offsetY, and the sizes as they were when the drag began
   const onPointerMove = (event: PointerEvent & { currentTarget: HTMLButtonElement }) => {
@@ -314,10 +366,9 @@ export default function Sidebar(
         if (Math.abs(clientX - pressed) < 3) return;
         grab = $aside.offsetWidth - clientX;
         max = Math.min(MAX, innerWidth / 2);
-        dragged = true;
-        setCollapsed(false);
+        moved = true;
       }
-      setWidth(clamp(clientX + grab, max));
+      setDragged(clamp(clientX + grab, max));
     },
     onRelease = () => {
       if (grab !== undefined) settle(width());
@@ -328,7 +379,7 @@ export default function Sidebar(
     $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" });
   // closes over the page it's opened, and keeps the link to it in view
   createEffect(route, () => {
-    if (!wide.matches) setCollapsed(true);
+    setOpened(false);
     requestAnimationFrame(showCurrent);
   });
   // and to the section scrolled to
@@ -543,13 +594,13 @@ export default function Sidebar(
               event.preventDefault();
               event.currentTarget.setPointerCapture(event.pointerId);
               pressed = event.clientX;
-              dragged = false;
+              moved = false;
             }}
             onPointerMove={onPointerMove}
             onLostPointerCapture={onRelease}
             onClick={() => {
-              if (!dragged) toggleSidebar();
-              dragged = false;
+              if (!moved) toggleSidebar();
+              moved = false;
             }}
             onKeyDown={onResizeKeyDown}
             class={[

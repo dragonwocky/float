@@ -1,5 +1,6 @@
 import { Button, Icon, Input, TableEditor } from "@dragonwocky/float";
 import { CopyIcon } from "@solar-icons/solid-v2/bold/copy";
+import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
 import { createSignal } from "solid-js";
 
 type Item = { description: string; quantity: string; price: string };
@@ -14,7 +15,6 @@ export default function ReorderAndActions() {
       label="Items"
       rows={items()}
       setRows={setItems}
-      blank={() => ({ description: "", quantity: "1", price: "" })}
       columns={[
         {
           label: "Description",
@@ -61,18 +61,29 @@ export default function ReorderAndActions() {
           ),
         },
       ]}
-      add="Add item"
       reorder
-      actions={(item, i) => (
-        <Button
-          size="small"
-          label={`Duplicate item ${i + 1}`}
-          onClick={() => setItems([...items(), item()])}
-        >
-          <Icon>
-            <CopyIcon />
-          </Icon>
-        </Button>
+      rowActions={(item, i) => (
+        <>
+          <Button
+            size="small"
+            label={`Duplicate item ${i + 1}`}
+            onClick={() => setItems([...items(), item()])}
+          >
+            <Icon>
+              <CopyIcon />
+            </Icon>
+          </Button>
+          <Button
+            size="small"
+            variant="danger"
+            label={`Remove item ${i + 1}`}
+            onClick={() => setItems(items().filter((one) => one !== item()))}
+          >
+            <Icon>
+              <TrashBinMinimalisticIcon />
+            </Icon>
+          </Button>
+        </>
       )}
       bulk={(selected, clear) => (
         <Button

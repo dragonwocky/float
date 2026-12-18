@@ -21,7 +21,7 @@ const popupMotion = [
 ];
 
 // a popup beside its anchor, on the top layer: below it, or flipped where there's no room, and
-// sliding in from it. a Menu's, a Select's, a date field's and a Combobox's, and a Popover's
+// sliding in from it. a Menu's, a Select's, a date input's and a TagInput's, and a Popover's
 function Panel(
   props: ParentProps<{
     id: string;

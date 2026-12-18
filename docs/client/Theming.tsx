@@ -17,6 +17,7 @@ import {
 import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
+import { RestartIcon } from "@solar-icons/solid-v2/linear/restart";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 
 type RGB = [number, number, number];
@@ -75,8 +76,14 @@ const pixel = document.createElement("canvas").getContext("2d", { willReadFreque
     toRgb(colour);
     return [...pixel.getImageData(0, 0, 1, 1).data];
   },
-  varRgb = (name: string) =>
-    toRgb(getComputedStyle(document.documentElement).getPropertyValue(name)),
+  // as the page draws it, as a canvas can't read a colour worked out from another, e.g. the base
+  varRgb = (name: string) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = `var(${name})`;
+    const rgb = toRgb(getComputedStyle(probe).color);
+    probe.remove();
+    return rgb;
+  },
   // as hex, with its opacity if it's see-through, e.g. "#ffffff at 2%"
   hexOf = (rgb: RGB) => `#${rgb.map((n) => n.toString(16).padStart(2, "0")).join("")}`;
 
@@ -148,6 +155,8 @@ export default function Theming() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       style.setProperty(name, value);
+      // a base that follows the accent is picked again with it
+      if (!style.getPropertyValue("--fl-base")) readValues();
       setPicked((n) => n + 1);
     });
   };
@@ -155,7 +164,6 @@ export default function Theming() {
     readValues();
     setPicked((n) => n + 1);
   });
-  // a token's colour; base and accent's pick one
   // a token's colour; base and accent's is float's colour Input, to pick one with
   const swatch = (name: string) =>
     pickers[name] === undefined ? (
@@ -178,18 +186,21 @@ export default function Theming() {
   return (
     <Stack gap="section">
       <Text tone="muted" size="large">
-        Every colour is worked out from two: a base, which tints the neutrals, and an accent.
+        Every colour is worked out from an accent, and a base, which tints the neutrals and follows
+        the accent unless it's set.
       </Text>
       <section>
         <Stack gap="group">
           <Heading level={2}>Colours</Heading>
           <Text>
-            Set a base and accent in your CSS, after importing float. Any colour works: the base's
-            lightness is ignored, so the neutrals stay as readable.
+            Set an accent in your CSS, after importing float, and the neutrals are tinted to match.
+            Set a base too for greys of another hue, e.g. a warm accent's, which can make them look
+            dusty. Any colour works: the base's lightness is ignored, so the neutrals stay as
+            readable.
           </Text>
           <Code
             lang="css"
-            value={`:root {\n  --fl-base: var(--color-stone-500);\n  --fl-accent: var(--color-indigo-500);\n}`}
+            value={`:root {\n  --fl-accent: var(--color-indigo-500);\n  --fl-base: var(--color-stone-500);\n}`}
           />
           <Text>
             Dark mode is worked out from the same two, and follows the device's scheme in the
@@ -208,6 +219,20 @@ export default function Theming() {
             pad="loose"
             actions={
               <>
+                <Button
+                  size="small"
+                  label="Reset"
+                  onClick={() => {
+                    cancelAnimationFrame(frame);
+                    themed.forEach((name) => style.removeProperty(name));
+                    readValues();
+                    setPicked((n) => n + 1);
+                  }}
+                >
+                  <Icon>
+                    <RestartIcon />
+                  </Icon>
+                </Button>
                 {/* the page's theme, with the sidebar's options: tokens are only on the root */}
                 <ControlGroup label="Theme">
                   <For
@@ -230,17 +255,6 @@ export default function Theming() {
                     )}
                   </For>
                 </ControlGroup>
-                <Button
-                  size="small"
-                  onClick={() => {
-                    cancelAnimationFrame(frame);
-                    themed.forEach((name) => style.removeProperty(name));
-                    readValues();
-                    setPicked((n) => n + 1);
-                  }}
-                >
-                  Reset
-                </Button>
               </>
             }
           >

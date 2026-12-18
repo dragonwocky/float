@@ -1,3 +1,5 @@
+import { HashtagIcon } from "@solar-icons/solid-v2/bold/hashtag";
+import { LinkIcon } from "@solar-icons/solid-v2/bold/link";
 import { PipetteIcon } from "@solar-icons/solid-v2/bold/pipette";
 import type { JSX } from "@solidjs/web";
 import { children, omit, Show } from "solid-js";
@@ -5,6 +7,7 @@ import { children, omit, Show } from "solid-js";
 import { fieldInset, inputClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
+import Icon from "./Icon";
 
 type Native = Pick<
   JSX.InputHTMLAttributes<HTMLInputElement>,
@@ -38,6 +41,16 @@ type Type =
   | "datetime-local"
   | "color";
 
+// what's typed, shown at its start, unless it's given a prefix
+const typeIcons: Partial<Record<Type, () => JSX.Element>> = {
+  url: () => <LinkIcon />,
+  number: () => <HashtagIcon />,
+};
+
+// a number's stepper, too small to press; the arrow keys still step it
+const noStepper =
+  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+
 export default function Input(
   props: Native
     & FieldProps & {
@@ -58,7 +71,10 @@ export default function Input(
 ) {
   const valid = validation(props, () => props.value),
     // drawn once, though read twice, as they can be components, e.g. a Button
-    prefix = children(() => props.prefix),
+    prefix = children(() => {
+      const icon = props.type && typeIcons[props.type];
+      return props.prefix ?? (icon && <Icon>{icon()}</Icon>);
+    }),
     suffix = children(() => props.suffix),
     boxed = () => !!(prefix() || suffix());
   return (
@@ -96,7 +112,10 @@ export default function Input(
             placeholder={props.placeholder}
             class={
               boxed()
-                ? "grow min-w-0 h-full bg-transparent outline-none"
+                ? [
+                    "grow min-w-0 h-full bg-transparent outline-none",
+                    props.type === "number" && noStepper,
+                  ]
                 : [
                     inputClass(valid.error()),
                     // a colour's swatch fills it, so it isn't padded, and every swatch is the same size

@@ -1,4 +1,4 @@
-import { Code, Heading, Stack, Text, Viewer } from "@dragonwocky/float";
+import { Code, Heading, Stack, Text, Frame } from "@dragonwocky/float";
 import { For } from "solid-js";
 
 const install = `pnpm add @dragonwocky/float solid-js @solidjs/web tailwindcss @solar-icons/solid-v2
@@ -97,11 +97,11 @@ export default function GettingStarted() {
               Add these files, and <code>"type": "module"</code> to <code>package.json</code>. Its
               styles replace Tailwind's own import. Then run <code>pnpm vite</code>.
             </Text>
-            <Viewer>
+            <Frame>
               <For each={Object.entries(files)}>
                 {([name, file]) => <Code name={name} lang={file.lang} value={file.code} />}
               </For>
-            </Viewer>
+            </Frame>
           </Stack>
         </Stack>
       </section>

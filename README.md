@@ -100,12 +100,12 @@ position. Wrap anything in a Skeleton to show it loading.
 
 ## Theming
 
-Every colour is worked out from two, which you can set after importing float:
+Every colour is worked out from an accent, which you can set after importing float. The neutrals are tinted to match, unless you set a base for them too:
 
 ```css
 :root {
-  --fl-base: var(--color-stone-500);
   --fl-accent: var(--color-indigo-500);
+  --fl-base: var(--color-stone-500);
 }
 ```
 

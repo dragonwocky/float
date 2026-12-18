@@ -21,7 +21,7 @@ const english = {
   year: "Year",
   previousMonth: "Previous month",
   nextMonth: "Next month",
-  // Date, DateRange
+  // DateInput, DateRangeInput
   anyDate: "Any date",
   clearDate: "Clear date",
   clearDates: "Clear dates",
@@ -55,7 +55,7 @@ const english = {
   selectAll: "Select all",
   clearAll: "Clear all",
   clear: (label: string) => `Clear ${label.toLowerCase()}`,
-  // Combobox's tags, FileDrop's files
+  // TagInput's tags, FileDrop's files
   remove: (name: string) => `Remove ${name}`,
   // FileDrop
   chooseFiles: (multiple: boolean) => (multiple ? "Choose files" : "Choose a file"),
@@ -70,15 +70,11 @@ const english = {
   // Table's sortable headings
   sortBy: (label: string, order?: "ascending" | "descending") =>
     `Sort by ${label.toLowerCase()}${order ? `, ${order}` : ""}`,
-  // TableEditor
+  // TableEditor, ListEditor
   selectAllRows: "Select all rows",
-  add: "Add",
   selected: (count: number) => `${count} selected`,
   moveRow: (row: number) => `Move row ${row}`,
   selectRow: (row: number) => `Select row ${row}`,
-  removeRow: (row: number) => `Remove row ${row}`,
-  saveRow: (row: number) => `Save row ${row}`,
-  undoRow: (row: number) => `Undo changes to row ${row}`,
   // Sidebar
   theme: "Theme",
   lightTheme: "Light theme",
@@ -110,8 +106,15 @@ const english = {
   resolveChanges: "Resolve changes",
   resolveChangesDetail:
     "Keep one side, or edit them into one, then remove its `<<<<<<<`, `=======` and `>>>>>>>` lines.",
-  keepAbove: "Keep the lines above =======",
-  keepBelow: "Keep the lines below =======",
+  // on a change's markers, keeping the side under one: current, as it was, above =======, and
+  // incoming, the change, below
+  keepCurrent: "Keep current",
+  keepIncoming: "Keep incoming",
+  // read out, with the lines kept, or the change's line where that side has none
+  keepSide: (keep: string, from: number, to: number) =>
+    from > to
+      ? `${keep}, without the lines at line ${from - 1}`
+      : `${keep}, ${from === to ? `line ${from}` : `lines ${from} to ${to}`}`,
   // why an Editor's form can't be submitted
   resolveFirst: (count: number) =>
     `Resolve ${count === 1 ? "the change" : `all ${count} changes`} first.`,
@@ -140,7 +143,7 @@ const english = {
   headingDescription: (level: number) =>
     ["A title for the whole text.", "A section's title.", "A title within a section."][level - 1],
   codeBlockDescription: "Code, shown as it's typed.",
-  bulletedListDescription: "Points in no particular order.",
+  bulletedListDescription: "Items in no particular order.",
   numberedListDescription: "Steps, in order.",
   quoteDescription: "Words from somewhere else.",
   imageDescription: "A picture, uploaded or by its address.",

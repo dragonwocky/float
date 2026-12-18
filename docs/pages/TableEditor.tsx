@@ -1,12 +1,11 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Forms",
+  group: "Editors",
   imports: 'import { TableEditor, type EditorColumn } from "@dragonwocky/float";',
-  description:
-    "Rows of the same fields, edited in place as a table, with a last row to add another, e.g. an invoice's items.",
+  description: "Rows of the same fields, edited in place as a table, e.g. an invoice's items.",
   summary:
-    "Use it to edit rows of the same fields in place, e.g. an invoice's items, adding rows from its last one. Name each field after its row, so it's clear which is which out of context, and give the add row's fields placeholders. Use `drafts` where saving a row does something, e.g. sends it to a server, so `setRows` can refuse it.",
+    "Use it to edit rows of the same fields in place, e.g. an invoice's items; use ListEditor for items edited elsewhere, e.g. in a Dialog. Name each field after its row, so it's clear which is which out of context. It only draws the rows and sets them: what's in a row, adding, removing and checking them are the app's, with its `actions`, its rows' `rowActions`, its `form` as the last row, and its fields' own checks, e.g. `validate`.",
   props: [
     { name: "label", type: "string", description: 'What the rows are, e.g. "Items".' },
     {
@@ -24,49 +23,54 @@ export default {
     { name: "rows", type: "T[]", description: "Each row's values." },
     {
       name: "setRows",
-      type: "(rows: T[]) => unknown",
-      description:
-        "Called as rows change. Returning `false`, or a promise of it, refuses the change, e.g. when saving it failed, and keeps what's typed.",
+      type: "(rows: T[]) => void",
+      description: "Called with every row as one's typed into or moved.",
     },
     {
-      name: "blank",
-      type: "() => T",
-      description: "The add row's values, before anything's typed.",
+      name: "sort, setSort",
+      type: "Sort, (sort?: Sort) => void",
+      description:
+        "As a Table's: `{ by, dir }`, the column's key or label, and 1 or -1. Given, the rows come sorted, e.g. by a server, and are shown in their order; they can't be moved while it's set.",
     },
     {
       name: "key",
       type: "(row: T) => string",
       description:
-        "What tells a row apart, e.g. its id, so its unsaved edits, error and selection stay with it when `rows` change from elsewhere, e.g. filtered, reloaded or sorted. Without it they're kept by index, which suits rows that only this changes.",
+        "What tells a row apart, e.g. its id, so its selection stays with it when `rows` change from elsewhere, e.g. filtered, reloaded or sorted. Without it, it's kept by index, which suits rows that only this changes.",
     },
     {
       name: "columns",
       type: "EditorColumn<T>[]",
       description:
-        'As a Table\'s: each with a `label` over it, for sighted users, and its `cell`, `(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row\'s field, with a hidden label that says which row, e.g. "Price of item 2"; the add row\'s `index` is `rows.length`, the row it\'ll be. A `width`, as a grid track, e.g. "5rem" or "minmax(0, 2fr)", but not one sized by its fields, e.g. "auto", as each row is laid out on its own; or it shares what\'s left. One given `sort` has a heading that sorts the rows shown: ascending, descending, then back to their own order, in which alone they can be moved.',
+        'As a Table\'s: each with a `label` over it, for sighted users, and its `cell`, `(row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row\'s field, with a hidden label that says which row, e.g. "Price of item 2". A `width`, as a grid track, e.g. "5rem" or "minmax(0, 2fr)", but not one sized by its fields, e.g. "auto", as each row is laid out on its own; or it shares what\'s left. A `key` names it in a `Sort` in place of its label. One given `sort(a, b)` has a heading that sorts the rows shown, not the array: ascending, descending, then back to their own order, in which alone they can be moved; `sort: true` makes it a button for `setSort` to sort by.',
     },
     {
-      name: "add",
-      type: "string",
-      default: '"Add"',
-      description: 'The add button\'s label, e.g. "Add item".',
-    },
-    {
-      name: "check",
-      type: "(row: T, rows: T[], index: number) => string | undefined",
+      name: "rowActions",
+      type: "(row: Accessor<T>, index: number) => JSX.Element",
       description:
-        "Why a row can't be added or saved, e.g. a name that's taken. Shown under it, with its ring red.",
-    },
-    {
-      name: "drafts",
-      type: "boolean",
-      description:
-        "A row's edits wait to be saved, with Enter or its save button, or undone, with Escape or its undo button, rather than being set as they're typed.",
+        "Buttons at the end of each row, e.g. to remove it, shown as it's hovered or focused, as in a Table, and always on touch.",
     },
     {
       name: "actions",
-      type: "(row: Accessor<T>, index: number) => JSX.Element",
-      description: "More buttons for each row, before its remove button, e.g. Actions.",
+      type: "JSX.Element",
+      description: "Controls at the end of its header, in the actions column, e.g. to add a row.",
+    },
+    {
+      name: "form",
+      type: "JSX.Element",
+      description:
+        "The last row, a form of its own, e.g. to add a row: a field for each column. Its fields don't submit the form it's in, or stop it.",
+    },
+    {
+      name: "formActions",
+      type: "JSX.Element",
+      description: 'The form\'s buttons, in the actions column, e.g. a `type="submit"` Button.',
+    },
+    {
+      name: "submit",
+      type: "() => void",
+      description:
+        'Called as `form` is submitted, with Enter in a field or a `type="submit"` Button, once its fields\' checks pass.',
     },
     {
       name: "bulk",

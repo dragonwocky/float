@@ -1,5 +1,5 @@
 import {
-  Combobox,
+  TagInput,
   FileDrop,
   Input,
   Radios,
@@ -57,7 +57,7 @@ export default function EveryField() {
         max={8}
         hint="More replicas handle more traffic."
       />
-      <Combobox
+      <TagInput
         label="Tags"
         values={tags()}
         setValues={setTags}

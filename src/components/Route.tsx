@@ -21,7 +21,10 @@ export default function Route(props: ParentProps<{ pattern: URLPatternInput | "*
 
   const pattern = new URLPattern(props.pattern),
     match = createMemo(() => pattern.test(route())),
-    params = createMemo(() => pattern.exec(route())?.pathname.groups);
+    // the same while only the query or hash changes, e.g. setParam, so a page's data isn't loaded again
+    params = createMemo(() => pattern.exec(route())?.pathname.groups, {
+      equals: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+    });
 
   onSettled(() => {
     setPatterns((patterns) => [...patterns, pattern]);

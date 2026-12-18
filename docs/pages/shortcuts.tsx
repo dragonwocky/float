@@ -27,7 +27,10 @@ export default {
     },
   ],
   shortcuts: [
-    { keys: [mod, "K"], does: "Opens or closes the Command, unless it's given another shortcut." },
+    {
+      keys: [mod, "K"],
+      does: "Opens or closes the app's search, a Modal given it as its `shortcut`, e.g. this site's.",
+    },
     { keys: [mod, "⇧", "L"], does: "Toggles light and dark, in the Shell." },
     { keys: [ctrl, "["], does: "Collapses or expands the Sidebar." },
     { keys: ["/"], does: "Focuses a Search, unless you're typing in a field." },

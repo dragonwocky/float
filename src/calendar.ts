@@ -1,4 +1,4 @@
-// shared by Date and DateRange
+// shared by DateInput and DateRangeInput
 const iso = (date: Date) =>
     [date.getFullYear(), date.getMonth() + 1, date.getDate()]
       .map((part, i) => String(part).padStart(i ? 2 : 4, "0"))

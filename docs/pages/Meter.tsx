@@ -1,7 +1,7 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Status",
+  group: "Progress",
   description:
     "A measure within a known range, e.g. disk use or a quota, with its value beside its label.",
   summary:

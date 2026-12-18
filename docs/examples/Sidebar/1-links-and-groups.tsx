@@ -5,7 +5,7 @@ import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
 import { createSignal } from "solid-js";
 
 export default function LinksAndGroups() {
-  // opens the app's search, a Command, as in the Shell's example
+  // opens the app's search, a Modal, as in the Shell's example
   const [, setSearching] = createSignal(false);
   return (
     <Sidebar

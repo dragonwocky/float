@@ -49,7 +49,8 @@ export default {
     {
       name: "prefix",
       type: "JSX.Element",
-      description: "In the box, before what's typed, e.g. a currency or a Spinner.",
+      description:
+        "In the box, before what's typed, e.g. a currency or a Spinner. A url or a number has its icon there, a link or a #, unless it's given one.",
     },
     {
       name: "suffix",
@@ -66,7 +67,7 @@ export default {
       type: '"text" | "email" | "password" | "tel" | "url" | "search" | "number" | "date" | "time" | "datetime-local" | "color"',
       default: '"text"',
       description:
-        "What's typed, which picks the keyboard on touch screens and how it's checked. For a checkbox or radio, use Checkbox or Radios; for a search, use Search, which names it as one.",
+        "What's typed, which picks the keyboard on touch screens and how it's checked. A number has no stepper; the arrow keys step it, by `step`. For a checkbox or radio, use Checkbox or Radios; for a search, use Search, which names it as one.",
     },
     { name: "name", type: "string", description: "Submitted with its form." },
     {

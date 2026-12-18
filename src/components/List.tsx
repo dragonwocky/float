@@ -1,11 +1,12 @@
 import { dynamic, type JSX } from "@solidjs/web";
-import { children, Show, type ParentProps } from "solid-js";
+import { children, Show, useContext, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
 import { buttonProps, type ButtonProps, emptyClass, emptyTextClass, tableClass } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
-import { useTableFrame } from "./InViewer";
+import { useTableFrame } from "./InFrame";
+import InListEditor from "./InListEditor";
 import ScrollArea from "./ScrollArea";
 
 export default function List(props: ParentProps<{ class?: Class }>) {
@@ -35,21 +36,26 @@ function ListEmpty(props: ParentProps) {
 
 // a row of it: a link, a button, or static when given neither href nor onClick
 function ListRow(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
-  const El = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
+  const nested = useContext(InListEditor),
+    Item = dynamic(() => (nested ? "div" : "li")),
+    El = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
     // drawn once, though read twice
     meta = children(() => props.meta),
     interactive = () => "href" in props || "onClick" in props;
   return (
-    <li>
+    <Item class="grow min-w-0">
       <El
         {...buttonProps(props)}
+        data-interactive={interactive() ? "" : undefined}
         class={[
           "flex items-center gap-3 w-full whitespace-nowrap py-2 text-sm text-left",
           tableClass.row,
           tableClass.inset,
           // the list's corners, inside its border, so outlines follow them
           "in-[li:first-child]:rounded-t-(--fl-inner) in-[li:last-child]:rounded-b-(--fl-inner)",
-          interactive() && "cursor-pointer hover:bg-fl-hover focus-visible:-outline-offset-2",
+          interactive() && "cursor-pointer focus-visible:-outline-offset-2",
+          // in a ListEditor, its li is hovered, handle and all
+          interactive() && !nested && "hover:bg-fl-hover",
           props.class,
         ]}
       >
@@ -63,7 +69,7 @@ function ListRow(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>)
           <span class="ml-auto flex items-center gap-2 text-xs text-fl-muted">{meta()}</span>
         </Show>
       </El>
-    </li>
+    </Item>
   );
 }
 

@@ -388,6 +388,8 @@ export default function Select(
         id={id}
         type="button"
         data-bone
+        // a field's box, drawn bare in an editor's row
+        data-field={props.trigger ? undefined : ""}
         disabled={props.disabled || !options().length}
         aria-haspopup="listbox"
         aria-expanded="false"
@@ -600,6 +602,7 @@ export default function Select(
             <select
               id={id}
               data-bone
+              data-field={props.trigger ? undefined : ""}
               style={{ "--fl-tick": tick }}
               // before it has options, as single selects start with the first chosen
               ref={(select) => {

@@ -5,8 +5,9 @@ export default {
   description:
     "The URL as a signal. Same-site links are routed without a reload; Route and Page are built on it.",
   summary:
-    "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on it. Under Vite's `base`, write paths from the app's root: float adds the base to links, and takes it off `route()`.",
-  imports: 'import { navigate, redirect, route, relative } from "@dragonwocky/float";',
+    "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on it. Pages go by the path and Sections by the `#hash`; what's chosen in a page, e.g. a Tabs' tab, goes in a query parameter of its own with `param` and `setParam`, so any number sit side by side. Under Vite's `base`, write paths from the app's root: float adds the base to links, and takes it off `route()`.",
+  imports:
+    'import { navigate, param, redirect, route, relative, setParam } from "@dragonwocky/float";',
   props: [
     {
       name: "route",
@@ -30,6 +31,17 @@ export default {
       name: "redirect",
       type: "(href: string) => void",
       description: "Goes to a URL in place of the current one, e.g. after a form is sent.",
+    },
+    {
+      name: "param",
+      type: "(name: string) => string | undefined",
+      description: "A query parameter of the current URL, e.g. the tab open in a Tabs.",
+    },
+    {
+      name: "setParam",
+      type: "(name: string, value: string | undefined) => void",
+      description:
+        "Sets a query parameter, or removes it given undefined, in place of the current entry: it's not a navigation, so Back leaves the page, and its scroll, and a Route's data, are left alone.",
     },
     {
       name: "navigated",

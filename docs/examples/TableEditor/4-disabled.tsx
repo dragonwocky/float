@@ -9,7 +9,6 @@ export default function Disabled() {
       label="Domains"
       rows={[{ host: "example.com" }]}
       setRows={() => {}}
-      blank={() => ({ host: "" })}
       columns={[
         {
           label: "Domain",
@@ -23,7 +22,6 @@ export default function Disabled() {
           ),
         },
       ]}
-      add="Add domain"
       hint="Custom domains are on the Pro plan."
       disabled
       class="max-w-md"

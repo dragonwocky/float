@@ -25,6 +25,30 @@ export default {
       description: "Names its links' navigation landmark.",
     },
     { name: "footer", type: "JSX.Element", description: "Below the toggles, e.g. a Profile." },
+    {
+      name: "collapsed",
+      type: "boolean",
+      description:
+        "On a wide window, whether it's collapsed to a rail; the app's, given this or `setCollapsed`, in place of local storage's `fl-sidebar-collapsed`. On a narrow one, it's a bar above the page, opened over it, whatever this is.",
+    },
+    {
+      name: "setCollapsed",
+      type: "(collapsed: boolean) => void",
+      description:
+        "Called as it's collapsed or expanded on a wide window, by its button, its shortcut or dragging its edge.",
+    },
+    {
+      name: "width",
+      type: "number",
+      default: "224",
+      description:
+        "Its width in px, on a wide window, expanded; the app's, given this or `setWidth`, in place of local storage's `fl-sidebar-width`.",
+    },
+    {
+      name: "setWidth",
+      type: "(width: number) => void",
+      description: "Called with its width once its edge is dragged or moved with the arrow keys.",
+    },
     { name: "class", type: "Class", description: "For position." },
   ],
 } satisfies Doc;

@@ -1,7 +1,7 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Layout",
+  group: "Views",
   description: "A box on a Canvas, dragged by any part of it, or moved with the arrow keys.",
   summary:
     "Use one for each item on a Canvas. Focused, or with anything in it focused, the arrow keys move it a dot at a time, or four with shift.",

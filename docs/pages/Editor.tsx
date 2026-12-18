@@ -1,10 +1,10 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Forms",
+  group: "Editors",
   description: "A field for code or formatted text, or for several of them, on a tab each.",
   summary:
-    "Use it where people write code, e.g. a config or a query, or text that needs headings, lists, links or images, e.g. an email or an article; use Textarea for plain text. What it edits are its children: a CodeEditor, a RichEditor, or any number of both, each with a value of its own, e.g. a file each. Give two the same value to edit one text formatted and as its source, and add a View to preview it. It takes a Viewer's children too, e.g. a Code beside what's edited, to read. Its form can't be submitted while there's an error in any of them, whichever tab is shown.",
+    "Use it where people write code, e.g. a config or a query, or text that needs headings, lists, links or images, e.g. an email or an article; use Textarea for plain text. What it edits are its children: a CodeEditor, a RichEditor, or any number of both, each with a value of its own, e.g. a file each. Give two the same value to edit one text formatted and as its source, and add a View to preview it. It takes a Frame's children too, e.g. a Code beside what's edited, to read. Its form can't be submitted while there's an error in any of them, whichever tab is shown.",
   props: [
     {
       name: "children",
@@ -47,14 +47,14 @@ export default {
     },
     { name: "disabled", type: "boolean", description: "Fades it to half." },
     {
-      name: "toolbar",
-      type: "JSX.Element",
-      description: "Controls shown beside the copy button in the editor header.",
-    },
-    {
       name: "actions",
       type: "JSX.Element",
-      description: "Fields and buttons shown in an actions bar attached to the editor.",
+      description: "Small Buttons at the end of its header, beside the copy button, as on a Frame.",
+    },
+    {
+      name: "footer",
+      type: "JSX.Element",
+      description: "A bar under it, e.g. a field and a button to save what's in it.",
     },
     { name: "class", type: "Class", description: "For size and position." },
   ],

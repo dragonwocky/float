@@ -85,9 +85,10 @@
 }
 
 :root {
-  /* every other neutral is mixed from the base: override either to retheme */
-  --fl-base: var(--color-mist-500);
+  /* every other colour is worked out from these: the accent alone, or with a base of its own */
   --fl-accent: #0de0af;
+  /* the neutrals' tint: the accent's hue, as faint as tailwind's own greys */
+  --fl-base: oklch(from var(--fl-accent) 0.552 calc(c * 0.13) h);
   /* where text starts in a field or a table's cell, and in a menu's list and its rows; what
      lines up with them is worked out from these */
   --fl-inset: --spacing(4);

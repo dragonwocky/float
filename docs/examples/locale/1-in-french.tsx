@@ -1,4 +1,4 @@
-import { Button, Date, Locale, Pagination, Stack } from "@dragonwocky/float";
+import { Button, DateInput, Locale, Pagination, Stack } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 // only what's given changes; the rest stays English. lang writes the dates in French
@@ -19,7 +19,7 @@ export default function InFrench() {
       }}
     >
       <Stack gap="group" class="max-w-sm">
-        <Date label="Livraison" value={day()} setValue={setDay} />
+        <DateInput label="Livraison" value={day()} setValue={setDay} />
         <Pagination label="Pages de résultats" page={page()} pages={5} setPage={setPage} />
         <Button variant="secondary" loading>
           Enregistrer

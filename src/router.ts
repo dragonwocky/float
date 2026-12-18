@@ -51,6 +51,19 @@ addEventListener("DOMContentLoaded", () => {
   dispatchEvent(new Event("popstate"));
 });
 
+// a query parameter, e.g. the tab open in a Tabs, kept in the address so a link or a reload opens
+// it; read from route(), and set in place, past popstate, so it's not a navigation: Back leaves
+// the page, and its scroll and data are left alone
+const param = (name: string) => route().searchParams.get(name) ?? undefined,
+  setParam = (name: string, value: string | undefined) => {
+    const url = new URL(location.href);
+    if (value === undefined) url.searchParams.delete(name);
+    else url.searchParams.set(name, value);
+    if (url.href === location.href) return;
+    history.replaceState(history.state, "", url);
+    setRoute(here());
+  };
+
 // the first is the page loading, rather than a navigation
 let changes = 0;
 const navigated = () => changes > 1;
@@ -80,4 +93,4 @@ document.addEventListener("click", (event) => {
   requestAnimationFrame(() => setTimeout(() => go(dest)));
 });
 
-export { route, navigate, navigated, redirect, relative };
+export { route, navigate, navigated, param, redirect, relative, setParam };

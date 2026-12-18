@@ -8,10 +8,22 @@ import { createCodeField } from "./CodeEditor";
 // with TipTap, which is large, so it's only loaded once there's formatted text
 const RichField = lazy(() => import("../richfield"));
 
-// Comark, or TipTap's JSON in place of it, never both
+// Comark, or TipTap's JSON in place of it, never both; changes from another version, resolved as code
 type RichValue =
-  | { value?: string; setValue?: (value: string) => void; json?: never; setJson?: never }
-  | { json?: RichText; setJson?: (json: RichText) => void; value?: never; setValue?: never };
+  | {
+      value?: string;
+      setValue?: (value: string) => void;
+      merge?: string;
+      json?: never;
+      setJson?: never;
+    }
+  | {
+      json?: RichText;
+      setJson?: (json: RichText) => void;
+      value?: never;
+      setValue?: never;
+      merge?: never;
+    };
 
 // text as it's read, in an Editor, formatted as it's typed
 export default function RichEditor(
@@ -39,7 +51,6 @@ export default function RichEditor(
     },
     text: () => (isJson() ? toComark(json() ?? { type: "doc" }) : code.text()),
     invalid: code.invalid,
-    toolbar: code.toolbar,
     view: (within) => {
       const field = fieldOf(within);
       return (

@@ -1,8 +1,7 @@
-import { DoubleAltArrowDownIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-down";
-import { DoubleAltArrowUpIcon } from "@solar-icons/solid-v2/linear/double-alt-arrow-up";
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { CheckReadIcon } from "@solar-icons/solid-v2/linear/check-read";
+import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 
-import { conflictsIn, type Conflict } from "../changes";
+import { conflictsIn, withConflicts, type Conflict } from "../changes";
 import {
   CodeBody,
   codePadding,
@@ -18,13 +17,15 @@ import {
 import { asEditor, fieldOf, type Tab, type TabProps } from "../frame";
 import type { Mark } from "../highlight";
 import { useLocale } from "../locale";
-import Button from "./Button";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
 type CodeFieldProps = CodeProps & {
   value?: string;
   setValue?: (value: string) => void;
+  // the current version, e.g. the one saved, which value is merged into as incoming: each change
+  // between them is shown in the text, between git's conflict markers, to keep one side of
+  merge?: string;
   placeholder?: string;
 };
 
@@ -40,7 +41,6 @@ export default function CodeEditor(props: TabProps & CodeFieldProps) {
     },
     text: code.text,
     invalid: code.invalid,
-    toolbar: code.toolbar,
     view: code.view,
   });
 }
@@ -51,8 +51,21 @@ function createCodeField(props: CodeFieldProps) {
   const words = useLocale(),
     // kept here too, for what the caller doesn't keep
     [own, setOwn] = createSignal(""),
-    text = () => props.value ?? own(),
+    // the text with changes from merge left to resolve, kept here so the value never holds them;
+    // merged again as merge changes
+    [draft, setDraft] = createSignal<string | undefined>(() => {
+      if (props.merge === undefined) return undefined;
+      const merged = withConflicts(
+        props.merge,
+        untrack(() => props.value ?? own()),
+      );
+      return conflictsIn(merged).length ? merged : undefined;
+    }),
+    text = () => draft() ?? props.value ?? own(),
     setText = (to: string) => {
+      // e.g. a change undone after it was resolved
+      if (props.merge !== undefined && conflictsIn(to).length) return void setDraft(to);
+      setDraft(undefined);
       if (props.value === undefined) setOwn(to);
       props.setValue?.(to);
     };
@@ -60,8 +73,12 @@ function createCodeField(props: CodeFieldProps) {
     $textarea: HTMLTextAreaElement | undefined,
     // tab indents; escape then tab moves focus on, so the field isn't a keyboard trap
     escaped = false;
-  // changes left between conflict markers, e.g. from withConflicts, which it can't be saved with
-  const conflicts = createMemo(() => conflictsIn(text())),
+  // changes from merge left to resolve, which it can't be saved with; without merge, git's markers
+  // are text like any other
+  const conflicts = createMemo(() => {
+      const merged = draft();
+      return merged === undefined ? [] : conflictsIn(merged);
+    }),
     starts = createMemo(() => {
       const at = [0];
       const code = text();
@@ -95,18 +112,13 @@ function createCodeField(props: CodeFieldProps) {
       }
       return rows;
     }),
-    // the change the caret's in, else the first that can be resolved by a side
-    [caret, setCaret] = createSignal(0),
-    current = createMemo((): Conflict | undefined => {
-      const whole = conflicts().filter((c) => c.open >= 0 && c.split >= 0 && c.close >= 0),
-        line = starts().findLastIndex((start) => start <= caret());
-      return whole.find((c) => c.open <= line && line <= c.close) ?? whole[0];
-    }),
-    resolvable = createMemo(() => !!current()),
-    keep = (side: "before" | "after") => {
-      const conflict = current(),
-        el = $textarea;
-      if (!conflict || !el) return;
+    // each change with both sides, which a side can resolve
+    whole = createMemo(() =>
+      conflicts().filter((c) => c.open >= 0 && c.split >= 0 && c.close >= 0),
+    ),
+    keep = (conflict: Conflict, side: "before" | "after") => {
+      const el = $textarea;
+      if (!el) return;
       const { open, split, close } = conflict,
         all = text().split("\n"),
         kept = side === "before" ? all.slice(open + 1, split) : all.slice(split + 1, close);
@@ -126,7 +138,6 @@ function createCodeField(props: CodeFieldProps) {
         el.setRangeText(lines, from, to, "end");
         setText(el.value);
       }
-      setCaret(from);
     };
 
   // an error stops its form being submitted, as a change left to resolve does; a warning or an
@@ -137,21 +148,38 @@ function createCodeField(props: CodeFieldProps) {
     return changes ? words.resolveFirst(changes) : errors ? words.fixFirst(errors) : "";
   });
 
-  const toolbar = (disabled?: boolean) =>
-    !disabled && resolvable() ? (
-      <>
-        <Button size="small" label={words.keepAbove} onClick={() => keep("before")}>
+  // keeps one side of a change: the lines under its marker, by their numbers, from 0
+  const Keep = (keeping: {
+    label: string;
+    line: number;
+    side: [number, number];
+    onClick: () => void;
+  }) => {
+    const [from, to] = keeping.side;
+    return (
+      <button
+        type="button"
+        aria-label={words.keepSide(keeping.label, from + 1, to + 1)}
+        onClick={keeping.onClick}
+        style={{
+          top: `calc(var(--spacing) * 6 * ${keeping.line})`,
+          left: `${text().split("\n")[keeping.line].length + 1}ch`,
+        }}
+        class={[
+          "absolute flex items-center h-6 pointer-events-auto cursor-pointer",
+          // its offset's ch is the code's, so the label's font is on the label
+          "group text-fl-muted hover:text-fl-fg focus-visible:text-fl-fg outline-none",
+        ]}
+      >
+        <span class="flex items-center gap-1 px-1.5 rounded-sm border border-fl-border font-sans text-xs/4 group-hover:bg-fl-hover group-focus-visible:outline-2 outline-fl-accent">
           <Icon>
-            <DoubleAltArrowUpIcon />
+            <CheckReadIcon />
           </Icon>
-        </Button>
-        <Button size="small" label={words.keepBelow} onClick={() => keep("after")}>
-          <Icon>
-            <DoubleAltArrowDownIcon />
-          </Icon>
-        </Button>
-      </>
-    ) : undefined;
+          {keeping.label}
+        </span>
+      </button>
+    );
+  };
 
   // only while its tab's shown, as its effects are the textarea's
   const view: Tab["view"] = (within) => {
@@ -261,19 +289,12 @@ function createCodeField(props: CodeFieldProps) {
             autocomplete="off"
             wrap="off"
             value={text()}
-            onInput={(event) => {
-              setText(event.currentTarget.value);
-              setCaret(event.currentTarget.selectionStart);
-            }}
+            onInput={(event) => setText(event.currentTarget.value)}
             onKeyDown={onKeyDown}
             onKeyUp={(event) => {
-              setCaret(event.currentTarget.selectionStart);
               if (event.key !== "Escape") sync(event.currentTarget);
             }}
-            onClick={(event) => {
-              setCaret(event.currentTarget.selectionStart);
-              sync(event.currentTarget, { x: event.clientX, y: event.clientY });
-            }}
+            onClick={(event) => sync(event.currentTarget, { x: event.clientX, y: event.clientY })}
             onPointerMove={(event) =>
               sync(event.currentTarget, { x: event.clientX, y: event.clientY })
             }
@@ -286,12 +307,38 @@ function createCodeField(props: CodeFieldProps) {
               "text-transparent placeholder:text-fl-subtle caret-fl-fg selection:bg-fl-accent/25 selection:text-transparent",
             ]}
           />
+          {/* on each change's markers, a button to keep the side under it, after what's written
+              on the marker's line, in the code's own font, so it lines up as it scrolls */}
+          <Show when={!field.disabled && whole().length}>
+            <div class={["absolute inset-0 pointer-events-none", mono, codePadding(props)]}>
+              <div class="relative h-full">
+                <For each={whole()}>
+                  {(conflict) => (
+                    <>
+                      <Keep
+                        label={words.keepCurrent}
+                        line={conflict.open}
+                        side={[conflict.open + 1, conflict.split - 1]}
+                        onClick={() => keep(conflict, "before")}
+                      />
+                      <Keep
+                        label={words.keepIncoming}
+                        line={conflict.split}
+                        side={[conflict.split + 1, conflict.close - 1]}
+                        onClick={() => keep(conflict, "after")}
+                      />
+                    </>
+                  )}
+                </For>
+              </div>
+            </div>
+          </Show>
         </ScrollArea>
       </CodeBody>
     );
   };
 
-  return { text, setText, conflicts, invalid, toolbar, view };
+  return { text, setText, conflicts, invalid, view };
 }
 
 export { createCodeField, type Mark, type Warning };

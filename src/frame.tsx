@@ -16,13 +16,14 @@ import {
 import Button from "./components/Button";
 import type { Control } from "./components/Field";
 import Icon from "./components/Icon";
-import InViewer from "./components/InViewer";
+import InFrame from "./components/InFrame";
 import ScrollArea from "./components/ScrollArea";
+import { SurfaceHeader } from "./components/Surface";
 import { useLocale } from "./locale";
-import { bleedClass, surfaceClass, tableClass } from "./styles";
+import { bleedClass, surfaceClass } from "./styles";
 import type { Class } from "./types";
 
-// what Viewer and Editor share: their frame, and a tab for each of their children
+// what Frame and Editor share: their frame, and a tab for each of their children
 
 // what each child takes
 type TabProps = {
@@ -39,7 +40,8 @@ type Tab = TabProps & {
   copyLabel?: () => string | undefined;
   // why its form can't be submitted, whether its tab's shown or not
   invalid?: () => string;
-  toolbar?: (disabled?: boolean) => JSX.Element;
+  // its own, at the header's end, e.g. a Code's diff toggle
+  actions?: (disabled?: boolean) => JSX.Element;
   // given its field, in an Editor, and the copy button to draw beside its first line when there's
   // no row above for it
   view: (within: { field?: TabField; copy: () => JSX.Element }) => JSX.Element;
@@ -52,9 +54,9 @@ const asChild = (tab: Tab) => tab as unknown as JSX.Element;
 
 // an editor is only drawn by an Editor, whose label it needs
 const misplaced =
-    "CodeEditor and RichEditor go directly in an Editor, not alone or in a View or Viewer",
+    "CodeEditor and RichEditor go directly in an Editor, not alone or in a View or Frame",
   asEditor = (tab: Tab) => {
-    if (useContext(InViewer) !== "child") throw new Error(misplaced);
+    if (useContext(InFrame) !== "child") throw new Error(misplaced);
     return asChild(tab);
   },
   fieldOf = (within: { field?: TabField }) => {
@@ -66,23 +68,23 @@ type TabbedProps = {
   // the name of the one shown; unset, it's kept here, from the first
   tab?: string;
   setTab?: (name: string) => void;
-  // controls beside the copy button
-  toolbar?: JSX.Element;
-  // a bar of them under it
+  // at the end of its header, beside the copy button, as on a titled Surface
   actions?: JSX.Element;
+  // a bar under it, e.g. a field and a save button
+  footer?: JSX.Element;
 };
 
 // a frame around children that are Tabs
 function Tabbed(props: ParentProps<TabbedProps & { field?: TabField; class?: Class }>) {
-  const outer = useContext(InViewer);
+  const outer = useContext(InFrame);
   return (
-    <InViewer value="child">
+    <InFrame value="child">
       <Children {...props} outer={outer} />
-    </InViewer>
+    </InFrame>
   );
 }
 
-// only its children are within it: what's drawn of them, or in its toolbar, isn't
+// only its children are within it: what's drawn of them, or in its header, isn't
 function Children(
   props: ParentProps<TabbedProps & { field?: TabField; class?: Class }> & {
     outer: "child" | "content" | false;
@@ -101,8 +103,8 @@ function Children(
       return tabs().find((tab) => tab.name === name) ?? tabs()[0];
     };
   return (
-    <InViewer value={props.outer}>
-      <Frame
+    <InFrame value={props.outer}>
+      <FrameBox
         tab={shown()}
         tabs={tabs().length > 1 ? tabs() : undefined}
         setTab={(name) => {
@@ -110,8 +112,8 @@ function Children(
           props.setTab?.(name);
         }}
         field={props.field}
-        toolbar={props.toolbar}
         actions={props.actions}
+        footer={props.footer}
         class={props.class}
       />
       {/* what's wrong on another tab stops the form too */}
@@ -127,35 +129,35 @@ function Children(
           </Show>
         )}
       </For>
-    </InViewer>
+    </InFrame>
   );
 }
 
 // the border, and the name or tabs with a copy button above the one that's shown
-function Frame(props: {
+function FrameBox(props: {
   tab: Tab | undefined;
   // each a button above it
   tabs?: Tab[];
   setTab?: (name: string) => void;
   // when it's a field's, as an Editor's is
   field?: TabField;
-  toolbar?: JSX.Element;
   actions?: JSX.Element;
+  footer?: JSX.Element;
   class?: Class;
 }) {
   const words = useLocale(),
     // in another's, e.g. a Code in a View, it's drawn without its own
-    framed = useContext(InViewer) === "content",
+    framed = useContext(InFrame) === "content",
     copyText = () => props.tab?.text?.(),
     // drawn once each, as they're read more than once
-    own = createMemo(() => props.tab?.toolbar?.(props.field?.disabled)),
+    own = createMemo(() => props.tab?.actions?.(props.field?.disabled)),
     buttons = createMemo(() =>
       props.tabs?.map((tab) => ({ name: tab.name ?? "", icon: tab.icon })),
     );
   // whether copying worked, until it's shown long enough to read
   const [copied, setCopied] = createSignal<boolean>();
   let resetting: ReturnType<typeof setTimeout> | undefined;
-  const header = () => !!(buttons() || props.tab?.name || own() || props.toolbar),
+  const header = () => !!(buttons() || props.tab?.name || own() || props.actions),
     copy = () => (
       <Button
         size="small"
@@ -208,12 +210,16 @@ function Frame(props: {
         {/* the copy button: in the name's row, or beside the code without one */}
         <Show when={header()}>
           {/* as tall with a name alone as with tabs or buttons, and its border */}
-          <div
-            class={[
-              "flex items-center justify-between gap-2 min-h-[calc(--spacing(9)+1px)] py-1 pr-2 rounded-t-[inherit]",
-              tableClass.header,
-              buttons() ? "pl-1.5" : "pl-3",
-            ]}
+          <SurfaceHeader
+            // tabs are padded themselves, so their text lines up with a name's
+            class={buttons() ? "pl-2.5" : "pl-(--fl-inset)"}
+            actions={
+              <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
+                {own()}
+                {props.actions}
+                <Show when={hasCopy()}>{copy()}</Show>
+              </div>
+            }
           >
             <Show
               when={buttons()}
@@ -244,12 +250,7 @@ function Frame(props: {
                 </ScrollArea>
               )}
             </Show>
-            <div role="group" aria-label={words.codeActions} class="flex items-center gap-1">
-              {own()}
-              {props.toolbar}
-              <Show when={hasCopy()}>{copy()}</Show>
-            </div>
-          </div>
+          </SurfaceHeader>
         </Show>
         <Show when={props.tab} keyed>
           {(tab) =>
@@ -263,14 +264,14 @@ function Frame(props: {
             )
           }
         </Show>
-        {props.actions && (
+        {props.footer && (
           <div
             class={[
               "p-3 flex justify-end gap-2 border-t rounded-b-(--fl-inner)",
               "bg-fl-surface border-fl-border",
             ]}
           >
-            {props.actions}
+            {props.footer}
           </div>
         )}
         <span aria-live="polite" class="sr-only">
@@ -297,7 +298,7 @@ export {
   asChild,
   asEditor,
   fieldOf,
-  Frame,
+  FrameBox,
   Tabbed,
   type Tab,
   type TabbedProps,

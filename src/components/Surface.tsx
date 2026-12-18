@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
-import { pads, surfaceClass } from "../styles";
+import { pads, surfaceClass, tableClass } from "../styles";
 import type { Class } from "../types";
 
 export default function Surface(
@@ -32,13 +32,12 @@ export default function Surface(
       }
     >
       <div class={[surfaceClass(kind()), "text-sm", props.class]}>
-        <div class="flex flex-wrap items-baseline gap-x-3 px-6 py-4 border-b border-fl-border">
-          <span class="font-medium">{props.title}</span>
-          <span class="text-fl-muted">{props.description}</span>
-          <Show when={props.actions}>
-            <span class="ml-auto flex items-center gap-2 h-lh">{props.actions}</span>
-          </Show>
-        </div>
+        <SurfaceHeader actions={props.actions} class="pl-(--fl-inset)">
+          <span class="flex flex-wrap items-baseline gap-x-3 min-w-0">
+            <span class="font-medium">{props.title}</span>
+            <span class="text-fl-muted">{props.description}</span>
+          </span>
+        </SurfaceHeader>
         {/* padded below the header, with corners still concentric with the surface's */}
         <div
           class={[
@@ -53,8 +52,34 @@ export default function Surface(
   );
 }
 
+// a surface's header, ruled off, with what names it at its start and its actions at its end;
+// a titled Surface's, and a Frame's tabs, so the two are drawn alike
+function SurfaceHeader(
+  props: ParentProps<{
+    actions?: JSX.Element;
+    // e.g. its start's padding, less for buttons that are padded themselves
+    class?: Class;
+  }>,
+) {
+  return (
+    <div
+      class={[
+        "flex items-center justify-between gap-2 pr-2 rounded-t-[inherit]",
+        tableClass.row,
+        tableClass.header,
+        props.class,
+      ]}
+    >
+      {props.children}
+      <Show when={props.actions}>
+        <div class="flex items-center gap-1">{props.actions}</div>
+      </Show>
+    </div>
+  );
+}
+
 // inside a surface, with corners concentric with its, e.g. an item of a menu
-function SurfaceInner(
+function SurfaceLayer(
   props: ParentProps<{
     // drawn as chosen, e.g. the option that's picked
     selected?: boolean;
@@ -70,4 +95,4 @@ function SurfaceInner(
   );
 }
 
-export { SurfaceInner };
+export { SurfaceHeader, SurfaceLayer };

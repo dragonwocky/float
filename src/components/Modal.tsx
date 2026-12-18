@@ -1,9 +1,18 @@
 import type { JSX } from "@solidjs/web";
-import { createEffect, type ParentProps } from "solid-js";
+import { createEffect, onSettled, type ParentProps } from "solid-js";
 
+import { isShortcut } from "../shortcuts";
 import { pads, surfaceClass } from "../styles";
 import type { Class } from "../types";
-import InViewer from "./InViewer";
+import InFrame from "./InFrame";
+
+// keys as Kbd shows them, e.g. [mod, "K"]; any of ⌘, Ctrl and ⌃ is mod, as isShortcut has it
+const pressed = (event: KeyboardEvent, keys: string[]) =>
+  isShortcut(event, keys.at(-1)!, {
+    mod: keys.some((key) => ["⌘", "Ctrl", "⌃"].includes(key)),
+    shift: keys.includes("⇧"),
+    alt: keys.includes("⌥"),
+  });
 
 export default function Modal(
   props: ParentProps<{
@@ -15,7 +24,12 @@ export default function Modal(
     describedBy?: string;
     // one that asks for a choice before going on, e.g. a confirmation that can't be dismissed
     role?: "alertdialog";
-    onClose: JSX.EventHandler<HTMLDialogElement, Event>;
+    // called as it's closed: by Escape, a click outside, its close button or a form in it
+    onClose?: JSX.EventHandler<HTMLDialogElement, Event>;
+    // called with false as it's closed, and to open or close it by its shortcut
+    setOpen?: (open: boolean) => void;
+    // opens or closes it from anywhere in the app, as Kbd shows the keys, e.g. [mod, "K"]
+    shortcut?: string[];
     // false, it's closed only by what's in it: not by a click outside, or Escape
     dismissable?: boolean;
     // its panel's, as a Surface's; none, for what pads itself, e.g. a Dialog
@@ -27,6 +41,19 @@ export default function Modal(
   let $modal: HTMLDialogElement | undefined,
     // a press inside, e.g. selecting text, released outside isn't a click outside
     pressedOutside = false;
+  const closed = (event: Event & { currentTarget: HTMLDialogElement; target: Element }) => {
+    props.onClose?.(event);
+    props.setOpen?.(false);
+  };
+  onSettled(() => {
+    const onGlobalKeydown = (event: KeyboardEvent) => {
+      if (!props.shortcut || !props.setOpen || !pressed(event, props.shortcut)) return;
+      event.preventDefault();
+      props.setOpen(!props.open);
+    };
+    addEventListener("keydown", onGlobalKeydown);
+    return () => removeEventListener("keydown", onGlobalKeydown);
+  });
   createEffect(
     () => props.open,
     (open) => {
@@ -44,14 +71,14 @@ export default function Modal(
       aria-describedby={props.describedBy}
       // closedby, where supported, also stops Escape's second press, which cancel can't
       closedby={props.dismissable === false ? "none" : undefined}
-      onClose={props.onClose}
+      onClose={closed}
       onCancel={(event) => props.dismissable === false && event.preventDefault()}
       onPointerDown={(event) => (pressedOutside = event.target === event.currentTarget)}
       onClick={(event) =>
         props.dismissable !== false
         && pressedOutside
         && event.target === event.currentTarget
-        && props.onClose(event)
+        && closed(event)
       }
       class={[
         // never scrolls, even to bring a focused option into view: what's in it shrinks to fit
@@ -74,7 +101,7 @@ export default function Modal(
         ]}
       >
         {/* what's in it isn't in a View it's opened from */}
-        <InViewer value={false}>{props.children}</InViewer>
+        <InFrame value={false}>{props.children}</InFrame>
       </div>
     </dialog>
   );

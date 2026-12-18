@@ -4,8 +4,8 @@ import {
   createSignal,
   createUniqueId,
   For,
+  onSettled,
   Show,
-  useContext,
   type ParentProps,
 } from "solid-js";
 
@@ -23,7 +23,6 @@ import {
 } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
-import InCommand from "./InCommand";
 import { KbdGroup } from "./Kbd";
 import ScrollArea from "./ScrollArea";
 
@@ -37,7 +36,7 @@ type PaletteItem = {
 };
 
 // a search field over what it finds, grouped, which runs one or goes to it; a card in place, or
-// bare in a Command, which it closes once one's run
+// in a Modal, e.g. one opened by a shortcut, which it closes once one's run
 export default function Palette(
   props: ParentProps<{
     // those to show for what's typed
@@ -52,7 +51,6 @@ export default function Palette(
 ) {
   const words = useLocale();
   const uid = createUniqueId(),
-    command = useContext(InCommand),
     [query, setQuery] = createSignal(""),
     [active, setActive] = createSignal(0),
     compact = () => props.variant === "compact",
@@ -80,12 +78,33 @@ export default function Palette(
   const optionId = (i: number) => `${uid}-option-${i}`,
     run = (item: PaletteItem | undefined) => {
       if (!item) return;
-      command?.(item);
+      const dialog = $input?.closest("dialog");
+      if (dialog?.open) {
+        dialog.close();
+        // closing gives focus back to what opened it, whose tooltip would show until the new
+        // page takes focus, so it's let go of once it's closed
+        if (item.href)
+          requestAnimationFrame(() => (document.activeElement as HTMLElement | null)?.blur());
+      }
       if (!item.href) return item.run?.();
       const href = item.href;
-      // after its Command closes, so the new page takes focus
+      // after its Modal closes, so the new page takes focus
       requestAnimationFrame(() => navigate(href));
     };
+
+  let $input: HTMLInputElement | undefined;
+  // in a Modal, it's focused as it opens, with nothing typed each time
+  onSettled(() => {
+    const dialog = $input?.closest("dialog");
+    if (!dialog || !$input) return;
+    $input.autofocus = true;
+    const clear = () => {
+      setQuery("");
+      setActive(0);
+    };
+    dialog.addEventListener("close", clear);
+    return () => dialog.removeEventListener("close", clear);
+  });
 
   const onKeyDown = (event: KeyboardEvent) => {
     const count = results().length;
@@ -112,8 +131,7 @@ export default function Palette(
         aria-autocomplete="list"
         placeholder={props.placeholder ?? words.typeACommand}
         spellcheck="false"
-        // in a Command, it's drawn as it opens
-        autofocus={!!command}
+        ref={(el) => ($input = el)}
         value={query()}
         onInput={(event) => {
           setQuery(event.currentTarget.value);
@@ -122,7 +140,7 @@ export default function Palette(
         onKeyDown={onKeyDown}
         class={filterClass}
       />
-      {/* shrinks to fit, e.g. a Command's in a short window */}
+      {/* shrinks to fit, e.g. in a Modal in a short window */}
       <ScrollArea class="min-h-0 max-h-96">
         <div
           id={`${uid}-list`}

@@ -1,10 +1,10 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Typography",
+  group: "Views",
   description: "A block of code, highlighted, with a button to copy it.",
   summary:
-    "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines. Put several in a Viewer for a tab each, or one in an Editor beside what's edited.",
+    "Use it to show code to read or copy, e.g. a snippet in docs or a generated config. Give it a `diff` to compare two versions, and `warnings` to point out lines. Put several in a Frame for a tab each, or one in an Editor beside what's edited.",
   imports: 'import { Code, type Warning, type Mark } from "@dragonwocky/float";',
   props: [
     { name: "value", type: "string", description: "The code." },
@@ -50,7 +50,7 @@ export default {
       name: "name",
       type: "string",
       description:
-        "Above it, inside the border, e.g. `compose.yaml`; with others in a Viewer or an Editor, on its tab, so each needs one.",
+        "Above it, inside the border, e.g. `compose.yaml`; with others in a Frame or an Editor, on its tab, so each needs one.",
     },
     {
       name: "icon",

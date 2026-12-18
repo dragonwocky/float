@@ -1,1 +1,1 @@
-export { View as default } from "./Viewer";
+export { View as default } from "./Frame";

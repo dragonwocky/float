@@ -15,7 +15,7 @@ import { useLocale } from "../locale";
 import { relative } from "../router";
 import { emptyClass, emptyTextClass, tableClass } from "../styles";
 import type { Class } from "../types";
-import { useTableFrame } from "./InViewer";
+import { useTableFrame } from "./InFrame";
 import ScrollArea from "./ScrollArea";
 
 type Column<T> = {

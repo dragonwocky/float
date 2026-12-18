@@ -4,8 +4,8 @@ import { Tabbed, type TabbedProps } from "../frame";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
 
-// a Viewer that's a field, for code or formatted text, or for several, on a tab each: its children
-// are CodeEditors and RichEditors, and a Viewer's
+// a Frame that's a field, for code or formatted text, or for several, on a tab each: its children
+// are CodeEditors and RichEditors, and a Frame's
 export default function Editor(
   props: ParentProps<FieldProps & TabbedProps & { disabled?: boolean; class?: Class }>,
 ) {
@@ -15,8 +15,8 @@ export default function Editor(
         <Tabbed
           tab={props.tab}
           setTab={props.setTab}
-          toolbar={props.toolbar}
           actions={props.actions}
+          footer={props.footer}
           field={{
             control,
             get label() {

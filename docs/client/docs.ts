@@ -6,16 +6,27 @@ type Prop = { name: string; type: string; default?: string; description: string 
 // shortcut: hand-written props, upgrade to TS extraction if they drift
 type Doc = {
   // Shell is the app's frame; Navigation picks what's shown in it; Layout is what's laid out in a
-  // page; Utilities are the functions and types the components are built on
+  // page; Views are the cards and frames what's shown sits in, e.g. files, text, or nothing yet,
+  // and Overlays the ones above it; Forms are fields typed into, Choices fields chosen from;
+  // Editors are larger things written or arranged in a frame of their own; Status says what
+  // something is, Progress how far along; Utilities are the functions and types the components
+  // are built on
   group:
     | "Shell"
     | "Navigation"
     | "Layout"
     | "Typography"
+    | "Images"
+    | "Lists and tables"
+    | "Views"
+    | "Overlays"
     | "Actions"
     | "Forms"
+    | "Choices"
+    | "Date and time"
+    | "Editors"
     | "Status"
-    | "Overlays"
+    | "Progress"
     | "Utilities";
   description: string;
   // what it's for and how to use it, in a paragraph
@@ -32,7 +43,7 @@ type Doc = {
 type Example = { dir: string; name: string; title: string; render?: Component; source: string };
 
 // one of each is already on every page, e.g. a second Sidebar would make the page inert
-const shell = ["Command", "Page", "Route", "Shell", "Sidebar"],
+const shell = ["Page", "Route", "Shell", "Sidebar"],
   pages = import.meta.glob<Doc>("../pages/*.tsx", { eager: true, import: "default" }),
   rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
   sources = import.meta.glob<string>("../examples/*/*.tsx", {
@@ -56,29 +67,21 @@ const nameOf = (path: string) =>
 // used with it, share its page, after it
 const order: string[][] = (
   [
-    ["Shell", ["Sidebar", "SidebarGroup", "SidebarItem"], "Page", "Command"],
+    ["Shell", ["Sidebar", "SidebarGroup", "SidebarItem"], "Page"],
     ["Route", "Section", "Tabs", "Pagination", ["Palette", "PaletteEmpty"]],
-    ["Stack", ["Surface", "SurfaceInner"], "Separator", "AspectRatio", "ScrollArea"],
+    ["Stack", "Separator", "AspectRatio", "ScrollArea"],
+    ["Heading", "Title", "Text", "Link", ["Kbd", "KbdGroup"]],
+    ["Icon", ["Avatar", "AvatarGroup"], "Profile"],
+    [["List", "ListRow", "ListEmpty"], ["Table", "TableEmpty"], "Bulleted", "Numbered"],
     [
-      ["List", "ListRow", "ListEmpty"],
-      ["Table", "TableEmpty"],
-      "Empty",
-      ["Canvas", "CanvasLayer"],
-      "Profile",
-    ],
-    [
-      "Heading",
-      "Title",
-      "Text",
-      "Link",
-      "Points",
-      ["Kbd", "KbdGroup"],
+      ["Surface", "SurfaceLayer"],
+      ["Frame", "View"],
       "Code",
-      ["Viewer", "View"],
-      "Comark",
-      "Icon",
+      "Markdown",
+      ["Canvas", "CanvasLayer"],
+      "Empty",
     ],
-    [["Avatar", "AvatarGroup"]],
+    ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
     [
       "Button",
       "ControlGroup",
@@ -86,13 +89,30 @@ const order: string[][] = (
       ["Menu", "MenuTrigger", "MenuItems", "MenuGroup"],
       ["ContextMenu", "ContextMenuTrigger", "ContextMenuItems"],
     ],
-    ["Form", "Field", "Fieldset", "Input", "Textarea", ["Secret", "SecretInput"], "Search"],
-    ["Select", "Combobox", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
-    [["Date", "DateRange"], "Calendar", "Time", "FileDrop"],
-    [["Editor", "CodeEditor", "RichEditor"], "TableEditor"],
-    ["Badge", "Dot", "Notice", "Toaster", "Spinner", "Skeleton", "Progress", "Meter"],
-    ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
-    [["toComark", "fromComark"], "locale", "motion", "router", "scheme", "shortcuts"],
+    [
+      "Form",
+      "Field",
+      "Fieldset",
+      "Input",
+      "Textarea",
+      ["Secret", "SecretInput"],
+      "Search",
+      "FileDrop",
+    ],
+    ["Select", "TagInput", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
+    ["Calendar", ["DateInput", "DateRangeInput"], "TimeInput"],
+    ["Editor", "CodeEditor", "RichEditor", "TableEditor", "ListEditor"],
+    ["Badge", "Dot", "Notice", "Toaster"],
+    ["Spinner", "Skeleton", "Progress", "Meter"],
+    [
+      ["comark", "fromComark"],
+      ["diff", "splitMerge"],
+      "locale",
+      "motion",
+      "router",
+      "scheme",
+      "shortcuts",
+    ],
   ] as (string | string[])[][]
 )
   .flat()
@@ -127,10 +147,17 @@ const groups: Doc["group"][] = [
   "Navigation",
   "Layout",
   "Typography",
+  "Images",
+  "Lists and tables",
+  "Views",
+  "Overlays",
   "Actions",
   "Forms",
+  "Choices",
+  "Date and time",
+  "Editors",
   "Status",
-  "Overlays",
+  "Progress",
   "Utilities",
 ];
 

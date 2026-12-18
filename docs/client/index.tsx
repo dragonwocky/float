@@ -1,6 +1,6 @@
 import {
   Badge,
-  Command,
+  Modal,
   mod,
   Page,
   Palette,
@@ -32,14 +32,16 @@ import Theming from "./Theming";
 render(
   () => (
     <Shell>
-      <Command
+      <Modal
         label="Search the docs"
         shortcut={[mod, "K"]}
         open={searching()}
         setOpen={setSearching}
+        // near the top, so its list can grow below, a column, so the list shrinks to fit
+        class="w-full max-w-2xl self-start md:mt-[20dvh] flex flex-col"
       >
         <Palette search={search} />
-      </Command>
+      </Modal>
       <Toaster />
       <Sidebar
         brand={

@@ -11,7 +11,7 @@ export default {
       name: "actions",
       type: "JSX.Element",
       description:
-        'Its buttons: a submit Button, and any others with `type="button"` or `"reset"`.',
+        'Its buttons: a submit Button, and any others with `type="button"`, or `"reset"`, which clears it and closes the Dialog or Modal it\'s in, e.g. to cancel.',
     },
     {
       name: "onSubmit",

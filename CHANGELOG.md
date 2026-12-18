@@ -4,30 +4,33 @@
 
 ### Breaking
 
-- CodeEditor goes in an Editor, the field around it, which has its `label`, `toolbar`, `actions` and `class`. Its `filename` is now `name`, and the `label` is shown above it, as any field's is; add `hideLabel` where its name says what it is. `<CodeEditor label="compose.yaml" filename="compose.yaml" value={…} actions={…} />` is now `<Editor label="compose.yaml" hideLabel actions={…}><CodeEditor name="compose.yaml" value={…} /></Editor>`. `files` is gone from it: give the Editor a CodeEditor for each, with a `value` and `lang` of its own, and `tab` and `setTab` in place of `filename` and `setFilename`.
-- Code: `filename` is now `name`, as on CodeEditor, and `files` and `setFilename` are gone: put a Code for each file in a Viewer, with a `value` and `lang` of its own, so nothing's swapped as the tab changes. `<Code files={["a.yaml", "b"]} filename={file()} setFilename={setFile} value={files[file()]} />` is now `<Viewer><Code name="a.yaml" lang="yaml" value={a} /><Code name="b" value={b} /></Viewer>`.
+- The package's entry names what it offers, rather than passing on everything each component's file exports, so float's own parts and helpers are no longer exported from it: Field's `Beside`, `Label`, `Notes`, `described` and `validation`, Menu's `createMenu`, Notice's `toneIcons`, Table's `SortButton`, `keyOf` and `nextSort`, and Sidebar's `InSidebar`. Everything documented is still exported.
+- Combobox is TagInput, as it takes values typed in as tags, and Date and DateRange are DateInput and DateRangeInput, as `Date` hid JavaScript's own in any file that imported it. Inputs are named for what they take, as Input and SecretInput are; Field stays the wrapper for a control of your own.
+- Tabs: `tab` and `setTab` for the app to keep the chosen tab, e.g. in the address with `param` and `setParam`; it no longer reads or writes the address's `#hash` itself, so links to a tab by `#id` no longer open it. A tab's button's id is its own, no longer the tab's id, so it can't clash with a Section's or a heading's.
+- CodeEditor, RichEditor: `merge`, the current version, e.g. the one saved, which `value` is merged into as incoming, in place of `withConflicts`, `conflictsIn` and `Conflict`, which are gone. Each change between it and `value` is shown to resolve, kept in the field, so the value is only given once all are; without `merge`, git's conflict markers are text like any other, and no longer stop a form being saved. Pass the incoming version as `value` and the current as `merge`, rather than `withConflicts(before, after)` as `value`.
+- CodeEditor goes in an Editor, the field around it, which has its `label`, `actions` at the end of its header, a `footer` bar under it, and `class`. Its `filename` is now `name`, and the `label` is shown above it, as any field's is; add `hideLabel` where its name says what it is. `<CodeEditor label="compose.yaml" filename="compose.yaml" value={…} actions={…} />` is now `<Editor label="compose.yaml" hideLabel actions={…}><CodeEditor name="compose.yaml" value={…} /></Editor>`. `files` is gone from it: give the Editor a CodeEditor for each, with a `value` and `lang` of its own, and `tab` and `setTab` in place of `filename` and `setFilename`.
+- Code: `filename` is now `name`, as on CodeEditor, and `files` and `setFilename` are gone: put a Code for each file in a Frame, with a `value` and `lang` of its own, so nothing's swapped as the tab changes. `<Code files={["a.yaml", "b"]} filename={file()} setFilename={setFile} value={files[file()]} />` is now `<Frame><Code name="a.yaml" lang="yaml" value={a} /><Code name="b" value={b} /></Frame>`.
 - Icons are Solar's, in its bold style with linear chevrons, from `@solar-icons/solid-v2`, where they were Lucide's: `@lucide/solid` is no longer a dependency, so install it yourself if you import it. Solar's are recommended for your own, e.g. `import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier"`; an em-sized one is its text's size, as float sets `--solar-size` to `1em`.
 - Notice: announced only with `live`, where every one was a status, or an alert for danger, even when it was there from the start. Give `live` to one that appears in answer to something, e.g. a failed sync.
-- Command: any number, each with its own `shortcut`, which has no default, and a required `label`; give it `open` and `setOpen` to open it from your own code too. `setCommand` is gone. It holds anything, e.g. a Form, not only a Palette.
 - Toasts is renamed Toaster: render `<Toaster />`. `toast(message, tone, description)` is now `toast(message, { description })` for neutral, and `toast.info`, `toast.success`, `toast.warning` and `toast.danger` for the tones; each returns what closes it.
 - Fields share one set of props, `FieldProps`: `label`, `hideLabel`, `optional`, `hint` and `error`, spread onto Field. Select is drawn in a Field, so its hint and error are a Field's.
 - An invalid field's edge is its border in red, without the ring inside it, and dark mode's red is softer, from red-400.
-- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog. In a form straight on the page, a Table, List, TableEditor, Code, Viewer or Editor keeps its border and rounded corners, in line with the form's fields.
+- Form: its actions sit on its panel under its fields wherever it is, as in a Dialog, rather than in a footer with its own fill and border; it's padded 24px, in a Dialog too, where it was 28px. A table in a form keeps its lines on a card, as in a Dialog. In a form straight on the page, a Table, List, TableEditor, Code, Frame or Editor keeps its border and rounded corners, in line with the form's fields.
 - Switch: across its field, with the switch at the right of its label and hint.
-- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Viewer, Editor, Textarea, Tabs, Canvas, Palette, Select and Combobox scroll in one.
+- Nothing scrolls without a ScrollArea, and the browser's own scrollbars are no longer styled: an app's own scrolling boxes get the browser's default bars, so make them ScrollAreas. Page, Sidebar, Table, List, TableEditor, Code, Frame, Editor, Textarea, Tabs, Canvas, Palette, Select and TagInput scroll in one.
 - Modal no longer scrolls: it's a column that shrinks to the window, so put what may not fit in a ScrollArea. Dialog does this for its form.
 - Page: its scrolling element is a `div` with `role="main"`, not a `main`; its `class` is on its box.
 - Textarea: `class` is on its box, which scrolls past 24rem, rather than on the `<textarea>`, which grows to fit.
 - Select: its options scroll between its filter and select all, which stay put, rather than under them.
 - Variants are named alike: a look is a `variant`, a size is `size="small"` or `"large"`, and a direction is `orientation`. Stack's `direction` is now `orientation`; Surface's `overlay` and `inverse` are `variant="overlay"` and `variant="inverse"`; FileDrop's `compact` is `variant="compact"`, as Palette's is; Button's `size="sm"` is `size="small"`; and Dialog's `wide` is `size="large"`.
-- A component's parts are named for it, and documented on pages of their own: List's `Row` and `Empty` are `ListRow` and `ListEmpty`, Sidebar's `Group` and `Item` are `SidebarGroup` and `SidebarItem`, Canvas's `Layer` is `CanvasLayer`, and Surface's `Inner` is `SurfaceInner`, as AvatarGroup and MenuGroup are already. Each is importable from its own path too, e.g. `@dragonwocky/float/ListRow`, where it was `@dragonwocky/float/List/Row`.
+- A component's parts are named for it, and documented on pages of their own: List's `Row` and `Empty` are `ListRow` and `ListEmpty`, Sidebar's `Group` and `Item` are `SidebarGroup` and `SidebarItem`, Canvas's `Layer` is `CanvasLayer`, and Surface's `Inner` is `SurfaceLayer`, as AvatarGroup and MenuGroup are already. Each is importable from its own path too, e.g. `@dragonwocky/float/ListRow`, where it was `@dragonwocky/float/List/Row`.
 - Profile is static: its `href`, `onClick`, `target` and menu `children` are gone. Put it in a Button, e.g. `<Button href="/account"><Profile … /></Button>`, or in a Menu's MenuTrigger for a menu. Collapsed in the Sidebar it no longer has a tooltip of their name.
 - Secret is only what's shown: a value read, not edited, to reveal. Its field is SecretInput, where `setValue` is optional, as on Input: without it, it keeps what's typed itself, where a Secret without `setValue` was read-only. `<Secret label value setValue>` is now `<SecretInput label value setValue>`; a read-only `<Secret label value>` stays as it is, and takes only `label`, `value`, `revealed`, `setRevealed` and `class`. `revealable` is gone, on both: give `revealed` without `setRevealed` for no button, e.g. `revealed={false}` for a SecretInput shown only while it's focused.
 - Code: `code` is now `value`, as on CodeEditor.
 - Progress: `tone` is gone; it's always the accent. Say how a task went beside it, e.g. in a Notice or a toast.
 - Field: `group` and `disabled` are gone. For several controls under one name, use a Fieldset, whose legend is a heading, apart from its fields' labels: `<Field group label="Notify me by">{() => …}</Field>` is now `<Fieldset label="Notify me by">…</Fieldset>`, with its controls as children, which no longer get a `control` to spread. Its hint is under its legend.
 
-- Palette is split in two. Command is a Modal opened by its `shortcut`, around a Palette as its child: render `<Command label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Command>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`. Palette is now its field and results alone, drawn in place as a card, or bare in a Command, where it focuses its field as it opens, with `label` and `placeholder`; it no longer takes `onOpen`, which is Command's. The `Command` type is now `PaletteItem`.
+- Palette is its field and results alone, drawn in place as a card, or in a Modal, where it focuses its field as it opens, starts empty each time, and closes the Modal once one's run; it takes `label` and `placeholder`, and no longer `onOpen`. For the app's search, render `<Modal label="Search" shortcut={[mod, "K"]} open={open()} setOpen={setOpen}><Palette search={search} /></Modal>` where `<Palette>` was, and call `setOpen(true)` where you called `setPalette(true)`; `setPalette` is gone, and loading what's searched as it opens goes in `setOpen`. The `Command` type is now `PaletteItem`.
 - Modal is a popup of any size: it's as big as what's in it, where it was 448px wide; `wide` and `palette` are gone, and it's no longer a container for Stack's `breakpoint`, which Dialog is. Its form with a heading and actions is now Dialog: a Modal around a Form, given a `title`, `description`, `actions`, `onSubmit` and `size`. It's 512px wide, or 672px with `size="large"`.
 - Action is gone: a Button with a `label` is an icon alone, named by the label, which its tooltip shows. Give it `size="small"` for Action's 28px. Its `tone`s are gone too: `confirm` is `variant="accent"`, `discard` is `variant="danger"`, and the rest are a plain Button.
 - Button and Menu: `accent` is now `variant="accent"`, on the Button, or a Menu's MenuTrigger.
@@ -41,23 +44,31 @@
 - Corners are 2px rounder: float raises Tailwind's `--radius-xs` to `--radius-lg` to 4, 6, 8 and 10px, so controls are 8px and surfaces 10px. Your own `rounded-*` classes follow it.
 - ListEmpty: only padded and left-aligned, so what you give it is laid out and styled as you write it, where it was centred in small muted text, e.g. an icon, a heading, a line and a Button in a Stack. For the old look, left-aligned, wrap it in `<Text size="small" tone="muted">`.
 - Stack: `breakpoint` is now `responsive`, a boolean, as only `"sm"` was of use: `breakpoint="sm"` is now `responsive`, and `"md"` and `"lg"` are gone.
-- Bullets and Numbers are one component, Points: `<Bullets>` is now `<Points>`, and `<Numbers>` is `<Points ordered>`.
-- Notice: `bleed` is gone: a Table, List, Code, Viewer or Editor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
+- Bullets and Numbers are Bulleted and Numbered: `<Bullets>` is now `<Bulleted>`, and `<Numbers>` is `<Numbered>`.
+- Notice: `bleed` is gone: a Table, List, Code, Frame or Editor in one runs to its edges, and under its icon, by itself. `onDismiss` gives it a close button, without `dismissable`.
 - Select: `triggerClass` and `pickerClass` are gone. A custom `trigger` is drawn as it's written, in an unstyled box, and hovered with `group-hover:`; `side="above"` opens its options above it. Calendar's month and year are small ghost Buttons.
 - TableEditor: `columns` are definitions, as a Table's, `{ label, cell, width?, sort? }`, where they were a grid template; `headings` and `children` are gone. `<TableEditor columns="1fr 5rem" headings={["Item", "Qty"]}>{(row, set, i) => <><Input …/><Input …/></>}</TableEditor>` is now `<TableEditor columns={[{ label: "Item", cell: (row, set, i) => <Input …/> }, { label: "Qty", width: "5rem", cell: … }]} />`. `EditorHeading` is now `EditorColumn`.
+- TableEditor only draws rows and sets them: what's in a row, adding, removing and checking them are the app's. `blank`, `add`, `check` and `drafts` are gone, with the add row, each row's remove, save and undo buttons, and `setRows` refusing a change by returning `false`. Add rows from its new `actions`, at the end of its header, or its `form`, the last row, a form of its own whose fields don't submit or stop the form around it, with its buttons in `formActions` and `submit` called as it's submitted; remove them from `rowActions`, which was `actions`; and check them with their fields' own checks, e.g. `validate`, or its `error`.
 
 ### Added
 
+- Modal: `shortcut`, which opens or closes it from anywhere in the app, any number of Modals each with their own, e.g. a Palette for the app's search or a form to add an issue, and `setOpen`, called with false as it's closed, in place of `onClose`, which is now optional.
+- `splitDiff(patch)`: a unified diff with full context, e.g. git's, as each file's `current` and `incoming`, for a Code's `diff` or a CodeEditor's `merge`; `splitMerge(merged)`: a file with git's conflict markers as its two versions.
+- TableEditor: `sort` and `setSort`, as a Table's, for the app to sort its rows, e.g. on a server; a column's `key` names it in a `Sort`, and `sort: true` makes its heading a button for `setSort`. Given them, the rows are in the app's order, so they can still be moved by hand, which clears the sort.
+- Router: `param(name)` and `setParam(name, value)`, a query parameter of the address, set in place without a navigation, e.g. for the tab open in a Tabs.
+- Sidebar: `collapsed`, `setCollapsed`, `width` and `setWidth`, for the app to keep whether it's collapsed and how wide it is, e.g. with its other settings; local storage keeps them otherwise, as before. On a narrow window, its open state is its own, so opening it over the page no longer changes whether it's collapsed on a wide one, and going from narrow to wide no longer leaves it expanded.
+- `keepScheme(get, set)`: the app keeps the colour scheme chosen, in place of local storage, and it's applied again as what `get` reads changes.
+- ListEditor: a List whose rows can be moved, dragged by a handle or with its arrow keys, with `actions` at the end of its header, as an Editor's and a Frame's, and a `form` as its last row, with its buttons in `formActions`, as a TableEditor's. It takes `items` and `setItems`, and a ListRow for each, so what's in an item, and adding, editing and removing them, are the app's, e.g. each edited in a Dialog opened from its row, or blocks of different kinds added from a Menu.
 - RichEditor: formatted text, in an Editor: headings, lists, quotes, code, links, images and an app's own `components`, each edited in place, or through a dialog made from its `props`. Its Insert menu has every style, list and part, each with an icon, a description and its shortcut, and a component's own `description` and `icon`; typing `/` opens the same menu, filtered by what's typed after it. Its `value` is text in Comark, left as it was written until it's edited; or give it `json`, TipTap's, in place of `value`. TipTap is now a dependency, loaded when formatted text is first shown.
 - Editor: a field like the rest, with `hideLabel`, `optional`, `hint`, `error` and `disabled`, around any number of CodeEditors and RichEditors, on a tab each, e.g. for a file each, or one text formatted and as its source. An error or a change left to resolve on any tab stops its form being submitted, where only the one shown did. They keep their own `value`, and it keeps which is shown, when they aren't given. CodeEditor has a `placeholder`.
 - `toComark(json)` writes a RichEditor's `json` as Comark, Markdown with components, e.g. `::callout{tone="info"}`, and `fromComark(text, components)` reads it back. What a RichEditor can't hold, e.g. a table or front matter, is kept as its source. `@dragonwocky/float/comark` has both alone, for a server.
-- Comark: draws text written in Comark, or any Markdown, as a RichEditor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
-- Viewer: files to read in one frame, on a tab each, with `tab`, `setTab`, `toolbar` and `actions`. Its children are Codes, with an `icon` before their `name`, e.g. a tool's logo, and Views of anything else, e.g. a Comark or a Table, which is drawn without its own frame there. An Editor takes them too, beside what's edited.
+- Markdown: draws text written in Comark, Markdown with components, or any Markdown, as a RichEditor does, with the same `components`. Its parser is `comark`, which is now a dependency, loaded when it's first used. The text needn't be trusted.
+- Frame: files to read in one frame, on a tab each, with `tab`, `setTab`, and `actions` at the end of its header, which is drawn as a titled Surface's is. Its children are Codes, with an `icon` before their `name`, e.g. a tool's logo, and Views of anything else, e.g. a Markdown or a Table, which is drawn without its own frame there. An Editor takes them too, beside what's edited.
 - Empty: why there's nothing to show and what to do about it, e.g. no results, a 404 or an error, with a `title`, and a large `icon`, a `description` and `actions`, e.g. in a ListEmpty or a TableEmpty.
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.
 - SecretInput, Checkbox, Switch, Fieldset, TableEditor: `optional`, as every field takes, with "Optional" after the label: they take `FieldProps`, as Input does.
-- Date and DateRange: `time`, for a time on each day too, chosen in Time fields under the Calendar, as YYYY-MM-DDTHH:MM. Left empty, a time is all day, and the value is the day alone, as YYYY-MM-DD. A DateRange on one day is all day until both its times are set, and can't end before it starts. Times are shown in 24 hours, as Time's are.
+- DateInput and DateRangeInput: `time`, for a time on each day too, chosen in TimeInputs under the Calendar, as YYYY-MM-DDTHH:MM. Left empty, a time is all day, and the value is the day alone, as YYYY-MM-DD. A DateRangeInput on one day is all day until both its times are set, and can't end before it starts. Times are shown in 24 hours, as Time's are.
 - MenuItems: `class`, for its width, in place of a column's 12rem at least, e.g. `min-w-0` for short items.
 - Avatar: `size="large"`, 40px, beside a name and a line under it, e.g. a comment's author.
 - Avatar: `size="small"`, 16px, an icon's size, e.g. a Profile among a Sidebar's links.
@@ -65,7 +76,7 @@
 - ListEmpty, TableEmpty: without children, they say "Nothing to show."; a List with no rows shows one, as a Table does.
 - Button: `current`, for the current of a set, e.g. a page's number, drawn as a pressed one is and announced as current.
 - Fieldset: several fields under one name, e.g. an address's or a set of checkboxes, named by a legend drawn as a heading; its `hint`, under the legend, and `error` describe them all, and `disabled` disables them.
-- Time: a field for a time of day, always in 24 hours, as HH:MM, whatever the reader's clock: typed, as 09:30, 0930, 930 or 9:30, or picked from its clock button's list of times; `value` as HH:MM, undefined when empty, `min`, `max` and `step` in minutes, which it won't set a time outside, and a `placeholder`.
+- TimeInput: a field for a time of day, always in 24 hours, as HH:MM, whatever the reader's clock: typed, as 09:30, 0930, 930 or 9:30, or picked from its clock button's list of times; `value` as HH:MM, undefined when empty, `min`, `max` and `step` in minutes, which it won't set a time outside, and a `placeholder`.
 - Locale: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Locale value={{ ... }}>`, a partial `Words`; any left out are the ones around it, or English. `english` has them all, which the Locale page lists, and `useLocale` reads them for an app's own components. Its `lang`, e.g. `"fr"`, sets the language dates and file sizes are written in, and the day a Calendar's week starts on; they're in the browser's without it.
 - Motion: `reduce-motion` on the root, for an in-app setting, turns float's movement off as `prefers-reduced-motion` does, and `motion-safe:`, `motion-reduce:` and `duration` follow it.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
@@ -86,13 +97,13 @@
 - Meter: a measure within a known range, e.g. disk use or a quota, drawn as Progress is; with `low`, `high` and `optimum`, as a native meter, it's green in the best range, yellow next to it and red across from it.
 - Surface: `inverse`, in the other colour scheme, with everything in it drawn to match.
 - Surface: `actions`, at the end of its title's header.
-- Popover: anything, in its PopoverContent, e.g. filters or a short form, opened beside its PopoverTrigger, a Button. Menu, Select, Combobox and the date fields open in the same popup, so they look and move alike.
+- Popover: anything, in its PopoverContent, e.g. filters or a short form, opened beside its PopoverTrigger, a Button. Menu, Select, TagInput and the date fields open in the same popup, so they look and move alike.
 - Spinner: an icon that spins while something loads, e.g. in a Button or an Input's suffix.
 - Input: components as a `prefix` or `suffix`, e.g. a Spinner or a small Button, 6px from the box's edge.
 - Fields: `optional`, with "Optional" after the label; an error is marked with an icon.
 - Notice: `dismissable`, with a close button that hides it, and `onDismiss`.
 - Modal: `dismissable={false}`, closed only by what's in it.
-- Calendar, Date, DateRange: the month and year are picked from lists, and `min` and `max` disable the days outside them. Date and DateRange take a `hint`, `error` and `optional`.
+- Calendar, DateInput, DateRangeInput: the month and year are picked from lists, and `min` and `max` disable the days outside them. DateInput and DateRangeInput take a `hint`, `error` and `optional`.
 - Menu: a MenuGroup puts its items under its `label`, as a Palette's sections, and a Button among them shows its `shortcut`'s keys at its end.
 - Separator: a line across, between groups of things, e.g. a Menu's items.
 - Tooltip: `side="left"`.
@@ -100,7 +111,7 @@
 - Toaster: a toast's `description` goes under its message, which is then its title, spaced and coloured as a Notice's; `dismissable: false` drops its close button.
 - Dialog: a form in a Modal, with its title, in the display font, a description, a close button, which `dismissable={false}` hides, along with closing on a click outside or Escape, and actions on its panel, e.g. to rename or confirm a delete.
 
-- Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. Date and DateRange open one.
+- Calendar: a month of days in view, to pick one day, with `setValue`, or a range, with `setFrom` and `setTo`. DateInput and DateRangeInput open one.
 
 - `fl-on-accent`: black or white, whichever reads better on the accent, for marks on it, such as a checked box's tick.
 - Button: `variant`, one of `accent`, `secondary`, `ghost` (the default) or `danger`; `size="small"`, 28px tall rather than 40px; `label`, for an icon alone; and `pressed`, which makes it a toggle.
@@ -112,25 +123,30 @@
 
 ### Changed
 
+- Theming: `--fl-base` follows `--fl-accent` unless it's set, so an app sets its accent alone and the neutrals are tinted to match, as faintly as Tailwind's own greys. Set `--fl-base` for greys of another hue. float's own neutrals are tinted green, its accent's hue, rather than blue.
+- Surface: a `title`'s header is drawn as a Frame's is, on the header fill, 44px tall and inset 16px rather than 24px, with its `actions` centred in it.
+- TableEditor, ListEditor: a Select or a DateInput in a row is drawn bare, as an Input is, the row drawing its focus and error. A ListEditor's row is hovered as a whole, its handle too, when it opens something.
+- CodeEditor: a change to resolve has Keep current and Keep incoming on its markers, each keeping the side under it, in place of the toolbar's buttons for the change at the caret.
+- Input: a url has a link icon at its start, and a number a #, unless it's given a `prefix`. A number has no stepper, which was too small to press; the arrow keys still step it.
 - Icon: sizes an `<img>` as it does an `<svg>`, e.g. a logo on a Code's file tab.
 - Body text is Funnel Sans, where it was Inter, bundled as `@fontsource-variable/funnel-sans`, and code is Geist Mono, where it was the system's monospace font, bundled as `@fontsource-variable/geist-mono`. A chosen option's tick, in a Select or a menu, is an icon, where it was a "✓".
 - Pagination: the current page's background slides to the page chosen, as Tabs' and Segmented's do.
 - TableEditor: quick with many rows: selecting looks each row up once, rather than searching, and typing in one row doesn't redraw the others' fields or check them again.
 - Menu: a ticked item's tick is at its end, in the accent, as a Select's chosen option's is, where it was before its label. A shortcut, there and in a Palette, stands well clear of its label.
 - Dot: on what it marks, it sits in its corner, so it's on the edge of a round Avatar, where it was centred on the corner.
-- Float's own parts are drawn with its components: Canvas's zoom controls are a column of Buttons, zoom in above zoom out and zoom to fit, Pagination's pages are Buttons, a TableEditor row's error is a field's, with its icon, and the Date and Select triggers are drawn as an Input is.
-- Fields: their text starts `--fl-inset`, 16px, inside their box, as a Table cell's does, where it was a pixel further in, past their border: Input, Textarea, Select, Combobox and the date fields.
+- Float's own parts are drawn with its components: Canvas's zoom controls are a column of Buttons, zoom in above zoom out and zoom to fit, Pagination's pages are Buttons and the DateInput and Select triggers are drawn as an Input is.
+- Fields: their text starts `--fl-inset`, 16px, inside their box, as a Table cell's does, where it was a pixel further in, past their border: Input, Textarea, Select, TagInput and the date fields.
 - Sidebar: its footer, the theme and collapse buttons and its `footer`, is under its scrolling links, so they and their scrollbar stop above it, where they ran on under it.
 - Sidebar: padded 8px more on each side, so the accent bar beside the current link is 14px from the window's edge, where it was 6px, and the links and buttons are clear of the page and of their scrollbar; collapsed, its rail is 72px wide, where it was 56px.
 - TableEditor: its checkboxes and buttons are 16px from its edges, as in a Table, where they were 3 to 11px. A row's drag handle is inside the table, at the start of the row, where it sat outside it to its left, so the table needs no room there. The table is as wide as it's given, rather than as its fields' widest, and scrolls sideways only below its least width.
 - ScrollArea: its bars show while its own box is hovered or focused, not any ScrollArea it's in, e.g. the Page.
 - Segmented: 40px tall, as other fields are, with its options padded 16px across, where it was 34px with 12px.
-- Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, Combobox or Palette is outlined, where it showed nothing.
-- Fields are filled, without an edge, as the page has edges enough in its cards, tables and lists: Input, Textarea, Select, Combobox, Date and Segmented, alone or in a ControlGroup. An invalid one's edge is red, as before. Theme: a new `--fl-control`, about 2:1 on any surface, edges FileDrop and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1, and fields with `prefers-contrast: more`. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
+- Theme: `--fl-selected` is twice as strong, 10% of the text where it was 5%, so what's chosen or highlighted is seen at a glance, e.g. a menu's focused item, the current page, a pressed Button, a Progress's track or a Skeleton's bones. In forced colours, a highlighted row of a Menu, Select, TagInput or Palette is outlined, where it showed nothing.
+- Fields are filled, without an edge, as the page has edges enough in its cards, tables and lists: Input, Textarea, Select, TagInput, DateInput and Segmented, alone or in a ControlGroup. An invalid one's edge is red, as before. Theme: a new `--fl-control`, about 2:1 on any surface, edges FileDrop and unchecked Checkboxes, Radios and Switches, where they used the card's `--fl-border`, at about 1.2:1, and fields with `prefers-contrast: more`. With `prefers-contrast: more`, every border is as strong as a control's, controls' as the muted text, and highlights stronger still.
 - Avatar: without a picture, the initials of someone's first and last names, where it was one initial. AvatarGroup overlaps them by 3px, clear of their initials.
 - Fields: a hint stays with an error, under it, and the field is described by both, where the error took the hint's place, e.g. hiding a password's rules once it was wrong.
 - Tabs: only the chosen tab is a stop for Tab, as the ARIA tabs pattern has it, where each was; arrow keys move between them.
-- Calendar, Date, DateRange: the days are a grid, one stop for Tab, moved through with the arrow keys, Page Up and Down for months, with Shift for years, and Home and End for the week's ends, where each day was a stop of its own; the month in view is read out as it changes. The week starts on the day it does where the page is read, e.g. Monday in Australia, where it was always Sunday.
+- Calendar, DateInput, DateRangeInput: the days are a grid, one stop for Tab, moved through with the arrow keys, Page Up and Down for months, with Shift for years, and Home and End for the week's ends, where each day was a stop of its own; the month in view is read out as it changes. The week starts on the day it does where the page is read, e.g. Monday in Australia, where it was always Sunday.
 - Tooltip: wraps past 240px, where it ran on in one line, off a narrow screen.
 - Dialog: named and described by its title and description, where it was named by an `aria-label` of its title and had no description; one that isn't `dismissable` is an alert dialog.
 - Checkbox: a `mixed` one has a dash, where it was filled without a mark.
@@ -146,10 +162,10 @@
 
 - Modal: the page behind it is blurred, as well as dimmed.
 
-- Date, DateRange: today is filled as a secondary Button, where it had an accent ring.
+- DateInput, DateRangeInput: today is filled as a secondary Button, where it had an accent ring.
 - `fl-on-tint` and `fl-on-accent` are white while white keeps 3:1, else black, as APCA has it, where WCAG 2's ratio, and `contrast-color()`, picked black on mid tones such as the light accent.
 
-- Select, Combobox: their dropdowns are drawn as a Palette is: options 36px tall, 12px in, with 9px corners, highlighted with `fl-selected`, in a dropdown padded 7px. A Select's filter is a Palette's field, without its search icon, and typed in the page's font, where it was monospaced.
+- Select, TagInput: their dropdowns are drawn as a Palette is: options 36px tall, 12px in, with 9px corners, highlighted with `fl-selected`, in a dropdown padded 7px. A Select's filter is a Palette's field, without its search icon, and typed in the page's font, where it was monospaced.
 - Menu: its items are drawn as a Palette's rows too, in a dropdown padded as a Select's; a danger one is red, and tinted red, as a danger Button is, when hovered or focused.
 - Tooltip: hidden while its trigger has something open, e.g. a MenuTrigger.
 - Select: where the browser can't style a select, e.g. Firefox, it's a button and a listbox drawn as the styled one, with its filter, ticks and Select all, where it was the browser's own list. Typed into, closed or open, it jumps to the next option starting with what's typed, or filters from the first letter, as the styled one does.
@@ -159,34 +175,34 @@
 - Dark mode: `fl-raised` is closer to `fl-canvas`, 34% of the neutral rather than 38%, so cards and fields stand out a little less.
 - Input: a colour's swatch shows a pipette, so it reads as something to pick from, in black or white, whichever is clearer on it.
 - Button: 40px tall, as a field is, with 16px either side, and an accent one has no border.
-- Input, Select, Combobox, Date, Textarea: roomier, 40px tall, Textarea aside, and padded 16px either side. They're filled as a secondary Button is, with a faint border, where light mode filled them `fl-raised` and dark mode left them bare. TableEditor's rows are as tall, to fit them.
+- Input, Select, TagInput, DateInput, Textarea: roomier, 40px tall, Textarea aside, and padded 16px either side. They're filled as a secondary Button is, with a faint border, where light mode filled them `fl-raised` and dark mode left them bare. TableEditor's rows are as tall, to fit them.
 - Checkbox, Radios, Switch: a little bigger: a box 18px, a radio 20px, as tall as a switch, which is 36 by 20px. Their label is 12px from them, not 8px. Off, they've no fill until hovered, where light mode filled them `fl-raised`; on, they're filled with the accent itself and have no border, where they had an accent ring. A checked radio has a 12px dot in its middle, 3px in from its edge, as a switch's 12px knob is.
-- TableEditor: its row delete is a `danger` Button.
 - Heading, Title: larger and heavier: a title and level 1 are 30px bold, level 2 20px and level 3 18px, both semibold.
 - Section: 24px between its heading and what's in it.
 
 ### Fixed
 
-- An icon beside text in a field or Button, e.g. a Date's calendar, is no longer a pixel off it under a label: each is drawn on its own layer, on a whole pixel.
-- Form: a TableEditor, Table, List, Code, Viewer or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
+- Form: a `type="reset"` Button, e.g. a Dialog's Cancel, closes the Dialog or Modal it's in, as the Dialog's docs said, rather than only clearing its fields.
+- An icon beside text in a field or Button, e.g. a DateInput's calendar, is no longer a pixel off it under a label: each is drawn on its own layer, on a whole pixel.
+- Form: a TableEditor, Table, List, Code, Frame or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
 - Menu: its items don't submit the form they're in.
 - Code, CodeEditor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
 - Shell: iOS no longer zooms in on a field as it's focused, e.g. a Palette's as it opens. People can still pinch to zoom, there and on Android.
 - Sidebar: on a narrow window's bar, the theme's button is as wide as the others in Safari, so it's as close to those beside it, and doesn't take their touches.
 - ControlGroup and Section: they find their last member, or section, without `:has()` on what follows it, which made the browser restyle and lay out everything near them on each change, e.g. 300ms a keystroke beside a TableEditor of 2,000 rows.
-- TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns, and the add row's index, follow changes to them. Rows off screen aren't laid out until they're scrolled to. A column's `width` can't be sized by what's in it, e.g. `auto`.
+- TableEditor: quick with many rows: each row is laid out on its own, so a change to one doesn't lay out the rest, and selecting or dragging a row redraws only the rows it changes. Its columns follow changes to them. Rows off screen aren't laid out until they're scrolled to. A column's `width` can't be sized by what's in it, e.g. `auto`.
 - Select: one with a placeholder or a disabled option no longer looks disabled. A field's box fades for a disabled `<input>` inside it, not for any disabled element, which a select's options are.
 - Code: focused, its whole card is outlined, rather than only its lines.
 - Code, CodeEditor: without a name, the copy button is centred on the first line, where it sat 2px above it.
 - Code, CodeEditor: a mark named as a token, e.g. `class`, draws over that token, where it took the token's priority and could vanish under it, e.g. inside a string.
 - CodeEditor: a lone `=======` line isn't a change left unresolved, so Markdown with a heading underlined by one can be saved; a stray `>>>>>>>` still is.
 - FileDrop: `variant="compact"` is 40px tall and padded 16px, as a field is, where it was 32px.
-- Calendar, Date, DateRange: today is worked out as they're drawn, so a page left open past midnight moves on.
+- Calendar, DateInput, DateRangeInput: today is worked out as they're drawn, so a page left open past midnight moves on.
 - Dot: a label's tooltip stays open while it's hovered, so the pointer can move onto it.
 - Tabs: a reload, or a link to a tab's `#id`, scrolls to its tab, which has that id, where it had none to scroll to.
-- Date, DateRange: a chosen day's number is `fl-on-accent`, where it had the text's colour, which could read poorly on the accent.
+- DateInput, DateRangeInput: a chosen day's number is `fl-on-accent`, where it had the text's colour, which could read poorly on the accent.
 
-- TableEditor: filled buttons in its rows, e.g. save and discard, keep their fill, which its bare fields' styles took away.
+- TableEditor: filled buttons in its rows keep their fill, which its bare fields' styles took away.
 - Section: its arrows step only through the sections beside it, not those inside it, e.g. an example's.
 - `navigate()` scrolls to a `#hash` on the same page, even if it's already in the address.
 - Page: it stays on the `#hash` it opened at while the content above it changes size.

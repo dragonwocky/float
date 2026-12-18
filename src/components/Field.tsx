@@ -170,10 +170,16 @@ function validation(
     el.setCustomValidity(validate?.(el.value) ?? "");
     if (shown) setFound(el.validity.valid ? undefined : el.validationMessage);
   };
-  // also as the value is set from outside, so a form isn't submitted with one that's stale
+  // also as the value is set from outside, or what validate reads changes, e.g. the names
+  // already taken, so a form isn't submitted with one that's stale; worked out where it's tracked
   createEffect(
-    () => [value(), props.validate] as const,
-    ([, validate]) => void ($el && check($el, validate)),
+    // a field that keeps what's typed itself, without value, is checked as it's typed
+    () => props.validate?.(value() ?? $el?.value ?? "") ?? "",
+    (message) => {
+      if (!$el) return;
+      $el.setCustomValidity(message);
+      if (shown) setFound($el.validity.valid ? undefined : $el.validationMessage);
+    },
   );
   return {
     error: () => props.error ?? found(),

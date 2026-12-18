@@ -1,10 +1,10 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Forms",
+  group: "Editors",
   description: "Code in an Editor, highlighted as it's typed.",
   summary:
-    "Use it as an Editor's child, for what's written as it is, e.g. a config, or the source of formatted text. It can have warnings pointed out, and can't be saved by its form while there are changes left between git's conflict markers; `withConflicts(before, after)` merges two versions this way.",
+    "Use it as an Editor's child, for what's written as it is, e.g. a config, or the source of formatted text. It can have warnings pointed out, and given the current version to `merge`, e.g. the one saved, it shows each change in its value, the incoming, to keep the current or incoming side of, and can't be saved by its form until they're resolved. To show changes to read, as + and − lines, use Code's `diff`.",
   imports: 'import { CodeEditor, type Mark, type Warning } from "@dragonwocky/float";',
   props: [
     {
@@ -27,6 +27,12 @@ export default {
       name: "setValue",
       type: "(value: string) => void",
       description: "Called with it as it's edited.",
+    },
+    {
+      name: "merge",
+      type: "string",
+      description:
+        "The current version, e.g. the one saved, which `value` is merged into as incoming: each change between them is shown in the text, between git's conflict markers, the current side above and the incoming below, with Keep current and Keep incoming on their markers; the value is given each change once all are resolved, and its form can't be submitted until they are. Without it, conflict markers are text like any other.",
     },
     { name: "placeholder", type: "string", description: "Shown while it's empty." },
     {

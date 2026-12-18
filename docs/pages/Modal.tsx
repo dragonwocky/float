@@ -28,7 +28,19 @@ export default {
       name: "onClose",
       type: "(event) => void",
       description:
-        "Called on Escape, a click outside, or a form in it closing it. Set `open` to false here.",
+        "Called on Escape, a click outside, or a form in it closing it. Set `open` to false here, or give `setOpen`.",
+    },
+    {
+      name: "setOpen",
+      type: "(open: boolean) => void",
+      description:
+        "Called with false as it's closed, in place of `onClose`, and as its `shortcut` opens or closes it.",
+    },
+    {
+      name: "shortcut",
+      type: "string[]",
+      description:
+        "Opens or closes it from anywhere in the app, with `setOpen`, as Kbd shows the keys, e.g. `[mod, \"K\"]` for the app's search, a Palette, which it focuses as it opens and closes once one's run. Show it on what opens it too, e.g. a Search item in the Sidebar.",
     },
     {
       name: "dismissable",

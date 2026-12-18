@@ -1,6 +1,6 @@
 import {
+  Modal,
   Button,
-  Command,
   mod,
   Page,
   Palette,
@@ -40,9 +40,15 @@ export default function TheWholeApp() {
   const [searching, setSearching] = createSignal(false);
   return (
     <Shell>
-      <Command label="Search" shortcut={[mod, "K"]} open={searching()} setOpen={setSearching}>
+      <Modal
+        label="Search"
+        shortcut={[mod, "K"]}
+        open={searching()}
+        setOpen={setSearching}
+        class="w-full max-w-2xl self-start md:mt-[20dvh] flex flex-col"
+      >
         <Palette search={search} />
-      </Command>
+      </Modal>
       <Toaster />
       <Sidebar
         footer={

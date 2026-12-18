@@ -25,6 +25,8 @@ export default function Form(
         props.class,
       ]}
       ref={(el) => ($form = el)}
+      // a reset button cancels: it closes the Dialog or Modal it's in, as a submit that's done does
+      onReset={(event) => event.currentTarget.closest("dialog")?.close()}
       onSubmit={async (event) => {
         setSubmitting(true);
         event.preventDefault();

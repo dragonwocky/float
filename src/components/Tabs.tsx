@@ -1,16 +1,6 @@
 import type { JSX } from "@solidjs/web";
-import {
-  createEffect,
-  createSignal,
-  createUniqueId,
-  For,
-  Loading,
-  onSettled,
-  Show,
-  untrack,
-} from "solid-js";
+import { createEffect, createSignal, createUniqueId, For, Loading, Show, untrack } from "solid-js";
 
-import { route } from "../router";
 import { indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import Icon from "./Icon";
@@ -31,6 +21,10 @@ type Tab = {
 export default function Tabs(props: {
   label: string;
   tabs: Tab[];
+  // the chosen tab's id: the app's with either given, e.g. kept in the address with param and
+  // setParam, or its own, the first that can be chosen at first
+  tab?: string;
+  setTab?: (id: string) => void;
   // a row above the panel, or a column beside it, e.g. for many tabs in settings
   orientation?: "horizontal" | "vertical";
   class?: Class;
@@ -40,46 +34,31 @@ export default function Tabs(props: {
     vertical = () => props.orientation === "vertical",
     // the first that can be chosen, open at first
     first = () => props.tabs.find((tab) => !tab.disabled) ?? props.tabs[0],
-    // the one a link's #id names, e.g. /settings#billing
-    linked = (hash = route().hash) => {
-      const id = decodeURIComponent(hash.slice(1));
-      return props.tabs.some((tab) => tab.id === id && !tab.disabled) ? id : undefined;
-    },
-    [selected, setSelected] = createSignal(untrack(linked)),
-    // panels are kept once opened, so switching back is instant and keeps what was typed
-    [opened, setOpened] = createSignal(new Set([untrack(() => linked() ?? first().id)])),
-    open = (id: string) => {
-      setSelected(id);
-      // once the skeleton has been painted, as drawing a panel holds that up
-      requestAnimationFrame(() => setTimeout(() => setOpened((prev) => new Set([...prev, id]))));
-    },
-    // replaced, not pushed, so Back leaves the page; past the router, which would reload it
+    [own, setOwn] = createSignal<string>(),
+    selected = () => (props.tab !== undefined || props.setTab ? props.tab : own()),
     choose = (id: string) => {
-      open(id);
-      history.replaceState(history.state, "", `#${encodeURIComponent(id)}`);
+      setOwn(id);
+      props.setTab?.(id);
     },
-    current = () => props.tabs.find((tab) => tab.id === selected()) ?? first(),
+    current = () => props.tabs.find((tab) => tab.id === selected() && !tab.disabled) ?? first(),
     // by id, as tabs written with JSX in them are new objects each time they're read
     index = () => props.tabs.findIndex((tab) => tab.id === current().id),
     chosen = (tab: Tab) => tab.id === current().id,
-    // its #id, so a reload, or a link to it, scrolls to it as to any other
-    tabId = (tab: Tab) => tab.id,
+    tabId = (tab: Tab) => `${uid}-tab-${tab.id}`,
     // each tab's own name, as moving one name between tabs only slid leftwards
     anchor = (i: number) => `--tab-${uid}-${i}`,
     panelId = (tab: Tab) => `${uid}-panel-${tab.id}`;
 
+  // panels are kept once opened, so switching back is instant and keeps what was typed
+  const [opened, setOpened] = createSignal(new Set([untrack(() => current().id)]));
+  createEffect(
+    () => current().id,
+    (id) => {
+      // once the skeleton has been painted, as drawing a panel holds that up
+      requestAnimationFrame(() => setTimeout(() => setOpened((prev) => new Set([...prev, id]))));
+    },
+  );
   createEffect(index, (i, prev) => slide($list, prev, i));
-  // and a link to another while it's open: from another page, or as the router doesn't see the
-  // hash a tab writes, by a #link on this one
-  const follow = (id?: string) => {
-    if (id && id !== untrack(selected)) open(id);
-  };
-  createEffect(() => linked(), follow);
-  onSettled(() => {
-    const onHash = () => follow(linked(location.hash));
-    addEventListener("hashchange", onHash);
-    return () => removeEventListener("hashchange", onHash);
-  });
 
   // one Tab stop, so a long row is quick to pass
   const onKeyDown = (event: KeyboardEvent, id: string) => {
@@ -158,7 +137,7 @@ export default function Tabs(props: {
                 aria-labelledby={tabId(tab)}
                 // found by the browser's find in page, which opens its tab
                 hidden={!chosen(tab) ? "until-found" : undefined}
-                onBeforeMatch={() => open(tab.id)}
+                onBeforeMatch={() => choose(tab.id)}
               >
                 <Show when={opened().has(tab.id)} fallback={tab.skeleton?.()}>
                   <Loading fallback={tab.skeleton?.()}>{tab.content()}</Loading>

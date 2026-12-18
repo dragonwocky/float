@@ -1,4 +1,4 @@
-import { Input, Select, Switch, TableEditor } from "@dragonwocky/float";
+import { Button, Input, Select, Switch, TableEditor } from "@dragonwocky/float";
 import { createSignal } from "solid-js";
 
 type Member = { id: string; email: string; role: string; starts: string; notify: boolean };
@@ -21,13 +21,19 @@ export default function AnyControl() {
       setRows={setMembers}
       // emails can be edited, so rows are told apart by id
       key={(member) => member.id}
-      blank={() => ({
-        id: crypto.randomUUID(),
-        email: "",
-        role: "viewer",
-        starts: "",
-        notify: true,
-      })}
+      actions={
+        <Button
+          size="small"
+          onClick={() =>
+            setMembers([
+              ...members(),
+              { id: crypto.randomUUID(), email: "", role: "viewer", starts: "", notify: true },
+            ])
+          }
+        >
+          Add member
+        </Button>
+      }
       columns={[
         {
           label: "Email",
@@ -82,7 +88,6 @@ export default function AnyControl() {
           ),
         },
       ]}
-      add="Add member"
       hint="Invites are sent to new members."
       error={
         members().some((member) => member.role === "owner") ? undefined : "Keep at least one owner."

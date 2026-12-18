@@ -147,7 +147,7 @@ const textTones = {
 const linkClass =
   "text-fl-accent underline underline-offset-2 decoration-1 decoration-fl-accent/40 hover:decoration-fl-accent hover:decoration-2";
 
-// a row of a Menu, Select, Combobox or Palette, a pixel less round than its popup
+// a row of a Menu, Select, TagInput or Palette, a pixel less round than its popup
 const rowShape =
     "flex items-center gap-3 min-h-9 rounded-[calc(var(--radius-lg)-1px)] text-sm/5 text-left cursor-pointer outline-none",
   rowClass = [rowShape, "px-(--fl-option-pad)"];
@@ -212,7 +212,7 @@ const proseListClass =
 // markers in the line, so they start at the text's left edge, with the lines after hung
 const proseItemClass = "before:inline-block before:indent-0 before:text-fl-subtle *:indent-0";
 
-// formatted text, as a RichEditor edits it and Comark draws it: blocks are a line apart, but for
+// formatted text, as a RichEditor edits it and Markdown draws it: blocks are a line apart, but for
 // the first; their text isn't trimmed, as a caret's as tall
 const richGap = "not-first:mt-4 [text-box:normal]",
   richList = `${richGap} pl-6 marker:text-fl-subtle [li>&]:not-first:mt-2`,
@@ -281,7 +281,24 @@ const slideBetween = (row: HTMLElement, a: DOMRect | undefined, b: DOMRect | und
   );
 };
 
+// fields drawn bare in an editor's row, e.g. a TableEditor's, and boxes drawn as fields, e.g. a
+// Select's or a DateInput's, so their text lines up with what's
+// around them; the row draws their focus and error as its ring
+const bareFields = {
+  fields: [
+    "[&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:border-transparent [&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:bg-transparent",
+    "[&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:ring-0 [&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:outline-none",
+  ],
+  row: [
+    "ring-inset ring-fl-accent has-[input:focus,textarea:focus,[data-field]:focus-visible]:ring-2",
+    "has-aria-invalid:ring-1 has-aria-invalid:ring-fl-danger",
+    // their notes, in line with their text
+    "[&_[data-note]]:px-(--fl-inset)",
+  ],
+};
+
 export {
+  bareFields,
   neutralFill,
   buttonClass,
   type ButtonSize,
