@@ -9,6 +9,8 @@ type Doc = {
   summary?: string;
   // when it isn't the file's default export
   imports?: string;
+  // why its API may still change in a minor release, if it may
+  unstable?: string;
   // keys that work without being set up
   shortcuts?: { keys: string[]; does: string }[];
   // a utility's functions and types, or a component's, e.g. Toaster's toast, written by hand

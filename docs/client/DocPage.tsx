@@ -1,4 +1,14 @@
-import { Code, Heading, KbdGroup, Link, Stack, Table, Text, Title } from "@dragonwocky/float";
+import {
+  Code,
+  Heading,
+  KbdGroup,
+  Link,
+  Notice,
+  Stack,
+  Table,
+  Text,
+  Title,
+} from "@dragonwocky/float";
 import { For, Show } from "solid-js";
 import typed, { fields } from "virtual:props";
 
@@ -14,6 +24,13 @@ function Intro(props: { doc: Doc & { name: string } }) {
       <Text tone="muted" size="large">
         <Prose text={props.doc.description} />
       </Text>
+      <Show when={props.doc.unstable}>
+        {(why) => (
+          <Notice tone="warning" title="Unstable">
+            <Prose text={`Its API may change in a minor release: ${why()}`} />
+          </Notice>
+        )}
+      </Show>
       {/* a paragraph each, split at blank lines */}
       <For each={props.doc.summary?.split("\n\n") ?? []}>
         {(paragraph) => (

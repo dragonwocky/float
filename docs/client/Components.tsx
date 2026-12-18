@@ -1,7 +1,7 @@
-import { Surface, Text } from "@dragonwocky/float";
+import { Badge, Surface, Text } from "@dragonwocky/float";
 import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import { dynamic } from "@solidjs/web";
-import { createSignal, For, onCleanup, type Component } from "solid-js";
+import { createSignal, For, onCleanup, Show, type Component } from "solid-js";
 
 import { hrefOf, isUtility } from "./commands";
 import { docs, examples } from "./docs";
@@ -31,7 +31,7 @@ function Fitted(props: { render: Component }) {
   return (
     <div
       ref={(el) => (($box = el), observer.observe(el))}
-      class="flex h-72 items-center justify-center overflow-hidden p-6"
+      class="flex h-56 items-center justify-center overflow-hidden p-6"
     >
       {/* as wide as it'd be on a page, up to a column's width, so text wraps as it would there */}
       <div
@@ -49,7 +49,8 @@ function Fitted(props: { render: Component }) {
 // every component on a card of its own, shown as it looks, which opens its page
 export default function Components() {
   return (
-    <div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6">
+    // as many columns as fit, each at least 18rem, e.g. two on a laptop's page
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-6">
       <For each={shown}>
         {(item) => (
           <a
@@ -59,10 +60,15 @@ export default function Components() {
             <Surface
               title={item.doc.name}
               actions={
-                <AltArrowRightIcon
-                  aria-hidden="true"
-                  class="text-fl-muted transition-transform group-hover:translate-x-0.5 group-hover:text-fl-fg motion-reduce:transition-none"
-                />
+                <>
+                  <Show when={item.doc.unstable}>
+                    <Badge tone="warning">Unstable</Badge>
+                  </Show>
+                  <AltArrowRightIcon
+                    aria-hidden="true"
+                    class="text-fl-muted transition-transform group-hover:translate-x-0.5 group-hover:text-fl-fg motion-reduce:transition-none"
+                  />
+                </>
               }
               class="h-full flex flex-col transition-colors group-hover:border-fl-subtle"
             >
