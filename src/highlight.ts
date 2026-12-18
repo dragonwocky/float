@@ -3,9 +3,16 @@ import { github } from "rangi/themes";
 
 // a stretch of code to colour as a token type, or as a warning or a run of spaces
 type Mark = {
+  /** Where it starts, as an offset into the code. */
   start: number;
+  /** Where it ends, as an offset into the code. */
   end: number;
+  /** The token type it's coloured as, e.g. `"var"`. */
   type: ShjToken | "error" | "warning" | "info" | "space";
+  /**
+   * Which wins where marks overlap, the higher; a language's own tokens are 0.
+   * @default 1
+   */
   priority?: number;
 };
 

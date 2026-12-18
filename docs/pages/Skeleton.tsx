@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Progress",
   description:
     "Draws the components put in it as their own skeleton, while what they'll show loads.",
   summary:

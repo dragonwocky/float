@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { API, SignatureKind, TypeFlags, type Type } from "typescript/unstable/sync";
+import {
+  API,
+  SignatureKind,
+  SymbolFlags,
+  TypeFlags,
+  type Symbol,
+  type Type,
+} from "typescript/unstable/sync";
 
 type Prop = {
   name: string;
@@ -44,45 +51,27 @@ const augments = (source: string, pos: number) => {
 
 // what each component exported from float takes, read from its props' types and their doc
 // comments: a prop declared outside float, e.g. ParentProps' children, is left out, and one
-// declared twice, e.g. on Button's props and a ListRow's own, is read from the component's own
-const readProps = (): Record<string, Prop[]> => {
+// declared twice, e.g. on Button's props and a ListRow's own, is read from the component's own.
+// types: the types with a page of their own, whose fields are read as a component's props are
+const readProps = (
+  types: string[],
+): { props: Record<string, Prop[]>; fields: Record<string, Prop[]> } => {
   const api = new API({ cwd: root }),
     project = api.updateSnapshot({ openProject: `${root}/tsconfig.json` }).getProjects()[0],
     checker = project.checker,
     entry = project.program.getSourceFile(`${root}/src/index.ts`)!,
     path = (file: string) => (file.startsWith("/") ? file : `/${file}`),
     text = (file: string) => readFileSync(path(file), "utf8"),
-    all: Record<string, Prop[]> = {};
+    all: Record<string, Prop[]> = {},
+    fields: Record<string, Prop[]> = {};
   // a declaration's type, as it's written
   const written = (handle: { path: string; resolve(): unknown }) => {
     const node = handle.resolve() as { type?: { pos: number; end: number } } | undefined;
     return node?.type ? text(handle.path).slice(node.type.pos, node.type.end).trim() : "";
   };
-  for (const exported of checker.getExportsOfModule(checker.getSymbolAtLocation(entry)!)) {
-    // components are capitalised; functions such as toast are a utility's
-    if (!/^[A-Z]/.test(exported.name)) continue;
-    const component = checker.getAliasedSymbol(exported),
-      type = checker.getTypeOfSymbol(component),
-      [signature] = type ? checker.getSignaturesOfType(type, SignatureKind.Call) : [],
-      param = signature && checker.getParameterType(signature, 0);
-    if (!param) continue;
-    const at = component.valueDeclaration,
-      body = at?.resolve();
-    const inside = (file: string, pos: number) =>
-      !!at && !!body && file === at.path && pos >= body.pos && pos < body.end;
-    // each member's of a union, e.g. a Button's link or button props, which aren't on both
-    const members =
-      param.flags & TypeFlags.Union ? (param as Type & { getTypes(): Type[] }).getTypes() : [param];
-    const props = [
-      ...new Map(
-        members
-          .flatMap((member) => checker.getPropertiesOfType(member))
-          // not the other side's, marked never, e.g. a RichEditor's json beside its value
-          .filter((p) => !p.declarations.some((handle) => written(handle) === "never"))
-          .map((p) => [p.name, p]),
-      ).values(),
-    ];
-    all[exported.name] = props.flatMap((prop) => {
+  // each of a type's properties, as a prop; inside: whether a declaration is the type's own
+  const propsOf = (props: readonly Symbol[], inside: (file: string, pos: number) => boolean) =>
+    props.flatMap((prop) => {
       const nodes = prop.declarations
         .filter((handle) => handle.path.includes("/src/"))
         .map((handle) => ({ file: handle.path, node: handle.resolve()! }))
@@ -111,9 +100,45 @@ const readProps = (): Record<string, Prop[]> => {
         },
       ];
     });
+  for (const exported of checker.getExportsOfModule(checker.getSymbolAtLocation(entry)!)) {
+    // components are capitalised; functions such as toast are a utility's
+    if (!/^[A-Z]/.test(exported.name)) continue;
+    const component = checker.getAliasedSymbol(exported),
+      type = checker.getTypeOfSymbol(component),
+      [signature] = type ? checker.getSignaturesOfType(type, SignatureKind.Call) : [],
+      param = signature && checker.getParameterType(signature, 0);
+    if (!param) continue;
+    const at = component.valueDeclaration,
+      body = at?.resolve();
+    const inside = (file: string, pos: number) =>
+      !!at && !!body && file === at.path && pos >= body.pos && pos < body.end;
+    // each member's of a union, e.g. a Button's link or button props, which aren't on both
+    const members =
+      param.flags & TypeFlags.Union ? (param as Type & { getTypes(): Type[] }).getTypes() : [param];
+    const props = [
+      ...new Map(
+        members
+          .flatMap((member) => checker.getPropertiesOfType(member))
+          // not the other side's, marked never, e.g. a RichEditor's json beside its value
+          .filter((p) => !p.declarations.some((handle) => written(handle) === "never"))
+          .map((p) => [p.name, p]),
+      ).values(),
+    ];
+    all[exported.name] = propsOf(props, inside);
+  }
+  // a type's fields, e.g. a Table's Column's
+  for (const exported of checker.getExportsOfModule(checker.getSymbolAtLocation(entry)!)) {
+    const declared = checker.getAliasedSymbol(exported);
+    if (!types.includes(exported.name) || !(declared.flags & SymbolFlags.TypeAlias)) continue;
+    const [at] = declared.declarations,
+      body = at?.resolve();
+    fields[exported.name] = propsOf(
+      checker.getPropertiesOfType(checker.getDeclaredTypeOfSymbol(declared)),
+      (file, pos) => !!body && file === at.path && pos >= body.pos && pos < body.end,
+    );
   }
   api.close();
-  return all;
+  return { props: all, fields };
 };
 
 export { readProps, type Prop };

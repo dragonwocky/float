@@ -27,11 +27,17 @@ import { KbdGroup } from "./Kbd";
 import ScrollArea from "./ScrollArea";
 
 type PaletteItem = {
+  /** The section it's in, in the order each first appears. */
   group: string;
+  /** What it's called, and what's matched. */
   label: string;
+  /** Beside its label, e.g. `() => <SunIcon />`. */
   icon: () => JSX.Element;
+  /** Where it goes. */
   href?: string;
+  /** What it does, in place of an `href`. */
   run?: () => void;
+  /** Its keys, shown beside it, e.g. `[mod, "K"]`. */
   shortcut?: string[];
 };
 

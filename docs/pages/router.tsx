@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Utilities",
   description:
     "The URL as a signal. Same-site links are routed without a reload; Route and Page are built on it.",
   summary:

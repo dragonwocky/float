@@ -5,7 +5,16 @@ import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
 import type { FieldProps } from "./Field";
 
-type RadioOption = { value: string; label: string; description?: string; disabled?: boolean };
+type RadioOption = {
+  /** What's picked. */
+  value: string;
+  /** What it's called. */
+  label: string;
+  /** Under its label, when that needs one. */
+  description?: string;
+  /** Can't be picked. */
+  disabled?: boolean;
+};
 
 // one of a few options, all in view
 export default function Radios(

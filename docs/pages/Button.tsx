@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Actions",
   description:
     "Does something, or goes somewhere when given an `href`; with a `label`, it's only an icon.",
   summary:

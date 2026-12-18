@@ -179,7 +179,7 @@ function createCodeField(props: CodeFieldProps) {
           "group text-fl-muted hover:text-fl-fg focus-visible:text-fl-fg outline-none",
         ]}
       >
-        <span class="flex items-center gap-1 px-1.5 rounded-sm border border-fl-border font-sans text-xs/4 group-hover:bg-fl-hover group-focus-visible:outline-2 outline-fl-accent">
+        <span class="flex items-center gap-1 px-1.5 rounded-sm font-sans text-xs/4 group-hover:bg-fl-hover group-focus-visible:outline-2 outline-fl-accent">
           <Icon>
             <CheckReadIcon />
           </Icon>

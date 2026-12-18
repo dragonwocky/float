@@ -201,7 +201,7 @@ const checkClass = (error?: string, radio?: boolean) => [
   // forced colours would drop a drawn one's fill
   "shrink-0 m-0 appearance-none forced-colors:appearance-auto cursor-pointer disabled:cursor-default",
   "border not-checked:not-disabled:hover:bg-fl-hover",
-  // the accent itself, not its tint, so a checked one stands out in either scheme
+  // the accent itself, not its tint, so a checked one stands out in either theme
   "checked:bg-fl-accent checked:not-disabled:hover:bg-fl-accent/85",
   radio && "checked:bg-[radial-gradient(circle,var(--color-fl-on-accent)_6px,transparent_6.5px)]",
   error
@@ -227,6 +227,10 @@ const richGap = "not-first:mt-4 [text-box:normal]",
   richClass = {
     text: "text-sm/relaxed wrap-anywhere",
     block: "not-first:mt-4",
+    // a table's edge, kept in a card too, e.g. an Editor, as it's set among text, not filling it
+    tableEdge: "border-fl-border!",
+    // a line between a table's columns
+    column: "not-last:border-r",
     p: richGap,
     // as Heading's levels
     heading: [

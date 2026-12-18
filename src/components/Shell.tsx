@@ -2,18 +2,18 @@ import type { JSX } from "@solidjs/web";
 import { onSettled, type ParentProps } from "solid-js";
 
 import { duration } from "../motion";
-import { toggleScheme } from "../scheme";
 import { isShortcut } from "../shortcuts";
+import { toggleTheme } from "../theme";
 import type { Class } from "../types";
 import "../viewport";
 
 const onKeydown = (event: KeyboardEvent) => {
   if (!isShortcut(event, "l", { mod: true, shift: true })) return;
   event.preventDefault();
-  toggleScheme();
+  toggleTheme();
 };
 
-// the app's frame; imports the scheme, so the chosen one applies before anything's drawn
+// the app's frame; imports the theme, so the chosen one applies before anything's drawn
 export default function Shell(
   props: ParentProps<{
     /**

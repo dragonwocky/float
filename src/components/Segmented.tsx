@@ -5,7 +5,14 @@ import { dangerEdge, indicatorClass, slide } from "../styles";
 import type { Class } from "../types";
 import type { FieldProps } from "./Field";
 
-type SegmentedOption = { value: string; label: string; disabled?: boolean };
+type SegmentedOption = {
+  /** What's picked. */
+  value: string;
+  /** What it's called. */
+  label: string;
+  /** Can't be picked. */
+  disabled?: boolean;
+};
 
 // one of two to four short options, as a row of buttons; native radios, so arrow keys move
 // between them, as in Radios

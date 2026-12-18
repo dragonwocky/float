@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Editors",
   imports: 'import { ListEditor, ListRow } from "@dragonwocky/float";',
   description:
     "A List whose rows can be moved, with actions in its header, e.g. a document's blocks or a recipe's steps.",

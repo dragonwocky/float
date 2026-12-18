@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Editors",
   imports: 'import { TableEditor, type EditorColumn } from "@dragonwocky/float";',
   description: "Rows of the same fields, edited in place as a table, e.g. an invoice's items.",
   summary:

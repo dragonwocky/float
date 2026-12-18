@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Overlays",
   description:
     "Anything, opened beside a Button: below it, or above or to the side where there's no room.",
   summary:

@@ -12,9 +12,6 @@ export default function Types() {
       <Input label="Phone" type="tel" autocomplete="tel" placeholder="0400 000 000" />
       <Input label="Website" type="url" autocomplete="url" placeholder="https://example.com" />
       <Input label="Seats" type="number" inputmode="numeric" value="5" />
-      <Input label="Start date" type="date" />
-      <Input label="Daily at" type="time" />
-      <Input label="Publish at" type="datetime-local" />
       <Input label="Label colour" type="color" value={colour()} setValue={setColour} />
     </Stack>
   );

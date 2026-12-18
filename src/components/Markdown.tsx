@@ -40,8 +40,8 @@ const tags: Record<string, { class?: string; attrs?: string[] }> = {
     summary: { class: "cursor-pointer font-medium [text-box:normal]" },
     thead: { class: tableClass.header },
     tbody: { class: "[&>tr:not(:last-child)>*]:border-b" },
-    th: { class: `${richClass.td} ${tableClass.heading}` },
-    td: { class: richClass.td },
+    th: { class: `${richClass.td} ${richClass.column} ${tableClass.heading}` },
+    td: { class: `${richClass.td} ${richClass.column}` },
     abbr: { attrs: ["title"] },
     mark: { class: richClass.mark },
     ...Object.fromEntries(
@@ -124,7 +124,10 @@ const draw = (node: Tree, components: EditorComponents): JSX.Element => {
     case "table":
       return (
         <div class={richClass.block}>
-          <ScrollArea orientation="horizontal" class={surfaceClass({ table: true })}>
+          <ScrollArea
+            orientation="horizontal"
+            class={[surfaceClass({ table: true }), richClass.tableEdge]}
+          >
             <table class="w-full">{inside()}</table>
           </ScrollArea>
         </div>

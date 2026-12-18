@@ -4,29 +4,6 @@ type Prop = { name: string; type: string; default?: string; description: string 
 
 // a component's page, written by hand: its props are read from its types, by the Vite plugin
 type Doc = {
-  // Shell is the app's frame; Navigation picks what's shown in it; Layout is what's laid out in a
-  // page; Views are the cards and frames what's shown sits in, e.g. files, text, or nothing yet,
-  // and Overlays the ones above it; Forms are fields typed into, Choices fields chosen from;
-  // Editors are larger things written or arranged in a frame of their own; Status says what
-  // something is, Progress how far along; Utilities are the functions and types the components
-  // are built on
-  group:
-    | "Shell"
-    | "Navigation"
-    | "Layout"
-    | "Typography"
-    | "Images"
-    | "Lists and tables"
-    | "Views"
-    | "Overlays"
-    | "Actions"
-    | "Forms"
-    | "Choices"
-    | "Date and time"
-    | "Editors"
-    | "Status"
-    | "Progress"
-    | "Utilities";
   description: string;
   // what it's for and how to use it, in short paragraphs split at blank lines
   summary?: string;
@@ -39,19 +16,42 @@ type Doc = {
 };
 
 // without render, its code is only shown: it's this site's shell, so a second would clash
-type Example = { dir: string; name: string; title: string; render?: Component; source: string };
+// uses: the pages of what it imports from float, other than its own
+type Example = {
+  dir: string;
+  name: string;
+  title: string;
+  render?: Component;
+  source: string;
+  uses: string[];
+};
 
-// one of each is already on every page, e.g. a second Sidebar would make the page inert
-const shell = ["Page", "Route", "Shell", "Sidebar"],
+// one of each is already on every page, e.g. a second Sidebar would make the page inert, so an
+// example with one is only shown as code
+const shell = /<(Page|Route|Shell|Sidebar)\b/,
   pages = import.meta.glob<Doc>("../pages/*.tsx", { eager: true, import: "default" }),
-  rendered = import.meta.glob<Component>("../examples/*/*.tsx", { eager: true, import: "default" }),
-  sources = import.meta.glob<string>("../examples/*/*.tsx", {
+  // a page's examples are in a folder named for it, and a guide's in quick-start/, e.g. quick-start/forms
+  rendered = import.meta.glob<Component>("../examples/**/*.tsx", {
+    eager: true,
+    import: "default",
+  }),
+  sources = import.meta.glob<string>("../examples/**/*.tsx", {
     eager: true,
     import: "default",
     query: "?raw",
   });
 
-const nameOf = (path: string) =>
+// the names an example imports from float, types too, in the order they're written
+const importsOf = (source: string) =>
+    [
+      ...source.matchAll(
+        /import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*"@dragonwocky\/float(?:\/[\w-]+)?"/g,
+      ),
+    ]
+      .flatMap(([, names]) => names.split(","))
+      .map((name) => name.replace(/^\s*type\s+/, "").trim())
+      .filter(Boolean),
+  nameOf = (path: string) =>
     path
       .split("/")
       .at(-1)!
@@ -62,102 +62,40 @@ const nameOf = (path: string) =>
     return words.charAt(0).toUpperCase() + words.slice(1);
   };
 
-// each group's pages in reading order, what's used together; a component's parts, and what's
-// used with it, share its page, after it
-const order: string[][] = (
-  [
-    ["Shell", ["Sidebar", "SidebarGroup", "SidebarItem"], "Page"],
-    ["Route", "Section", "Tabs", "Pagination", ["Palette", "PaletteEmpty"]],
-    ["Stack", "Separator", "AspectRatio", "ScrollArea"],
-    ["Heading", "Title", "Text", "Link", ["Kbd", "KbdGroup"]],
-    ["Icon", ["Avatar", "AvatarGroup"], "Profile"],
-    [["List", "ListRow", "ListEmpty"], ["Table", "TableEmpty"], "Bulleted", "Numbered"],
-    [
-      ["Surface", "SurfaceLayer"],
-      ["Frame", "View"],
-      "Code",
-      "Markdown",
-      ["Canvas", "CanvasLayer"],
-      "Empty",
-    ],
-    ["Modal", "Dialog", ["Popover", "PopoverTrigger", "PopoverContent"], "Tooltip"],
-    [
-      "Button",
-      "ControlGroup",
-      "Shortcut",
-      ["Menu", "MenuTrigger", "MenuItems", "MenuGroup"],
-      ["ContextMenu", "ContextMenuTrigger", "ContextMenuItems"],
-    ],
-    [
-      "Form",
-      "Field",
-      "Fieldset",
-      "Input",
-      "Textarea",
-      ["Secret", "SecretInput"],
-      "Search",
-      "FileDrop",
-    ],
-    ["Select", "TagInput", "Checkbox", "Switch", "Radios", "Segmented", "Slider"],
-    ["Calendar", ["DateInput", "DateRangeInput"], "TimeInput"],
-    ["Editor", "CodeEditor", "RichEditor", "TableEditor", "ListEditor"],
-    ["Badge", "Dot", "Notice", "Toaster"],
-    ["Spinner", "Skeleton", "Progress", "Meter"],
-    [
-      ["comark", "fromComark"],
-      ["diff", "splitMerge"],
-      "locale",
-      "motion",
-      "router",
-      "scheme",
-      "shortcuts",
-    ],
-  ] as (string | string[])[][]
-)
-  .flat()
-  .map((page) => [page].flat());
-
-type Docs = (Doc & { name: string })[];
-
 const named = Object.fromEntries(
     Object.entries(pages).map(([path, doc]) => [nameOf(path), { name: nameOf(path), ...doc }]),
   ),
-  // a page for each component, with its parts
-  docPages: Docs[] = order.map((names) => names.map((name) => named[name])),
-  docs = docPages.flat(),
   examples = (dir: string): Example[] =>
     Object.keys(rendered)
-      .filter((path) => path.split("/").at(-2) === dir)
+      .filter((path) => path.split("/").slice(2, -1).join("/") === dir)
       .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
       .map((path) => ({
         dir,
         name: nameOf(path),
         title: titleOf(nameOf(path)),
-        render: shell.includes(dir) ? undefined : rendered[path],
+        render: shell.test(sources[path]) ? undefined : rendered[path],
         source: sources[path],
+        uses: [
+          ...new Set(
+            importsOf(sources[path])
+              .map((name) => pageOf[name])
+              .filter((page) => page && page !== dir),
+          ),
+        ],
       }));
-// a new doc is placed by hand, so it's never left out unnoticed
-for (const name in named)
-  if (!docs.some((doc) => doc.name === name))
-    throw new Error(`docs: add ${name} to the pages' order`);
 
-const groups: Doc["group"][] = [
-  "Shell",
-  "Navigation",
-  "Layout",
-  "Typography",
-  "Images",
-  "Lists and tables",
-  "Views",
-  "Overlays",
-  "Actions",
-  "Forms",
-  "Choices",
-  "Date and time",
-  "Editors",
-  "Status",
-  "Progress",
-  "Utilities",
-];
+// the page that documents each name imported from float: its own, or the one whose imports list it,
+// e.g. toast's is Toaster's
+const pageOf: Record<string, string> = Object.fromEntries(
+  Object.values(named).flatMap((doc) => [
+    ...(doc.imports ? importsOf(doc.imports) : []).map((name) => [name, doc.name]),
+    [doc.name, doc.name],
+  ]),
+);
 
-export { docPages, docs, examples, groups, type Doc, type Docs, type Example, type Prop };
+// every page, in the order they're listed, case aside
+const docs = Object.values(named).sort((a, b) =>
+  a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+);
+
+export { docs, examples, type Doc, type Example, type Prop };

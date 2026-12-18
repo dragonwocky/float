@@ -1,5 +1,7 @@
 import { createContext, useContext, type ParentProps } from "solid-js";
 
+import { checkWords } from "./schema";
+
 // every word float shows or reads out itself, in English; an app sets its own with Locale
 const english = {
   // dates and file sizes are written in it, as a BCP 47 tag, e.g. "fr"; the browser's if unset
@@ -12,6 +14,14 @@ const english = {
   dismiss: "Dismiss",
   // a field that isn't required
   optional: "Optional",
+  // what schema's check says is wrong with a field
+  ...checkWords,
+  // SchemaFields' lists, each item by its number from 1, and a file field's stored files
+  addTo: (list: string) => `Add to ${list.toLowerCase()}`,
+  item: (n: number) => `Item ${n}`,
+  removeItem: (n: number) => `Remove item ${n}`,
+  ofItem: (field: string, n: number) => `${field} of item ${n}`,
+  stored: (names: string) => `Stored: ${names}`,
   // Toaster's region
   notifications: "Notifications",
   // Title
@@ -185,7 +195,7 @@ const english = {
   altTextHint: "What the image shows, for people who can't see it.",
   save: "Save",
   cancel: "Cancel",
-  // Shortcut, keys as aria-keyshortcuts names them
+  // a KbdGroup that runs its keys, as aria-keyshortcuts names them
   press: (keys: string) => `Press ${keys}`,
   // Kbd's symbols, for screen readers
   command: "Command",

@@ -1,10 +1,10 @@
-import { Code, Heading, Shortcut, Stack, Table, Text, Title } from "@dragonwocky/float";
+import { Code, Heading, KbdGroup, Link, Stack, Table, Text, Title } from "@dragonwocky/float";
 import { For, Show } from "solid-js";
-import typed from "virtual:props";
+import typed, { fields } from "virtual:props";
 
-import { slug } from "./commands";
-import Example from "./DocExample";
-import { examples, type Doc, type Docs, type Prop } from "./docs";
+import { hrefOf } from "./commands";
+import { ExampleSection } from "./DocExample";
+import { examples, type Doc, type Prop } from "./docs";
 import Prose from "./Prose";
 
 // what a component is and how to use it
@@ -31,6 +31,15 @@ function Intro(props: { doc: Doc & { name: string } }) {
   );
 }
 
+// a type as it's written, each type with a page of its own linked to it, e.g. Crumb in Crumb[]
+function TypeOf(props: { type: string }) {
+  return (
+    <For each={props.type.split(/\b([A-Z]\w*)\b/)}>
+      {(part, i) => (i() % 2 && fields[part] ? <Link href={hrefOf(part)}>{part}</Link> : part)}
+    </For>
+  );
+}
+
 // a table of props or exports, each with its type, default and what it's for
 export function Rows(props: { title: string; label: string; rows: Prop[]; level: 2 | 3 }) {
   return (
@@ -41,7 +50,11 @@ export function Rows(props: { title: string; label: string; rows: Prop[]; level:
           rows={props.rows}
           columns={[
             { label: props.label, header: true, class: "font-mono", cell: (row) => row.name },
-            { label: "Type", class: "font-mono text-fl-muted", cell: (row) => row.type },
+            {
+              label: "Type",
+              class: "font-mono text-fl-muted",
+              cell: (row) => <TypeOf type={row.type} />,
+            },
             {
               label: "Default",
               class: "font-mono text-fl-muted",
@@ -55,31 +68,34 @@ export function Rows(props: { title: string; label: string; rows: Prop[]; level:
   );
 }
 
-// its props, read from its types, its exports, and its shortcuts; level: their headings', under the
-// page's title, or a part's heading
-function Reference(props: { doc: Doc & { name: string }; level: 2 | 3 }) {
+// its props, or a type's fields, read from its types, its exports, and its shortcuts
+function Reference(props: { doc: Doc & { name: string } }) {
   const doc = () => props.doc,
-    own = () => (doc().group === "Utilities" ? [] : (typed[doc().name] ?? []));
+    // a utility, named in lowercase, has exports rather than props
+    own = () => (/^[a-z]/.test(doc().name) ? [] : (typed[doc().name] ?? []));
   return (
     <>
       <Show when={own().length}>
-        <Rows title="Props" label="Prop" rows={own()} level={props.level} />
+        <Rows title="Props" label="Prop" rows={own()} level={2} />
+      </Show>
+      <Show when={fields[doc().name]}>
+        {(rows) => <Rows title="Fields" label="Field" rows={rows()} level={2} />}
       </Show>
       <Show when={doc().exports}>
-        {(exports) => <Rows title="Exports" label="Export" rows={exports()} level={props.level} />}
+        {(exports) => <Rows title="Exports" label="Export" rows={exports()} level={2} />}
       </Show>
       <Show when={doc().shortcuts}>
         {(shortcuts) => (
           <section>
             <Stack gap="group">
-              <Heading level={props.level}>Default shortcuts</Heading>
+              <Heading level={2}>Default shortcuts</Heading>
               <Table
                 rows={shortcuts()}
                 columns={[
                   {
                     label: "Keys",
                     header: true,
-                    cell: (shortcut) => <Shortcut keys={shortcut.keys} />,
+                    cell: (shortcut) => <KbdGroup keys={shortcut.keys} run />,
                   },
                   { label: "Does", cell: (shortcut) => shortcut.does },
                 ]}
@@ -92,52 +108,24 @@ function Reference(props: { doc: Doc & { name: string }; level: 2 | 3 }) {
   );
 }
 
-// a component's page, laid out alike whether it has parts or not: what it is, every example, then
-// its props, and each part's, under the part's name
-export default function DocPage(props: { docs: Docs }) {
-  const main = () => props.docs[0],
-    all = () => props.docs.flatMap((doc) => examples(doc.name)),
-    alone = () => props.docs.length === 1;
+// a component's, type's or utility's page: what it is, its examples, then its reference
+export default function DocPage(props: { doc: Doc & { name: string } }) {
+  const all = () => examples(props.doc.name);
   return (
     <Stack gap="section">
-      <Title title={main().name} />
-      <Intro doc={main()} />
+      <Title title={props.doc.name} />
+      <Intro doc={props.doc} />
       <Show when={all().length}>
         <section>
           <Stack gap="section">
             <Heading level={2} id="examples">
               Examples
             </Heading>
-            <For each={all()}>
-              {(example) => (
-                <section>
-                  <Stack gap="group">
-                    <Heading level={3}>{example.title}</Heading>
-                    <Example example={example} />
-                  </Stack>
-                </section>
-              )}
-            </For>
+            <For each={all()}>{(example) => <ExampleSection example={example} />}</For>
           </Stack>
         </section>
       </Show>
-      <Show when={!alone()} fallback={<Reference doc={main()} level={2} />}>
-        <For each={props.docs}>
-          {(doc, i) => (
-            <section>
-              <Stack gap="section">
-                <Heading level={2} id={slug(doc.name)}>
-                  {doc.name}
-                </Heading>
-                <Show when={i() > 0}>
-                  <Intro doc={doc} />
-                </Show>
-                <Reference doc={doc} level={3} />
-              </Stack>
-            </section>
-          )}
-        </For>
-      </Show>
+      <Reference doc={props.doc} />
     </Stack>
   );
 }

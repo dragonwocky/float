@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+
 import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
@@ -6,30 +8,35 @@ import { readProps } from "./props.ts";
 
 const id = "virtual:props";
 
-// each component's props, read from float's types, and read again as its source changes
+// each component's props, and the fields of each type with a page, read from float's types, and
+// read again as its source changes
 const props = (): Plugin => ({
   name: "float-props",
   resolveId: (source) => (source === id ? `\0${id}` : undefined),
   load(loaded) {
     if (loaded !== `\0${id}`) return;
-    const all = readProps();
-    for (const [component, list] of Object.entries(all))
+    const pages = readdirSync(new URL("pages", import.meta.url)).map((file) =>
+        file.replace(/\.tsx$/, ""),
+      ),
+      { props: all, fields } = readProps(pages);
+    for (const [owner, list] of Object.entries({ ...all, ...fields }))
       for (const prop of list)
         if (!prop.description)
-          this.error(`${component}.${prop.name} has no /** */ comment, at ${prop.file}`);
+          this.error(`${owner}.${prop.name} has no /** */ comment, at ${prop.file}`);
     // what the docs draw, without where each is declared
-    const shown = Object.fromEntries(
-      Object.entries(all).map(([component, list]) => [
-        component,
-        list.map(({ name, type, default: fallback, description }) => ({
-          name,
-          type,
-          default: fallback,
-          description,
-        })),
-      ]),
-    );
-    return `export default ${JSON.stringify(shown)};`;
+    const shown = (read: typeof all) =>
+      Object.fromEntries(
+        Object.entries(read).map(([owner, list]) => [
+          owner,
+          list.map(({ name, type, default: fallback, description }) => ({
+            name,
+            type,
+            default: fallback,
+            description,
+          })),
+        ]),
+      );
+    return `export default ${JSON.stringify(shown(all))};\nexport const fields = ${JSON.stringify(shown(fields))};`;
   },
   // a source file's change can change a prop, so the props are sent again with it
   handleHotUpdate({ file, server, modules }) {

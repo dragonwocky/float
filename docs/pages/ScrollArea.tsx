@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Layout",
   description:
     "A box that scrolls, with thin bars drawn over its edge, shown while it's hovered or scrolled.",
   summary:

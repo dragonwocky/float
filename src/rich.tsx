@@ -50,36 +50,31 @@ import Separator from "./components/Separator";
 import { paint } from "./highlight";
 import { useLocale } from "./locale";
 import { createReorder, Grip, gripClass, steps, stepsAcross } from "./rows";
+import { read, type Schema } from "./schema";
 import { linkClass, richClass, surfaceClass } from "./styles";
 
 // what a RichEditor's formatted text is made of: TipTap's schema, drawn as Float's text is, and an
 // app's components
 
-// one of a component's props, as its settings' field
-type EditorProp = {
-  label: string;
-  hint?: string;
-  // can be left empty
-  optional?: boolean;
-  // string if unset
-  type?: "string" | "number" | "boolean";
-  // a string's choices
-  options?: { value: string; label: string }[];
-  default?: string | number | boolean;
-};
-
 // a component of the app's own, written as ::name{props} in Comark
 type EditorComponent = {
-  // in the Insert and slash menus, e.g. Callout
+  /** Its name in the Insert and slash menus, and in the dialog that edits it, e.g. Callout. */
   label: string;
-  // under its label in those menus, e.g. A note set apart from the text
+  /** Under its label in those menus. */
   description?: string;
-  // beside its label in those menus, drawn in each, e.g. () => <InfoCircleIcon />
+  /**
+   * Beside its label in those menus, e.g. `() => <InfoCircleIcon />`.
+   * @default a widget
+   */
   icon?: () => JSX.Element;
-  // a container's children are edited in place, a block has none, and inline sits in a line of text
+  /** Whether it holds blocks, edited in place, is a block with none, or sits in a line of text. */
   kind: "container" | "block" | "inline";
-  props?: Record<string, EditorProp>;
-  // draws it, given its props, and its children if it's a container
+  /**
+   * Its settings, as a schema's fields, e.g. `{ tone: { type: "choice", label: "Tone", options } }`,
+   * drawn in the dialog that edits it; without any, it has no dialog.
+   */
+  props?: Schema;
+  /** Draws it, given its props, and its `children` if it's a container. */
   component: Component<any>;
 };
 
@@ -350,8 +345,13 @@ const Emoji = Extension.create({
 });
 
 // a column's line, and a cell's fill while its row or column is selected
-const editedCell = "not-last:border-r [&.selectedCell]:bg-fl-selected",
-  tableFrame = [richClass.block, "overflow-x-auto", surfaceClass({ table: true })]
+const editedCell = `${richClass.column} [&.selectedCell]:bg-fl-selected`,
+  tableFrame = [
+    richClass.block,
+    "overflow-x-auto",
+    surfaceClass({ table: true }),
+    richClass.tableEdge,
+  ]
     .flat(9)
     .filter(Boolean)
     .join(" ");
@@ -463,18 +463,27 @@ const componentNode = (name: string, component: EditorComponent, view: NodeViewR
         Object.entries(component.props ?? {}).map(([key, prop]) => [
           key,
           {
-            default: prop.default ?? null,
+            default: "default" in prop ? (prop.default ?? null) : null,
+            // on the clipboard, a string as it is, and anything else as JSON
             parseHTML: (el: HTMLElement) => {
-              const value = el.getAttribute(`data-${key}`);
-              if (value === null) return null;
-              return prop.type === "number"
-                ? Number(value)
-                : prop.type === "boolean"
-                  ? value === "true"
-                  : value;
+              const written = el.getAttribute(`data-${key}`);
+              if (written === null) return null;
+              const as = (value: unknown) => read({ [key]: prop }, { [key]: value }),
+                plain = as(written);
+              if (!plain.lost) return plain.value[key];
+              try {
+                return as(JSON.parse(written)).value[key];
+              } catch {
+                return null;
+              }
             },
             renderHTML: (attrs: Record<string, unknown>) =>
-              attrs[key] === null ? {} : { [`data-${key}`]: `${attrs[key]}` },
+              attrs[key] === null
+                ? {}
+                : {
+                    [`data-${key}`]:
+                      typeof attrs[key] === "string" ? attrs[key] : JSON.stringify(attrs[key]),
+                  },
           },
         ]),
       ),
@@ -1167,4 +1176,4 @@ const extensions = (components: EditorComponents, owner: Owner | null): Extensio
   MarkdownClipboard(components),
 ];
 
-export { asComark, extensions, type EditorComponent, type EditorComponents, type EditorProp };
+export { asComark, extensions, type EditorComponent, type EditorComponents };

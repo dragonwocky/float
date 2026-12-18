@@ -21,7 +21,7 @@
 @source "./highlight.ts";
 @source "./styles.ts";
 
-/* the device's scheme, until one's chosen, which adds .light or .dark to the root: so it's
+/* the device's theme, until one's chosen, which adds .light or .dark to the root: so it's
    right before any script runs, and follows the device as it changes. within an .inverse, the
    other one */
 @custom-variant dark {
@@ -57,7 +57,7 @@
   }
 }
 
-/* semantic colours, swapped in the dark scheme so components don't need dark: pairs */
+/* semantic colours, swapped in the dark theme so components don't need dark: pairs */
 @theme inline {
   --color-fl-canvas: var(--fl-canvas);
   --color-fl-surface: var(--fl-surface);
@@ -96,7 +96,7 @@
   --fl-list-pad: --spacing(1.75);
   --fl-option-pad: --spacing(3);
   /* the grain of the app's background, behind its Sidebar and Page: dark and light specks,
-     faint enough in either scheme to be felt rather than seen; none to turn it off */
+     faint enough in either theme to be felt rather than seen; none to turn it off */
   --fl-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' result='n'/><feColorMatrix in='n' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0 0 0 -0.075' result='b'/><feColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.15 0 0 0 0.075' result='w'/><feMerge><feMergeNode in='b'/><feMergeNode in='w'/></feMerge></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   /* a Solar icon's font size, so an em-sized one is its text's, not 24px */
   --solar-size: 1em;
@@ -111,12 +111,12 @@
       calc(b * 0.08 / max(0.08, hypot(a, b)))
   );
   --fl-hover: color-mix(in oklab, var(--fl-fg) 2.5%, transparent);
-  /* a table's header: towards the text, so darker in the light scheme and lighter in the dark;
+  /* a table's header: towards the text, so darker in the light theme and lighter in the dark;
      solid, so rows scrolled under a sticky one are hidden */
   --fl-header: color-mix(in oklab, var(--fl-fg) 4%, var(--fl-raised));
   /* what's chosen or highlighted, e.g. a menu's focused item: 1.25:1, to be seen at a glance */
   --fl-selected: color-mix(in oklab, var(--fl-fg) 10%, transparent);
-  /* behind a modal, dimming the page in either scheme */
+  /* behind a modal, dimming the page in either theme */
   --fl-scrim: oklch(0 0 0 / 60%);
   /* the accent, tinted over the canvas, behind what's chosen or checked; solid, so what's on
      it can be coloured to read on it */
@@ -150,8 +150,13 @@
   /* fg, muted then subtle, each readable as 14px text on any surface */
   --fl-muted: color-mix(in oklab, var(--fl-neutral) 80%, black);
   --fl-subtle: color-mix(in oklab, var(--fl-neutral) 95%, black);
-  /* no lighter than this, so any accent, and each status, is readable as 14px text */
-  --fl-accent-legible: oklch(from var(--fl-accent) min(l, 0.55) c h);
+  /* no lighter than this, so any accent, and each status, is readable as 14px text. the accent's
+     wcag luminance is capped, not its oklch lightness, which lets greens through too light;
+     scaled in xyz, its hue is kept */
+  --fl-accent-legible: color(
+    from var(--fl-accent) xyz-d65 calc(x * min(1, 0.15 / y)) calc(y * min(1, 0.15 / y))
+      calc(z * min(1, 0.15 / y))
+  );
   --fl-info: oklch(from var(--color-blue-500) min(l, 0.55) c h);
   --fl-danger: oklch(from var(--color-red-500) min(l, 0.55) c h);
   /* each status's fill, for dots and bars, which aren't read: its clear 500 shade */
@@ -174,8 +179,13 @@
     --fl-fg: color-mix(in oklab, var(--fl-neutral) 3%, white);
     --fl-muted: color-mix(in oklab, var(--fl-neutral) 60%, white);
     --fl-subtle: color-mix(in oklab, var(--fl-neutral) 85%, white);
-    /* no darker than this, for the same reason */
-    --fl-accent-legible: oklch(from var(--fl-accent) max(l, 0.65) c h);
+    /* no darker than this, for the same reason: mixed with white in xyz, as scaling up would
+       leave srgb's gamut */
+    --fl-accent-legible: color(
+      from var(--fl-accent) xyz-d65 calc(x + max(0, (0.22 - y) / (1 - y)) * (0.9505 - x))
+        calc(y + max(0, (0.22 - y) / (1 - y)) * (1 - y))
+        calc(z + max(0, (0.22 - y) / (1 - y)) * (1.089 - z))
+    );
     --fl-info: oklch(from var(--color-blue-500) max(l, 0.65) c h);
     /* red-400, softer on the dark than red-500 */
     --fl-danger: oklch(from var(--color-red-400) max(l, 0.65) c h);

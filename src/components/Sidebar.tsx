@@ -17,10 +17,10 @@ import {
 import { useLocale } from "../locale";
 import { duration } from "../motion";
 import { route, relative } from "../router";
-import { scheme, setScheme, type SchemeChoice } from "../scheme";
 import { ariaKeys, ctrl, isShortcut, mod } from "../shortcuts";
 import { stored } from "../storage";
 import { buttonProps, type ButtonProps, interestTrigger } from "../styles";
+import { theme, setTheme, type ThemeChoice } from "../theme";
 import type { Class } from "../types";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
@@ -263,11 +263,11 @@ function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined 
       label={words.theme}
       hideLabel
       aria-keyshortcuts={ariaKeys([mod, "⇧", "L"])}
-      value={scheme()}
+      value={theme()}
       setValue={(value) => {
         const scroll = props.scroll();
         const top = scroll?.scrollTop;
-        setScheme(value as SchemeChoice);
+        setTheme(value as ThemeChoice);
         if (scroll && top !== undefined) {
           requestAnimationFrame(() => {
             scroll.scrollTop = top;

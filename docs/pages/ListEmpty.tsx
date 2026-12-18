@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Lists and tables",
   description: "What a List shows in place of its rows when it has none.",
   summary:
     "Use it as a List's child when there's nothing in it, to say why, and what to do about it, e.g. a Button that adds the first. It only pads what you give it, e.g. an Empty. Without one, an empty List says there's nothing to show.",

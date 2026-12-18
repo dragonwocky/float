@@ -13,7 +13,16 @@ const SPACES = /^ +| {2,}| +$/gm,
   mono = "font-mono text-sm leading-6 whitespace-pre [font-feature-settings:normal]";
 
 // a stretch of the code to underline and explain; detail marks code with backticks
-type Warning = { start: number; end: number; title: string; detail: string };
+type Warning = {
+  /** Where it starts, as an offset into the code. */
+  start: number;
+  /** Where it ends, as an offset into the code. */
+  end: number;
+  /** What's wrong, in a line. */
+  title: string;
+  /** Why, and what to do about it; backticks mark code. */
+  detail: string;
+};
 // any of them, as they're shown together: errors in red, warnings in yellow, infos in blue
 type Level = "error" | "warning" | "info";
 type Marked = Warning & { level: Level };

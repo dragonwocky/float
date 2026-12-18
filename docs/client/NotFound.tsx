@@ -13,7 +13,7 @@ export default function NotFound() {
           <Icon>
             <RocketIcon />
           </Icon>
-          Getting started
+          Install
         </Button>
         <Button onClick={() => setSearching(true)}>
           <Icon>

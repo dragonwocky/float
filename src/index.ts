@@ -53,7 +53,6 @@ export {
   default as RichEditor,
   type EditorComponent,
   type EditorComponents,
-  type EditorProp,
 } from "./components/RichEditor";
 export { default as Route, Parameters } from "./components/Route";
 export { default as ScrollArea, type ScrollOrientation } from "./components/ScrollArea";
@@ -65,7 +64,6 @@ export { default as Segmented, type SegmentedOption } from "./components/Segment
 export { default as Select } from "./components/Select";
 export { default as Separator } from "./components/Separator";
 export { default as Shell } from "./components/Shell";
-export { default as Shortcut } from "./components/Shortcut";
 export {
   default as Sidebar,
   collapsed,
@@ -99,17 +97,28 @@ export { default as Frame, View } from "./components/Frame";
 
 export { splitDiff, splitMerge, type Split } from "./changes";
 export { fromComark, toComark, type RichText } from "./comark";
+export {
+  blank,
+  check,
+  read,
+  write,
+  type FieldSpec,
+  type Option,
+  type Schema,
+  type ValueOf,
+} from "./schema";
+export { default as SchemaFields, type CustomField } from "./components/SchemaFields";
 export { english, Locale, useLocale, type Words } from "./locale";
 export { duration } from "./motion";
 export { navigate, navigated, param, redirect, relative, route, setParam } from "./router";
 export {
-  getScheme,
-  keepScheme,
-  scheme,
-  setScheme,
-  toggleScheme,
-  type Scheme,
-  type SchemeChoice,
-} from "./scheme";
+  getTheme,
+  keepTheme,
+  theme,
+  setTheme,
+  toggleTheme,
+  type Theme,
+  type ThemeChoice,
+} from "./theme";
 export { ctrl, isShortcut, mod } from "./shortcuts";
 export type { Tone } from "./types";

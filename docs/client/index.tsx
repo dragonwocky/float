@@ -15,23 +15,21 @@ import {
   Title,
   Toaster,
 } from "@dragonwocky/float";
+import { BookIcon } from "@solar-icons/solid-v2/bold/book";
 import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
-import { Palette2Icon } from "@solar-icons/solid-v2/bold/palette-2";
-import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
-import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
 import { version } from "../../package.json";
-import { hrefOf, search, searching, setSearching } from "./commands";
+import { guideOf, hrefOf, isUtility, search, searching, setSearching } from "./commands";
+import Components from "./Components";
 import DocPage from "./DocPage";
-import { docPages, groups } from "./docs";
-import EditorComponents from "./EditorComponents";
+import { docs } from "./docs";
 import float from "./float.svg";
 import FullCanvas from "./FullCanvas";
-import GettingStarted from "./GettingStarted";
+import Guide from "./Guide";
 import NotFound from "./NotFound";
-import Theming from "./Theming";
+import { topics } from "./topics";
 
 render(
   () => (
@@ -60,60 +58,57 @@ render(
         <SidebarItem label="Search" shortcut={[mod, "K"]} bar onClick={() => setSearching(true)}>
           <MagnifierIcon />
         </SidebarItem>
-        <SidebarItem label="Getting started" href="/">
-          <RocketIcon />
-        </SidebarItem>
-        <SidebarItem label="Theming" href="/theming">
-          <Palette2Icon />
-        </SidebarItem>
-        <SidebarItem label="Editor components" href="/editor-components">
-          <Widget5Icon />
-        </SidebarItem>
-        <For each={groups}>
-          {(group) => (
-            <SidebarGroup label={group}>
-              <For each={docPages.filter((page) => page[0].group === group)}>
-                {(page) => <SidebarItem label={page[0].name} href={hrefOf(page[0].name)} />}
-              </For>
-            </SidebarGroup>
-          )}
-        </For>
+        {/* every topic's guide, with its icon, so each is on the rail too */}
+        <SidebarGroup label="Quick start">
+          <For each={topics}>
+            {(topic) => (
+              <SidebarItem label={topic.name} href={guideOf(topic.name)}>
+                <topic.icon />
+              </SidebarItem>
+            )}
+          </For>
+        </SidebarGroup>
+        <SidebarGroup label="Reference" href="/reference" icon={<BookIcon />}>
+          <For each={docs.filter((doc) => !isUtility(doc.name))}>
+            {(doc) => <SidebarItem label={doc.name} href={hrefOf(doc.name)} />}
+          </For>
+        </SidebarGroup>
+        <SidebarGroup label="Utilities">
+          <For each={docs.filter((doc) => isUtility(doc.name))}>
+            {(doc) => <SidebarItem label={doc.name} href={hrefOf(doc.name)} />}
+          </For>
+        </SidebarGroup>
       </Sidebar>
       <Page fill={route().pathname === "/canvas/full-page"}>
         <Route pattern="*">
           <NotFound />
         </Route>
-        <Route pattern={{ pathname: "/" }}>
-          <Stack gap="section">
-            <Title
-              title="Float"
-              description="Float is a layered design system for apps and docs."
-            />
-            <GettingStarted />
-          </Stack>
-        </Route>
         <Route pattern={{ pathname: "/canvas/full-page" }}>
           <FullCanvas />
         </Route>
-        <Route pattern={{ pathname: "/theming{/}?" }}>
-          <Stack gap="section">
-            <Title title="Theming" />
-            <Theming />
-          </Stack>
-        </Route>
-        <Route pattern={{ pathname: "/editor-components{/}?" }}>
+        <For each={topics}>
+          {(topic) => (
+            <Route pattern={{ pathname: `${guideOf(topic.name)}{/}?` }}>
+              <Stack gap="section">
+                <Title title={topic.name} description={topic.description} />
+                <Guide topic={topic} />
+              </Stack>
+            </Route>
+          )}
+        </For>
+        <Route pattern={{ pathname: "/reference{/}?" }}>
           <Stack gap="section">
             <Title
-              title="Editor components"
-              description="Your own components, in a RichEditor's text."
+              title="Reference"
+              description="Every component, live. Open one for its props and more examples."
             />
-            <EditorComponents />
+            <Components />
           </Stack>
         </Route>
-        <For each={docPages}>
-          {(page) => (
-            <Route pattern={{ pathname: `${hrefOf(page[0].name)}{/}?` }}>
-              <DocPage docs={page} />
+        <For each={docs}>
+          {(doc) => (
+            <Route pattern={{ pathname: `${hrefOf(doc.name)}{/}?` }}>
+              <DocPage doc={doc} />
             </Route>
           )}
         </For>

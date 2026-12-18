@@ -3,7 +3,6 @@ import { ctrl, mod } from "@dragonwocky/float";
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Utilities",
   description: "The default shortcuts, the platform's modifiers, and a check for your own.",
   summary:
     "Use it to add shortcuts of your own without clashing with float's. Show each with Kbd, using `mod` for ⌘ or Ctrl, and leave keys typed into fields alone, as Search does with /.",

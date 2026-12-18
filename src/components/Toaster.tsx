@@ -20,14 +20,23 @@ type Toast = {
   from: HTMLElement | null;
 };
 // a button beside its message, e.g. Undo, which closes it once clicked
-type ToastAction = { label: string; onClick: () => void };
+type ToastAction = {
+  /** The button's text, e.g. Undo. */
+  label: string;
+  /** What it does. */
+  onClick: () => void;
+};
 type ToastOptions = {
-  // with one, the message is its title
+  /** Under the message, which becomes its title. */
   description?: string;
-  // false: closed only by what the call returns, e.g. once an upload ends
+  /**
+   * With a close button; false, it's closed only by what the call returns, e.g. once an upload ends.
+   * @default true
+   */
   dismissable?: boolean;
+  /** A button beside the message, which closes it once clicked. */
   action?: ToastAction;
-  // paused while hovered or focused; none, it stays, so it's read at any pace
+  /** Milliseconds until it closes, paused while it's hovered or focused; without one, it stays, so it's read at any pace. */
   duration?: number;
 };
 // not yet in typescript's dom types

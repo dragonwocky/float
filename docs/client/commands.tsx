@@ -3,68 +3,69 @@ import {
   ctrl,
   mod,
   toggleSidebar,
-  toggleScheme,
-  setScheme,
+  toggleTheme,
+  setTheme,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import { BlocksIcon } from "@solar-icons/solid-v2/bold/blocks";
 import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
 import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
-import { Palette2Icon } from "@solar-icons/solid-v2/bold/palette-2";
-import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
-import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { createSignal } from "solid-js";
 
-import { docPages } from "./docs";
+import { docs } from "./docs";
+import { topics } from "./topics";
 
 // whether the site's search is open: by its shortcut, the Sidebar's Search, or a 404's button
 const [searching, setSearching] = createSignal(false);
 
 const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
-  // a component's page, or a part's section of it
-  hrefOf = (page: string, part?: string) => `/${slug(page)}${part ? `#${slug(part)}` : ""}`,
+  // a utility's name is lowercase, as it's a function or a module's, e.g. comark
+  isUtility = (name: string) => /^[a-z]/.test(name),
+  // a component's or type's page, or a utility's
+  hrefOf = (name: string) => `/${isUtility(name) ? "utilities" : "reference"}/${slug(name)}`,
+  // a topic's guide; the first is the home page
+  guideOf = (topic: string) => (topic === topics[0].name ? "/" : `/quick-start/${slug(topic)}`),
   commands: PaletteItem[] = [
-    ...[
-      { label: "Getting started", href: "/", icon: () => <RocketIcon /> },
-      { label: "Theming", href: "/theming", icon: () => <Palette2Icon /> },
-      { label: "Editor components", href: "/editor-components", icon: () => <Widget5Icon /> },
-    ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
-    // every component, its parts at their sections of its page
-    ...docPages.flatMap((page) =>
-      page.map(({ name }, i) => ({
-        group: "Components",
-        label: name,
-        icon: () => <BlocksIcon />,
-        href: hrefOf(page[0].name, i ? name : undefined),
-      })),
-    ),
+    ...topics.map(({ name, icon: TopicIcon }) => ({
+      group: "Quick start",
+      label: name,
+      icon: () => <TopicIcon />,
+      href: guideOf(name),
+    })),
+    // every component, type and utility
+    ...docs.map(({ name }) => ({
+      group: isUtility(name) ? "Utilities" : "Reference",
+      label: name,
+      icon: () => <BlocksIcon />,
+      href: hrefOf(name),
+    })),
     {
       group: "Actions",
       label: "Toggle theme",
       icon: () => <ContrastIcon />,
-      run: toggleScheme,
+      run: toggleTheme,
       shortcut: [mod, "⇧", "L"],
     },
     {
       group: "Actions",
       label: "Use light theme",
       icon: () => <SunIcon />,
-      run: () => setScheme("light"),
+      run: () => setTheme("light"),
     },
     {
       group: "Actions",
       label: "Use dark theme",
       icon: () => <MoonIcon />,
-      run: () => setScheme("dark"),
+      run: () => setTheme("dark"),
     },
     {
       group: "Actions",
       label: "Use system theme",
       icon: () => <DisplayIcon />,
-      run: () => setScheme("system"),
+      run: () => setTheme("system"),
     },
     {
       group: "Actions",
@@ -85,4 +86,4 @@ const search = (typed: string) =>
       ).map(({ command }) => command)
     : commands;
 
-export { hrefOf, search, slug, searching, setSearching };
+export { guideOf, hrefOf, isUtility, search, slug, searching, setSearching };

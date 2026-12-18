@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Forms",
   description:
     "A field for a value kept out of sight, e.g. an API key: dots until it's revealed with its button, or focused to edit it.",
   summary:

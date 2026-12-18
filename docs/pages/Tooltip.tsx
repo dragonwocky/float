@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Overlays",
   description:
     "A short label for a button or link, shown on hover, focus or long-press. A Button shows its `label` in one, and its `shortcut`.",
   summary:

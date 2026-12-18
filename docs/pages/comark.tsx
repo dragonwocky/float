@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Utilities",
   description: "Writes a RichEditor's `json` as Comark, Markdown with components.",
   summary:
     "Use it to store or send text, e.g. in a repository. A RichEditor given `value` does this itself.\n\nOn a server, import it from `@dragonwocky/float/comark`, which needs no browser. Component names are written in kebab case, e.g. `mergeField` as `merge-field`, and props that aren't strings as JSON, e.g. `:count='2'`. To parse Comark yourself, set `autoClose: false`, which is for text that's still streaming.",

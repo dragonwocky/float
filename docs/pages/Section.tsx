@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Navigation",
   imports: 'import { Section, seenSection } from "@dragonwocky/float";',
   description:
     "A part of a page, with its title, at least as tall as the Page, with arrows to the sections before and after it.",

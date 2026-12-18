@@ -14,7 +14,7 @@
   "type": "module",
   "sideEffects": [
     "./src/index.css",
-    "./src/scheme.ts",
+    "./src/theme.ts",
     "./src/router.ts",
     "./src/highlight.ts",
     "./src/viewport.ts",
@@ -29,7 +29,8 @@
     "./comark": "./src/comark.ts",
     "./motion": "./src/motion.ts",
     "./router": "./src/router.ts",
-    "./scheme": "./src/scheme.ts",
+    "./schema": "./src/schema.ts",
+    "./theme": "./src/theme.ts",
     "./*": "./src/components/*.tsx"
   },
   "publishConfig": {
@@ -37,7 +38,7 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test test/",
+    "test": "node --import ./test/extensions.ts --test test/*.test.ts",
     "lint": "oxlint",
     "fmt": "oxfmt"
   },

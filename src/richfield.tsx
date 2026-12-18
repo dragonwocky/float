@@ -54,21 +54,14 @@ import Dialog from "./components/Dialog";
 import type { Control } from "./components/Field";
 import FileDrop from "./components/FileDrop";
 import Icon from "./components/Icon";
-import Input from "./components/Input";
 import { KbdGroup } from "./components/Kbd";
 import Menu, { MenuItems, MenuTrigger } from "./components/Menu";
 import { Panel } from "./components/Popover";
+import SchemaFields from "./components/SchemaFields";
 import ScrollArea from "./components/ScrollArea";
-import Select from "./components/Select";
-import Switch from "./components/Switch";
 import { useLocale } from "./locale";
-import {
-  asComark,
-  extensions,
-  type EditorComponent,
-  type EditorComponents,
-  type EditorProp,
-} from "./rich";
+import { asComark, extensions, type EditorComponent, type EditorComponents } from "./rich";
+import { blank, type Schema } from "./schema";
 import { alt, mod } from "./shortcuts";
 import { activeRowClass, linkClass, listPad, richClass, rowClass } from "./styles";
 
@@ -77,7 +70,9 @@ type Attrs = Record<string, any>;
 // what the settings dialog asks for, e.g. a component's props or a link's address
 type Settings = {
   title: string;
-  fields: Record<string, EditorProp & { validate?: (value: string) => string | undefined }>;
+  fields: Schema;
+  // a text field's own check, by its key, e.g. that a link's address is one
+  validate?: Record<string, (value: string) => string | undefined>;
   attrs: Attrs;
   // an image's, to choose a file in place of an address
   upload?: (file: File) => Promise<string>;
@@ -445,8 +440,8 @@ export default function RichField(props: {
     };
 
   const imageFields = (): Settings["fields"] => ({
-      src: { label: words.address },
-      alt: { label: words.altText, hint: words.altTextHint, optional: true },
+      src: { type: "text", label: words.address },
+      alt: { type: "text", label: words.altText, hint: words.altTextHint, optional: true },
     }),
     // what can be changed of a node, if anything
     settingsOf = (name: string): Pick<Settings, "fields" | "upload"> & { label: string } => {
@@ -498,9 +493,7 @@ export default function RichField(props: {
     },
     insert = (name: string) => {
       const { label, ...rest } = settingsOf(name),
-        attrs = Object.fromEntries(
-          Object.entries(rest.fields).map(([key, field]) => [key, field.default ?? null]),
-        );
+        attrs = blank(rest.fields);
       if (!configurable(name)) return place(name, attrs);
       ask({ ...rest, title: label, attrs, save: (attrs) => place(name, attrs) });
     },
@@ -509,11 +502,14 @@ export default function RichField(props: {
         title: words.link,
         fields: {
           href: {
+            type: "text",
             label: words.address,
             hint: on("link") ? words.addressHint : undefined,
             optional: on("link"),
-            validate: (href) => (isAllowedUri(whole(href)) ? undefined : words.addressInvalid),
           },
+        },
+        validate: {
+          href: (href) => (isAllowedUri(whole(href)) ? undefined : words.addressInvalid),
         },
         attrs: { href: editor()!.getAttributes("link").href ?? null },
         save: (attrs) => {
@@ -1038,8 +1034,7 @@ function SettingsDialog(props: { open: boolean; settings: Settings; onClose: () 
   const words = useLocale(),
     [draft, setDraft] = createSignal<Attrs>(untrack(() => props.settings.attrs)),
     [files, setFiles] = createSignal<File[]>([]),
-    [failed, setFailed] = createSignal(false),
-    set = (name: string, value: unknown) => setDraft((now) => ({ ...now, [name]: value }));
+    [failed, setFailed] = createSignal(false);
   return (
     <Dialog
       open={props.open}
@@ -1083,67 +1078,17 @@ function SettingsDialog(props: { open: boolean; settings: Settings; onClose: () 
           setFiles={setFiles}
         />
       </Show>
-      <For each={Object.entries(props.settings.fields)}>
-        {([name, field]) => (
-          <PropField
-            field={field}
-            // a file stands in for an address
-            required={!field.optional && !files().length}
-            value={draft()[name]}
-            setValue={(value) => set(name, value)}
-          />
-        )}
-      </For>
-    </Dialog>
-  );
-}
-
-// a prop's field, by its type; one left empty is null
-function PropField(props: {
-  field: Settings["fields"][string];
-  required: boolean;
-  value: unknown;
-  setValue: (value: unknown) => void;
-}) {
-  const words = useLocale(),
-    text = () => (props.value === null || props.value === undefined ? "" : `${props.value}`),
-    shared = () => ({
-      label: props.field.label,
-      hint: props.field.hint,
-      optional: props.field.optional,
-    });
-  return (
-    <Show
-      when={props.field.type !== "boolean"}
-      fallback={<Switch {...shared()} checked={!!props.value} setChecked={props.setValue} />}
-    >
-      <Show
-        when={props.field.options}
-        fallback={
-          <Input
-            {...shared()}
-            type={props.field.type === "number" ? "number" : "text"}
-            step={props.field.type === "number" ? "any" : undefined}
-            required={props.required}
-            validate={props.field.validate}
-            value={text()}
-            setValue={(value) =>
-              props.setValue(!value ? null : props.field.type === "number" ? Number(value) : value)
-            }
-          />
+      <SchemaFields
+        // a file stands in for an address
+        schema={
+          files().length
+            ? { ...props.settings.fields, src: { ...props.settings.fields.src, optional: true } }
+            : props.settings.fields
         }
-      >
-        {(options) => (
-          <Select
-            {...shared()}
-            options={
-              props.field.optional ? [{ value: "", label: words.none }, ...options()] : options()
-            }
-            value={text()}
-            setValue={(value) => props.setValue(value || null)}
-          />
-        )}
-      </Show>
-    </Show>
+        validate={props.settings.validate}
+        value={draft()}
+        setValue={setDraft}
+      />
+    </Dialog>
   );
 }

@@ -2,7 +2,7 @@ import { createSignal, lazy, Loading, Show } from "solid-js";
 
 import { toComark, type RichText } from "../comark";
 import { asEditor, fieldOf, type TabProps } from "../frame";
-import type { EditorComponent, EditorComponents, EditorProp } from "../rich";
+import type { EditorComponent, EditorComponents } from "../rich";
 import { createCodeField } from "./CodeEditor";
 
 // with TipTap, which is large, so it's only loaded once there's formatted text
@@ -40,7 +40,7 @@ type RichValue =
 export default function RichEditor(
   props: TabProps
     & RichValue & {
-      /** Your own, by name: see [Editor components](/editor-components). Read once. */
+      /** Your own, by name: see [Your own components](/quick-start/editors#components). Read once. */
       components?: EditorComponents;
       /** Stores an image and resolves to its address. Without it, images are added by address. */
       upload?: (file: File) => Promise<string>;
@@ -91,4 +91,4 @@ export default function RichEditor(
   });
 }
 
-export { type EditorComponent, type EditorComponents, type EditorProp };
+export { type EditorComponent, type EditorComponents };

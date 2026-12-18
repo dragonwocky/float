@@ -19,27 +19,33 @@ import { useTableFrame } from "./InFrame";
 import ScrollArea from "./ScrollArea";
 
 type Column<T> = {
+  /** Its heading. */
   label: string;
-  // what a Sort names it by, if not its label, e.g. when columns can be hidden or relabelled
+  /** What a Sort names it by, if not its label, e.g. when columns can be hidden or relabelled. */
   key?: string;
+  /** Each row's cell in it. */
   cell: (row: T) => JSX.Element;
-  // names its row, e.g. the first column of names
+  /** Names its row, e.g. the first column of names. */
   header?: boolean;
-  // on its cells, e.g. font-mono or tabular-nums
+  /** On its cells, e.g. `font-mono` or `tabular-nums`. */
   class?: Class;
-  // "end" lines its heading and cells up on the right, e.g. for amounts
+  /** Lines its heading and cells up on the right, e.g. for amounts. */
   align?: "end";
-  // drawn in place of its label in the header, e.g. a Checkbox that selects every row; the
-  // label still names it
+  /** Drawn in place of its label in the header, e.g. a Checkbox that selects every row; the label still names it. */
   heading?: JSX.Element;
-  // its cell in a row under the rest, e.g. a total
+  /** Its cell in a row under the rest, e.g. a total. */
   footer?: JSX.Element;
-  // its heading is a button that sorts the rows by it; true when setSort sorts them instead
+  /** Makes its heading a button that sorts the rows by it; `true` when `setSort` sorts them instead. */
   sort?: ((a: T, b: T) => number) | true;
 };
 
-// the column the rows are sorted by, by its key or label, and which way
-type Sort = { by: string; dir: 1 | -1 };
+// the column the rows are sorted by, and which way
+type Sort = {
+  /** The column's `key`, or its label. */
+  by: string;
+  /** 1 for ascending, -1 for descending. */
+  dir: 1 | -1;
+};
 
 const orders = { 1: "ascending", [-1]: "descending" } as const;
 

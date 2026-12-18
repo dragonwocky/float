@@ -10,7 +10,12 @@ import Icon from "./Icon";
 import Stack from "./Stack";
 import Text from "./Text";
 
-type Crumb = { label: string; href: string };
+type Crumb = {
+  /** The page's name. */
+  label: string;
+  /** Where it is. */
+  href: string;
+};
 
 // the document's own title, which each page's trail is put before
 const site = document.title,

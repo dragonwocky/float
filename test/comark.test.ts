@@ -133,13 +133,13 @@ const components = {
   callout: {
     label: "Callout",
     kind: "container",
-    props: { tone: { label: "Tone" }, count: { label: "Count", type: "number" } },
+    props: { tone: { type: "text", label: "Tone" }, count: { type: "number", label: "Count" } },
     component: () => null,
   },
   mergeField: {
     label: "Merge field",
     kind: "inline",
-    props: { field: { label: "Field" } },
+    props: { field: { type: "text", label: "Field" } },
     component: () => null,
   },
 } as const;

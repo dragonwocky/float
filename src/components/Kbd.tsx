@@ -5,6 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { For, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
+import { ariaKeys, press } from "../shortcuts";
 import type { Class } from "../types";
 
 // Solar has no shift or option key, so they're drawn in its bold style
@@ -67,18 +68,35 @@ export default function Kbd(
   );
 }
 
-// a shortcut's keys, side by side, e.g. [mod, "K"]: as a Button, Palette, Shortcut and Tooltip
-// show them
+// a shortcut's keys, side by side, e.g. [mod, "K"]: as a Button, Palette and Tooltip show them;
+// with run, a button which runs it, for those without a keyboard, or yet to learn it
 function KbdGroup(props: {
   /** Each key, as Kbd writes it, e.g. `[mod, "K"]`. */
   keys: string[];
+  /** Runs the shortcut when clicked, for the page's own listeners: not for a key the browser handles itself, e.g. mod F. */
+  run?: boolean;
   /** For position. */
   class?: Class;
 }) {
+  const words = useLocale(),
+    keys = () => <For each={props.keys}>{(key) => <Kbd>{key}</Kbd>}</For>;
   return (
-    <span class={["inline-flex gap-1", props.class]}>
-      <For each={props.keys}>{(key) => <Kbd>{key}</Kbd>}</For>
-    </span>
+    <Show
+      when={props.run}
+      fallback={<span class={["inline-flex gap-1", props.class]}>{keys()}</span>}
+    >
+      <button
+        type="button"
+        aria-label={words.press(ariaKeys(props.keys))}
+        onClick={() => press(props.keys)}
+        class={[
+          "inline-flex gap-1 rounded align-middle cursor-pointer hover:[&_kbd]:text-fl-fg",
+          props.class,
+        ]}
+      >
+        {keys()}
+      </button>
+    </Show>
   );
 }
 

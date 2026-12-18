@@ -4,13 +4,13 @@ const components: EditorComponents = {
   callout: {
     label: "Callout",
     kind: "container",
-    props: { tone: { label: "Tone" } },
+    props: { tone: { type: "text", label: "Tone" } },
     component: (props) => <Notice tone={props.tone}>{props.children}</Notice>,
   },
   status: {
     label: "Status",
     kind: "inline",
-    props: { name: { label: "Name" } },
+    props: { name: { type: "text", label: "Name" } },
     component: (props) => <Badge>{props.name}</Badge>,
   },
 };

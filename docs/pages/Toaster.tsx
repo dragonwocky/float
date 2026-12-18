@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Status",
   description: "Says what just happened, in the corner, until it's closed.",
   summary:
     "Render it once, in the Shell, and call `toast(message)`, or a tone, e.g. `toast.success(message)`, to say what just happened, e.g. that a change was saved. Show the result on the page too, e.g. the saved item in its list.\n\nDon't raise one while a Dialog or Modal is open, or for an error that must be fixed: use a Notice or the form's error.",

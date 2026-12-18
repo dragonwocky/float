@@ -1,7 +1,8 @@
 // oxlint-disable-next-line typescript/triple-slash-reference -- an ambient declaration of untyped modules, which an import can't bring in
 /// <reference path="./markdown-it-plugins.d.ts" />
 // needs no DOM, Solid or TipTap, so a server can use it
-import type { EditorComponent, EditorComponents, EditorProp } from "./rich";
+import type { EditorComponents } from "./rich";
+import { read, type Schema } from "./schema";
 
 // a RichEditor's `json`: TipTap's. a component is a node of its name, its props as attrs
 type RichText = {
@@ -371,31 +372,26 @@ const parse = async (text: string, headingIds = false) => {
 const named = (components: EditorComponents, tag: string) =>
   Object.entries(components).find(([name]) => kebab(name) === kebab(tag));
 
-// a component's props, by the types it says they are; and whether any couldn't be read
-const readProps = (attrs: Record<string, any>, declared: Record<string, EditorProp> = {}) => {
-  const values: Record<string, any> = {};
-  let lost = false;
-  for (const [key, given] of Object.entries(attrs)) {
-    if (key === "$") continue;
-    const name = key.replace(/^:/, ""),
-      prop = Object.hasOwn(declared, name) && declared[name];
-    let value = given;
-    if (key !== name && typeof given === "string")
-      try {
-        value = JSON.parse(given);
-      } catch {
-        value = undefined;
-      }
-    const type = (prop && prop.type) || "string";
-    if (typeof value === "string" && type === "number" && value.trim()) value = Number(value);
-    if (type === "boolean" && (value === "true" || value === "false")) value = value === "true";
-    if (type === "string" && (typeof value === "number" || typeof value === "boolean"))
-      value = `${value}`;
-    if (prop && (value === null || (typeof value === type && !Number.isNaN(value))))
-      values[name] = value;
-    else lost = true;
-  }
-  return { values, lost };
+// a component's props, by its schema, from its Comark attributes: a :name's value is JSON; and
+// whether any couldn't be read
+const readProps = (attrs: Record<string, any>, schema: Schema = {}) => {
+  let broken = false;
+  const given = Object.fromEntries(
+      Object.entries(attrs)
+        .filter(([key]) => key !== "$")
+        .map(([key, value]) => {
+          const name = key.replace(/^:/, "");
+          if (key === name || typeof value !== "string") return [name, value];
+          try {
+            return [name, JSON.parse(value)];
+          } catch {
+            broken = true;
+            return [name, null];
+          }
+        }),
+    ),
+    { value, lost } = read(schema, given);
+  return { values: value as Record<string, any>, lost: lost || broken };
 };
 
 // each of a tree's marks, by its tag
@@ -458,14 +454,10 @@ const readInline = (
     if (!name || component!.kind !== "inline" || children.length) return;
     const { values, lost } = readProps(attrs, component!.props);
     if (lost) return;
-    add({ type: name, attrs: { ...unset(component!), ...values }, ...marked });
+    add({ type: name, attrs: values, ...marked });
   }
   return out;
 };
-
-// null where it isn't given, as a default is for a new one
-const unset = (component: EditorComponent) =>
-  Object.fromEntries(Object.keys(component.props ?? {}).map((name) => [name, null]));
 
 const paragraph = (content: RichText[]): RichText =>
   content.length ? { type: "paragraph", content } : { type: "paragraph" };
@@ -617,7 +609,7 @@ const readBlock = (node: Tree, components: EditorComponents): RichText | undefin
   if (lost || (component!.kind === "block" && children.length)) return;
   const content = component!.kind === "container" ? inside() : undefined;
   if (component!.kind === "container" && !content) return;
-  return { type: name, attrs: { ...unset(component!), ...values }, ...(content && { content }) };
+  return { type: name, attrs: values, ...(content && { content }) };
 };
 
 // a block kept as it's written

@@ -8,7 +8,7 @@ export default function Surface(
   props: ParentProps<{
     /**
      * `overlay`: above the page, as a dialog, menu or tooltip is. `inverse`: in the other colour
-     * scheme, e.g. dark on a light page, with everything in it drawn to match.
+     * theme, e.g. dark on a light page, with everything in it drawn to match.
      */
     variant?: "overlay" | "inverse";
     /**

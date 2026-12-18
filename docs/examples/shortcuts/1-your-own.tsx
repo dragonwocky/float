@@ -1,4 +1,4 @@
-import { isShortcut, Kbd, mod, Text, toast } from "@dragonwocky/float";
+import { isShortcut, KbdGroup, mod, Text, toast } from "@dragonwocky/float";
 import { onSettled } from "solid-js";
 
 export default function YourOwn() {
@@ -13,7 +13,8 @@ export default function YourOwn() {
   });
   return (
     <Text>
-      Press <Kbd>{mod}</Kbd> <Kbd>S</Kbd> to save, or <Kbd>{mod}</Kbd> <Kbd>K</Kbd> to search.
+      Press <KbdGroup keys={[mod, "S"]} run /> to save, or <KbdGroup keys={[mod, "K"]} run /> to
+      search.
     </Text>
   );
 }

@@ -6,7 +6,14 @@ import { useLocale } from "../locale";
 import type { Class } from "../types";
 
 // what ties a control to its label, hint and error, spread onto it
-type Control = { id?: string; "aria-describedby"?: string; "aria-invalid"?: "true" };
+type Control = {
+  /** What its label is for. */
+  id?: string;
+  /** Its hint and error. */
+  "aria-describedby"?: string;
+  /** While it has an error. */
+  "aria-invalid"?: "true";
+};
 
 // what every field takes for its label, hint and error, and spreads onto Field, so a new one is
 // added here alone

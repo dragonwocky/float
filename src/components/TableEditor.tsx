@@ -17,16 +17,15 @@ type Key = string | number;
 
 // a column, as a Table's: its heading, and each row's field in it
 type EditorColumn<T> = {
-  // over it, for sighted users; screen readers read each field's own label
+  /** Over it, for sighted users; screen readers read each field's own label. */
   label: string;
-  // what Sort names it by, if not its label
+  /** What a Sort names it by, if not its label. */
   key?: string;
-  // a row's field, given a hidden label that says which row, e.g. "Price of item 2"
+  /** A row's field, given a hidden label that says which row, e.g. "Price of item 2". */
   cell: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
-  // as a grid track, e.g. "5rem", not sized by what's in it, as each row is its own grid; shares
-  // what's left otherwise
+  /** As a grid track, e.g. `"5rem"`, as each row is its own grid; without one, it shares what's left. */
   width?: string;
-  // its heading sorts the rows shown by it, not the array; true when setSort sorts them instead
+  /** Makes its heading sort the rows shown by it, not the array; `true` when `setSort` sorts them instead. */
   sort?: ((a: T, b: T) => number) | true;
 };
 

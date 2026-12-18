@@ -1,7 +1,6 @@
 import type { Doc } from "../client/docs";
 
 export default {
-  group: "Shell",
   description:
     "A link or button in the Sidebar, whose label moves to a tooltip when it's collapsed.",
   summary:

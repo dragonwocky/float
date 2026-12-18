@@ -1,0 +1,33 @@
+import { Button, CodeEditor, Editor, Form } from "@dragonwocky/float";
+import { createSignal } from "solid-js";
+
+const deployed = `app.example.com {
+  reverse_proxy app:3000
+  encode gzip
+}
+`,
+  next = `app.example.com {
+  reverse_proxy app:8080
+  encode gzip
+  header -Server
+}
+`;
+
+export default function AMergeInCode() {
+  const [code, setCode] = createSignal(next);
+  return (
+    <Form onSubmit={() => true}>
+      <Editor
+        label="Caddyfile"
+        hideLabel
+        actions={
+          <Button size="small" variant="accent" type="submit">
+            Save
+          </Button>
+        }
+      >
+        <CodeEditor name="Caddyfile" value={code()} setValue={setCode} merge={deployed} />
+      </Editor>
+    </Form>
+  );
+}
