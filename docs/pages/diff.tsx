@@ -4,7 +4,7 @@ export default {
   group: "Utilities",
   description: "A diff or a merge, e.g. git's, as each file's two versions.",
   summary:
-    "Use it to show a diff from elsewhere, e.g. a pull request's, as `<Code value={incoming} diff={current} />`, or to resolve it, as `<CodeEditor value={incoming} merge={current} />`. Only a diff with full context, e.g. `git diff -U99999`, holds whole files: one whose hunks leave lines out between them, or before the first, throws, rather than giving part of a file. A merge's combined diff or a binary file throws too, and a change without text, e.g. a rename, is left out.",
+    "Use it to show a diff from elsewhere, e.g. a pull request's, as `<Code value={incoming} diff={current} />`, or to resolve one, as `<CodeEditor value={incoming} merge={current} />`.\n\nIt needs whole files, so a diff with full context, e.g. `git diff -U99999`. One that leaves lines out between or before its hunks throws, rather than giving part of a file, as do a merge's combined diff and a binary file. A change without text, e.g. a rename, is left out.",
   imports: 'import { splitDiff, type Split } from "@dragonwocky/float";',
   exports: [
     {

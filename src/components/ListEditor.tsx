@@ -31,7 +31,7 @@ export default function ListEditor<T>(
      * has none.
      */
     children: (item: Accessor<T>, index: Accessor<number>) => JSX.Element;
-    /** Controls at the end of its header, e.g. to add an item, or a Menu of kinds. */
+    /** Small Buttons at the end of its header, e.g. to add an item, or a Menu of kinds. */
     actions?: JSX.Element;
     /**
      * The last row, a form of its own, e.g. a field to add an item, with its buttons in
@@ -62,7 +62,7 @@ export default function ListEditor<T>(
   let $rows: HTMLUListElement | undefined;
   const reorder = createReorder({
       count: () => props.items.length,
-      rows: () => $rows,
+      items: () => [...($rows?.children ?? [])],
       move: (from, to) => {
         const items = [...props.items];
         items.splice(to, 0, ...items.splice(from, 1));

@@ -1,5 +1,5 @@
 import { HashtagIcon } from "@solar-icons/solid-v2/bold/hashtag";
-import { LinkIcon } from "@solar-icons/solid-v2/bold/link";
+import { LinkRoundIcon } from "@solar-icons/solid-v2/bold/link-round";
 import { PipetteIcon } from "@solar-icons/solid-v2/bold/pipette";
 import type { JSX } from "@solidjs/web";
 import { children, omit, Show } from "solid-js";
@@ -56,7 +56,7 @@ type Type =
 
 // what's typed, shown at its start, unless it's given a prefix
 const typeIcons: Partial<Record<Type, () => JSX.Element>> = {
-  url: () => <LinkIcon />,
+  url: () => <LinkRoundIcon />,
   number: () => <HashtagIcon />,
 };
 

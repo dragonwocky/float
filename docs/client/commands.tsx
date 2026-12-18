@@ -15,6 +15,7 @@ import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
 import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
+import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { createSignal } from "solid-js";
 
 import { docPages } from "./docs";
@@ -29,6 +30,7 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
     ...[
       { label: "Getting started", href: "/", icon: () => <RocketIcon /> },
       { label: "Theming", href: "/theming", icon: () => <PaletteIcon /> },
+      { label: "Editor components", href: "/editor-components", icon: () => <Widget5Icon /> },
     ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
     // every component, its parts at their sections of its page
     ...docPages.flatMap((page) =>

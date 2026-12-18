@@ -1,26 +1,41 @@
 import { AddIcon } from "@solar-icons/solid-v2/bold/add";
 import { CodeIcon } from "@solar-icons/solid-v2/bold/code";
+import { CodeFileIcon } from "@solar-icons/solid-v2/bold/code-file";
 import { CodeSquareIcon } from "@solar-icons/solid-v2/bold/code-square";
+import { EraserIcon } from "@solar-icons/solid-v2/bold/eraser";
 import { GalleryIcon } from "@solar-icons/solid-v2/bold/gallery";
-import { LinkIcon } from "@solar-icons/solid-v2/bold/link";
+import { HighlighterIcon } from "@solar-icons/solid-v2/bold/highlighter";
+import { LinkRoundIcon } from "@solar-icons/solid-v2/bold/link-round";
+import { ListCheckIcon } from "@solar-icons/solid-v2/bold/list-check";
 import { ListOrderedIcon } from "@solar-icons/solid-v2/bold/list-ordered";
 import { ListUnorderedIcon } from "@solar-icons/solid-v2/bold/list-unordered";
 import { ParagraphIcon } from "@solar-icons/solid-v2/bold/paragraph";
 import { PenIcon } from "@solar-icons/solid-v2/bold/pen";
 import { QuoteIcon } from "@solar-icons/solid-v2/bold/quote";
 import { SeparatorHorizontalIcon } from "@solar-icons/solid-v2/bold/separator-horizontal";
+import { SubscriptIcon } from "@solar-icons/solid-v2/bold/subscript";
+import { SuperscriptIcon } from "@solar-icons/solid-v2/bold/superscript";
+import { TableMinimalisticIcon } from "@solar-icons/solid-v2/bold/table-minimalistic";
 import { TextBoldIcon } from "@solar-icons/solid-v2/bold/text-bold";
 import { TextCrossIcon } from "@solar-icons/solid-v2/bold/text-cross";
 import { TextHeadingIcon } from "@solar-icons/solid-v2/bold/text-heading";
 import { TextItalicIcon } from "@solar-icons/solid-v2/bold/text-italic";
 import { TrashBinMinimalisticIcon } from "@solar-icons/solid-v2/bold/trash-bin-minimalistic";
-import { WidgetIcon } from "@solar-icons/solid-v2/bold/widget";
+import { UnlinkMinimalisticIcon } from "@solar-icons/solid-v2/bold/unlink-minimalistic";
+import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 import type { JSX } from "@solidjs/web";
-import { Editor } from "@tiptap/core";
+import { Editor, getMarkRange } from "@tiptap/core";
 import { isAllowedUri } from "@tiptap/extension-link";
 import type { Node as EditorNode } from "@tiptap/pm/model";
-import { NodeSelection, Plugin, PluginKey, Selection, type EditorState } from "@tiptap/pm/state";
+import {
+  NodeSelection,
+  Plugin,
+  PluginKey,
+  Selection,
+  TextSelection,
+  type EditorState,
+} from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import {
   createEffect,
@@ -47,9 +62,15 @@ import ScrollArea from "./components/ScrollArea";
 import Select from "./components/Select";
 import Switch from "./components/Switch";
 import { useLocale } from "./locale";
-import { extensions, type EditorComponent, type EditorComponents, type EditorProp } from "./rich";
+import {
+  asComark,
+  extensions,
+  type EditorComponent,
+  type EditorComponents,
+  type EditorProp,
+} from "./rich";
 import { alt, mod } from "./shortcuts";
-import { activeRowClass, listPad, richClass, rowClass } from "./styles";
+import { activeRowClass, linkClass, listPad, richClass, rowClass } from "./styles";
 
 type Attrs = Record<string, any>;
 
@@ -148,13 +169,121 @@ const slashPlugin = (anchor: string) =>
     },
   });
 
+// selected text, which formatting's offered over once it's chosen: not while the pointer's still
+// selecting, or in code, which has none
+const selectedKey = new PluginKey<boolean>("selected");
+
+const selectedAt = (state: EditorState) => {
+  const { selection } = state;
+  if (selectedKey.getState(state) || !(selection instanceof TextSelection) || selection.empty)
+    return;
+  if (selection.$from.parent.type.spec.code || selection.$to.parent.type.spec.code) return;
+  return selection;
+};
+
+// tracks the pointer, and names the selection as the anchor of what's offered over it
+const selectedPlugin = (anchor: string) =>
+  new Plugin({
+    key: selectedKey,
+    state: {
+      init: () => false,
+      apply: (tr, down: boolean) => tr.getMeta(selectedKey) ?? down,
+    },
+    view: (view) => {
+      const up = () => {
+        if (selectedKey.getState(view.state))
+          view.dispatch(view.state.tr.setMeta(selectedKey, false));
+      };
+      window.addEventListener("pointerup", up);
+      return { destroy: () => window.removeEventListener("pointerup", up) };
+    },
+    props: {
+      handleDOMEvents: {
+        pointerdown: (view) => {
+          view.dispatch(view.state.tr.setMeta(selectedKey, true));
+          return false;
+        },
+      },
+      decorations: (state) => {
+        const found = selectedAt(state);
+        return (
+          found
+          && DecorationSet.create(state.doc, [
+            Decoration.inline(found.from, found.to, { style: `anchor-name: ${anchor}` }),
+          ])
+        );
+      },
+    },
+  });
+
+// what has its own buttons below it: a component or image that's selected, or a link or component
+// that's clicked into, until the caret moves or the text changes, so typing never shows them. none
+// while text is selected, which has its formatting's over it
+type About =
+  | { kind: "link"; from: number; to: number; href: string }
+  | { kind: "node"; node: EditorNode; pos: number };
+
+const aboutAt = (state: EditorState, components: EditorComponents): About | undefined => {
+  const { selection } = state;
+  if (selection instanceof TextSelection && !selection.empty) return;
+  if (selection instanceof NodeSelection) {
+    const { node, from } = selection;
+    if (node.type.name === "image" || components[node.type.name])
+      return { kind: "node", node, pos: from };
+  }
+  if (!aboutKey.getState(state)) return;
+  const { $from } = selection,
+    link = state.schema.marks.link,
+    range = link && selection.empty && getMarkRange($from, link);
+  if (range) {
+    const href = state.doc.nodeAt(range.from)?.marks.find((mark) => mark.type === link)?.attrs.href;
+    return { kind: "link", ...range, href };
+  }
+  for (let depth = $from.depth; depth > 0; depth--) {
+    const node = $from.node(depth);
+    if (components[node.type.name]) return { kind: "node", node, pos: $from.before(depth) };
+  }
+};
+
+// whether the caret was put where it is by a click
+const aboutKey = new PluginKey<boolean>("about");
+
+// tracks clicks, and names what has buttons as their anchor
+const aboutPlugin = (anchor: string, components: EditorComponents) =>
+  new Plugin({
+    key: aboutKey,
+    state: {
+      init: () => false,
+      apply: (tr, clicked: boolean) =>
+        tr.getMeta(aboutKey) ?? (clicked && !tr.docChanged && !tr.selectionSet),
+    },
+    // after the editor's own, which may move the caret as the pointer's let go
+    view: (view) => {
+      const click = () => view.dispatch(view.state.tr.setMeta(aboutKey, true));
+      view.dom.addEventListener("click", click);
+      return { destroy: () => view.dom.removeEventListener("click", click) };
+    },
+    props: {
+      decorations: (state) => {
+        const found = aboutAt(state, components),
+          style = `anchor-name: ${anchor}`;
+        if (!found) return;
+        return DecorationSet.create(state.doc, [
+          found.kind === "link"
+            ? Decoration.inline(found.from, found.to, { style })
+            : Decoration.node(found.pos, found.pos + found.node.nodeSize, { style }),
+        ]);
+      },
+    },
+  });
+
 // a RichEditor's formatted text, edited as it's read; in a module of its own, so TipTap's only loaded
 // once there's some
 export default function RichField(props: {
   label: string;
   control: Control;
   // as Comark: it stays as it was written until it's edited, and what can't be held as formatted
-  // text, e.g. a table, is kept in it as its source
+  // text, e.g. a callout, is kept in it as its source
   text?: string;
   setText?: (text: string) => void;
   // in place of text, as TipTap's JSON
@@ -194,14 +323,15 @@ export default function RichField(props: {
   const attributes = (): Record<string, string> => ({
     class: [
       `min-h-64 p-4 ${richClass.text} outline-none`,
-      "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-offset-2",
-      "[&_.ProseMirror-selectednode]:outline-fl-accent [&_.ProseMirror-selectednode]:rounded-md",
+      // a selected block's tinted; an image, which covers what's behind it, lets it through
+      "[&_.ProseMirror-selectednode]:bg-fl-tint",
+      "[&_img.ProseMirror-selectednode]:opacity-60",
       "[&_.ProseMirror-gapcursor]:after:border-fl-fg!",
     ].join(" "),
     role: "textbox",
     "aria-multiline": "true",
-    // its frame is outlined, as it is for code
-    "data-code": "",
+    // its frame is outlined, as it is for code, though its inline code is drawn as text's is
+    "data-rich": "",
     "aria-label": props.label,
     ...(props.disabled && { "aria-disabled": "true" }),
     // the slash menu's, as a combobox's
@@ -245,9 +375,13 @@ export default function RichField(props: {
           },
         });
         created.registerPlugin(slashPlugin(`--${slashId}`));
+        created.registerPlugin(selectedPlugin(`--${slashId}-selected`));
+        created.registerPlugin(aboutPlugin(`--${slashId}-about`, components));
         load(created, props.json);
         setEditor(created);
-        created.on("transaction", () => setChanges((count) => count + 1));
+        // and as it gains or loses focus, which isn't a transaction
+        for (const event of ["transaction", "focus", "blur"] as const)
+          created.on(event, () => setChanges((count) => count + 1));
         return () => created.destroy();
       }),
   );
@@ -345,19 +479,9 @@ export default function RichField(props: {
       });
       return true;
     },
-    // the component or image that's selected, or that the caret's in
-    current = createMemo(() =>
-      read(({ state: { selection } }) => {
-        if (selection instanceof NodeSelection) {
-          const { node, from } = selection;
-          if (node.type.name === "image" || components[node.type.name]) return { node, pos: from };
-        }
-        const { $from } = selection;
-        for (let depth = $from.depth; depth > 0; depth--)
-          if (components[$from.node(depth).type.name])
-            return { node: $from.node(depth), pos: $from.before(depth) };
-        return undefined;
-      }),
+    // what the caret's in, with buttons of its own
+    about = createMemo(() =>
+      props.disabled ? undefined : read((now) => aboutAt(now.state, components)),
     );
 
   const place = (name: string, attrs: Attrs) => {
@@ -434,6 +558,14 @@ export default function RichField(props: {
         shortcut: [mod, alt, "C"],
         icon: () => <CodeSquareIcon />,
       },
+      {
+        label: words.comark,
+        description: words.comarkDescription,
+        active: () => on("comark"),
+        run: () => chain().command(asComark).run(),
+        shortcut: [mod, alt, "M"],
+        icon: () => <CodeFileIcon />,
+      },
     ],
     toggle = (
       label: string,
@@ -454,6 +586,64 @@ export default function RichField(props: {
       </Button>
     );
 
+  // the toolbar's marks, also over selected text
+  const markGroups = () => (
+    <>
+      <div class={divided}>
+        {toggle(words.bold, "bold", [mod, "B"], <TextBoldIcon />, () => chain().toggleBold().run())}
+        {toggle(words.italic, "italic", [mod, "I"], <TextItalicIcon />, () =>
+          chain().toggleItalic().run(),
+        )}
+        {toggle(words.strikethrough, "strike", [mod, "⇧", "S"], <TextCrossIcon />, () =>
+          chain().toggleStrike().run(),
+        )}
+        {toggle(words.highlight, "highlight", [mod, "⇧", "H"], <HighlighterIcon />, () =>
+          chain().toggleMark("highlight").run(),
+        )}
+      </div>
+      <div class={divided}>
+        {toggle(words.subscript, "subscript", [mod, ","], <SubscriptIcon />, () =>
+          chain().toggleMark("subscript").run(),
+        )}
+        {toggle(words.superscript, "superscript", [mod, "."], <SuperscriptIcon />, () =>
+          chain().toggleMark("superscript").run(),
+        )}
+      </div>
+      <div class={divided}>
+        {toggle(words.code, "code", [mod, "E"], <CodeIcon />, () => chain().toggleCode().run())}
+        <Button
+          size="small"
+          label={words.link}
+          pressed={on("link")}
+          disabled={props.disabled}
+          onClick={editLink}
+        >
+          <Icon>
+            <LinkRoundIcon />
+          </Icon>
+        </Button>
+      </div>
+      <div class={divided}>
+        <Button
+          size="small"
+          label={words.clearFormatting}
+          shortcut={[mod, "\\"]}
+          disabled={props.disabled}
+          onClick={() => chain().unsetAllMarks().run()}
+        >
+          <Icon>
+            <EraserIcon />
+          </Icon>
+        </Button>
+      </div>
+    </>
+  );
+
+  const insertTable = () => chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
+    // a toolbar group's line before it, in the gap
+    divided =
+      "relative flex items-center gap-1 before:absolute before:-left-3 before:inset-y-1 before:border-l before:border-fl-border";
+
   // what a line can be turned into, or have put in it: the Insert menu's, and a slash's typed in
   // the text
   const blocks = (): Block[] => [
@@ -471,6 +661,13 @@ export default function RichField(props: {
         run: () => chain().toggleOrderedList().run(),
         shortcut: [mod, "⇧", "7"],
         icon: () => <ListOrderedIcon />,
+      },
+      {
+        label: words.taskList,
+        description: words.taskListDescription,
+        run: () => chain().toggleTaskList().run(),
+        shortcut: [mod, "⇧", "9"],
+        icon: () => <ListCheckIcon />,
       },
       {
         label: words.quote,
@@ -491,11 +688,17 @@ export default function RichField(props: {
         run: () => chain().setHorizontalRule().run(),
         icon: () => <SeparatorHorizontalIcon />,
       },
+      {
+        label: words.table,
+        description: words.tableDescription,
+        run: insertTable,
+        icon: () => <TableMinimalisticIcon />,
+      },
       ...Object.entries(components).map(([name, component]) => ({
         label: component.label,
         description: component.description,
         run: () => insert(name),
-        icon: component.icon ?? (() => <WidgetIcon />),
+        icon: component.icon ?? (() => <Widget5Icon />),
       })),
     ],
     slash = createMemo(() =>
@@ -552,6 +755,26 @@ export default function RichField(props: {
       else $slash.hidePopover();
     },
   );
+  // formatting over selected text, while the text has focus
+  let $selected: HTMLElement | undefined;
+  const selected = createMemo(
+    () => !props.disabled && !!read((now) => now.isFocused && selectedAt(now.state)),
+  );
+  createEffect(selected, (shown) => {
+    if (!$selected || shown === $selected.matches(":popover-open")) return;
+    if (shown) $selected.showPopover();
+    else $selected.hidePopover();
+  });
+  // what the caret's in has its buttons below it, while the text has focus and nothing else is over it
+  let $about: HTMLElement | undefined;
+  createEffect(
+    () => !!read((now) => now.isFocused) && !!about() && !selected() && !matches().length,
+    (shown) => {
+      if (!$about || shown === $about.matches(":popover-open")) return;
+      if (shown) $about.showPopover();
+      else $about.hidePopover();
+    },
+  );
   createEffect(at, (i) => {
     $slash?.querySelector(`#${slashId}-${i}`)?.scrollIntoView({ block: "nearest" });
   });
@@ -565,114 +788,96 @@ export default function RichField(props: {
         onMouseDown={(event) => {
           if (!(event.target as Element).closest("[aria-haspopup]")) event.preventDefault();
         }}
-        class="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 p-2 border-b border-fl-fg/10"
+        class="shrink-0 flex items-center gap-6 border-b border-fl-fg/10"
       >
-        <Menu>
-          <MenuTrigger size="small" disabled={props.disabled} class="w-34 justify-between">
-            {styles().find((style) => style.active())?.label ?? words.comark}
-            <Icon>
-              <AltArrowDownIcon />
-            </Icon>
-          </MenuTrigger>
-          <MenuItems label={words.textStyle}>
-            <For each={styles()}>
-              {(style) => (
-                <Button pressed={style.active()} shortcut={style.shortcut} onClick={style.run}>
-                  {style.label}
-                </Button>
-              )}
-            </For>
-          </MenuItems>
-        </Menu>
-        <div class="flex items-center gap-1">
-          {toggle(words.bold, "bold", [mod, "B"], <TextBoldIcon />, () =>
-            chain().toggleBold().run(),
-          )}
-          {toggle(words.italic, "italic", [mod, "I"], <TextItalicIcon />, () =>
-            chain().toggleItalic().run(),
-          )}
-          {toggle(words.strikethrough, "strike", [mod, "⇧", "S"], <TextCrossIcon />, () =>
-            chain().toggleStrike().run(),
-          )}
-          {toggle(words.code, "code", [mod, "E"], <CodeIcon />, () => chain().toggleCode().run())}
-          <Button
-            size="small"
-            label={words.link}
-            pressed={on("link")}
-            disabled={props.disabled}
-            onClick={editLink}
-          >
-            <Icon>
-              <LinkIcon />
-            </Icon>
-          </Button>
-        </div>
-        <div class="flex items-center gap-1">
-          {toggle(words.bulletedList, "bulletList", [mod, "⇧", "8"], <ListUnorderedIcon />, () =>
-            chain().toggleBulletList().run(),
-          )}
-          {toggle(words.numberedList, "orderedList", [mod, "⇧", "7"], <ListOrderedIcon />, () =>
-            chain().toggleOrderedList().run(),
-          )}
-          {toggle(words.quote, "blockquote", [mod, "⇧", "B"], <QuoteIcon />, () =>
-            chain().toggleBlockquote().run(),
-          )}
-        </div>
-        <Menu>
-          <MenuTrigger size="small" disabled={props.disabled}>
-            <Icon>
-              <AddIcon />
-            </Icon>
-            {words.insert}
-          </MenuTrigger>
-          <MenuItems label={words.insert}>
-            <For each={blocks()}>
-              {(block) => (
-                <Button shortcut={block.shortcut} onClick={block.run} class={blockRowClass}>
-                  <BlockRow block={block} />
-                </Button>
-              )}
-            </For>
-          </MenuItems>
-        </Menu>
-        <Show when={!props.disabled && current()}>
-          {(found) => {
-            const name = () => found().node.type.name,
-              label = () => settingsOf(name()).label;
-            return (
-              <div class="flex items-center gap-1 ml-auto">
-                <Show when={configurable(name())}>
-                  <Button
-                    size="small"
-                    label={words.edit(label())}
-                    onClick={() => configure(found().node, found().pos)}
-                  >
-                    <Icon>
-                      <PenIcon />
-                    </Icon>
+        {/* in a line, scrolled across where it's too narrow, with Insert fixed at its end; its padding below fits the scrollbar under its buttons */}
+        <ScrollArea
+          orientation="horizontal"
+          class="flex-1 min-w-0"
+          content="flex items-center gap-x-6 w-max px-2 py-3"
+        >
+          <Menu>
+            <MenuTrigger size="small" disabled={props.disabled} class="w-34 justify-between">
+              {styles().find((style) => style.active())?.label ?? words.comark}
+              <Icon>
+                <AltArrowDownIcon />
+              </Icon>
+            </MenuTrigger>
+            <MenuItems label={words.textStyle}>
+              <For each={styles()}>
+                {(style) => (
+                  <Button pressed={style.active()} shortcut={style.shortcut} onClick={style.run}>
+                    {style.label}
                   </Button>
-                </Show>
-                <Button
-                  size="small"
-                  label={words.remove(label().toLowerCase())}
-                  onClick={() => {
-                    const { node, pos } = found();
-                    chain()
-                      .deleteRange({ from: pos, to: pos + node.nodeSize })
-                      .run();
-                  }}
-                >
-                  <Icon>
-                    <TrashBinMinimalisticIcon />
-                  </Icon>
-                </Button>
-              </div>
-            );
-          }}
-        </Show>
+                )}
+              </For>
+            </MenuItems>
+          </Menu>
+          {markGroups()}
+          <div class={divided}>
+            {toggle(words.bulletedList, "bulletList", [mod, "⇧", "8"], <ListUnorderedIcon />, () =>
+              chain().toggleBulletList().run(),
+            )}
+            {toggle(words.numberedList, "orderedList", [mod, "⇧", "7"], <ListOrderedIcon />, () =>
+              chain().toggleOrderedList().run(),
+            )}
+            {toggle(words.taskList, "taskList", [mod, "⇧", "9"], <ListCheckIcon />, () =>
+              chain().toggleTaskList().run(),
+            )}
+          </div>
+          <div class={divided}>
+            {toggle(words.quote, "blockquote", [mod, "⇧", "B"], <QuoteIcon />, () =>
+              chain().toggleBlockquote().run(),
+            )}
+            {toggle(words.codeBlock, "codeBlock", [mod, alt, "C"], <CodeSquareIcon />, () =>
+              chain().toggleCodeBlock().run(),
+            )}
+            {/* put in, as it can't be undone as a toggle; not in another, which can't hold one */}
+            <Button
+              size="small"
+              label={words.table}
+              disabled={props.disabled || on("table")}
+              onClick={insertTable}
+            >
+              <Icon>
+                <TableMinimalisticIcon />
+              </Icon>
+            </Button>
+          </div>
+        </ScrollArea>
+        {/* fixed at the end */}
+        <div class="shrink-0 flex items-center py-3 pr-2">
+          <Menu>
+            <MenuTrigger size="small" disabled={props.disabled}>
+              <Icon>
+                <AddIcon />
+              </Icon>
+              {words.insert}
+            </MenuTrigger>
+            <MenuItems label={words.insert}>
+              <For each={blocks()}>
+                {(block) => (
+                  <Button shortcut={block.shortcut} onClick={block.run} class={blockRowClass}>
+                    <BlockRow block={block} />
+                  </Button>
+                )}
+              </For>
+            </MenuItems>
+          </Menu>
+        </div>
       </div>
       <ScrollArea class="min-h-0 rounded-b-[inherit]" content="relative">
-        <Show when={props.placeholder && ready() && (!editor() || read((now) => now.isEmpty))}>
+        {/* over empty paragraphs alone, the line it's drawn as, not e.g. an empty code block */}
+        <Show
+          when={
+            props.placeholder
+            && ready()
+            && (!editor()
+              || read(({ state: { doc } }) =>
+                doc.children.every((line) => line.type.name === "paragraph" && !line.content.size),
+              ))
+          }
+        >
           <p
             aria-hidden="true"
             class="absolute inset-x-0 top-0 p-4 text-sm/relaxed text-fl-subtle pointer-events-none"
@@ -713,6 +918,101 @@ export default function RichField(props: {
             </For>
           </ul>
         </ScrollArea>
+      </Panel>
+      <Panel
+        ref={(el) => ($selected = el)}
+        id={`${slashId}-selected-popup`}
+        anchor={`--${slashId}-selected`}
+        trigger={() => undefined}
+        manual
+        side="above"
+      >
+        {/* the text keeps its focus; the first group's line is clipped, as there's none before it */}
+        <div
+          role="toolbar"
+          aria-label={words.formatting}
+          onMouseDown={(event) => event.preventDefault()}
+          class="flex items-center gap-x-6 px-2 py-1 overflow-hidden"
+        >
+          {markGroups()}
+        </div>
+      </Panel>
+      <Panel
+        ref={(el) => ($about = el)}
+        id={`${slashId}-about-popup`}
+        anchor={`--${slashId}-about`}
+        trigger={() => undefined}
+        manual
+      >
+        {/* the text keeps its focus */}
+        <div
+          role="toolbar"
+          aria-label={words.formatting}
+          onMouseDown={(event) => event.preventDefault()}
+          class="flex items-center gap-1 px-2 py-1"
+        >
+          <Show when={about()} keyed>
+            {(found) => {
+              if (found.kind === "link")
+                return (
+                  <>
+                    <a
+                      href={found.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      class={[linkClass, "max-w-64 truncate px-1 mr-2"]}
+                    >
+                      {found.href}
+                    </a>
+                    <Button size="small" label={words.edit(words.link)} onClick={editLink}>
+                      <Icon>
+                        <PenIcon />
+                      </Icon>
+                    </Button>
+                    <Button
+                      size="small"
+                      label={words.remove(words.link.toLowerCase())}
+                      onClick={() => chain().extendMarkRange("link").unsetLink().run()}
+                    >
+                      <Icon>
+                        <UnlinkMinimalisticIcon />
+                      </Icon>
+                    </Button>
+                  </>
+                );
+              const name = found.node.type.name,
+                label = settingsOf(name).label;
+              return (
+                <>
+                  <Show when={configurable(name)}>
+                    <Button
+                      size="small"
+                      label={words.edit(label)}
+                      onClick={() => configure(found.node, found.pos)}
+                    >
+                      <Icon>
+                        <PenIcon />
+                      </Icon>
+                    </Button>
+                  </Show>
+                  <Button
+                    size="small"
+                    label={words.remove(label.toLowerCase())}
+                    onClick={() =>
+                      chain()
+                        .deleteRange({ from: found.pos, to: found.pos + found.node.nodeSize })
+                        .run()
+                    }
+                  >
+                    <Icon>
+                      <TrashBinMinimalisticIcon />
+                    </Icon>
+                  </Button>
+                </>
+              );
+            }}
+          </Show>
+        </div>
       </Panel>
       {/* its form is in whichever form the editor's in, which mustn't be sent with it */}
       <div class="contents" onSubmit={(event) => event.stopPropagation()}>

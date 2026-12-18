@@ -6,8 +6,10 @@ import type { EditorComponents } from "../rich";
 import { relative } from "../router";
 import { linkClass, richClass, surfaceClass, tableClass } from "../styles";
 import type { Class, Tone } from "../types";
+import { boxClass, Ticks } from "./Checkbox";
 import Code from "./Code";
 import InFrame from "./InFrame";
+import Kbd from "./Kbd";
 import Notice from "./Notice";
 import ScrollArea from "./ScrollArea";
 
@@ -22,8 +24,7 @@ const alerts: Record<string, Tone> = {
 
 // the tags that are drawn, each with its class and the attributes it keeps. any other is left out,
 // but for what's in it, as the text could be anyone's
-const cell = "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-border",
-  tags: Record<string, { class?: string; attrs?: string[] }> = {
+const tags: Record<string, { class?: string; attrs?: string[] }> = {
     p: { class: richClass.p },
     ...Object.fromEntries(
       [1, 2, 3, 4, 5, 6].map((level) => [`h${level}`, { class: richClass.heading, attrs: ["id"] }]),
@@ -39,11 +40,12 @@ const cell = "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-borde
     summary: { class: "cursor-pointer font-medium [text-box:normal]" },
     thead: { class: tableClass.header },
     tbody: { class: "[&>tr:not(:last-child)>*]:border-b" },
-    th: { class: `${cell} ${tableClass.heading}` },
-    td: { class: cell },
+    th: { class: `${richClass.td} ${tableClass.heading}` },
+    td: { class: richClass.td },
     abbr: { attrs: ["title"] },
+    mark: { class: richClass.mark },
     ...Object.fromEntries(
-      "strong em del code br s u b i sub sup kbd mark small q cite ins span tr dl dt dd figure figcaption"
+      "strong em del code br s u b i sub sup small q cite ins span tr dl dt dd figure figcaption"
         .split(" ")
         .map((tag) => [tag, {}]),
     ),
@@ -54,12 +56,9 @@ const cell = "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-borde
 // text written in Comark, Markdown with components, as a RichEditor draws it. it isn't trusted:
 // HTML is kept to tags and attributes that only format text
 export default function Markdown(props: {
-  /**
-   * The text. As it changes, only the blocks that did are drawn again, so it can be shown beside an
-   * editor.
-   */
+  /** The text. Only the blocks that change are drawn again, so it can sit beside an editor. */
   value: string;
-  /** Your own, as on RichEditor. One that isn't here is drawn as what's inside it. */
+  /** Your own, as on RichEditor. One that isn't here is drawn as its content. */
   components?: EditorComponents;
   /** For size and position, e.g. `max-w-prose`. */
   class?: Class;
@@ -130,16 +129,26 @@ const draw = (node: Tree, components: EditorComponents): JSX.Element => {
           </ScrollArea>
         </div>
       );
-    // a task's, in place of its marker
+    // a task's, in place of its marker, as a Checkbox's
     case "input":
       return attrs.type === "checkbox" ? (
-        <input
-          type="checkbox"
-          disabled
-          checked={attrs[":checked"] === "true"}
-          class="size-4 -ml-6 mr-2 align-text-bottom accent-fl-accent"
-        />
+        <span class="relative inline-flex items-center h-lh -ml-6 mr-1.5 align-top">
+          <input
+            type="checkbox"
+            disabled
+            checked={attrs[":checked"] === "true"}
+            class={boxClass()}
+          />
+          <Ticks />
+        </span>
       ) : null;
+    case "kbd":
+      // a key alone, so a symbol's drawn as its icon
+      return (
+        <Kbd>
+          {children.length === 1 && typeof children[0] === "string" ? children[0] : inside()}
+        </Kbd>
+      );
     case "blockquote":
       if (attrs.as in alerts)
         return (

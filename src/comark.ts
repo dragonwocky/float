@@ -1,3 +1,5 @@
+// oxlint-disable-next-line typescript/triple-slash-reference -- an ambient declaration of untyped modules, which an import can't bring in
+/// <reference path="./markdown-it-plugins.d.ts" />
 // needs no DOM, Solid or TipTap, so a server can use it
 import type { EditorComponent, EditorComponents, EditorProp } from "./rich";
 
@@ -22,15 +24,21 @@ const blocks = (nodes: RichText[], colons: number) => {
     alternate = false;
   for (const node of nodes) {
     // a list straight after another like it needs another marker, or they'd be read as one
-    const other: boolean = node.type === last && !alternate,
+    const other: boolean = kind(node.type) === last && !alternate,
       text: string = block(node, colons, other);
     if (!text) continue;
     out.push(text);
-    last = node.type;
+    last = kind(node.type);
     alternate = other;
   }
   return out.join("\n\n");
 };
+
+// a task list is marked as a bulleted one is, so one straight after the other would join it
+const kind = (type: string) => (type === "taskList" ? "bulletList" : type);
+
+// how Markdown aligns a column, in the line under its heading
+const rules: Record<string, string> = { left: ":--", center: ":-:", right: "--:" };
 
 const block = (node: RichText, colons: number, alternate: boolean): string => {
   const content = node.content ?? [],
@@ -49,6 +57,27 @@ const block = (node: RichText, colons: number, alternate: boolean): string => {
       return list(content, colons, () => (alternate ? "* " : "- "));
     case "orderedList":
       return list(content, colons, (i) => `${(attrs.start ?? 1) + i}${alternate ? ")" : "."} `);
+    case "taskList":
+      return list(
+        content,
+        colons,
+        () => (alternate ? "* " : "- "),
+        (item) => `[${item.attrs?.checked ? "x" : " "}] `,
+      );
+    case "table": {
+      const rows = content.map((row) =>
+          (row.content ?? []).map((cell) =>
+            inline(cell.content?.[0]?.content ?? [], "<br>").replaceAll("|", "\\|"),
+          ),
+        ),
+        width = Math.max(...rows.map((row) => row.length)),
+        line = (cells: string[]) =>
+          `| ${Array.from({ length: width }, (_, i) => cells[i] ?? "").join(" | ")} |`,
+        aligned = (content[0]?.content ?? []).map((cell) => rules[cell.attrs?.align] ?? "---");
+      return rows.length
+        ? [line(rows[0]), line(aligned), ...rows.slice(1).map(line)].join("\n")
+        : "";
+    }
     case "codeBlock": {
       const code = content.map((child) => child.text ?? "").join(""),
         fence = "`".repeat(Math.max(3, longestRun(code) + 1)),
@@ -74,10 +103,17 @@ const block = (node: RichText, colons: number, alternate: boolean): string => {
   }
 };
 
-const list = (items: RichText[], colons: number, marker: (i: number) => string) => {
+// box is what starts an item's text after its marker, e.g. a task's [x]
+const list = (
+  items: RichText[],
+  colons: number,
+  marker: (i: number) => string,
+  box: (item: RichText) => string = () => "",
+) => {
   // the start of a list that can follow a paragraph without a blank line between them
   const follows = (node: RichText) =>
       (node.type === "bulletList"
+        || node.type === "taskList"
         || (node.type === "orderedList" && (node.attrs?.start ?? 1) === 1))
       && !!node.content?.[0]?.content?.[0]?.content?.length,
     // tight, unless an item holds more than a line and a list under it
@@ -95,7 +131,8 @@ const list = (items: RichText[], colons: number, marker: (i: number) => string) 
                 .join("\n")
             : blocks(item.content ?? [], colons),
         start = marker(i);
-      return prefix(text, start, " ".repeat(start.length)) || start.trimEnd();
+      // what's under it lines up with its marker's text, not its box's
+      return prefix(box(item) + text, start, " ".repeat(start.length)) || start.trimEnd();
     });
   return texts.join(tight ? "\n" : "\n\n");
 };
@@ -107,11 +144,16 @@ const prefix = (text: string, first: string, rest: string) =>
     .map((line, i) => (line ? (i ? rest : first) + line : (i ? rest : first).trimEnd()))
     .join("\n");
 
-// each mark's delimiter, and the tag used where its delimiter wouldn't be read as one, outermost first
+// each mark's delimiter, and the tag used where its delimiter wouldn't be read as one, outermost
+// first; one without a delimiter is always its tag
 const marks: Record<string, [string, string]> = {
     bold: ["**", "strong"],
     italic: ["*", "em"],
     strike: ["~~", "del"],
+    highlight: ["==", "mark"],
+    kbd: ["", "kbd"],
+    subscript: ["~", "sub"],
+    superscript: ["^", "sup"],
   },
   order = ["link", ...Object.keys(marks)];
 
@@ -164,8 +206,22 @@ const run = (
       return void (out += href ? `[${text}](${target(href, title)})` : text);
     }
     const [delimiter, tag] = marks[type],
-      text = run(group.nodes, rest, "(", ")", lineBreak),
-      // delimiters don't open before a space, or close after one
+      text = run(group.nodes, rest, "(", ")", lineBreak);
+    // a tag holds its spaces, as a highlight's are drawn
+    if (!delimiter) return void (out += text && `<${tag}>${text}</${tag}>`);
+    // ~sub~ and ^sup^ hold one word of text, without marks or code, and aren't read beside another
+    if (type === "subscript" || type === "superscript") {
+      const left = out.at(-1) || before.at(-1) || "",
+        plain =
+          group.nodes.every((node) => node.type === "text" && !isCode(node))
+          && !/\s/.test(text)
+          && !text.includes(NOTHING)
+          && left !== delimiter
+          && following[0] !== delimiter;
+      return void (out +=
+        text && (plain ? `${delimiter}${text}${delimiter}` : `<${tag}>${text}</${tag}>`));
+    }
+    const // delimiters don't open before a space, or close after one
       [, open, inside, close] = /^(\s*)(.*?)(\s*)$/s.exec(text)!,
       body = unescapeEnd(inside);
     if (!body) return void (out += text);
@@ -232,7 +288,11 @@ const oneLine = (text: string) => text.replace(/\s*\n\s*/g, " "),
 // what would be read as syntax within a line; an _ or a : inside a word isn't
 const escape = (text: string) =>
   text
-    .replace(/[\\`*~[\]{]|<(?=[a-z/!?]|$)|&(?=#?\w+;)/gi, "\\$&")
+    .replace(/[\\`*~^[\]{]|<(?=[a-z/!?]|$)|&(?=#?\w+;)/gi, "\\$&")
+    // == opens or closes a highlight, unless it's spaced on both sides, e.g. a == b
+    .replace(/(^|.)(={2,})(?=(.|$))/gsu, (all, left: string, run: string, right: string) =>
+      /\s/.test(left) && /\s/.test(right) ? all : left + run.replace(/=/g, "\\="),
+    )
     // Comark reads even an escaped one as a comment, so it's parted
     .replaceAll("<!--", `<${NOTHING}!--`)
     .replace(/(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu, "\\_")
@@ -274,7 +334,21 @@ type Tree = string | [tag: string | null, attrs: Record<string, any>, ...childre
 
 // loaded when it's first needed, so an app that never reads Comark doesn't ship its parser
 const parse = async (text: string, headingIds = false) => {
-  const { createMarkdownParser, defineComarkPlugin } = await import("comark"),
+  const [
+      { createMarkdownParser, defineComarkPlugin },
+      { default: emoji },
+      { default: mark },
+      { default: sub },
+      { default: sup },
+    ] = await Promise.all([
+      import("comark"),
+      import("comark/plugins/emoji"),
+      import("markdown-it-mark"),
+      import("markdown-it-sub"),
+      import("markdown-it-sup"),
+    ]),
+    // ==highlight==, ~sub~ and ^sup^
+    marks = defineComarkPlugin(() => ({ name: "marks", markdownItPlugins: [mark, sub, sup] })),
     // the lines its blocks start on
     starts: number[] = [],
     lines = defineComarkPlugin(() => ({
@@ -288,7 +362,7 @@ const parse = async (text: string, headingIds = false) => {
       headingIds,
       autoClose: false,
       autoUnwrap: false,
-      plugins: [lines()],
+      plugins: [lines(), emoji(), marks()],
     });
   return { nodes: (await read(text)).nodes as Tree[], starts };
 };
@@ -406,10 +480,39 @@ const readBlocks = (nodes: Tree[], components: EditorComponents) => {
   return out;
 };
 
+// a task list's items, each starting with its checkbox; undefined if any isn't a task
+const readTasks = (items: Tree[], components: EditorComponents): RichText | undefined => {
+  const out: RichText[] = [];
+  for (const item of items) {
+    if (typeof item === "string" || item[0] !== "li" || item[1].class !== "task-list-item") return;
+    if (!only(item[1], "class")) return;
+    const [first, ...rest] = item.slice(2) as Tree[];
+    if (typeof first === "string" || first?.[0] !== "p") return;
+    const [box, ...line] = first.slice(2) as Tree[];
+    if (typeof box === "string" || box?.[0] !== "input") return;
+    // the space between the box and its text
+    if (typeof line[0] === "string") line[0] = line[0].replace(/^ /, "");
+    const text = readInline(line, components),
+      under = readBlocks(rest, components);
+    if (!text || !under) return;
+    out.push({
+      type: "taskItem",
+      attrs: { checked: box[1][":checked"] === "true" },
+      content: [paragraph(text), ...under],
+    });
+  }
+  return { type: "taskList", content: out };
+};
+
 // a block, or undefined if a RichEditor can't hold all of it
 const readBlock = (node: Tree, components: EditorComponents): RichText | undefined => {
   if (typeof node === "string" || node[0] === null) return;
   const [tag, attrs, ...children] = node;
+  // a line that's only a mark's tag, e.g. <kbd>, isn't in a paragraph
+  if (attrs.$?.html && !attrs.$.block && markOf[tag]) {
+    const content = readInline([node], components);
+    return content && paragraph(content);
+  }
   // HTML, which would come back as Markdown
   if (attrs.$?.html) return;
   const line = () => readInline(children, components),
@@ -451,6 +554,9 @@ const readBlock = (node: Tree, components: EditorComponents): RichText | undefin
       return content ? { type: "blockquote", content } : undefined;
     }
     case "ul":
+      if (attrs.class === "contains-task-list" && only(attrs, "class"))
+        return readTasks(children, components);
+    // fallthrough
     case "ol": {
       if (!only(attrs, ...(tag === "ol" ? ["start"] : []))) return;
       const items: RichText[] = [];
@@ -464,6 +570,31 @@ const readBlock = (node: Tree, components: EditorComponents): RichText | undefin
       return tag === "ul"
         ? { type: "bulletList", content: items }
         : { type: "orderedList", attrs: { start: Number(attrs.start ?? 1) }, content: items };
+    }
+    case "table": {
+      if (!only(attrs)) return;
+      const rows: RichText[] = [];
+      for (const part of children) {
+        if (typeof part === "string" || !["thead", "tbody"].includes(part[0]!) || !only(part[1]))
+          return;
+        for (const row of part.slice(2) as Tree[]) {
+          if (typeof row === "string" || row[0] !== "tr" || !only(row[1])) return;
+          const cells: RichText[] = [];
+          for (const cell of row.slice(2) as Tree[]) {
+            if (typeof cell === "string" || !["th", "td"].includes(cell[0]!)) return;
+            const align = /^text-align:(left|center|right)$/.exec(cell[1].style ?? "")?.[1],
+              line = readInline(cell.slice(2) as Tree[], components);
+            if (!only(cell[1], "style") || (cell[1].style && !align) || !line) return;
+            cells.push({
+              type: cell[0] === "th" ? "tableHeader" : "tableCell",
+              attrs: { align: align ?? null },
+              content: [paragraph(line)],
+            });
+          }
+          rows.push({ type: "tableRow", content: cells });
+        }
+      }
+      return rows.length ? { type: "table", content: rows } : undefined;
     }
     case "pre": {
       if (!only(attrs, "language")) return;
@@ -496,13 +627,13 @@ const kept = (text: string): RichText => ({ type: "comark", content: [{ type: "t
 const bare = (nodes: Tree[]) =>
   JSON.stringify(nodes, (key, value) => (key === "$" ? undefined : value));
 
-// where a link like [this][one] goes, which is elsewhere in the text
-const DEFINITION = /^[\s>*+\-\d.)]*(\[[^\]]+\]:\s*\S.*?)\s*$/;
+// where a link like [this][one] goes, which is elsewhere in the text; not a footnote's [^1]:
+const DEFINITION = /^[\s>*+\-\d.)]*(\[(?!\^)[^\]]+\]:\s*\S.*?)\s*$/;
 
 const FRONTMATTER = /^---[ \t]*\n(?:[^]*?\n)?---[ \t]*(?=\n|$)/;
 
 // text as a RichEditor's `json`. components are the ones it's edited with: a block that has any
-// other, or that it can't hold, e.g. a table, is kept as it's written, as a comark node, which
+// other, or that it can't hold, e.g. a callout, is kept as it's written, as a comark node, which
 // toComark writes back
 const fromComark = async (given: string, components: EditorComponents = {}): Promise<RichText> => {
   const text = given.replace(/\r\n?/g, "\n"),

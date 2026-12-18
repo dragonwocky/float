@@ -70,10 +70,11 @@ const english = {
   // Table's sortable headings
   sortBy: (label: string, order?: "ascending" | "descending") =>
     `Sort by ${label.toLowerCase()}${order ? `, ${order}` : ""}`,
-  // TableEditor, ListEditor
+  // TableEditor, ListEditor, and a RichEditor table's handles for moveRow and moveColumn
   selectAllRows: "Select all rows",
   selected: (count: number) => `${count} selected`,
   moveRow: (row: number) => `Move row ${row}`,
+  moveColumn: (column: number) => `Move column ${column}`,
   selectRow: (row: number) => `Select row ${row}`,
   // Sidebar
   theme: "Theme",
@@ -125,16 +126,38 @@ const english = {
   paragraph: "Text",
   heading: (level: number) => `Heading ${level}`,
   codeBlock: "Code block",
-  // a part kept as its source, e.g. a table
+  // a code block's, which it's coloured in
+  language: "Language",
+  plainText: "Plain text",
+  // a part kept as its source, e.g. a callout
   comark: "Comark",
   bold: "Bold",
   italic: "Italic",
   strikethrough: "Strikethrough",
+  highlight: "Highlight",
+  subscript: "Subscript",
+  superscript: "Superscript",
   code: "Code",
   link: "Link",
+  clearFormatting: "Clear formatting",
   bulletedList: "Bulleted list",
   numberedList: "Numbered list",
+  taskList: "Task list",
   quote: "Quote",
+  table: "Table",
+  // a table row's and column's handles, and their menus
+  row: "Row",
+  column: "Column",
+  rowAbove: "Add a row above",
+  rowBelow: "Add a row below",
+  columnBefore: "Add a column before",
+  columnAfter: "Add a column after",
+  deleteRow: "Delete the row",
+  deleteColumn: "Delete the column",
+  alignLeft: "Align left",
+  alignCenter: "Align center",
+  alignRight: "Align right",
+  deleteTable: "Delete the table",
   insert: "Insert",
   image: "Image",
   divider: "Divider",
@@ -143,8 +166,11 @@ const english = {
   headingDescription: (level: number) =>
     ["A title for the whole text.", "A section's title.", "A title within a section."][level - 1],
   codeBlockDescription: "Code, shown as it's typed.",
+  comarkDescription: "Raw markdown.",
   bulletedListDescription: "Items in no particular order.",
   numberedListDescription: "Steps, in order.",
+  taskListDescription: "Things to do, ticked off as they're done.",
+  tableDescription: "Rows and columns, under a row of headings.",
   quoteDescription: "Words from somewhere else.",
   imageDescription: "A picture, uploaded or by its address.",
   dividerDescription: "A line between sections.",

@@ -3,8 +3,8 @@ import type { Doc } from "../client/docs";
 export default {
   group: "Editors",
   description:
-    "Formatted text in an Editor, with headings, lists, links, images and your own components.",
+    "Formatted text in an Editor: headings, lists, tables, links, images and your own components.",
   summary:
-    "Use it as an Editor's child, for what's read as text, e.g. an email or an article. It's TipTap, drawn as float's text is and loaded when it's first shown. Its value is text in Comark, which is Markdown with components, or TipTap's JSON. Markdown typed into it is formatted, e.g. `**bold**`, and `/` at a line's start or after a space opens a menu of what the line can be or have put in it, filtered by what's typed after it. A component is written as `::callout{tone=\"info\"}` around its children, or `:merge-field{field=\"name\"}` in a line. Double-click one, or press Enter on it, to change its props. Given the current version to `merge`, its changes are resolved as code, as in a CodeEditor.",
+    "Use it for text that's read, e.g. an email or an article. It's built on TipTap, which loads the first time it's shown.\n\nMarkdown is formatted as it's typed, e.g. `**bold**`, and `/` opens a menu of blocks to insert, filtered by what's typed after it.\n\nIts value is Comark: Markdown with components, e.g. `::callout{tone=\"info\"}`. To store TipTap's JSON instead, use `json`. To add your own components, see [Editor components](/editor-components).",
   imports: 'import { type EditorComponents, RichEditor, type RichText } from "@dragonwocky/float";',
 } satisfies Doc;

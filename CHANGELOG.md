@@ -52,6 +52,16 @@
 
 ### Added
 
+- RichEditor: tables, edited as rich text, a line in each cell, with a line between columns, and each column aligned left, centre or right from its menu, as Markdown writes it; inserted from the toolbar, the Insert and slash menus. A handle on the edge of the hovered row and column, or the caret's, drags it to another place, as a TableEditor's row is, or moves it with the arrow keys; clicked or right-clicked, it selects it and opens its menu, to add a row or column either side of it, or delete it. A cell's right-click menu has both menus' items, and deletes the table.
+- RichEditor: task lists, `- [ ]` and `- [x]`, from the toolbar, the Insert and slash menus, ctrl/⌘ ⇧ 9, or `[ ] ` typed at the start of a line. Their boxes, in a RichEditor and a Markdown, are drawn as a Checkbox's.
+- RichEditor and Markdown: `==highlight==`, `~sub~` and `^sup^`, and `<kbd>`, `<mark>`, `<sub>` and `<sup>`, drawn as a highlight, subscript and superscript, and a key, as a Kbd is. A RichEditor holds them as formatting, rather than keeping their line as its source, formats them as they're typed, and writes them back in that syntax, or as their tags where it wouldn't be read, e.g. a subscript with a space in it, and `<kbd>`, which has none. Highlight, subscript and superscript are in the toolbar, with ctrl/⌘ ⇧ H, ctrl/⌘ , and ctrl/⌘ .
+- RichEditor: the toolbar's buttons are grouped by kind, with a line between groups, in one line that scrolls across where it's too narrow; code blocks and tables are in it, Insert is fixed at its end, and Clear formatting, ctrl/⌘ \\, takes every mark off what's selected. Selected text has its marks' buttons over it.
+- RichEditor and Markdown: emoji shortcodes, e.g. `:rocket:`, read as their emoji, and turned into it as they're typed in a RichEditor. They're written back as the emoji.
+- RichEditor: a code block's language, picked in its corner, which it's coloured in, as a Code is; Comark is coloured as Markdown.
+- RichEditor: Comark, in the text style, Insert and slash menus, with ctrl/⌘ alt M, turns a line into its source, e.g. `==this==` for a highlight, kept as it's written, as a callout is, e.g. for a component's markup.
+- RichEditor: plain text pasted, e.g. from a Markdown file, is read as Markdown, and what's copied is written as it; formatted text pasted from a page is still read as it's formatted, and code as it is.
+- RichEditor: a link or component clicked into, or a component or image selected, has buttons below it until the caret moves or the text changes: a link's address, to open, with buttons to edit and remove it, and a component's or image's to edit and remove it, which were in the toolbar.
+- RichEditor: escape selects the block around the caret, then the one around that; ctrl/⌘ \` formats code, as ctrl/⌘ E does.
 - Every component's props have doc comments, shown by editors as they're typed, with `@default` where there is one. The docs' props tables are read from them, so they're always what the types say.
 - Shell: a fine grain on the app's background, behind its Sidebar and Page, and on a Sidebar opened over a narrow window, from `--fl-grain`; set it to `none` to turn it off.
 - Modal: `shortcut`, which opens or closes it from anywhere in the app, any number of Modals each with their own, e.g. a Palette for the app's search or a form to add an issue, and `setOpen`, called with false as it's closed, in place of `onClose`, which is now optional.
@@ -185,6 +195,7 @@
 
 ### Fixed
 
+- Menu: a long one, e.g. a RichEditor's Insert menu, opens on whichever side of its trigger has more room and scrolls within it, rather than being pushed over its trigger.
 - Form: a `type="reset"` Button, e.g. a Dialog's Cancel, closes the Dialog or Modal it's in, as the Dialog's docs said, rather than only clearing its fields.
 - An icon beside text in a field or Button, e.g. a DateInput's calendar, is no longer a pixel off it under a label: each is drawn on its own layer, on a whole pixel.
 - Form: a TableEditor, Table, List, Code, Frame or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.

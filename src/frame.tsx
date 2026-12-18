@@ -204,8 +204,8 @@ function FrameBox(props: {
                 // drawn as a table is, so it runs to a modal form's edges
                 surfaceClass({ table: true }),
                 bleedClass,
-                // the code's focus outlines the card, not its file tabs' or copy button's
-                "has-[[data-code]:focus-visible]:outline-2 -outline-offset-1",
+                // the code's or rich text's focus outlines the card, not its file tabs' or copy button's
+                "has-[:is([data-code],[data-rich]):focus-visible]:outline-2 -outline-offset-1",
               ],
           props.field?.error ? "border-fl-danger! outline-fl-danger" : "outline-fl-accent",
           props.field?.disabled && "opacity-50",

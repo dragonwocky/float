@@ -238,10 +238,24 @@ const richGap = "not-first:mt-4 [text-box:normal]",
     ul: `list-disc ${richList}`,
     ol: `list-decimal ${richList}`,
     li: "not-first:mt-2 [text-box:normal]",
+    // a checkbox, then its text
+    // one in a task is under its text, so not first in its item
+    tasks: "[text-box:normal] not-in-[li]:not-first:mt-4 in-[li]:mt-2",
+    task: "flex items-start gap-2 not-first:mt-2 [text-box:normal] *:last:flex-1 *:last:min-w-0",
+    // as a Checkbox's box, a line tall, so it centres on its first line
+    checkbox: "relative flex items-center h-lh shrink-0",
+    // in a Surface, as Markdown's is; lines between its rows
+    table: "w-full [&_tr:not(:last-child)>*]:border-b",
+    td: "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-border",
+    th: "bg-fl-header text-xs font-medium text-fl-muted whitespace-nowrap",
     blockquote: `${richGap} border-l-2 border-fl-control pl-4 text-fl-muted`,
     pre: `${richGap} rounded-md px-4 py-3 font-mono *:[text-box:normal]`,
     hr: "my-8 border-fl-border",
     img: "not-first:mt-4 max-w-full rounded-md",
+    // a highlight, across each line it runs over
+    mark: "rounded-xs bg-fl-warning-fill/35 px-0.5 text-fl-fg box-decoration-clone",
+    // as a Kbd, but inline, so the caret moves through it as text
+    kbd: "rounded bg-fl-hover px-1 py-0.5 font-sans text-xs text-fl-muted box-decoration-clone",
   };
 
 // in a form on a Dialog or card, a table runs into the form's padding, to their edges; "bleed"

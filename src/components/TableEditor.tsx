@@ -89,7 +89,7 @@ export default function TableEditor<T>(
     sort?: Sort;
     /** Called with the sort a heading's pressed for, or undefined once a row's moved. */
     setSort?: (sort: Sort | undefined) => void;
-    /** Controls at the end of its header, in the actions column, e.g. to add a row. */
+    /** Small Buttons at the end of its header, in the actions column, e.g. to add a row. */
     actions?: JSX.Element;
     /**
      * The last row, a form of its own, e.g. to add a row: a field for each column. Its fields don't
@@ -170,7 +170,7 @@ export default function TableEditor<T>(
   // a selection kept by index follows its row; by key, it already does
   const reorder = createReorder({
       count: () => props.rows.length,
-      rows: () => $rows,
+      items: () => [...($rows?.children ?? [])],
       move: (from, to) => {
         const rows = [...props.rows];
         rows.splice(to, 0, ...rows.splice(from, 1));

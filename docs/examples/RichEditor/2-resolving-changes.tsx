@@ -24,7 +24,7 @@ export default function ResolvingChanges() {
       <Editor
         label="Release notes"
         actions={
-          <Button variant="accent" type="submit">
+          <Button size="small" variant="accent" type="submit">
             Publish
           </Button>
         }

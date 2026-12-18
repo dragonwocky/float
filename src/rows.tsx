@@ -1,3 +1,4 @@
+import { GripHorizontalIcon } from "@solar-icons/solid-v2/bold/grip-horizontal";
 import { GripVerticalIcon } from "@solar-icons/solid-v2/bold/grip-vertical";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For } from "solid-js";
@@ -6,60 +7,98 @@ import type { Class } from "./types";
 
 // shared by TableEditor and ListEditor: rows moved by hand, and a last row that's a form of its own
 
-// which way a row moves with an arrow key
-const steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
+// which way a row moves with an arrow key, and a column
+const steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 },
+  stepsAcross: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 
-// the line between two rows that a dragged one would be dropped on
+// every drag handle's look, wherever things are moved by hand: its grip, across for columns
+const gripClass =
+  "flex shrink-0 items-center justify-center rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible";
+const Grip = (props: { axis?: "x" | "y" }) =>
+  props.axis === "x" ? (
+    <GripHorizontalIcon aria-hidden="true" class="size-4" />
+  ) : (
+    <GripVerticalIcon aria-hidden="true" class="size-4" />
+  );
+
+// the line between two list rows that a dragged one would be dropped on
 const lineAbove =
     "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-fl-accent before:z-1",
   lineBelow =
     "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-fl-accent after:z-1";
 
-// a list's rows dragged by a handle at the start of each, or moved with its arrow keys; a row's
-// index is where it's shown, as rows are moved only in their own order
+// things moved by hand, in a line: dragged by a handle, the browser's picture of them following the
+// pointer, or moved with arrow keys. shared by TableEditor's and ListEditor's rows and a RichEditor
+// table's rows and columns. an item's index is where it's shown, as they're moved only in their own
+// order
 function createReorder(options: {
   count: () => number;
-  // sets the rows in their new order
+  // sets them in their new order
   move: (from: number, to: number) => void;
-  // what holds the rows, each a child, to find where one's dragged to and focus it once moved
-  rows: () => HTMLElement | undefined;
+  // each one's element, in order, to find where one's dragged to and focus it once moved
+  items: () => Element[];
+  // across for columns
+  axis?: "x" | "y";
+  // the first place one can go, e.g. under a table's heading row
+  first?: number;
 }) {
-  // the row being dragged, and the gap it'd be dropped in, from 0, over the first row
+  // the one being dragged, and the gap it'd be dropped in, from 0, before the first
   const [dragging, setDragging] = createSignal<number>(),
     [gap, setGap] = createSignal<number>();
-  // the row being dragged, from the start, before it's dimmed
+  // the one being dragged, from the start, before it's dimmed
   let dragged: number | undefined;
+  const across = options.axis === "x",
+    first = options.first ?? 0;
 
-  // focus follows the row, to what had it, e.g. its handle, or the same field
+  // focus follows it, to what had it, e.g. its handle, or the same field
   const step = (
       from: number,
       to: number,
-      focus?: (row: Element) => HTMLElement | null | undefined,
+      focus?: (item: Element) => HTMLElement | null | undefined,
     ) => {
-      if (to < 0 || to >= options.count() || to === from) return;
+      if (to < first || to >= options.count() || to === from) return;
       options.move(from, to);
       if (focus)
         requestAnimationFrame(() => {
-          const $row = options.rows()?.children[to];
-          if ($row) focus($row)?.focus();
+          const $item = options.items()[to];
+          if ($item) focus($item)?.focus();
         });
     },
-    // the gap a dragged row is over; either side of itself is where it already is, marked too,
+    // the gap a dragged one is over; either side of itself is where it already is, marked too,
     // and dropped there it stays
-    over = (clientY: number) => {
-      const rows = [...(options.rows()?.children ?? [])],
-        at = rows.findIndex((row) => {
-          const { top, bottom } = row.getBoundingClientRect();
-          return clientY < (top + bottom) / 2;
+    over = (event: DragEvent) => {
+      const items = options.items(),
+        at = items.findIndex((item) => {
+          const { top, bottom, left, right } = item.getBoundingClientRect();
+          return across ? event.clientX < (left + right) / 2 : event.clientY < (top + bottom) / 2;
         });
-      return at === -1 ? rows.length : at;
+      return Math.max(first, at === -1 ? items.length : at);
     },
     accept = (event: DragEvent) => {
       // not what's dragged in from elsewhere, e.g. files
       if (dragged === undefined) return;
       event.preventDefault();
       if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
-      setGap(over(event.clientY));
+      setGap(over(event));
+    },
+    // what's shown under the pointer is image, or else the element dragged
+    start = (event: DragEvent, from: number, image?: Element) => {
+      event.dataTransfer?.setData("text/plain", "");
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        if (image) {
+          const box = image.getBoundingClientRect();
+          event.dataTransfer.setDragImage(image, event.clientX - box.left, event.clientY - box.top);
+        }
+      }
+      // dimmed once the browser has its picture of it, to follow the pointer
+      dragged = from;
+      requestAnimationFrame(() => setDragging(from));
+    },
+    end = () => {
+      dragged = undefined;
+      setDragging(undefined);
+      setGap(undefined);
     },
     // its row is dragged only once its handle is pressed, so text in it can be selected
     grip = (on: boolean) => (event: { currentTarget: HTMLElement }) => {
@@ -70,8 +109,14 @@ function createReorder(options: {
   return {
     dragging,
     gap,
+    // whether one of its own is being dragged
+    active: () => dragged !== undefined,
+    // dragged away from where it can go
+    away: () => setGap(undefined),
     step,
-    // on what holds the rows; every part accepts, so the cursor doesn't flash to no-drop
+    start,
+    end,
+    // on what holds them; every part accepts, so the cursor doesn't flash to no-drop
     area: {
       onDragEnter: accept,
       onDragOver: accept,
@@ -89,18 +134,11 @@ function createReorder(options: {
     // on each row's <li>
     row: (at: () => number) => ({
       onDragStart: (event: DragEvent & { currentTarget: HTMLElement }) => {
-        if (!event.currentTarget.draggable) return;
-        event.dataTransfer?.setData("text/plain", "");
-        if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
-        // dimmed once the browser has its picture of it, to follow the pointer
-        const from = (dragged = at());
-        requestAnimationFrame(() => setDragging(from));
+        if (event.currentTarget.draggable) start(event, at());
       },
       onDragEnd: (event: DragEvent & { currentTarget: HTMLElement }) => {
         event.currentTarget.draggable = false;
-        dragged = undefined;
-        setDragging(undefined);
-        setGap(undefined);
+        end();
       },
     }),
     // a row's marks as it's dragged: dimmed, and the line where it'd be dropped
@@ -125,16 +163,13 @@ function createReorder(options: {
           const by = steps[event.key];
           if (!by) return;
           event.preventDefault();
-          step(props.at(), props.at() + by, ($row) =>
-            $row.querySelector<HTMLElement>("[data-handle]"),
+          step(props.at(), props.at() + by, ($item) =>
+            $item.querySelector<HTMLElement>("[data-handle]"),
           );
         }}
-        class={[
-          "flex shrink-0 items-center justify-center h-10 w-6 rounded-md text-fl-subtle hover:text-fl-fg cursor-grab active:cursor-grabbing disabled:invisible",
-          props.class,
-        ]}
+        class={[gripClass, "h-10 w-6", props.class]}
       >
-        <GripVerticalIcon aria-hidden="true" class="size-4" />
+        <Grip />
       </button>
     ),
   };
@@ -182,4 +217,4 @@ function createInlineForm(submit: () => (() => void) | undefined) {
   };
 }
 
-export { createInlineForm, createReorder, steps };
+export { createInlineForm, createReorder, Grip, gripClass, steps, stepsAcross };

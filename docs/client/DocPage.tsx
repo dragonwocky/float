@@ -14,13 +14,14 @@ function Intro(props: { doc: Doc & { name: string } }) {
       <Text tone="muted" size="large">
         <Prose text={props.doc.description} />
       </Text>
-      <Show when={props.doc.summary}>
-        {(summary) => (
+      {/* a paragraph each, split at blank lines */}
+      <For each={props.doc.summary?.split("\n\n") ?? []}>
+        {(paragraph) => (
           <Text>
-            <Prose text={summary()} />
+            <Prose text={paragraph} />
           </Text>
         )}
-      </Show>
+      </For>
       <Code
         value={props.doc.imports ?? `import { ${props.doc.name} } from "@dragonwocky/float";`}
         lang="ts"
@@ -31,7 +32,7 @@ function Intro(props: { doc: Doc & { name: string } }) {
 }
 
 // a table of props or exports, each with its type, default and what it's for
-function Rows(props: { title: string; label: string; rows: Prop[]; level: 2 | 3 }) {
+export function Rows(props: { title: string; label: string; rows: Prop[]; level: 2 | 3 }) {
   return (
     <section>
       <Stack gap="group">

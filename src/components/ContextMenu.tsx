@@ -91,4 +91,12 @@ function ContextMenuItems(
   );
 }
 
-export { ContextMenuItems, ContextMenuTrigger };
+// opens the ContextMenu it's in from an event of your own, e.g. on what an editor draws, which
+// can't be wrapped in a ContextMenuTrigger
+const useContextMenu = () => {
+  const point = useContext(ContextMenuPoint);
+  if (!point) throw new Error("useContextMenu goes in a ContextMenu");
+  return point.open;
+};
+
+export { ContextMenuItems, ContextMenuTrigger, useContextMenu };

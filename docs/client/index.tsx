@@ -18,6 +18,7 @@ import {
 import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
 import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
 import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
+import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
 
@@ -25,6 +26,7 @@ import { version } from "../../package.json";
 import { hrefOf, search, searching, setSearching } from "./commands";
 import DocPage from "./DocPage";
 import { docPages, groups } from "./docs";
+import EditorComponents from "./EditorComponents";
 import float from "./float.svg";
 import FullCanvas from "./FullCanvas";
 import GettingStarted from "./GettingStarted";
@@ -64,6 +66,9 @@ render(
         <SidebarItem label="Theming" href="/theming">
           <PaletteIcon />
         </SidebarItem>
+        <SidebarItem label="Editor components" href="/editor-components">
+          <Widget5Icon />
+        </SidebarItem>
         <For each={groups}>
           {(group) => (
             <SidebarGroup label={group}>
@@ -94,6 +99,15 @@ render(
           <Stack gap="section">
             <Title title="Theming" />
             <Theming />
+          </Stack>
+        </Route>
+        <Route pattern={{ pathname: "/editor-components{/}?" }}>
+          <Stack gap="section">
+            <Title
+              title="Editor components"
+              description="Your own components, in a RichEditor's text."
+            />
+            <EditorComponents />
           </Stack>
         </Route>
         <For each={docPages}>

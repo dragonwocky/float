@@ -74,6 +74,27 @@ test("toComark nests marks, and writes tags where delimiters wouldn't be read", 
   );
 });
 
+test("toComark writes highlight, sub and super in their syntax where it'd be read, and kbd as its tag", () => {
+  assert.equal(
+    write(
+      p(
+        text("⌘", "kbd"),
+        text(" "),
+        text("hi", "highlight"),
+        text(" H"),
+        text("2", "subscript"),
+        text("O x"),
+        text("2", "superscript"),
+      ),
+    ),
+    "<kbd>⌘</kbd> ==hi== H~2~O x^2^",
+  );
+  // ~sub~ and ^sup^ hold one word of plain text
+  assert.equal(write(p(text("a b", "subscript"))), "<sub>a b</sub>");
+  assert.equal(write(p(text("x", "superscript", "code"))), "<sup>`x`</sup>");
+  assert.equal(write(p(text("a*b", "kbd", "bold"))), "**<kbd>a\\*b</kbd>**");
+});
+
 test("toComark escapes what would be read as syntax, and nothing else", () => {
   assert.equal(
     write(p(text("# 2 * 3 < 4 [x] {a} snake_case _b_ :c at 10:30"))),
@@ -155,6 +176,32 @@ test("fromComark reads what toComark writes", async () => {
   assert.equal(toComark(doc), text);
 });
 
+test("fromComark reads kbd, highlight, sub and super, in their syntax or tags", async () => {
+  const marksOf = async (text: string) =>
+    (await fromComark(text)).content![0].content!.flatMap(
+      (node) => node.marks?.map((mark) => mark.type) ?? [],
+    );
+  assert.deepEqual(await marksOf("Press <kbd>K</kbd> to ==find **it**==, H~2~O x^2^ ~~gone~~"), [
+    "kbd",
+    "highlight",
+    "highlight",
+    "bold",
+    "subscript",
+    "superscript",
+    "strike",
+  ]);
+  assert.deepEqual(await marksOf("<mark>a</mark> <sub>b</sub> <sup>c</sup>"), [
+    "highlight",
+    "subscript",
+    "superscript",
+  ]);
+  assert.equal(await back("<kbd>a*b</kbd>"), "<kbd>a\\*b</kbd>");
+  assert.equal(await back("<mark>a</mark> <sub>b</sub>"), "==a== ~b~");
+  // what would be read as them is escaped, but for == spaced as an operator
+  for (const text of ["a\\=\\=b\\=\\= c", "2\\^3 and 4\\^5", "a\\~b c\\~", "x == y"])
+    assert.equal(await back(text), text);
+});
+
 test("fromComark writes other Markdown in one style", async () => {
   assert.equal(
     await back("Title\n===\n\n* a\n* b\n\n***\n\n__b__ _i_"),
@@ -166,8 +213,8 @@ test("fromComark writes other Markdown in one style", async () => {
 
 test("fromComark keeps what a RichEditor can't hold as its source", async () => {
   for (const text of [
-    "| a |\n|---|\n| 1 |",
-    "- [x] done\n- [ ] not",
+    "- [x] done\n- not a task",
+    "| a |\n|---|\n| <u>K</u> |",
     "<details>\n<summary>s</summary>\n\nbody\n\n</details>",
     "> [!NOTE]\n> hi",
     "## Title {#id}",
@@ -182,10 +229,46 @@ test("fromComark keeps what a RichEditor can't hold as its source", async () => 
   ])
     assert.equal(await back(text), text);
   // only that part of a container
-  const doc = await fromComark("::callout\nhi\n\n| a |\n|---|\n| 1 |\n::", components);
+  const doc = await fromComark("::callout\nhi\n\n#### Four\n::", components);
   assert.deepEqual(
     doc.content![0].content!.map((node) => node.type),
     ["paragraph", "comark"],
+  );
+});
+
+test("fromComark reads task lists, tables and emoji", async () => {
+  const source = [
+    "- [x] done\n- [ ] **not** yet\n  - [ ] nested",
+    "| Plan | Builds | Note |\n| :-- | --: | --- |\n| Free | 500 | a \\| b |\n| Pro |  | `x` |",
+    "Shipped 🚀",
+  ].join("\n\n");
+  const doc = await fromComark(source);
+  assert.deepEqual(
+    doc.content!.map((node) => node.type),
+    ["taskList", "table", "paragraph"],
+  );
+  assert.deepEqual(
+    doc.content![0].content!.map((item) => item.attrs!.checked),
+    [true, false],
+  );
+  assert.deepEqual(
+    doc.content![1].content![0].content!.map((cell) => [cell.type, cell.attrs!.align]),
+    [
+      ["tableHeader", "left"],
+      ["tableHeader", "right"],
+      ["tableHeader", null],
+    ],
+  );
+  assert.equal(toComark(doc), source);
+  // a shortcode is read as its emoji
+  assert.equal(await back("Shipped :rocket:"), "Shipped 🚀");
+  // a task list straight after a bulleted one is marked apart from it
+  assert.equal(
+    write(
+      node("bulletList", [node("listItem", [p(text("a"))])]),
+      node("taskList", [node("taskItem", [p(text("b"))], { checked: false })]),
+    ),
+    "- a\n\n* [ ] b",
   );
 });
 

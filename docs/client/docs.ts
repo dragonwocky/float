@@ -28,7 +28,7 @@ type Doc = {
     | "Progress"
     | "Utilities";
   description: string;
-  // what it's for and how to use it, in a paragraph
+  // what it's for and how to use it, in short paragraphs split at blank lines
   summary?: string;
   // when it isn't the file's default export
   imports?: string;

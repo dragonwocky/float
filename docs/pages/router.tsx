@@ -5,7 +5,7 @@ export default {
   description:
     "The URL as a signal. Same-site links are routed without a reload; Route and Page are built on it.",
   summary:
-    "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on it. Pages go by the path and Sections by the `#hash`; what's chosen in a page, e.g. a Tabs' tab, goes in a query parameter of its own with `param` and `setParam`, so any number sit side by side. Under Vite's `base`, write paths from the app's root: float adds the base to links, and takes it off `route()`.",
+    "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on them.\n\nPages go by the path, and Sections by the `#hash`. What's chosen within a page, e.g. a tab, goes in a query parameter of its own, with `param` and `setParam`, so several sit side by side.\n\nUnder Vite's `base`, write paths from the app's root: float adds the base to links and takes it off `route()`.",
   imports:
     'import { navigate, param, redirect, route, relative, setParam } from "@dragonwocky/float";',
   exports: [

@@ -40,7 +40,7 @@ export default {
   group: "Utilities",
   description: "The words float shows and reads out itself, in an app's own language.",
   summary:
-    "Float's components name their own buttons and regions, e.g. Close, Previous month and Loading, in English. Wrap the app, or any part of it, in `Locale` with the words to use instead: any left out are the ones around it, or English. Its `value` is a `Words`, whose every key is listed below with its English; those that take a value, e.g. a page's number, are functions. Its `lang` sets the language dates and file sizes are written in, and which day a Calendar's week starts on.",
+    "float's components name their own buttons and regions in English, e.g. Close, Previous month and Loading. Wrap the app, or part of it, in `Locale` with the words to use instead; any left out come from the Locale around it, or English.\n\nIts `value` is a `Words`, whose keys are listed below with their English; those that take a value, e.g. a page number, are functions. Its `lang` sets the language of dates and file sizes, and the first day of a Calendar's week.",
   imports: 'import { english, Locale, useLocale, type Words } from "@dragonwocky/float";',
   exports: [
     {

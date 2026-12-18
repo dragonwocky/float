@@ -21,7 +21,7 @@ export default function ResolvingChanges() {
         label="Caddyfile"
         hideLabel
         actions={
-          <Button variant="accent" type="submit">
+          <Button size="small" variant="accent" type="submit">
             Save
           </Button>
         }

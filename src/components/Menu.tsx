@@ -1,11 +1,12 @@
 import type { JSX } from "@solidjs/web";
-import { createUniqueId, useContext, type ComponentProps, type ParentProps } from "solid-js";
+import { createUniqueId, Show, useContext, type ComponentProps, type ParentProps } from "solid-js";
 
 import { groupHeadingClass, listPad } from "../styles";
 import type { Class } from "../types";
 import Button from "./Button";
 import InMenu, { InMenuList, MenuContext } from "./InMenu";
 import { Panel } from "./Popover";
+import ScrollArea from "./ScrollArea";
 
 declare module "@solidjs/web" {
   namespace JSX {
@@ -155,6 +156,31 @@ const createMenu = (
     props: ParentProps<{ label?: string; orientation?: Orientation; class?: Class }>,
   ) => {
     across = () => props.orientation === "horizontal";
+    const items = () => (
+      <div
+        ref={(el) => ($list = el)}
+        tabindex={options.point ? -1 : undefined}
+        focusgroup={across() ? "menu inline nomemory" : "menu nomemory"}
+        role={native ? undefined : "menu"}
+        aria-orientation={across() ? "horizontal" : undefined}
+        aria-labelledby={props.label ? undefined : `${id}-trigger`}
+        aria-label={props.label}
+        onKeyDown={onKeyDown}
+        class={["flex outline-none", across() ? "items-center gap-0.5" : "flex-col"]}
+      >
+        <InMenuList
+          value={{
+            close,
+            role: native ? undefined : "menuitem",
+            get orientation() {
+              return props.orientation;
+            },
+          }}
+        >
+          {props.children}
+        </InMenuList>
+      </div>
+    );
     return (
       <Panel
         ref={(el) => ($menu = el)}
@@ -170,31 +196,21 @@ const createMenu = (
           byPointer = false;
         }}
         // a column is 12rem at least, unless given its own width
-        class={[listPad, props.class ?? (!across() && "min-w-48"), "max-w-[calc(100vw-1rem)]"]}
+        class={[
+          listPad,
+          props.class ?? (!across() && "min-w-48"),
+          "max-w-[calc(100vw-1rem)]",
+          // a long one opens on the side with more room, and scrolls within it, rather than
+          // being pushed over its trigger
+          !beside
+            && !across()
+            && "open:flex flex-col max-h-[calc(100%-0.5rem)] [position-try-order:most-block-size]",
+        ]}
       >
-        <div
-          ref={(el) => ($list = el)}
-          tabindex={options.point ? -1 : undefined}
-          focusgroup={across() ? "menu inline nomemory" : "menu nomemory"}
-          role={native ? undefined : "menu"}
-          aria-orientation={across() ? "horizontal" : undefined}
-          aria-labelledby={props.label ? undefined : `${id}-trigger`}
-          aria-label={props.label}
-          onKeyDown={onKeyDown}
-          class={["flex outline-none", across() ? "items-center gap-0.5" : "flex-col"]}
-        >
-          <InMenuList
-            value={{
-              close,
-              role: native ? undefined : "menuitem",
-              get orientation() {
-                return props.orientation;
-              },
-            }}
-          >
-            {props.children}
-          </InMenuList>
-        </div>
+        {/* a column scrolls, up and down only; a row's as wide as its items */}
+        <Show when={!across()} fallback={items()}>
+          <ScrollArea class="min-h-0">{items()}</ScrollArea>
+        </Show>
       </Panel>
     );
   };
