@@ -16,7 +16,7 @@ import {
   Toaster,
 } from "@dragonwocky/float";
 import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
-import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
+import { Palette2Icon } from "@solar-icons/solid-v2/bold/palette-2";
 import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 import { Widget5Icon } from "@solar-icons/solid-v2/bold/widget-5";
 import { render } from "@solidjs/web";
@@ -64,7 +64,7 @@ render(
           <RocketIcon />
         </SidebarItem>
         <SidebarItem label="Theming" href="/theming">
-          <PaletteIcon />
+          <Palette2Icon />
         </SidebarItem>
         <SidebarItem label="Editor components" href="/editor-components">
           <Widget5Icon />

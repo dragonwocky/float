@@ -11,7 +11,7 @@ import { BlocksIcon } from "@solar-icons/solid-v2/bold/blocks";
 import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
 import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
-import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
+import { Palette2Icon } from "@solar-icons/solid-v2/bold/palette-2";
 import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
 import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
@@ -29,7 +29,7 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
   commands: PaletteItem[] = [
     ...[
       { label: "Getting started", href: "/", icon: () => <RocketIcon /> },
-      { label: "Theming", href: "/theming", icon: () => <PaletteIcon /> },
+      { label: "Theming", href: "/theming", icon: () => <Palette2Icon /> },
       { label: "Editor components", href: "/editor-components", icon: () => <Widget5Icon /> },
     ].map(({ label, icon, href }) => ({ group: "Pages", label, icon, href })),
     // every component, its parts at their sections of its page

@@ -1,5 +1,5 @@
 import { CodeEditor, Editor } from "@dragonwocky/float";
-import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
+import { Palette2Icon } from "@solar-icons/solid-v2/bold/palette-2";
 import { createSignal } from "solid-js";
 
 export default function WithFiles() {
@@ -18,7 +18,7 @@ export default function WithFiles() {
       />
       <CodeEditor
         name="style.css"
-        icon={<PaletteIcon />}
+        icon={<Palette2Icon />}
         lang="css"
         value={css()}
         setValue={setCss}
