@@ -25,18 +25,28 @@ const tones: Record<Level, string> = {
 
 // the props both take, other than the code itself
 type CodeProps = {
-  // any language rangi knows, e.g. "tsx"; none leaves it plain
+  /** Any language rangi knows, e.g. `"tsx"`, `"yaml"` or `"sh"`. None leaves it plain. */
   lang?: string;
-  // grammars of your own, by name
+  /** Grammars of your own, by name, for `lang`. */
   languages?: ShjLanguages;
-  // coloured over the language's tokens, e.g. variables found by the caller
+  /**
+   * Stretches to colour as a token type over the language's, e.g. variables: `{ start, end, type,
+   * priority? }`.
+   */
   marks?: (code: string) => Mark[];
-  // found by the caller, which knows what the code is for. in a CodeEditor, an error stops its
-  // form being submitted; a warning or an info doesn't
+  /**
+   * `{ start, end, title, detail }`, where detail marks code with backticks: underlined and listed
+   * in red.
+   */
   errors?: Warning[];
+  /** The same shape, for what's allowed but probably wrong: in yellow. */
   warnings?: Warning[];
+  /** The same shape, for advice: in blue. */
   infos?: Warning[];
-  // a gutter of line numbers, on unless false
+  /**
+   * A gutter of line numbers beside the code, which stays put as it scrolls.
+   * @default true
+   */
   lineNumbers?: boolean;
 };
 

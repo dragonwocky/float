@@ -2,8 +2,7 @@ import type { Component } from "solid-js";
 
 type Prop = { name: string; type: string; default?: string; description: string };
 
-// a component's page, written by hand
-// shortcut: hand-written props, upgrade to TS extraction if they drift
+// a component's page, written by hand: its props are read from its types, by the Vite plugin
 type Doc = {
   // Shell is the app's frame; Navigation picks what's shown in it; Layout is what's laid out in a
   // page; Views are the cards and frames what's shown sits in, e.g. files, text, or nothing yet,
@@ -35,8 +34,8 @@ type Doc = {
   imports?: string;
   // keys that work without being set up
   shortcuts?: { keys: string[]; does: string }[];
-  // a utility's are its exports
-  props: Prop[];
+  // a utility's functions and types, or a component's, e.g. Toaster's toast, written by hand
+  exports?: Prop[];
 };
 
 // without render, its code is only shown: it's this site's shell, so a second would clash

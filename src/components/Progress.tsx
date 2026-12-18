@@ -7,11 +7,19 @@ import Field, { type FieldProps } from "./Field";
 // read, not filled in, so without an error or optional
 export default function Progress(
   props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
-    // left out while it's unknown, e.g. before an upload's size is: a bar slides across
+    /**
+     * How far along it is; left out while that's unknown, e.g. before an upload's size is, and a
+     * short bar slides across.
+     */
     value?: number;
+    /**
+     * Its value when done.
+     * @default 100
+     */
     max?: number;
-    // how its value is written; a percentage otherwise
+    /** How its value is written, e.g. "3 of 8". */
     format?: (value: number) => string;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

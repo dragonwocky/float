@@ -9,7 +9,7 @@ import {
 import { match, rank } from "@dragonwocky/psyche";
 import { BlocksIcon } from "@solar-icons/solid-v2/bold/blocks";
 import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
-import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
 import { PaletteIcon } from "@solar-icons/solid-v2/bold/palette";
 import { RocketIcon } from "@solar-icons/solid-v2/bold/rocket";
@@ -61,7 +61,7 @@ const slug = (str: string) => str.toLowerCase().replaceAll(" ", "-"),
     {
       group: "Actions",
       label: "Use system theme",
-      icon: () => <MonitorIcon />,
+      icon: () => <DisplayIcon />,
       run: () => setScheme("system"),
     },
     {

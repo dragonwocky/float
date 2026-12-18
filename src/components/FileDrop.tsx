@@ -30,15 +30,21 @@ const accepts = (accept: string | undefined, file: File) =>
 // which is kept holding them, so a form submits them
 export default function FileDrop(
   props: FieldProps & {
+    /** The files chosen. */
     files: File[];
+    /** Called as files are added or removed. */
     setFiles: (files: File[]) => void;
-    // as on <input type="file">, e.g. "image/*,.pdf"
+    /** The types it takes, e.g. "image/*,.pdf". Dropped files of other types are left out. */
     accept?: string;
+    /** Takes any number, added to those already chosen, rather than one. */
     multiple?: boolean;
-    // compact: a button-sized zone, e.g. for a logo, rather than a large one
+    /** `compact`: a button-sized zone, e.g. for a logo or an import, rather than a large one. */
     variant?: "compact";
+    /** Fades it to half, and keeps the files chosen. */
     disabled?: boolean;
+    /** The name its files are submitted with. */
     name?: string;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

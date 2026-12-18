@@ -9,12 +9,15 @@ import Text from "./Text";
 
 // why there's nothing to show, and what to do about it, e.g. no results, a 404 or an error
 export default function Empty(props: {
+  /** What's empty or went wrong, e.g. "No documents yet" or "Page not found". */
   title: string;
-  // large, above the title
+  /** An icon for what's empty, large, above the title. */
   icon?: JSX.Element;
+  /** Why, and what will show here. */
   description?: JSX.Element;
-  // e.g. a Button that adds the first
+  /** A way forward, e.g. a Button that adds the first; in a row, under the text. */
   actions?: JSX.Element;
+  /** On the column it's laid out in. */
   class?: Class;
 }) {
   return (

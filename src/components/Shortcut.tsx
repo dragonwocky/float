@@ -4,7 +4,12 @@ import type { Class } from "../types";
 import { KbdGroup } from "./Kbd";
 
 // a shortcut's keys, as a button which runs it, for those without a keyboard, or yet to learn it
-export default function Shortcut(props: { keys: string[]; class?: Class }) {
+export default function Shortcut(props: {
+  /** As shown, e.g. `[mod, "K"]`. */
+  keys: string[];
+  /** For position. */
+  class?: Class;
+}) {
   const words = useLocale();
   return (
     <button

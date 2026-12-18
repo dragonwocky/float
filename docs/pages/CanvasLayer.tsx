@@ -9,9 +9,4 @@ export default {
     { keys: ["←", "↑", "→", "↓"], does: "Move it a dot" },
     { keys: ["⇧", "←"], does: "Move it four dots" },
   ],
-  props: [
-    { name: "id", type: "string", description: "Its box's `id`, in the Canvas's `boxes`." },
-    { name: "children", type: "JSX.Element", description: "What's on it." },
-    { name: "class", type: "Class", description: "Its look, e.g. a card." },
-  ],
 } satisfies Doc;

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { createUniqueId, useContext, type ComponentProps, type ParentProps } from "solid-js";
 
 import { groupHeadingClass, listPad } from "../styles";
@@ -209,7 +210,10 @@ const useMenu = (part: string) => {
 
 // its MenuTrigger and MenuItems, its children; among another's items, it's a submenu, opened at
 // their side
-export default function Menu(props: ParentProps) {
+export default function Menu(props: {
+  /** Its MenuTrigger, then its MenuItems. */
+  children?: JSX.Element;
+}) {
   const menu = createMenu({ parent: useContext(InMenuList) });
   return <MenuContext value={menu}>{props.children}</MenuContext>;
 }
@@ -227,10 +231,27 @@ function MenuTrigger(props: ComponentProps<typeof Button>) {
 // a Menu's items, after its MenuTrigger, so they're read next
 function MenuItems(
   props: ParentProps<{
+    /**
+     * Buttons, drawn as items, each closing it once clicked, a link with an `href`, and red with
+     * `variant="danger"`; a Separator between groups; and a MenuGroup for a named group. A Button's
+     * `shortcut` shows at its end, rather than in a tooltip; handle pressing it yourself, e.g. with
+     * `isShortcut`. A Button with `pressed` is ticked or not, a disabled one is skipped, and a Menu
+     * among them is a submenu, opened at their side, and with the right arrow key.
+     */
+    children?: JSX.Element;
+    /** Names it, for screen readers, in place of its trigger's name. */
     label?: string;
-    // a column, or a row, e.g. a toolbar's toggles
+    /**
+     * A column, or a row, e.g. a toolbar's toggles, moved through with the left and right arrow
+     * keys. In a row, an icon's item is square, a ticked one is filled rather than ticked, its
+     * shortcut is in its tooltip, a Separator runs up and down, and a submenu opens below its item.
+     * @default "vertical"
+     */
     orientation?: Orientation;
-    // its width, in place of a column's 12rem at least, e.g. min-w-0 for short items
+    /**
+     * Its width, in place of a column's 12rem at least, e.g. `min-w-0` for short items, such as
+     * times.
+     */
     class?: Class;
   }>,
 ) {
@@ -243,7 +264,14 @@ function MenuItems(
 }
 
 // items under a heading of its label, as a Palette's sections are
-function MenuGroup(props: ParentProps<{ label: string }>) {
+function MenuGroup(
+  props: ParentProps<{
+    /** Its items: Buttons. */
+    children?: JSX.Element;
+    /** Its heading. */
+    label: string;
+  }>,
+) {
   const id = createUniqueId();
   return (
     <div role="group" aria-labelledby={id} class="flex flex-col">

@@ -4,7 +4,15 @@ import { For } from "solid-js";
 import { proseItemClass, proseListClass } from "../styles";
 import type { Class } from "../types";
 
-type ProseListProps = { children: JSX.Element[]; class?: Class };
+type ProseListProps = {
+  /**
+   * Its items, as an array between braces: `{["One", <>Two</>]}`. Each is phrasing content, as in
+   * Text.
+   */
+  children: JSX.Element[];
+  /** For position only. */
+  class?: Class;
+};
 
 // points in prose, set as Text is; not for rows of things, which are a List. its items are its
 // children, as an array: <Bulleted>{["One", <>Two</>]}</Bulleted>

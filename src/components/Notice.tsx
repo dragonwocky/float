@@ -39,15 +39,33 @@ const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
 // a message about a page or section, in place, for as long as it's true; drawn as a toast is
 export default function Notice(
   props: ParentProps<{
+    /** More detail, and what to do about it. */
+    children?: JSX.Element;
+    /**
+     * How much it matters.
+     * @default "info"
+     */
     tone?: Tone;
+    /** The message in a few words. */
     title?: string;
-    // with a close button, as a toast has, which hides it; e.g. news that's read once
+    /**
+     * With a close button, as a toast has, which hides it, e.g. for news that's read once.
+     * @default false
+     */
     dismissable?: boolean;
-    // called as it's dismissed, e.g. to remember not to show it again; gives it a close button
+    /**
+     * Called as it's dismissed, e.g. to remember not to show it again. Gives it a close button, as
+     * `dismissable` does.
+     */
     onDismiss?: () => void;
-    // announced as it appears, e.g. a failed sync, as an alert for danger; one that's there from
-    // the start is read where it's reached instead
+    /**
+     * Announced as it appears, e.g. a sync that just failed: a `danger` one interrupts, others
+     * wait. Without it, it's read where it's reached, as any text is, for one that's there from the
+     * start.
+     * @default false
+     */
     live?: boolean;
+    /** For size and position. */
     class?: Class;
   }>,
 ) {

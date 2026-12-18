@@ -6,35 +6,4 @@ export default {
   summary:
     "Use it as a card for a group of content on the page, or as an overlay above it, e.g. a popover. A card in a card drops its own border and background. For files, or anything that could have more than one tab, use a Frame, whose header is drawn the same.",
   imports: 'import { Surface } from "@dragonwocky/float";',
-  props: [
-    {
-      name: "variant",
-      type: '"overlay" | "inverse"',
-      description:
-        "`overlay`: above the page, as a dialog, menu or tooltip is. `inverse`: in the other colour scheme, e.g. dark on a light page, with everything in it drawn to match.",
-    },
-    {
-      name: "pad",
-      type: '"none" | "tight" | "normal" | "loose"',
-      default: '"none"',
-      description: "Its padding, which the inner radius is worked out from.",
-    },
-    {
-      name: "title",
-      type: "string",
-      description:
-        "A header above what's in it, ruled off, e.g. to frame a demo; `pad` then pads what's below it.",
-    },
-    {
-      name: "description",
-      type: "JSX.Element",
-      description: "A muted note beside the `title`.",
-    },
-    {
-      name: "actions",
-      type: "JSX.Element",
-      description: "At the end of the `title`'s header, e.g. small Buttons for what's in it.",
-    },
-    { name: "class", type: "Class", description: "For size and position only." },
-  ],
 } satisfies Doc;

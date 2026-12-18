@@ -52,20 +52,40 @@ const nextSort = (now: Sort | undefined, by: string): Sort | undefined =>
 // section it's in, and its heading, say what it shows; a caption under it says more, e.g. a count
 export default function Table<T>(
   props: ParentProps<{
+    /** A TableEmpty, shown when there are no rows; without one, it says there's nothing to show. */
+    children?: JSX.Element;
+    /**
+     * `{ label, key?, cell(row), header?, class?, align?, heading?, footer?, sort? }`; `key` names
+     * it in a `Sort` in place of its label, `header` makes a column name its rows, `class` is on
+     * its cells, `align: "end"` lines it up on the right, e.g. for amounts, `heading` is drawn in
+     * place of its label, e.g. a Checkbox that selects every row, `footer` is its cell in a row
+     * under the rest, e.g. a total, and `sort(a, b)` makes its heading a button that sorts the rows
+     * by it: ascending, descending, then back to their own order. `sort: true` makes it a button
+     * for `setSort` to sort by.
+     */
     columns: Column<T>[];
+    /** The data. */
     rows: T[];
-    // pads short, non-empty tables with inert rows, e.g. to keep a page size steady
+    /** Pads short, non-empty tables with inert rows, e.g. to keep a page size steady. */
     minRows?: number;
-    // under it, e.g. "4 of 46 users", and read with it
+    /** Under it, and read with it, e.g. "4 of 46 users". */
     caption?: string;
-    // where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
-    // cell (or its first), which covers the row; buttons and links in its other cells sit above it
+    /**
+     * Where a row links to: the whole row is clickable, as a List's Row is, by a link in its header
+     * cell (or its first), which covers the row; buttons and links in its other cells sit above it.
+     */
     href?: (row: T) => string;
-    // instead, what clicking a row does, by a button in the same place
+    /** Instead, what clicking a row does, by a button in the same place. */
     onClick?: (row: T) => void;
-    // given, the rows are sorted by whoever gives them, e.g. a server sorting all of its pages
+    /**
+     * `{ by, dir }`: the column's key or label, and 1 or -1, so hiding columns doesn't move it.
+     * Given, the rows come sorted, e.g. by a server sorting every page, and the headings only say
+     * which way.
+     */
     sort?: Sort;
+    /** Called with the sort a heading's pressed for, or undefined to show the rows as given. */
     setSort?: (sort: Sort | undefined) => void;
+    /** e.g. a max height, so the header sticks. */
     class?: Class;
   }>,
 ) {
@@ -267,7 +287,13 @@ const Columns = createContext<() => number>(() => 1);
 
 // in place of its rows when there are none, as a ListEmpty is, e.g. why, and a Button that adds
 // the first
-function TableEmpty(props: ParentProps) {
+function TableEmpty(props: {
+  /**
+   * Why it's empty.
+   * @default "Nothing to show."
+   */
+  children?: JSX.Element;
+}) {
   const words = useLocale(),
     columns = useContext(Columns);
   return (

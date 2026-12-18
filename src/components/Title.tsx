@@ -19,11 +19,15 @@ const site = document.title,
 // the top of every page: its heading, under the pages it's in, with its actions on the right
 export default function Title(
   props: ParentProps<{
+    /** The page's actions, side by side on the right. */
+    children?: JSX.Element;
+    /** The page's name. */
     title: string;
-    // the pages it's under, outermost first
+    /** The pages it's under, outermost first, linked before it as breadcrumbs. */
     parents?: Crumb[];
-    // what the page is for, in a sentence or two, under its heading
+    /** What the page is for, in a sentence or two, under its heading. */
     description?: JSX.Element;
+    /** For position. */
     class?: Class;
   }>,
 ) {

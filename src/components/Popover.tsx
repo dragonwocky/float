@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createUniqueId,
@@ -102,7 +103,10 @@ const usePopover = (part: string) => {
 
 // its PopoverTrigger and PopoverContent, its children: anything, e.g. filters or a short form,
 // opened beside a Button
-export default function Popover(props: ParentProps) {
+export default function Popover(props: {
+  /** Its PopoverTrigger, then its PopoverContent. */
+  children?: JSX.Element;
+}) {
   let $trigger: HTMLElement | undefined;
   return (
     <PopoverContext
@@ -140,9 +144,11 @@ function PopoverTrigger(props: ComponentProps<typeof Button>) {
 // what a Popover opens, after its PopoverTrigger, so it's read next
 function PopoverContent(
   props: ParentProps<{
-    // names it, for screen readers
+    /** What it opens, e.g. a few filters or a short form. */
+    children?: JSX.Element;
+    /** Names it, for screen readers. */
     label: string;
-    // its size, e.g. w-72; it's padded 16px
+    /** Its size, e.g. `w-72`. */
     class?: Class;
   }>,
 ) {

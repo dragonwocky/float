@@ -1,6 +1,7 @@
 import { AddIcon } from "@solar-icons/solid-v2/bold/add";
-import { MaximizeIcon } from "@solar-icons/solid-v2/bold/maximize";
 import { MinusIcon } from "@solar-icons/solid-v2/bold/minus";
+import { FullScreenIcon } from "@solar-icons/solid-v2/linear/full-screen";
+import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createEffect,
@@ -79,12 +80,17 @@ const drag = (on: { start?: () => void; move: (by: Point) => void; end?: () => v
 // spreads items out over a surface that scrolls both ways, or is dragged with a mouse
 export default function Canvas(
   props: ParentProps<{
+    /** CanvasLayers, one for each box, by `id`. */
+    children?: JSX.Element;
+    /** What it shows. */
     label: string;
-    // the size of each item shown
+    /** Each item's size, which it places without overlaps. */
     boxes: Box[];
-    // where items have been dragged to
+    /** Where items have been dragged to, to keep. */
     moved: Record<string, Point>;
+    /** Called when one is moved. */
     setMoved: (moved: Record<string, Point>) => void;
+    /** For size and position. */
     class?: Class;
   }>,
 ) {
@@ -373,7 +379,7 @@ export default function Canvas(
           onClick={() => fit(untrack(bounds))}
         >
           <Icon>
-            <MaximizeIcon />
+            <FullScreenIcon />
           </Icon>
         </Button>
       </ControlGroup>
@@ -390,7 +396,16 @@ const arrows: Record<string, Point> = {
 
 // dragged around the canvas by any part of it, or moved by the arrow keys while it, or anything
 // in it, is focused: a dot at a time, or four with shift
-function CanvasLayer(props: ParentProps<{ id: string; class?: Class }>) {
+function CanvasLayer(
+  props: ParentProps<{
+    /** What's on it. */
+    children?: JSX.Element;
+    /** Its box's `id`, in the Canvas's `boxes`. */
+    id: string;
+    /** Its look, e.g. a card. */
+    class?: Class;
+  }>,
+) {
   const { zoom, selected, grab, drop, z, at, limit, move } = useContext(Place),
     place = () => at(props.id),
     onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {

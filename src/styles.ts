@@ -7,15 +7,23 @@ import { relative } from "./router";
 import type { Class } from "./types";
 
 type ButtonProps<T extends Record<string, any> = {}> = ParentProps<
-  // a target of "_blank" opens it in a new tab, e.g. another app's page
   (
-    | { href: string; target?: "_blank" }
     | {
+        /** Makes it a link, to go somewhere rather than do something. */
+        href: string;
+        /** With an `href`, opens it in a new tab, e.g. another app's page. */
+        target?: "_blank";
+      }
+    | {
+        /** Its role in a form. Without an `href`. */
         type?: JSX.ButtonHTMLAttributes<HTMLButtonElement>["type"];
+        /** What it does. Without an `href`. */
         onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>;
+        /** Can't be pressed. Without an `href`. */
         disabled?: boolean;
       }
   ) & {
+    /** For size and position. */
     class?: Class;
   } & T
 >;

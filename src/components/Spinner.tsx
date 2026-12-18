@@ -8,9 +8,14 @@ import Icon from "./Icon";
 // an Icon that spins while something loads; slowed, not stopped, for reduced motion, so it still
 // reads as working
 export default function Spinner(props: {
-  // "" when text beside it says what's loading
+  /**
+   * What's loading, read out in its place. Give it `""` when text beside it already says.
+   * @default "Loading"
+   */
   label?: string;
+  /** Its colour, as Icon's; without one, it's the colour of the text around it. */
   tone?: keyof typeof textTones;
+  /** For position. */
   class?: Class;
 }) {
   const words = useLocale();

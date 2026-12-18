@@ -9,16 +9,29 @@ import ScrollArea from "./ScrollArea";
 // rather than being dragged larger
 export default function Textarea(
   props: FieldProps & {
+    /** An example value, shown while it's empty. */
     placeholder?: string;
-    // what's wrong with a value, checked with the browser's own checks, e.g. required
+    /**
+     * What's wrong with a value, or nothing. Checked with the browser's own checks, e.g. `required`
+     * or `minlength`, and shown once it's been left or its form submitted; `error` is shown over
+     * it.
+     */
     validate?: (value: string) => string | undefined;
+    /** The fewest characters it takes. */
     minlength?: number;
+    /** The most characters it takes. */
     maxlength?: number;
+    /** What's in it. */
     value?: string;
+    /** Called as it's typed into. */
     setValue?: (value: string) => void;
+    /** Submitted with its form. */
     name?: string;
+    /** Must be filled in; checked by the browser. */
     required?: boolean;
+    /** Fades it to half. */
     disabled?: boolean;
+    /** On its box, which scrolls past 24rem. */
     class?: Class;
   },
 ) {

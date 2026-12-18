@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
@@ -8,8 +9,11 @@ import { described, Notes, Optional, type FieldProps } from "./Field";
 export default function Fieldset(
   props: ParentProps<
     FieldProps & {
-      // all of its fields
+      /** Its fields, spaced with a Stack: `group` for fields, closer for checkboxes. */
+      children?: JSX.Element;
+      /** Disables all of its fields. */
       disabled?: boolean;
+      /** On its `<fieldset>`. */
       class?: Class;
     }
   >,

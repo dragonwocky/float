@@ -1,0 +1,5 @@
+// read from float's types by the docs' Vite plugin
+declare module "virtual:props" {
+  const props: Record<string, import("./docs").Prop[]>;
+  export default props;
+}

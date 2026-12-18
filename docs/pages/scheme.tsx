@@ -8,7 +8,7 @@ export default {
     "Use `getScheme()` and `setScheme()` to read or choose light, dark or system, e.g. from a settings page. Importing it applies the choice kept.",
   imports:
     'import { getScheme, keepScheme, scheme, setScheme, toggleScheme } from "@dragonwocky/float";',
-  props: [
+  exports: [
     {
       name: "scheme",
       type: '() => "light" | "dark" | "system"',

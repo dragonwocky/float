@@ -1,14 +1,25 @@
+import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
 import { textTones } from "../styles";
 import type { Class } from "../types";
 
 type TextProps = ParentProps<{
+  /** Phrasing content: text, `<strong>`, `<code>`, `<small>` and Link. */
+  children?: JSX.Element;
+  /** Its colour. Unset, it's the colour around it. */
   tone?: keyof typeof textTones;
-  // small for metadata, not content; large for what a page is for, under its title
+  /**
+   * 12px, for metadata such as timestamps and counts; 16px, for what a page is for, under its
+   * title.
+   */
   size?: "small" | "large";
-  // read out when it appears, e.g. an error after a failed save
+  /**
+   * Read out as it appears, by `role="alert"`: for an error shown after something fails, e.g. with
+   * `tone="danger"`.
+   */
   alert?: boolean;
+  /** Recommended for size and position only: its size and colour are what keep text consistent. */
   class?: Class;
 }>;
 

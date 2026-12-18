@@ -5,15 +5,32 @@ import Field, { type FieldProps } from "./Field";
 // beside its label
 export default function Slider(
   props: Omit<FieldProps, "optional"> & {
+    /** Its value. */
     value: number;
+    /** Called as it's dragged. */
     setValue?: (value: number) => void;
+    /**
+     * Its lowest value.
+     * @default 0
+     */
     min?: number;
+    /**
+     * Its highest value.
+     * @default 100
+     */
     max?: number;
+    /**
+     * What it moves by.
+     * @default 1
+     */
     step?: number;
-    // how its value is written, e.g. as a percentage
+    /** How its value is written, e.g. as "40%". */
     format?: (value: number) => string;
+    /** Submitted with its form. */
     name?: string;
+    /** Fades it to half. */
     disabled?: boolean;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

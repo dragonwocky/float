@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { onSettled, type ParentProps } from "solid-js";
 
 // for its history entries, which restoring the scroll goes by
@@ -76,8 +77,14 @@ const restoreScroll = (el: HTMLElement) => {
 // the page's main content, which scrolls on its own
 export default function Page(
   props: ParentProps<{
-    // what's in it fills it to its edges, unpadded, e.g. a map; reactive, so a route can set it
+    /** Routes, each starting with a Title. */
+    children?: JSX.Element;
+    /**
+     * Unpadded, so what's in it fills it to its edges, e.g. a map. Reactive, so one route can set
+     * it: `fill={route().pathname === "/map"}`.
+     */
     fill?: boolean;
+    /** For position only. */
     class?: Class;
   }>,
 ) {

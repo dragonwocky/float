@@ -14,7 +14,7 @@ import {
   Dot,
   Input,
 } from "@dragonwocky/float";
-import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
 import { RestartIcon } from "@solar-icons/solid-v2/linear/restart";
@@ -239,7 +239,7 @@ export default function Theming() {
                     each={[
                       { value: "light" as const, label: "Light", icon: () => <SunIcon /> },
                       { value: "dark" as const, label: "Dark", icon: () => <MoonIcon /> },
-                      { value: "system" as const, label: "System", icon: () => <MonitorIcon /> },
+                      { value: "system" as const, label: "System", icon: () => <DisplayIcon /> },
                     ]}
                   >
                     {(theme) => (

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
 import type { Class } from "../types";
@@ -6,9 +7,16 @@ import type { Class } from "../types";
 // only its outer corners are rounded
 export default function ControlGroup(
   props: ParentProps<{
+    /** Its Buttons, Menus, Inputs or Selects; give a field `hideLabel`. */
+    children?: JSX.Element;
+    /** What its controls are for, e.g. "Alignment", read out as the group's name. */
     label?: string;
-    // a row, or a column, e.g. a toolbar down a canvas's side
+    /**
+     * A row, or a column, e.g. a toolbar down a canvas's side.
+     * @default "horizontal"
+     */
     orientation?: "horizontal" | "vertical";
+    /** For position. */
     class?: Class;
   }>,
 ) {

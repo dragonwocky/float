@@ -18,19 +18,32 @@ const along = (el: HTMLElement, axis: Axis) =>
 // beside it
 export default function ScrollArea(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class" | "ref" | "onScroll"> & {
+    /** What scrolls. */
+    children?: JSX.Element;
+    /**
+     * Which way it scrolls.
+     * @default "vertical"
+     */
     orientation?: Orientation;
-    // "hover" shows the bars while it's hovered or scrolled; "always" keeps them
+    /**
+     * Whether its bars show only while it's hovered, focused or scrolled.
+     * @default "hover"
+     */
     show?: "hover" | "always";
-    // names it, and makes it a stop for Tab, for when nothing in it can take focus to scroll it
+    /**
+     * Names it, and makes it a stop for Tab, so it can be scrolled with keys when nothing in it can
+     * be focused.
+     */
     label?: string;
-    // its size, e.g. h-72, or max-h-72 to grow until then
+    /** Its size, e.g. `h-72`, or `max-h-72` to grow until then; and its edge. */
     class?: Class;
-    // what scrolls, e.g. snapping or scroll padding
+    /** On what scrolls, e.g. snapping or scroll padding. */
     viewport?: Class;
-    // around what's in it, e.g. its layout; at least as tall as the box
+    /** Around what's in it, at least as tall as it, e.g. its padding or layout. */
     content?: Class;
-    // what scrolls, to scroll it
+    /** What scrolls, to scroll it. Other attributes, e.g. `role` or `onScroll`, go on it too. */
     ref?: (el: HTMLDivElement) => void;
+    /** Called as what's in it scrolls. */
     onScroll?: (event: Event & { currentTarget: HTMLDivElement }) => void;
   },
 ) {

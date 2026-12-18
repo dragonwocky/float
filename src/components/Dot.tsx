@@ -15,9 +15,16 @@ const tones: Record<Tone, string> = {
 // without a label it's decorative, so pair it with visible text; with one, it's its tooltip.
 // with children, it marks them, on their bottom-right corner
 export default function Dot(props: {
+  /** Its colour. */
   tone: Tone;
+  /** What it means, when there's no text beside it. Shown on hover too. */
   label?: string;
+  /** For position. */
   class?: Class;
+  /**
+   * What it marks, e.g. an avatar: it sits on their bottom-right corner, ringed in `fl-raised`, and
+   * hovering any of them shows its label.
+   */
   children?: JSX.Element;
 }) {
   const tip = createUniqueId();

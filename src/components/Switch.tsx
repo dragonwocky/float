@@ -9,10 +9,15 @@ import { Beside, described, Optional, type FieldProps } from "./Field";
 export default function Switch(
   // its hint is under its label, as a Checkbox's is
   props: FieldProps & {
+    /** Whether it's on. */
     checked: boolean;
+    /** Called when it's switched. */
     setChecked?: (checked: boolean) => void;
+    /** Fades it to half, with its label. */
     disabled?: boolean;
+    /** The name submitted with a form. */
     name?: string;
+    /** On its label. */
     class?: Class;
   },
 ) {

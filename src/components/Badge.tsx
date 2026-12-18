@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { dynamic } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
@@ -6,7 +7,18 @@ import type { Class } from "../types";
 import Dot, { type Tone } from "./Dot";
 
 // a short label for an item's state or kind; with an href, a link, e.g. to what it labels
-export default function Badge(props: ParentProps<{ tone?: Tone; href?: string; class?: Class }>) {
+export default function Badge(
+  props: ParentProps<{
+    /** A word or two. */
+    children?: JSX.Element;
+    /** Adds a dot in that colour. */
+    tone?: Tone;
+    /** Makes it a link, e.g. to a list of everything with that label. */
+    href?: string;
+    /** For position. */
+    class?: Class;
+  }>,
+) {
   const Badge = dynamic(() => (props.href ? "a" : "span"));
   return (
     <Badge

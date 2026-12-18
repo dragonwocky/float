@@ -94,6 +94,9 @@
   --fl-inset: --spacing(4);
   --fl-list-pad: --spacing(1.75);
   --fl-option-pad: --spacing(3);
+  /* the grain of the app's background, behind its Sidebar and Page: dark and light specks,
+     faint enough in either scheme to be felt rather than seen; none to turn it off */
+  --fl-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' result='n'/><feColorMatrix in='n' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0 0 0 -0.075' result='b'/><feColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.15 0 0 0 0.075' result='w'/><feMerge><feMergeNode in='b'/><feMergeNode in='w'/></feMerge></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   /* a Solar icon's font size, so an em-sized one is its text's, not 24px */
   --solar-size: 1em;
 }
@@ -203,6 +206,13 @@
   }
   :where(:not(pre) > code) {
     font-size: 0.9em;
+  }
+  /* on a fill, as a Kbd is, to stand apart from the text; not a code block's lines */
+  :where(code:not(pre > *, [data-code] *)) {
+    padding-inline: 0.3em;
+    border-radius: var(--radius-sm);
+    background: var(--fl-hover);
+    box-decoration-break: clone;
   }
 
   :focus-visible {

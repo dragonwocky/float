@@ -23,10 +23,11 @@ import ScrollArea from "./ScrollArea";
 export default function Code(
   props: CodeProps
     & TabProps & {
+      /** The code. */
       value: string;
-      // when given, a button toggles an inline diff against this earlier version
+      /** An earlier version, compared inline when its action is pressed. */
       diff?: string;
-      // when it's alone
+      /** For size and position. */
       class?: Class;
     },
 ) {

@@ -6,8 +6,19 @@ import Stack from "./Stack";
 
 export default function Form(
   props: ParentProps<{
+    /** Its fields. */
+    children?: JSX.Element;
+    /**
+     * Its buttons: a submit Button, and any others with `type="button"`, or `"reset"`, which clears
+     * it and closes the Dialog or Modal it's in, e.g. to cancel.
+     */
     actions?: JSX.Element;
+    /**
+     * Saves it. Returns, or resolves to, something truthy when it's done, which closes the Dialog
+     * or Modal it's in and resets it.
+     */
     onSubmit?: (event: SubmitEvent) => unknown;
+    /** On its `<form>`. */
     class?: Class;
   }>,
 ) {

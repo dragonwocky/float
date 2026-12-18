@@ -21,11 +21,19 @@ import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
 type CodeFieldProps = CodeProps & {
+  /** Its code; unset, it keeps what's typed itself. */
   value?: string;
+  /** Called with it as it's edited. */
   setValue?: (value: string) => void;
-  // the current version, e.g. the one saved, which value is merged into as incoming: each change
-  // between them is shown in the text, between git's conflict markers, to keep one side of
+  /**
+   * The current version, e.g. the one saved, which `value` is merged into as incoming: each change
+   * between them is shown in the text, between git's conflict markers, the current side above and
+   * the incoming below, with Keep current and Keep incoming on their markers; the value is given
+   * each change once all are resolved, and its form can't be submitted until they are. Without it,
+   * conflict markers are text like any other.
+   */
   merge?: string;
+  /** Shown while it's empty. */
   placeholder?: string;
 };
 

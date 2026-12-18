@@ -12,20 +12,28 @@ import ScrollArea from "./ScrollArea";
 // enter or a comma, or picked from suggestions that match what's typed
 export default function TagInput(
   props: FieldProps & {
+    /** The tags. */
     values: string[];
+    /** Called as tags are added or removed. */
     setValues: (values: string[]) => void;
-    // listed under it, filtered by what's typed
+    /** Listed under it as it's focused, filtered by what's typed. */
     suggestions?: string[];
-    // whether a suggestion matches what's typed: by default, if it contains it, ignoring case
+    /**
+     * Whether a suggestion matches what's typed, e.g. a fuzzy match.
+     * @default contains, ignoring case
+     */
     match?: (query: string, suggestion: string) => boolean;
-    // only suggestions can be added, rather than anything typed
+    /** Only suggestions can be added, rather than anything typed. */
     strict?: boolean;
-    // one tag, which another replaces, rather than any number
+    /** One tag, which adding another replaces, rather than any number. */
     single?: boolean;
+    /** Fades it to half, and hides its tags' remove buttons. */
     disabled?: boolean;
+    /** Shown until there's a tag. */
     placeholder?: string;
-    // submitted with a form once for each value
+    /** Submitted with a form once for each tag. */
     name?: string;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

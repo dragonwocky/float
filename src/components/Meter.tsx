@@ -25,16 +25,27 @@ const fillOf = (props: {
 // read, not filled in, so without an error or optional
 export default function Meter(
   props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
+    /** The measure. */
     value: number;
+    /**
+     * Its lowest value.
+     * @default 0
+     */
     min?: number;
+    /**
+     * Its highest value.
+     * @default 100
+     */
     max?: number;
-    // where it turns from good to bad, as a native meter's: below low and above high are each
-    // a range, and optimum, the middle otherwise, says which is best
+    /** Where its low range ends; below it is one range, up to `high` another. */
     low?: number;
+    /** Where its high range starts. */
     high?: number;
+    /** A value in its best range, e.g. `0` when less is better; the middle otherwise. */
     optimum?: number;
-    // how its value is written; a percentage otherwise
+    /** How its value is written, e.g. "38 of 64 GB"; a percentage otherwise. */
     format?: (value: number) => string;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

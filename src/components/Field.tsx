@@ -11,13 +11,19 @@ type Control = { id?: string; "aria-describedby"?: string; "aria-invalid"?: "tru
 // what every field takes for its label, hint and error, and spreads onto Field, so a new one is
 // added here alone
 type FieldProps = {
+  /** What the control is for. */
   label: string;
-  // for a field whose purpose is clear from where it sits
+  /** For screen readers only. */
   hideLabel?: boolean;
-  // says it can be left empty, after the label
+  /**
+   * Says it can be left empty, with "Optional" after the label; mark the fewer of required and
+   * optional fields.
+   * @default false
+   */
   optional?: boolean;
-  // how to fill it in, under it, kept with an error
+  /** How to fill it in. */
   hint?: string;
+  /** What's wrong with it and how to fix it. */
   error?: string;
 };
 
@@ -25,11 +31,16 @@ type FieldProps = {
 // the other fields are drawn in one; use it for a control of your own
 export default function Field(
   props: FieldProps & {
-    // its control's, for one that's tied to it elsewhere too, e.g. a Select's; unique, unless given
+    /**
+     * Its control's, for one that's tied to it elsewhere too, e.g. a Select's; unique, unless
+     * given.
+     */
     id?: string;
-    // at the end of the label's line, e.g. a Slider's value
+    /** At the end of the label's line, e.g. a value or a count. */
     aside?: JSX.Element;
+    /** On its wrapper. */
     class?: Class;
+    /** The control, given `{ id, aria-describedby, aria-invalid }` to spread onto it. */
     children: (control: Control) => JSX.Element;
   },
 ) {

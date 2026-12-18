@@ -27,9 +27,12 @@ import type { Class } from "./types";
 
 // what each child takes
 type TabProps = {
-  // shown above it, inside the border, on a tab when there's more than one
+  /**
+   * Above it, inside the border, e.g. `compose.yaml`; with others in a Frame or an Editor, on its
+   * tab, so each needs one.
+   */
   name?: string;
-  // before its name on its tab, e.g. its tool's logo
+  /** Before its name on its tab, e.g. its tool's logo. */
   icon?: JSX.Element;
 };
 
@@ -65,12 +68,13 @@ const misplaced =
   };
 
 type TabbedProps = {
-  // the name of the one shown; unset, it's kept here, from the first
+  /** The `name` of the one shown; unset, it keeps that itself, from the first. */
   tab?: string;
+  /** Called with the one whose tab is pressed. */
   setTab?: (name: string) => void;
-  // at the end of its header, beside the copy button, as on a titled Surface
+  /** Small Buttons at the end of its header, beside the copy button, as on a Frame. */
   actions?: JSX.Element;
-  // a bar under it, e.g. a field and a save button
+  /** A bar under it, e.g. a field and a button to save what's in it. */
   footer?: JSX.Element;
 };
 

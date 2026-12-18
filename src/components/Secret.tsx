@@ -6,13 +6,18 @@ import type { Class } from "../types";
 // a value kept out of sight, e.g. an api key, read rather than edited: dots until it's revealed
 // with its button. kept to a line, so revealing it moves nothing around it
 export default function Secret(props: {
-  // what it is, naming its button
+  /** What it is, naming its button, e.g. "Stripe key". */
   label: string;
+  /** What it hides. */
   value: string;
-  // shown, e.g. by a button that reveals every one; with setRevealed, its own button sets it
-  // too, and without, it has none
+  /**
+   * Shown, e.g. by a button that reveals every one. Without `setRevealed`, it has no button of its
+   * own; leave it undefined for its button to decide.
+   */
   revealed?: boolean;
+  /** Called when its button is pressed. */
   setRevealed?: (revealed: boolean) => void;
+  /** For size and position. */
   class?: Class;
 }) {
   const reveal = createReveal(props);

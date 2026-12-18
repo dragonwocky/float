@@ -87,31 +87,56 @@ const optionIcon =
 // button and listbox where it can't be styled, to look and work the same
 export default function Select(
   props: FieldProps & {
-    // icon, before its label, is any icon or a small image, e.g. a flag
+    /**
+     * What can be chosen. `icon` returns an icon, or a small `<img>`, e.g. a flag, shown before the
+     * label, and in the button once it's chosen. `group` lists it under that heading, with the rest
+     * of its group, in the order each group first appears.
+     */
     options: Option[];
+    /** The chosen option, for picking one. */
     value?: string;
+    /** Called when one is chosen. */
     setValue?: (value: string) => void;
-    // given instead, for choosing any number of options
+    /** Given instead of `value`, for picking any number of options. */
     values?: string[];
+    /** Called as they're picked. */
     setValues?: (values: string[]) => void;
-    // what clearing a multi-select restores: none for forms, all for filters
+    /**
+     * What the clear button restores in a multi-select; use "all" for filters.
+     * @default "none"
+     */
     clearTo?: "all" | "none";
-    // in place of the field, e.g. a sidebar item: drawn by itself, hovered with group-hover, as
-    // the select is the group
+    /**
+     * Drawn in place of the field, e.g. a sidebar item, styled by you; hover it with
+     * `group-hover:`, as the select is the group.
+     */
     trigger?: (selected: Option | undefined) => JSX.Element;
-    // where its options open; below by default, each flipped where there's no room
+    /**
+     * Opens its options above it, e.g. at the foot of a sidebar; below by default. Either flips
+     * where there's no room.
+     */
     side?: "above";
+    /** Keyboard shortcuts that open or change the select. */
     "aria-keyshortcuts"?: string;
-    // shown, disabled, when there's nothing to choose, as a Table's empty
+    /**
+     * Shown, disabled, when there are no options.
+     * @default "Nothing to show."
+     */
     empty?: string;
-    // whether an option's label matches what's typed: by default, if it contains it, ignoring case
+    /**
+     * Whether a option's label matches what's typed, e.g. a fuzzy match.
+     * @default contains, ignoring case
+     */
     match?: (query: string, label: string) => boolean;
-    // shown until something is chosen, rather than defaulting to the first option
+    /** Shown until one is chosen, rather than choosing the first. */
     placeholder?: string;
-    // before its label, e.g. a filter icon that says what it picks
+    /** Before its label, e.g. a filter icon that says what it picks. */
     icon?: () => JSX.Element;
+    /** Fades it to half. It's disabled when there are no options, too. */
     disabled?: boolean;
+    /** The name submitted with a form. */
     name?: string;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

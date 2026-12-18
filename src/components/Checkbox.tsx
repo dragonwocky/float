@@ -12,12 +12,20 @@ import { Beside, described, Optional, type FieldProps } from "./Field";
 export default function Checkbox(
   // its hint is under its label, as an option's description is in Radios
   props: FieldProps & {
+    /** Whether it's checked. */
     checked: boolean;
-    // half-ticked: filled with a dash, e.g. selecting all when only some are
+    /**
+     * Half-ticked: filled, with a dash, e.g. a checkbox that selects all when only some are.
+     * Clicking it checks it.
+     */
     mixed?: boolean;
+    /** Called when it's toggled. */
     setChecked?: (checked: boolean) => void;
+    /** Fades it to half, with its label. */
     disabled?: boolean;
+    /** The name submitted with a form. */
     name?: string;
+    /** On its label. */
     class?: Class;
   },
 ) {

@@ -16,25 +16,48 @@ const pressed = (event: KeyboardEvent, keys: string[]) =>
 
 export default function Modal(
   props: ParentProps<{
+    /** What it shows. */
+    children?: JSX.Element;
+    /** Whether it's shown. */
     open: boolean;
-    // what screen readers announce it as
+    /** What it's announced as, e.g. "Keyboard shortcuts". */
     label: string;
-    // in place of label, the id of what names it, e.g. a Dialog's title, and of what describes it
+    /** The id of what in it names it, e.g. its heading, read in place of `label`. */
     labelledBy?: string;
+    /** The id of what in it describes it, e.g. a paragraph under its heading. */
     describedBy?: string;
-    // one that asks for a choice before going on, e.g. a confirmation that can't be dismissed
+    /**
+     * For one that asks for a choice before going on, e.g. a confirmation that can't be dismissed.
+     */
     role?: "alertdialog";
-    // called as it's closed: by Escape, a click outside, its close button or a form in it
+    /**
+     * Called on Escape, a click outside, or a form in it closing it. Set `open` to false here, or
+     * give `setOpen`.
+     */
     onClose?: JSX.EventHandler<HTMLDialogElement, Event>;
-    // called with false as it's closed, and to open or close it by its shortcut
+    /**
+     * Called with false as it's closed, in place of `onClose`, and as its `shortcut` opens or
+     * closes it.
+     */
     setOpen?: (open: boolean) => void;
-    // opens or closes it from anywhere in the app, as Kbd shows the keys, e.g. [mod, "K"]
+    /**
+     * Opens or closes it from anywhere in the app, with `setOpen`, as Kbd shows the keys, e.g.
+     * `[mod, "K"]` for the app's search, a Palette, which it focuses as it opens and closes once
+     * one's run. Show it on what opens it too, e.g. a Search item in the Sidebar.
+     */
     shortcut?: string[];
-    // false, it's closed only by what's in it: not by a click outside, or Escape
+    /**
+     * False, it's closed only by what's in it, e.g. a form's actions: not by a click outside, or
+     * Escape.
+     * @default true
+     */
     dismissable?: boolean;
-    // its panel's, as a Surface's; none, for what pads itself, e.g. a Dialog
+    /**
+     * Its panel's padding, as a Surface's; none, for what pads itself.
+     * @default "none"
+     */
     pad?: keyof typeof pads;
-    // on its panel, which is as big as what's in it: e.g. a width
+    /** On its panel, e.g. a width. */
     class?: Class;
   }>,
 ) {

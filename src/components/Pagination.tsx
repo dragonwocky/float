@@ -11,14 +11,25 @@ import Icon from "./Icon";
 
 // moves between the pages of a table or list, numbered from 1; nothing while there's only one
 export default function Pagination(props: {
-  // names what it pages through, e.g. "Activity pages"
+  /** Names what it pages through, e.g. "Activity pages". */
   label: string;
+  /** The page shown, from 1. */
   page: number;
+  /** How many there are. */
   pages: number;
+  /** Called with the page to show. */
   setPage: (page: number) => void;
-  // its arrows' labels, e.g. "Newer changes"
+  /**
+   * The back arrow's label, e.g. "Newer changes".
+   * @default "Previous page"
+   */
   previous?: string;
+  /**
+   * The forward arrow's label, e.g. "Older changes".
+   * @default "Next page"
+   */
   next?: string;
+  /** For position. */
   class?: Class;
 }) {
   const words = useLocale(),

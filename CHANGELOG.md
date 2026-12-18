@@ -52,6 +52,8 @@
 
 ### Added
 
+- Every component's props have doc comments, shown by editors as they're typed, with `@default` where there is one. The docs' props tables are read from them, so they're always what the types say.
+- Shell: a fine grain on the app's background, behind its Sidebar and Page, and on a Sidebar opened over a narrow window, from `--fl-grain`; set it to `none` to turn it off.
 - Modal: `shortcut`, which opens or closes it from anywhere in the app, any number of Modals each with their own, e.g. a Palette for the app's search or a form to add an issue, and `setOpen`, called with false as it's closed, in place of `onClose`, which is now optional.
 - `splitDiff(patch)`: a unified diff with full context, e.g. git's, as each file's `current` and `incoming`, for a Code's `diff` or a CodeEditor's `merge`; `splitMerge(merged)`: a file with git's conflict markers as its two versions.
 - TableEditor: `sort` and `setSort`, as a Table's, for the app to sort its rows, e.g. on a server; a column's `key` names it in a `Sort`, and `sort: true` makes its heading a button for `setSort`. Given them, the rows are in the app's order, so they can still be moved by hand, which clears the sort.
@@ -123,6 +125,7 @@
 
 ### Changed
 
+- Canvas: zoom to fit shows corners framing what's on the canvas, rather than arrows, which read as full screen.
 - Theming: `--fl-base` follows `--fl-accent` unless it's set, so an app sets its accent alone and the neutrals are tinted to match, as faintly as Tailwind's own greys. Set `--fl-base` for greys of another hue. float's own neutrals are tinted green, its accent's hue, rather than blue.
 - Surface: a `title`'s header is drawn as a Frame's is, on the header fill, 44px tall and inset 16px rather than 24px, with its `actions` centred in it.
 - TableEditor, ListEditor: a Select or a DateInput in a row is drawn bare, as an Input is, the row drawing its focus and error. A ListEditor's row is hovered as a whole, its handle too, when it opens something.

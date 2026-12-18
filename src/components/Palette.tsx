@@ -39,13 +39,26 @@ type PaletteItem = {
 // in a Modal, e.g. one opened by a shortcut, which it closes once one's run
 export default function Palette(
   props: ParentProps<{
-    // those to show for what's typed
+    /** A PaletteEmpty, shown when nothing matches; without one, it says there are no results. */
+    children?: JSX.Element;
+    /**
+     * What to show for what's typed: `{ group, label, icon, href?, run?, shortcut? }`. Rank them
+     * with psyche's `rank`.
+     */
     search: (query: string) => PaletteItem[];
-    // names its field
+    /**
+     * Names its field and list, for screen readers.
+     * @default "Search commands"
+     */
     label?: string;
+    /**
+     * Shown in its field while it's empty.
+     * @default "Type a command or search..."
+     */
     placeholder?: string;
-    // compact: in the order found, each row ending in its group, rather than under headings
+    /** In the order found, each row ending in its group, rather than in sections under headings. */
     variant?: "compact";
+    /** For size and position. */
     class?: Class;
   }>,
 ) {
@@ -197,7 +210,13 @@ export default function Palette(
 }
 
 // shown when nothing matches what's typed, as a ListEmpty is, e.g. a link to ask for what's missing
-function PaletteEmpty(props: ParentProps) {
+function PaletteEmpty(props: {
+  /**
+   * Why nothing matches.
+   * @default "No results."
+   */
+  children?: JSX.Element;
+}) {
   const words = useLocale();
   return (
     <div role="status" class={emptyClass}>

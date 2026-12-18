@@ -28,17 +28,33 @@ type Gap = keyof typeof vertical;
 // lays out its children down, or across, spaced by how closely they're related
 export default function Stack(
   props: ParentProps<{
+    /**
+     * Down or across.
+     * @default "vertical"
+     */
     orientation?: "vertical" | "horizontal";
+    /**
+     * How closely what's in it is related.
+     * @default "default"
+     */
     gap?: Gap;
-    // across its orientation; horizontal stacks centre by default
+    /** Alignment across it. A horizontal stack's is `center` unless set. */
     align?: keyof typeof aligns;
-    // along a horizontal stack
+    /** Horizontal only: pushes things apart, or to the end. */
     justify?: "between" | "end";
-    // false keeps a horizontal stack on one line, shrinking what can shrink
+    /**
+     * Horizontal only: `false` keeps it on one line, shrinking what can shrink, e.g. a table cell's
+     * details.
+     * @default true
+     */
     wrap?: boolean;
-    // a horizontal stack runs down instead when its container is narrower than 24rem
+    /**
+     * Horizontal only: runs down instead, its children stretched, when its container is narrower
+     * than 24rem; without it, it stays across. For side-by-side fields or cards that shouldn't sit
+     * side by side when squeezed. Containers are Page, Dialog and anything with `@container`.
+     */
     responsive?: boolean;
-    // recommended for size and position only
+    /** Recommended for size and position only. */
     class?: Class;
   }>,
 ) {

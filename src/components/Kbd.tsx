@@ -34,7 +34,14 @@ const icons: Record<
   "⌃": { icon: () => <AltArrowUpIcon aria-hidden="true" class="size-3" />, label: "control" },
 };
 
-export default function Kbd(props: ParentProps<{ class?: Class }>) {
+export default function Kbd(
+  props: ParentProps<{
+    /** The key, e.g. "K" or "⌘". */
+    children?: JSX.Element;
+    /** For position. */
+    class?: Class;
+  }>,
+) {
   const words = useLocale();
   const symbol = () => (typeof props.children === "string" ? icons[props.children] : undefined);
   return (
@@ -62,7 +69,12 @@ export default function Kbd(props: ParentProps<{ class?: Class }>) {
 
 // a shortcut's keys, side by side, e.g. [mod, "K"]: as a Button, Palette, Shortcut and Tooltip
 // show them
-function KbdGroup(props: { keys: string[]; class?: Class }) {
+function KbdGroup(props: {
+  /** Each key, as Kbd writes it, e.g. `[mod, "K"]`. */
+  keys: string[];
+  /** For position. */
+  class?: Class;
+}) {
   return (
     <span class={["inline-flex gap-1", props.class]}>
       <For each={props.keys}>{(key) => <Kbd>{key}</Kbd>}</For>

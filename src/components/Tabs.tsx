@@ -19,14 +19,30 @@ type Tab = {
 };
 
 export default function Tabs(props: {
+  /** What the tabs are views of. */
   label: string;
+  /**
+   * Each tab: an id unique among them, its label, an icon before it, whether it can't be chosen,
+   * its panel's content, and what shows while that loads.
+   */
   tabs: Tab[];
-  // the chosen tab's id: the app's with either given, e.g. kept in the address with param and
-  // setParam, or its own, the first that can be chosen at first
+  /**
+   * The chosen tab's id; the app's, given this or `setTab`. Unset, or one that can't be chosen,
+   * opens the first that can.
+   */
   tab?: string;
+  /**
+   * Called with a tab's id as it's chosen, e.g. `(id) => setParam("tab", id)` to keep it in the
+   * address.
+   */
   setTab?: (id: string) => void;
-  // a row above the panel, or a column beside it, e.g. for many tabs in settings
+  /**
+   * A row above the panel, or a column beside it, e.g. for a settings page's many tabs, moved
+   * through with the up and down arrow keys.
+   * @default "horizontal"
+   */
   orientation?: "horizontal" | "vertical";
+  /** For size and position. */
   class?: Class;
 }) {
   let $list: HTMLDivElement | undefined;

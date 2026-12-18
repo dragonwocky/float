@@ -15,16 +15,25 @@ import Stack from "./Stack";
 // a month's days, to pick one, or a range with setFrom and setTo; one Tab stop, moved through
 // with the keys the ARIA grid pattern uses
 export default function Calendar(props: {
+  /** What's being picked, for screen readers. */
   label?: string;
+  /** The day picked, as YYYY-MM-DD. */
   value?: string;
+  /** Called with the day pressed. */
   setValue?: (value: string) => void;
+  /** The range's first day, as YYYY-MM-DD. */
   from?: string;
+  /** The range's last day, as YYYY-MM-DD. */
   to?: string;
+  /** Given, it picks a range: called with the first day pressed. */
   setFrom?: (from: string | undefined) => void;
+  /** Called with the second day pressed, or undefined as a new range starts. */
   setTo?: (to: string | undefined) => void;
-  // the first and last days that can be picked, as YYYY-MM-DD; those outside are disabled
+  /** The first day that can be picked, as YYYY-MM-DD; days before it are disabled. */
   min?: string;
+  /** The last day that can be picked, as YYYY-MM-DD; days after it are disabled. */
   max?: string;
+  /** For size and position; it's 256px wide. */
   class?: Class;
 }) {
   const words = useLocale(),

@@ -9,20 +9,32 @@ import Input from "./Input";
 // button, or focused to edit it
 export default function SecretInput(
   props: FieldProps & {
+    /** As on Input, shown while it's empty. */
     placeholder?: string;
+    /** As on Input. */
     validate?: (value: string) => string | undefined;
+    /** What's in it. */
     value?: string;
-    // without it, it keeps what's typed itself, as an Input does
+    /** Called as it's typed into. Without it, it keeps what's typed itself. */
     setValue?: (value: string) => void;
-    // shown, e.g. by a button that reveals every one; with setRevealed, its own button sets it
-    // too, and without, it has none, e.g. false for a value shown only while it's focused
+    /**
+     * Shown, e.g. by a button that reveals every one. Without `setRevealed`, it has no button of
+     * its own; leave it undefined for its button to decide.
+     */
     revealed?: boolean;
+    /** Called when its button is pressed. */
     setRevealed?: (revealed: boolean) => void;
+    /** Submits the value with its form, even while it's hidden. */
     name?: string;
+    /** Must be filled in; checked by the browser. */
     required?: boolean;
+    /** Fades it to half. */
     disabled?: boolean;
+    /** The fewest characters it takes. */
     minlength?: number;
+    /** The most characters it takes. */
     maxlength?: number;
+    /** On the box around the field and its button. */
     class?: Class;
   },
 ) {

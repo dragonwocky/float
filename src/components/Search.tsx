@@ -8,10 +8,15 @@ import Input from "./Input";
 
 // a search landmark, focused by pressing /
 export default function Search(props: {
+  /** What's searched, e.g. "Search projects", read by screen readers. */
   label: string;
+  /** Shown when it's empty. */
   placeholder?: string;
+  /** On the `<input>`. */
   class?: Class;
+  /** What's typed. */
   value?: string;
+  /** Called as it's typed into, to filter as you go. */
   setValue?: (value: string) => void;
 }) {
   const words = useLocale();

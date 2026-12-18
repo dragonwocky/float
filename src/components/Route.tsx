@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createMemo,
@@ -13,7 +14,14 @@ import { route } from "../router";
 const [patterns, setPatterns] = createSignal<URLPattern[]>([]),
   Parameters = createContext<Accessor<Record<string, string | undefined> | undefined>>();
 
-export default function Route(props: ParentProps<{ pattern: URLPatternInput | "*" }>) {
+export default function Route(
+  props: ParentProps<{
+    /** The page. `useContext(Parameters)` reads the pattern's groups. */
+    children?: JSX.Element;
+    /** e.g. `{ pathname: "/projects/:id" }`; `*` matches when no other route does. */
+    pattern: URLPatternInput | "*";
+  }>,
+) {
   if (props.pattern === "*") {
     const fallback = createMemo(() => patterns().every((pattern) => !pattern.test(route())));
     return <Show when={fallback()}>{props.children}</Show>;

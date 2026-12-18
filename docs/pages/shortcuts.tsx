@@ -8,7 +8,7 @@ export default {
   summary:
     "Use it to add shortcuts of your own without clashing with float's. Show each with Kbd, using `mod` for ⌘ or Ctrl, and leave keys typed into fields alone, as Search does with /.",
   imports: 'import { ctrl, isShortcut, mod } from "@dragonwocky/float";',
-  props: [
+  exports: [
     {
       name: "mod",
       type: '"⌘" | "Ctrl"',

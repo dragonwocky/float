@@ -8,7 +8,7 @@ export default {
     "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on it. Pages go by the path and Sections by the `#hash`; what's chosen in a page, e.g. a Tabs' tab, goes in a query parameter of its own with `param` and `setParam`, so any number sit side by side. Under Vite's `base`, write paths from the app's root: float adds the base to links, and takes it off `route()`.",
   imports:
     'import { navigate, param, redirect, route, relative, setParam } from "@dragonwocky/float";',
-  props: [
+  exports: [
     {
       name: "route",
       type: "() => URL",

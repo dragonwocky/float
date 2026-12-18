@@ -92,7 +92,10 @@ const toast = Object.assign(
 );
 
 // where toasts appear: render once, in the app's shell
-export default function Toaster(props: { class?: Class }) {
+export default function Toaster(props: {
+  /** On `<Toaster />`, its region, e.g. to move it. */
+  class?: Class;
+}) {
   const words = useLocale();
   let $region: HTMLDivElement | undefined;
   createEffect(

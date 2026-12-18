@@ -1,5 +1,6 @@
 import { ArrowDownIcon } from "@solar-icons/solid-v2/bold/arrow-down";
 import { ArrowUpIcon } from "@solar-icons/solid-v2/bold/arrow-up";
+import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, onSettled, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -55,12 +56,19 @@ const [seenSection, setSeenSection] = createSignal<string>(),
 // it as it's scrolled; its arrows go to the section before and after it
 export default function Section(
   props: ParentProps<{
+    /** What's in it. */
+    children?: JSX.Element;
+    /** Its heading, an `<h2>`, in sentence case. */
     title: string;
-    // to link to it with a #hash
+    /** To link to it with a `#hash`, from this page or another. */
     id?: string;
-    // as tall as what's in it, rather than at least as tall as the Page, and scrolled past
-    // freely, rather than snapped to
+    /**
+     * As tall as what's in it, rather than at least as tall as the Page, and scrolled past freely,
+     * rather than snapped to, e.g. for sections of any length one after another, as on this site.
+     * @default false
+     */
     natural?: boolean;
+    /** For position. */
     class?: Class;
   }>,
 ) {

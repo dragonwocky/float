@@ -6,44 +6,4 @@ export default {
   summary:
     "Use it for a choice of two to four short options that changes a view at once, e.g. a chart's period. Use Radios for more options or longer labels, and Tabs to switch between panels of content.",
   imports: 'import { Segmented, type SegmentedOption } from "@dragonwocky/float";',
-  props: [
-    { name: "label", type: "string", description: "What's being chosen." },
-    {
-      name: "options",
-      type: "SegmentedOption[]",
-      description: "`{ value, label, disabled? }`.",
-    },
-    { name: "value", type: "string", description: "The chosen option's value." },
-    {
-      name: "setValue",
-      type: "(value: string) => void",
-      description: "Called when another is chosen.",
-    },
-    {
-      name: "hideLabel",
-      type: "boolean",
-      description: "For screen readers only, when where it sits says what it is.",
-    },
-    {
-      name: "name",
-      type: "string",
-      description: "The name submitted with a form. Unique unless given.",
-    },
-    {
-      name: "hint",
-      type: "string",
-      description: "How to fill it in, under it, kept with an error.",
-    },
-    {
-      name: "error",
-      type: "string",
-      description: "What's wrong with it and how to fix it, under its hint.",
-    },
-    {
-      name: "disabled",
-      type: "boolean",
-      description: "Disables every option, fading each to half.",
-    },
-    { name: "class", type: "Class", description: "On its `<fieldset>`." },
-  ],
 } satisfies Doc;

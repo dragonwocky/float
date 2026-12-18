@@ -10,13 +10,17 @@ type RadioOption = { value: string; label: string; description?: string; disable
 // one of a few options, all in view
 export default function Radios(
   props: FieldProps & {
+    /** `{ value, label, description?, disabled? }`. */
     options: RadioOption[];
+    /** The chosen option's value. */
     value?: string;
+    /** Called when another is chosen. */
     setValue?: (value: string) => void;
-    // all of its options
+    /** Disables every option, fading each to half. */
     disabled?: boolean;
-    // the name submitted with a form; unique, unless given
+    /** The name submitted with a form. Unique unless given. */
     name?: string;
+    /** On its `<fieldset>`. */
     class?: Class;
   },
 ) {

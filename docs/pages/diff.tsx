@@ -6,7 +6,7 @@ export default {
   summary:
     "Use it to show a diff from elsewhere, e.g. a pull request's, as `<Code value={incoming} diff={current} />`, or to resolve it, as `<CodeEditor value={incoming} merge={current} />`. Only a diff with full context, e.g. `git diff -U99999`, holds whole files: one whose hunks leave lines out between them, or before the first, throws, rather than giving part of a file. A merge's combined diff or a binary file throws too, and a change without text, e.g. a rename, is left out.",
   imports: 'import { splitDiff, type Split } from "@dragonwocky/float";',
-  props: [
+  exports: [
     {
       name: "splitDiff",
       type: "(patch: string) => { path?: string; current: string; incoming: string }[]",

@@ -7,9 +7,13 @@ import { InSidebar } from "./Sidebar";
 // who's signed in, e.g. in the Sidebar's footer; static, so wrap it in a Button, or a Menu's
 // trigger, to act on it
 export default function Profile(props: {
+  /** Their name. */
   name: string;
+  /** Under it. */
   email?: string;
+  /** Their picture's URL; their initial shows until it loads, or if it fails. */
   picture?: string;
+  /** For position. */
   class?: Class;
 }) {
   // in the Sidebar, collapsed to a rail, only its picture shows, its words still read out

@@ -28,19 +28,41 @@ const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.sl
 // written: typed, or picked from its button's list
 export default function TimeInput(
   props: FieldProps & {
-    // as HH:MM
+    /** The time, as HH:MM, in 24 hours. */
     value?: string;
+    /**
+     * Called with the time once it's whole and within its limits, or undefined when it's cleared; a
+     * time it doesn't take is kept, as an error, until it's changed, or its limits change to take
+     * it.
+     */
     setValue: (value: string | undefined) => void;
-    // the earliest and latest it takes, as HH:MM
+    /** The earliest it takes, as HH:MM; earlier is an error, and isn't set. */
     min?: string;
+    /** The latest it takes, as HH:MM; later is an error, and isn't set. */
     max?: string;
-    // minutes between the times it takes, from min, e.g. 15
+    /**
+     * Minutes between the times it takes, from `min`, e.g. 15; others are an error, and aren't set.
+     * Its list is every step, or every half hour without one.
+     */
     step?: number;
-    // shown while it's empty; HH:MM unless given, e.g. what empty means
+    /**
+     * Shown while it's empty, e.g. what empty means, as "All day".
+     * @default "HH:MM"
+     */
     placeholder?: string;
+    /** Its name in a submitted form. */
     name?: string;
+    /**
+     * It can't be empty.
+     * @default false
+     */
     required?: boolean;
+    /**
+     * It can't be changed.
+     * @default false
+     */
     disabled?: boolean;
+    /** For width and position. */
     class?: Class;
   },
 ) {

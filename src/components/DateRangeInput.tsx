@@ -13,17 +13,32 @@ import TimeInput from "./TimeInput";
 // a time on each
 export default function DateRangeInput(
   props: FieldProps & {
-    // as YYYY-MM-DD, or YYYY-MM-DDTHH:MM once a time's chosen with time
+    /**
+     * The first day, as YYYY-MM-DD, or its day and time, as YYYY-MM-DDTHH:MM, once a time's chosen
+     * with `time`.
+     */
     from?: string;
+    /**
+     * The last day, as YYYY-MM-DD, or its day and time, as YYYY-MM-DDTHH:MM, once a time's chosen
+     * with `time`.
+     */
     to?: string;
-    // both are given, so the range is kept by the caller
+    /** Called with the day picked, or undefined when cleared. */
     setFrom: (from: string | undefined) => void;
+    /** Called with the day picked, or undefined when cleared. */
     setTo: (to: string | undefined) => void;
-    // a start and an end TimeInput under the Calendar; left empty, each day is all of it
+    /**
+     * A start and an end TimeInput under the Calendar, to choose a time on each day too; left
+     * empty, an end is all of its day, and its value is the day alone. On one day, it's all day
+     * until both times are set, and the end can't be before the start.
+     * @default false
+     */
     time?: boolean;
-    // the first and last days that can be picked, as YYYY-MM-DD
+    /** The first day that can be picked, as YYYY-MM-DD; days before it are disabled. */
     min?: string;
+    /** The last day that can be picked, as YYYY-MM-DD; days after it are disabled. */
     max?: string;
+    /** For position. */
     class?: Class;
   },
 ) {

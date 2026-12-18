@@ -17,25 +17,43 @@ import ScrollArea from "./ScrollArea";
 // app's, with its actions, its rows or its form as the last row
 export default function ListEditor<T>(
   props: FieldProps & {
+    /** The items, in order. */
     items: T[];
-    // called with them in their new order as one's moved
+    /** Called with them in their new order as one's moved. */
     setItems: (items: T[]) => void;
-    // what tells an item apart, e.g. its id, so its row is kept as it moves; the item itself
-    // otherwise
+    /**
+     * What tells an item apart, e.g. its id, so its row is kept as it's moved or the items change;
+     * the item itself without it.
+     */
     key?: (item: T) => unknown;
-    // a ListRow for each item
+    /**
+     * A ListRow for each item, after its handle: dragged, or moved with its arrow keys. A lone item
+     * has none.
+     */
     children: (item: Accessor<T>, index: Accessor<number>) => JSX.Element;
-    // at the end of its header, e.g. to add an item
+    /** Controls at the end of its header, e.g. to add an item, or a Menu of kinds. */
     actions?: JSX.Element;
-    // the last row, a form of its own, e.g. a field to add an item
+    /**
+     * The last row, a form of its own, e.g. a field to add an item, with its buttons in
+     * `formActions`. Its fields share what's left before them, as a TableEditor's columns do. Its
+     * fields don't submit the form it's in, or stop it.
+     */
     form?: JSX.Element;
-    // the form's buttons, at its end, in line with the rows', e.g. a submit Button
+    /**
+     * The form's buttons, at its end, centred on its fields' line and in line with the rows'
+     * buttons, e.g. a small `type="submit"` Button.
+     */
     formActions?: JSX.Element;
-    // called as the form's submitted, with enter or a submit button, once its fields' checks pass
+    /**
+     * Called as `form` is submitted, with Enter in a field or a `type="submit"` Button, once its
+     * fields' checks pass.
+     */
     submit?: () => void;
-    // in a ListEmpty when there are no items
+    /** In a ListEmpty when there are no items; "Nothing to show." without it. */
     empty?: JSX.Element;
+    /** Its handles, and what's in its rows. */
     disabled?: boolean;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

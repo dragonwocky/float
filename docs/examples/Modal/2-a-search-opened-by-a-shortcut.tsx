@@ -10,11 +10,11 @@ import {
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import { ContrastIcon } from "@solar-icons/solid-v2/bold/contrast";
+import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { FolderIcon } from "@solar-icons/solid-v2/bold/folder";
 import { HomeIcon } from "@solar-icons/solid-v2/bold/home";
 import { InboxIcon } from "@solar-icons/solid-v2/bold/inbox";
 import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
-import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
 import { createSignal } from "solid-js";
 
 const commands: PaletteItem[] = [
@@ -30,7 +30,7 @@ const commands: PaletteItem[] = [
   {
     group: "Actions",
     label: "Use system theme",
-    icon: () => <MonitorIcon />,
+    icon: () => <DisplayIcon />,
     run: () => setScheme("system"),
   },
 ];

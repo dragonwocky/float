@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { onSettled, type ParentProps } from "solid-js";
 
 import { duration } from "../motion";
@@ -13,13 +14,28 @@ const onKeydown = (event: KeyboardEvent) => {
 };
 
 // the app's frame; imports the scheme, so the chosen one applies before anything's drawn
-export default function Shell(props: ParentProps<{ class?: Class }>) {
+export default function Shell(
+  props: ParentProps<{
+    /**
+     * The Sidebar, then the Page, with anything rendered once, e.g. the Toaster and the app's
+     * search, a Modal.
+     */
+    children?: JSX.Element;
+    /** For size and position. */
+    class?: Class;
+  }>,
+) {
   onSettled(() => {
     addEventListener("keydown", onKeydown);
     return () => removeEventListener("keydown", onKeydown);
   });
   return (
-    <div class={["flex max-md:flex-col w-full h-full bg-fl-canvas text-fl-fg", props.class]}>
+    <div
+      class={[
+        "flex max-md:flex-col w-full h-full bg-fl-canvas bg-(image:--fl-grain) text-fl-fg",
+        props.class,
+      ]}
+    >
       <Loader />
       {props.children}
     </div>

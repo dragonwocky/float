@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { Show, type ParentProps } from "solid-js";
 
 import { surfaceClass } from "../styles";
@@ -26,10 +27,19 @@ if (!("interestForElement" in HTMLButtonElement.prototype))
 // hover of anything spread with hint(id)
 export default function Tooltip(
   props: ParentProps<{
+    /** A few words. */
+    children?: JSX.Element;
+    /** Matches its trigger's `interestfor`. Use `createUniqueId()`. */
     id: string;
-    // none is placed by its class
+    /**
+     * Which side of its trigger it opens on, flipping to the other where there's no room; `none` to
+     * place it with `class`.
+     * @default "bottom"
+     */
     side?: "top" | "bottom" | "left" | "right" | "none";
+    /** Keys shown after its text. */
     shortcut?: string[];
+    /** For position, with `side="none"`. */
     class?: Class;
   }>,
 ) {

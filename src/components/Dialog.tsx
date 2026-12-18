@@ -14,18 +14,32 @@ import Text from "./Text";
 // a Modal of a Form; one that can't be dismissed is an alert dialog, as it needs a choice
 export default function Dialog(
   props: ParentProps<{
+    /** Its fields. */
+    children?: JSX.Element;
+    /** Whether it's shown. */
     open: boolean;
+    /** Its heading, and what it's announced as, e.g. "Rename document". */
     title: string;
+    /** Under its title: what follows from it, e.g. what can't be undone. */
     description?: JSX.Element;
+    /**
+     * Called on Escape, a click outside, its close button, cancelling, or a submit that's done. Set
+     * `open` to false here.
+     */
     onClose: JSX.EventHandler<HTMLDialogElement, Event>;
+    /** As a Form's: returns, or resolves to, something truthy when it's done. */
     onSubmit?: (event: SubmitEvent) => unknown;
+    /** Its buttons: a submit Button, and a `type="reset"` one to cancel. */
     actions?: JSX.Element;
-    // large, for what's too wide for a form's width, e.g. a table
+    /** 672px wide, rather than 512px, for what's too wide for a form, e.g. a table. */
     size?: "large";
-    // false, e.g. where an action must be chosen, it has no close button, and a click outside
-    // or Escape doesn't close it: only its actions do
+    /**
+     * False, e.g. where an action must be chosen, it has no close button, and a click outside or
+     * Escape doesn't close it: only its actions do. It's then announced as an alert dialog.
+     * @default true
+     */
     dismissable?: boolean;
-    // on its panel
+    /** On its panel. */
     class?: Class;
   }>,
 ) {

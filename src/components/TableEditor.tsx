@@ -46,30 +46,66 @@ const fieldsOf = (row: Element | null | undefined) => [
 // its actions, its rows' or its form as the last row
 export default function TableEditor<T>(
   props: FieldProps & {
+    /** Each row's values. */
     rows: T[];
+    /** Called with every row as one's typed into or moved. */
     setRows: (rows: T[]) => void;
+    /**
+     * As a Table's: each with a `label` over it, for sighted users, and its `cell`, `(row:
+     * Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row's field, with a
+     * hidden label that says which row, e.g. "Price of item 2". A `width`, as a grid track, e.g.
+     * "5rem" or "minmax(0, 2fr)", but not one sized by its fields, e.g. "auto", as each row is laid
+     * out on its own; or it shares what's left. A `key` names it in a `Sort` in place of its label.
+     * One given `sort(a, b)` has a heading that sorts the rows shown, not the array: ascending,
+     * descending, then back to their own order, in which alone they can be moved; `sort: true`
+     * makes it a button for `setSort` to sort by.
+     */
     columns: EditorColumn<T>[];
-    // what tells a row apart, e.g. its id, so its selection stays with it when rows change from
-    // elsewhere, e.g. filtered, reloaded or sorted; by its index otherwise
+    /**
+     * What tells a row apart, e.g. its id, so its selection stays with it when `rows` change from
+     * elsewhere, e.g. filtered, reloaded or sorted. Without it, it's kept by index, which suits
+     * rows that only this changes.
+     */
     key?: (row: T) => string;
-    // rows can be moved: dragged by a handle, or with its arrow keys, or alt and the arrow keys
+    /**
+     * Rows can be moved: dragged by the handle at the start of each; or with its arrow keys, or alt
+     * and the arrow keys from any of their fields.
+     */
     reorder?: boolean;
-    // buttons for a row, at its end, e.g. to remove it
+    /**
+     * Buttons at the end of each row, e.g. to remove it, shown as it's hovered or focused, as in a
+     * Table, and always on touch.
+     */
     rowActions?: (row: Accessor<T>, index: number) => JSX.Element;
-    // rows can be selected, and these act on them, in the header in place of the headings
+    /**
+     * Rows can be selected with checkboxes, and these act on them: shown in the header, with how
+     * many, in place of the headings. `selected` are indices in `rows`.
+     */
     bulk?: (selected: number[], clear: () => void) => JSX.Element;
-    // given, the rows are sorted by whoever gives them, e.g. a server; shown in rows' order
+    /**
+     * As a Table's: `{ by, dir }`, the column's key or label, and 1 or -1. Given, the rows come
+     * sorted, e.g. by a server, and are shown in their order; moving one clears it.
+     */
     sort?: Sort;
+    /** Called with the sort a heading's pressed for, or undefined once a row's moved. */
     setSort?: (sort: Sort | undefined) => void;
-    // at the end of its header, in the actions column, e.g. to add a row
+    /** Controls at the end of its header, in the actions column, e.g. to add a row. */
     actions?: JSX.Element;
-    // the last row, a form of its own: a field for each column
+    /**
+     * The last row, a form of its own, e.g. to add a row: a field for each column. Its fields don't
+     * submit the form it's in, or stop it.
+     */
     form?: JSX.Element;
-    // the form's buttons, in the actions column, e.g. a submit Button
+    /** The form's buttons, in the actions column, e.g. a `type="submit"` Button. */
     formActions?: JSX.Element;
-    // called as the form's submitted, with enter or a submit button, once its fields' checks pass
+    /**
+     * Called as `form` is submitted, with Enter in a field or a `type="submit"` Button, once its
+     * fields' checks pass.
+     */
     submit?: () => void;
+    /** Every field in it, and its buttons. */
     disabled?: boolean;
+    /** On its wrapper. */
     class?: Class;
   },
 ) {

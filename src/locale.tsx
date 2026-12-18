@@ -178,7 +178,12 @@ const useLocale = () => useContext(Context);
 
 // sets the words float uses inside it, e.g. an app's own language: any left out are the ones
 // around it, or English
-function Locale(props: ParentProps<{ value: Partial<Words> }>) {
+function Locale(
+  props: ParentProps<{
+    /** The words to use, each a string or a function of what it's about; any left out are kept. */
+    value: Partial<Words>;
+  }>,
+) {
   const around = useLocale(),
     // getters, so a word changed later is read where it's shown
     words = {} as Words;

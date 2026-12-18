@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { children, For, Show, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
@@ -11,11 +12,21 @@ const initials = (name: string) => {
 // someone's picture, or their initials; a line tall, so it centres on the
 // line beside it; small is an icon's size, e.g. among a Sidebar's links; large sits beside two lines
 export default function Avatar(props: {
+  /** Their name, whose first and last initials it shows. */
   name: string;
+  /** Their picture's URL. */
   picture?: string;
-  // read out by their name, when it isn't beside it, e.g. alone in a table's cell
+  /**
+   * Read out by their name, for when it isn't beside it, e.g. alone in a cell.
+   * @default false
+   */
   labelled?: boolean;
+  /**
+   * Small is 16px, an icon's size, e.g. a Profile among a Sidebar's links; large is 40px, beside a
+   * name and a line under it, e.g. a comment's author; 20px otherwise.
+   */
   size?: "small" | "large";
+  /** For position. */
   class?: Class;
 }) {
   return (
@@ -61,10 +72,13 @@ export default function Avatar(props: {
 // each is cut where the next overlaps, rather than ringed, so it reads on any background
 function AvatarGroup(
   props: ParentProps<{
-    // who they are, read out in place of each, e.g. "Ada, Grace and 3 others"
+    /** Avatars. */
+    children?: JSX.Element;
+    /** Read out in place of them all, e.g. "Ada, Grace and 3 others". */
     label: string;
-    // how many are shown, the rest counted after them
+    /** How many are shown, the rest counted after them. */
     max?: number;
+    /** For position. */
     class?: Class;
   }>,
 ) {

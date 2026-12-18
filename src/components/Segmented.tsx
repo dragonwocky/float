@@ -11,13 +11,17 @@ type SegmentedOption = { value: string; label: string; disabled?: boolean };
 // between them, as in Radios
 export default function Segmented(
   props: Omit<FieldProps, "optional"> & {
+    /** `{ value, label, disabled? }`. */
     options: SegmentedOption[];
+    /** The chosen option's value. */
     value?: string;
+    /** Called when another is chosen. */
     setValue?: (value: string) => void;
-    // all of its options
+    /** Disables every option, fading each to half. */
     disabled?: boolean;
-    // the name submitted with a form; unique, unless given
+    /** The name submitted with a form. Unique unless given. */
     name?: string;
+    /** On its `<fieldset>`. */
     class?: Class;
   },
 ) {

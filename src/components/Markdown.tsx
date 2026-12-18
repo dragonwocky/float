@@ -54,9 +54,14 @@ const cell = "h-11 px-(--fl-inset) py-2.5 text-left align-middle border-fl-borde
 // text written in Comark, Markdown with components, as a RichEditor draws it. it isn't trusted:
 // HTML is kept to tags and attributes that only format text
 export default function Markdown(props: {
+  /**
+   * The text. As it changes, only the blocks that did are drawn again, so it can be shown beside an
+   * editor.
+   */
   value: string;
-  // an app's own, as its RichEditor has; given only the props they say they have
+  /** Your own, as on RichEditor. One that isn't here is drawn as what's inside it. */
   components?: EditorComponents;
+  /** For size and position, e.g. `max-w-prose`. */
   class?: Class;
 }) {
   const framed = useContext(InFrame) === "content";

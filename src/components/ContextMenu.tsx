@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { createContext, useContext, type ParentProps } from "solid-js";
 
 import type { Class } from "../types";
@@ -10,7 +11,10 @@ const ContextMenuPoint = createContext<{ open: (event: MouseEvent) => void } | n
 // its ContextMenuTrigger and ContextMenuItems, its children: a Menu's items, opened where the
 // trigger, e.g. a row or a card, is right-clicked, long-pressed, or given the context menu key or
 // Shift+F10 while focused
-export default function ContextMenu(props: ParentProps) {
+export default function ContextMenu(props: {
+  /** Its ContextMenuTrigger, then its ContextMenuItems. */
+  children?: JSX.Element;
+}) {
   let $point: HTMLElement | undefined;
   const menu = createMenu({ point: () => $point }),
     open = (event: MouseEvent) => {
@@ -49,7 +53,9 @@ export default function ContextMenu(props: ParentProps) {
 // what's right-clicked to open its ContextMenu, e.g. a row or a card
 function ContextMenuTrigger(
   props: ParentProps<{
-    // on its wrapper, which is otherwise not drawn
+    /** What's right-clicked, e.g. a row. */
+    children?: JSX.Element;
+    /** On its wrapper, which otherwise isn't drawn. */
     class?: Class;
   }>,
 ) {
@@ -65,9 +71,16 @@ function ContextMenuTrigger(
 // a ContextMenu's items, as a Menu's are, named by its label, as there's no button's text to
 function ContextMenuItems(
   props: ParentProps<{
-    // e.g. "Row actions"
+    /** Its items, as a MenuItems': Buttons, Separators, MenuGroups and submenus. */
+    children?: JSX.Element;
+    /** Names it, for screen readers, e.g. "File". */
     label: string;
-    // a column, or a row, as a Menu's
+    /**
+     * A column, or a row, e.g. a toolbar's toggles, moved through with the left and right arrow
+     * keys. In a row, an icon's item is square, a ticked one is filled rather than ticked, its
+     * shortcut is in its tooltip, a Separator runs up and down, and a submenu opens below its item.
+     * @default "vertical"
+     */
     orientation?: "vertical" | "horizontal";
   }>,
 ) {

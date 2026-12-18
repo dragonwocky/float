@@ -6,7 +6,7 @@ export default {
   summary:
     "Each of float's transitions and animations is as long as suits what moves, and is only turned off: by the device's `prefers-reduced-motion`, or by `reduce-motion` on the root for an in-app setting, which Tailwind's `motion-safe:` and `motion-reduce:` follow too. Fades and colour changes stay; a Spinner slows rather than stops. For animations run from script, use `duration`.",
   imports: 'import { duration } from "@dragonwocky/float";',
-  props: [
+  exports: [
     {
       name: "duration",
       type: "(ms: number) => number",

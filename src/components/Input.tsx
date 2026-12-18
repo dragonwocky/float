@@ -9,22 +9,35 @@ import type { Class } from "../types";
 import Field, { type FieldProps, validation } from "./Field";
 import Icon from "./Icon";
 
-type Native = Pick<
-  JSX.InputHTMLAttributes<HTMLInputElement>,
-  | "name"
-  | "required"
-  | "disabled"
-  | "autocomplete"
-  | "inputmode"
-  | "spellcheck"
-  // checked by the browser, and shown as its error
-  | "pattern"
-  | "min"
-  | "max"
-  | "step"
-  | "minlength"
-  | "maxlength"
->;
+type Input = JSX.InputHTMLAttributes<HTMLInputElement>;
+// an <input>'s own attributes it passes on; the browser checks pattern to maxlength, and shows
+// its error
+type Native = {
+  /** Submitted with its form. */
+  name?: Input["name"];
+  /** Must be filled in; checked by the browser. */
+  required?: Input["required"];
+  /** Fades it to half. */
+  disabled?: Input["disabled"];
+  /** What browsers can fill it with, e.g. "email". */
+  autocomplete?: Input["autocomplete"];
+  /** The keyboard on touch screens, e.g. "numeric". */
+  inputmode?: Input["inputmode"];
+  /** Whether the browser checks its spelling. */
+  spellcheck?: Input["spellcheck"];
+  /** A regular expression the value must match. */
+  pattern?: Input["pattern"];
+  /** The lowest value, for number, date and time types. */
+  min?: Input["min"];
+  /** The highest value, for number, date and time types. */
+  max?: Input["max"];
+  /** What the value moves by, for number, date and time types. */
+  step?: Input["step"];
+  /** The fewest characters it takes. */
+  minlength?: Input["minlength"];
+  /** The most characters it takes. */
+  maxlength?: Input["maxlength"];
+};
 
 // the types it's drawn for: checkbox and radio are Checkbox and Radios, and month and
 // week fall back to text in some browsers. search is for Search, which adds its landmark
@@ -54,18 +67,35 @@ const noStepper =
 export default function Input(
   props: Native
     & FieldProps & {
+      /**
+       * What's typed, which picks the keyboard on touch screens and how it's checked. A number has
+       * no stepper; the arrow keys step it, by `step`. For a checkbox or radio, use Checkbox or
+       * Radios; for a search, use Search, which names it as one.
+       * @default "text"
+       */
       type?: Type;
-      // an example of what to type, not instructions, which go in the label
+      /** An example value. Not instructions, which vanish as you type. */
       placeholder?: string;
-      // what's wrong with a value, checked with the browser's own checks, e.g. required or pattern
+      /**
+       * What's wrong with a value, or nothing. Checked with the browser's own checks, e.g.
+       * `required` or `pattern`, and shown once it's been left or its form submitted; `error` is
+       * shown over it.
+       */
       validate?: (value: string) => string | undefined;
-      // in the box, before and after what's typed, e.g. a currency, a unit, a Spinner or a small
-      // Button
+      /**
+       * In the box, before what's typed, e.g. a currency or a Spinner. A url or a number has its
+       * icon there, a link or a #, unless it's given one.
+       */
       prefix?: JSX.Element;
+      /** In the box, after what's typed, e.g. a unit, a Spinner or a small Button. */
       suffix?: JSX.Element;
+      /** What's in it. */
       value?: string;
+      /** Called as it's typed into. */
       setValue?: (value: string) => void;
+      /** The `<input>`. */
       ref?: JSX.Ref<HTMLInputElement>;
+      /** On the `<input>`, or the box around it with a prefix or suffix. */
       class?: Class;
     },
 ) {

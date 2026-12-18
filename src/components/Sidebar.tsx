@@ -1,4 +1,4 @@
-import { MonitorIcon } from "@solar-icons/solid-v2/bold/monitor";
+import { DisplayIcon } from "@solar-icons/solid-v2/bold/display";
 import { MoonIcon } from "@solar-icons/solid-v2/bold/moon";
 import { SidebarIcon } from "@solar-icons/solid-v2/bold/sidebar";
 import { SunIcon } from "@solar-icons/solid-v2/bold/sun";
@@ -94,11 +94,15 @@ const InSidebar = createContext<(() => boolean) | null>(null);
 // an icon with its label, which moves to the tooltip when the sidebar is collapsed
 function SidebarItem(
   props: ButtonProps<{
+    /** Its icon, e.g. a Solar icon. */
+    children?: JSX.Element;
+    /** Its text, or its tooltip when collapsed. */
     label: string;
+    /** Its keys, as on a Button. */
     shortcut?: string[];
-    // shown as current, e.g. for a group whose page is open
+    /** Shown as current, e.g. for a page that isn't its `href`. */
     current?: boolean;
-    // kept on the bar above the page on narrow windows, e.g. search
+    /** Kept on the bar above the page on narrow windows, e.g. search. */
     bar?: boolean;
   }>,
 ) {
@@ -172,11 +176,15 @@ function SidebarItem(
 // links under a label; collapsed, it shows only as its icon, linking to an overview of them
 function SidebarGroup(
   props: ParentProps<{
+    /** SidebarItems. */
+    children?: JSX.Element;
+    /** What its links are. */
     label: string;
-    // what it shows as when collapsed; without them, only its links with icons show
+    /** What it shows as when collapsed. */
     icon?: JSX.Element;
-    // an overview of its pages, which its heading links to, as its breadcrumb does
+    /** An overview of its pages. */
     href?: string;
+    /** For position. */
     class?: Class;
   }>,
 ) {
@@ -244,7 +252,7 @@ function SidebarGroup(
 const themes = [
   { value: "light", label: "lightTheme", icon: () => <SunIcon /> },
   { value: "dark", label: "darkTheme", icon: () => <MoonIcon /> },
-  { value: "system", label: "systemTheme", icon: () => <MonitorIcon /> },
+  { value: "system", label: "systemTheme", icon: () => <DisplayIcon /> },
 ] as const;
 
 // a Select drawn as an Item: the chosen theme's icon, and its label unless collapsed
@@ -289,17 +297,40 @@ function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined 
 
 export default function Sidebar(
   props: ParentProps<{
-    // the app's mark: atop the sidebar, or centred on the bar
+    /** SidebarItems, and SidebarGroups of them. */
+    children?: JSX.Element;
+    /**
+     * The app's mark, e.g. an `<img>` 16px square with alt text: atop the sidebar, or centred on
+     * the bar on narrow windows. It links to the app's root.
+     */
     brand?: JSX.Element;
+    /** Below the toggles, e.g. a Profile. */
     footer?: JSX.Element;
-    // names its links' landmark
+    /**
+     * Names its links' navigation landmark.
+     * @default "Main"
+     */
     label?: string;
-    // on a wide window, whether it's collapsed to a rail, and its width in px; the app's with
-    // either given, in place of the browser's storage
+    /**
+     * On a wide window, whether it's collapsed to a rail; the app's, given this or `setCollapsed`,
+     * in place of local storage's `fl-sidebar-collapsed`. On a narrow one, it's a bar above the
+     * page, opened over it, whatever this is.
+     */
     collapsed?: boolean;
+    /**
+     * Called as it's collapsed or expanded on a wide window, by its button, its shortcut or
+     * dragging its edge.
+     */
     setCollapsed?: (collapsed: boolean) => void;
+    /**
+     * Its width in px, on a wide window, expanded; the app's, given this or `setWidth`, in place of
+     * local storage's `fl-sidebar-width`.
+     * @default 224
+     */
     width?: number;
+    /** Called with its width once its edge is dragged or moved with the arrow keys. */
     setWidth?: (width: number) => void;
+    /** For position. */
     class?: Class;
   }>,
 ) {
@@ -466,7 +497,7 @@ export default function Sidebar(
           bar() ? "items-center px-2 py-1.5" : "flex-col",
           // one or the other: in tailwind's order, relative would win
           over()
-            ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-fl-canvas shadow-lg ring ring-fl-border"
+            ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-fl-canvas bg-(image:--fl-grain) shadow-lg ring ring-fl-border"
             : "relative",
           props.class,
         ]}

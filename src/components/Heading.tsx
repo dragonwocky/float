@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { dynamic } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 
@@ -13,9 +14,13 @@ const levels = {
 
 export default function Heading(
   props: ParentProps<{
+    /** The heading, in sentence case. */
+    children?: JSX.Element;
+    /** `<h1>` to `<h3>`. A page's `<h1>` is given by Title, which places it. */
     level: 1 | 2 | 3;
-    // to link to it with a #hash
+    /** To link to it with a `#hash`, from this page or another. */
     id?: string;
+    /** Recommended for position only: its size and weight are what keep headings consistent. */
     class?: Class;
   }>,
 ) {

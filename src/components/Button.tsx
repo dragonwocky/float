@@ -23,17 +23,31 @@ import Tooltip from "./Tooltip";
 // with a label, it's only an icon, named by the label, which its tooltip shows so the two match
 export default function Button(
   props: ButtonProps<{
+    /**
+     * `accent` for the main action of a view, `secondary` for others that stand out, `ghost` for
+     * the rest, and `danger` for one that destroys something.
+     * @default "ghost"
+     */
     variant?: ButtonVariant;
+    /**
+     * 28px tall rather than 40px, over the 24px minimum target, for tight spots, e.g. in a field or
+     * a table's row.
+     */
     size?: ButtonSize;
+    /**
+     * Makes it only an icon, its children, named by this, e.g. "Delete", which its tooltip shows.
+     */
     label?: string;
-    // makes it a toggle, announced as pressed or not; in a Menu, an item that's ticked or not
+    /** Makes it a toggle, announced as pressed or not. */
     pressed?: boolean;
-    // the current of a set, e.g. a page's number, drawn as a pressed one is
+    /** The current of a set, e.g. a page's number, drawn as a pressed one is. */
     current?: boolean;
-    // its keys, shown in a tooltip, e.g. [mod, "K"]
+    /** Its keys, shown in a tooltip and set as `aria-keyshortcuts`, e.g. `[mod, "K"]`. */
     shortcut?: string[];
-    // busy, e.g. while what it started saves: a Spinner over what's in it, which keeps its
-    // width, and clicks do nothing, while it keeps focus
+    /**
+     * Busy, e.g. while what it started saves: a Spinner over what's in it, which keeps its width,
+     * read out as busy, and clicks do nothing while it keeps focus.
+     */
     loading?: boolean;
   }>,
 ) {

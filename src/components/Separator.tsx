@@ -5,7 +5,10 @@ import { InMenuList } from "./InMenu";
 
 // a line across, between groups of things, e.g. of a Menu's items, where it runs edge to edge;
 // up and down, between a row of them
-export default function Separator(props: { class?: Class }) {
+export default function Separator(props: {
+  /** For spacing, e.g. `my-4`. */
+  class?: Class;
+}) {
   const item = useContext(InMenuList),
     across = () => item?.orientation === "horizontal";
   return (

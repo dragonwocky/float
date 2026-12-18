@@ -5,6 +5,7 @@ import {
   Page,
   Palette,
   railed,
+  route,
   Route,
   Shell,
   Sidebar,
@@ -25,6 +26,7 @@ import { hrefOf, search, searching, setSearching } from "./commands";
 import DocPage from "./DocPage";
 import { docPages, groups } from "./docs";
 import float from "./float.svg";
+import FullCanvas from "./FullCanvas";
 import GettingStarted from "./GettingStarted";
 import NotFound from "./NotFound";
 import Theming from "./Theming";
@@ -72,7 +74,7 @@ render(
           )}
         </For>
       </Sidebar>
-      <Page>
+      <Page fill={route().pathname === "/canvas/full-page"}>
         <Route pattern="*">
           <NotFound />
         </Route>
@@ -84,6 +86,9 @@ render(
             />
             <GettingStarted />
           </Stack>
+        </Route>
+        <Route pattern={{ pathname: "/canvas/full-page" }}>
+          <FullCanvas />
         </Route>
         <Route pattern={{ pathname: "/theming{/}?" }}>
           <Stack gap="section">

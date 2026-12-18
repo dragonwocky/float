@@ -6,15 +6,26 @@ import type { Class } from "../types";
 
 export default function Surface(
   props: ParentProps<{
-    // above the page, as a menu is; or in the other colour scheme, e.g. dark on a light page
+    /**
+     * `overlay`: above the page, as a dialog, menu or tooltip is. `inverse`: in the other colour
+     * scheme, e.g. dark on a light page, with everything in it drawn to match.
+     */
     variant?: "overlay" | "inverse";
+    /**
+     * Its padding, which the inner radius is worked out from.
+     * @default "none"
+     */
     pad?: keyof typeof pads;
-    // a header above what's in it, ruled off, with a note beside it
+    /**
+     * A header above what's in it, ruled off, e.g. to frame a demo; `pad` then pads what's below
+     * it.
+     */
     title?: string;
+    /** A muted note beside the `title`. */
     description?: JSX.Element;
-    // at the header's end, e.g. small Buttons for what's in it
+    /** At the end of the `title`'s header, e.g. small Buttons for what's in it. */
     actions?: JSX.Element;
-    // for size and position only
+    /** For size and position only. */
     class?: Class;
   }>,
 ) {
@@ -81,8 +92,11 @@ function SurfaceHeader(
 // inside a surface, with corners concentric with its, e.g. an item of a menu
 function SurfaceLayer(
   props: ParentProps<{
-    // drawn as chosen, e.g. the option that's picked
+    /** What's in it. */
+    children?: JSX.Element;
+    /** Drawn as chosen. */
     selected?: boolean;
+    /** On it. */
     class?: Class;
   }>,
 ) {

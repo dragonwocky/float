@@ -9,7 +9,14 @@ import { useTableFrame } from "./InFrame";
 import InListEditor from "./InListEditor";
 import ScrollArea from "./ScrollArea";
 
-export default function List(props: ParentProps<{ class?: Class }>) {
+export default function List(
+  props: ParentProps<{
+    /** ListRows, or a ListEmpty saying why there are none. */
+    children?: JSX.Element;
+    /** For size and position. */
+    class?: Class;
+  }>,
+) {
   const frame = useTableFrame(),
     rows = children(() => props.children).toArray;
   // too narrow for its rows, it scrolls sideways rather than squashing them
@@ -25,7 +32,13 @@ export default function List(props: ParentProps<{ class?: Class }>) {
 }
 
 // in place of its rows when there are none, as a TableEmpty is
-function ListEmpty(props: ParentProps) {
+function ListEmpty(props: {
+  /**
+   * Why it's empty.
+   * @default "Nothing to show."
+   */
+  children?: JSX.Element;
+}) {
   const words = useLocale();
   return (
     <li class={emptyClass}>
@@ -35,7 +48,16 @@ function ListEmpty(props: ParentProps) {
 }
 
 // a row of it: a link, a button, or static when given neither href nor onClick
-function ListRow(props: ButtonProps<{ icon?: JSX.Element; meta?: JSX.Element }>) {
+function ListRow(
+  props: ButtonProps<{
+    /** Its text. */
+    children?: JSX.Element;
+    /** Before its text, e.g. a Solar icon. */
+    icon?: JSX.Element;
+    /** After its text, e.g. a Badge or a date. */
+    meta?: JSX.Element;
+  }>,
+) {
   const nested = useContext(InListEditor),
     Item = dynamic(() => (nested ? "div" : "li")),
     El = dynamic(() => ("href" in props ? "a" : "onClick" in props ? "button" : "div")),
