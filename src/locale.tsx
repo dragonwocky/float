@@ -25,8 +25,17 @@ const english = {
   anyDate: "Any date",
   clearDate: "Clear date",
   clearDates: "Clear dates",
+  time: "Time",
+  startTime: "Start time",
+  endTime: "End time",
+  // a Time left empty
+  allDay: "All day",
   // Time
   chooseTime: "Choose time",
+  timeFormat: "Enter a time as HH:MM",
+  timeFrom: (time: string) => `Choose ${time} or later`,
+  timeUntil: (time: string) => `Choose ${time} or earlier`,
+  timeStep: (step: number) => `Choose a time in steps of ${step} minutes`,
   // Pagination
   previousPage: "Previous page",
   nextPage: "Next page",

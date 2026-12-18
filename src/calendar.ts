@@ -3,7 +3,14 @@ const iso = (date: Date) =>
     [date.getFullYear(), date.getMonth() + 1, date.getDate()]
       .map((part, i) => String(part).padStart(i ? 2 : 4, "0"))
       .join("-"),
-  parse = (value: string) => new Date(`${value}T00:00:00`),
+  // a day, as YYYY-MM-DD, or a day and time, as YYYY-MM-DDTHH:MM, in local time
+  parse = (value: string) => new Date(value.includes("T") ? value : `${value}T00:00:00`),
+  // a day and time's parts; a day without a time is all of it
+  dayOf = (value?: string) => value?.slice(0, 10),
+  timeOf = (value?: string) => value?.slice(11, 16) || undefined,
+  // a day and, if one's given, a time on it
+  at = (day: string | undefined, time: string | undefined) =>
+    day && (time ? `${day}T${time}` : day),
   // a Locale's lang, or the browser's; cached, as building formatters is slow
   formats = new Map<string | undefined, ReturnType<typeof format>>(),
   dates = (lang?: string) => {
@@ -22,6 +29,12 @@ const iso = (date: Date) =>
 
 function format(lang?: string) {
   const label = new Intl.DateTimeFormat(lang, { dateStyle: "medium" }),
+    // in 24 hours, as Time is
+    dateTime = new Intl.DateTimeFormat(lang, {
+      dateStyle: "medium",
+      timeStyle: "short",
+      hourCycle: "h23",
+    }),
     // each month's name, from january, for a Calendar's month picker
     months = Array.from({ length: 12 }, (_, i) =>
       new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(2021, i, 1)),
@@ -55,7 +68,7 @@ function format(lang?: string) {
         ),
       ];
     };
-  return { label, months, fullDate, monthYear, weekStart, weekdays, monthDays };
+  return { label, dateTime, months, fullDate, monthYear, weekStart, weekdays, monthDays };
 }
 
-export { dates, iso, monthStart, parse, today, togglePopover };
+export { at, dates, dayOf, iso, monthStart, parse, timeOf, today, togglePopover };

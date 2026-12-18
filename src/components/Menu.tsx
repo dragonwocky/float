@@ -1,6 +1,7 @@
 import { createUniqueId, useContext, type ComponentProps, type ParentProps } from "solid-js";
 
 import { groupHeadingClass, listPad } from "../styles";
+import type { Class } from "../types";
 import Button from "./Button";
 import InMenu, { InMenuList, MenuContext } from "./InMenu";
 import { Panel } from "./Popover";
@@ -149,7 +150,9 @@ const createMenu = (
   };
 
   // its items, named by its label, or by its trigger's text without one
-  const List = (props: ParentProps<{ label?: string; orientation?: Orientation }>) => {
+  const List = (
+    props: ParentProps<{ label?: string; orientation?: Orientation; class?: Class }>,
+  ) => {
     across = () => props.orientation === "horizontal";
     return (
       <Panel
@@ -165,7 +168,8 @@ const createMenu = (
             $return.focus({ focusVisible: false } as FocusOptions);
           byPointer = false;
         }}
-        class={[listPad, !across() && "min-w-48", "max-w-[calc(100vw-1rem)]"]}
+        // a column is 12rem at least, unless given its own width
+        class={[listPad, props.class ?? (!across() && "min-w-48"), "max-w-[calc(100vw-1rem)]"]}
       >
         <div
           ref={(el) => ($list = el)}
@@ -226,11 +230,13 @@ function MenuItems(
     label?: string;
     // a column, or a row, e.g. a toolbar's toggles
     orientation?: Orientation;
+    // its width, in place of a column's 12rem at least, e.g. min-w-0 for short items
+    class?: Class;
   }>,
 ) {
   const { List } = useMenu("MenuItems");
   return (
-    <List label={props.label} orientation={props.orientation}>
+    <List label={props.label} orientation={props.orientation} class={props.class}>
       {props.children}
     </List>
   );

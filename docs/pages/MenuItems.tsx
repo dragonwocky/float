@@ -24,5 +24,11 @@ export default {
       description:
         "A column, or a row, e.g. a toolbar's toggles, moved through with the left and right arrow keys. In a row, an icon's item is square, a ticked one is filled rather than ticked, its shortcut is in its tooltip, a Separator runs up and down, and a submenu opens below its item.",
     },
+    {
+      name: "class",
+      type: "Class",
+      description:
+        "Its width, in place of a column's 12rem at least, e.g. `min-w-0` for short items, such as times.",
+    },
   ],
 } satisfies Doc;

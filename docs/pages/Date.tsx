@@ -28,12 +28,20 @@ export default {
     {
       name: "value",
       type: "string",
-      description: "The day, as YYYY-MM-DD.",
+      description:
+        "The day, as YYYY-MM-DD, or the day and time, as YYYY-MM-DDTHH:MM, once a time's chosen with `time`.",
     },
     {
       name: "setValue",
       type: "(value: string | undefined) => void",
       description: "Called with the day picked, or undefined when cleared.",
+    },
+    {
+      name: "time",
+      type: "boolean",
+      default: "false",
+      description:
+        "A Time field under the Calendar, to choose a time on the day too; left empty, it's all day, and the value is the day alone.",
     },
     {
       name: "min",

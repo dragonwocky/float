@@ -44,6 +44,10 @@ const variants: Record<ButtonVariant, string> = {
   danger: "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18",
 };
 
+// its own layer, which sits on a whole pixel, so an icon and text in it round together where
+// text trimmed to its cap height above, e.g. a label, leaves it on a fraction of one
+const snapped = "will-change-transform";
+
 // a ghost icon is muted until hovered, so a row of them stays quiet
 const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: ButtonSize) => [
   "rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
@@ -58,6 +62,7 @@ const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: Bu
     : "aria-pressed:bg-fl-selected aria-pressed:text-fl-fg aria-[current]:bg-fl-selected aria-[current]:text-fl-fg",
   // pressed in while held; scale, not a nudge, so it doesn't shift what's beside it
   "transition-transform duration-75 not-disabled:active:scale-[0.97] motion-reduce:transition-none",
+  snapped,
 ];
 
 // no bolder than red, as its error says what's wrong
@@ -68,6 +73,7 @@ const fieldInset = "px-[calc(var(--fl-inset)-1px)]";
 
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
+  snapped,
   // the outline covers the border, rather than going around it
   "border focus-visible:-outline-offset-1",
   // a box around a disabled one doesn't hover

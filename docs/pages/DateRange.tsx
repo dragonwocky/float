@@ -30,9 +30,15 @@ export default {
     {
       name: "from",
       type: "string",
-      description: "The first day, as YYYY-MM-DD.",
+      description:
+        "The first day, as YYYY-MM-DD, or its day and time, as YYYY-MM-DDTHH:MM, once a time's chosen with `time`.",
     },
-    { name: "to", type: "string", description: "The last day, as YYYY-MM-DD." },
+    {
+      name: "to",
+      type: "string",
+      description:
+        "The last day, as YYYY-MM-DD, or its day and time, as YYYY-MM-DDTHH:MM, once a time's chosen with `time`.",
+    },
     {
       name: "setFrom",
       type: "(from: string | undefined) => void",
@@ -42,6 +48,13 @@ export default {
       name: "setTo",
       type: "(to: string | undefined) => void",
       description: "Called with the day picked, or undefined when cleared.",
+    },
+    {
+      name: "time",
+      type: "boolean",
+      default: "false",
+      description:
+        "A start and an end Time field under the Calendar, to choose a time on each day too; left empty, an end is all of its day, and its value is the day alone. On one day, it's all day until both times are set, and the end can't be before the start.",
     },
     {
       name: "min",

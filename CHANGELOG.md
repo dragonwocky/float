@@ -57,13 +57,15 @@
 - Modal: `pad`, its panel's padding, as a Surface's.
 - KbdGroup: a shortcut's keys, side by side, e.g. `<KbdGroup keys={[mod, "K"]} />`, as Buttons, Palettes, Shortcuts and Tooltips show them, now all 4px apart, where a Tooltip's were 2px.
 - SecretInput, Checkbox, Switch, Fieldset, TableEditor: `optional`, as every field takes, with "Optional" after the label: they take `FieldProps`, as Input does.
+- Date and DateRange: `time`, for a time on each day too, chosen in Time fields under the Calendar, as YYYY-MM-DDTHH:MM. Left empty, a time is all day, and the value is the day alone, as YYYY-MM-DD. A DateRange on one day is all day until both its times are set, and can't end before it starts. Times are shown in 24 hours, as Time's are.
+- MenuItems: `class`, for its width, in place of a column's 12rem at least, e.g. `min-w-0` for short items.
 - Avatar: `size="large"`, 40px, beside a name and a line under it, e.g. a comment's author.
 - Avatar: `size="small"`, 16px, an icon's size, e.g. a Profile among a Sidebar's links.
 - PaletteEmpty: a Palette's child, shown when nothing matches what's typed, in place of "No results.", e.g. with a link to ask for what's missing. It only pads what it's given, as a ListEmpty does.
 - ListEmpty, TableEmpty: without children, they say "Nothing to show."; a List with no rows shows one, as a Table does.
 - Button: `current`, for the current of a set, e.g. a page's number, drawn as a pressed one is and announced as current.
 - Fieldset: several fields under one name, e.g. an address's or a set of checkboxes, named by a legend drawn as a heading; its `hint`, under the legend, and `error` describe them all, and `disabled` disables them.
-- Time: a field for a time of day, typed a part at a time in the reader's own 12 or 24 hour clock, or picked from the browser's list with its clock button; `value` as HH:MM, undefined when empty, and `min`, `max` and `step` in minutes.
+- Time: a field for a time of day, always in 24 hours, as HH:MM, whatever the reader's clock: typed, as 09:30, 0930, 930 or 9:30, or picked from its clock button's list of times; `value` as HH:MM, undefined when empty, `min`, `max` and `step` in minutes, which it won't set a time outside, and a `placeholder`.
 - Locale: the words float shows and reads out itself, e.g. Close, Previous month and Loading, set for an app's own language by wrapping it, or part of it, in `<Locale value={{ ... }}>`, a partial `Words`; any left out are the ones around it, or English. `english` has them all, which the Locale page lists, and `useLocale` reads them for an app's own components. Its `lang`, e.g. `"fr"`, sets the language dates and file sizes are written in, and the day a Calendar's week starts on; they're in the browser's without it.
 - Motion: `reduce-motion` on the root, for an in-app setting, turns float's movement off as `prefers-reduced-motion` does, and `motion-safe:`, `motion-reduce:` and `duration` follow it.
 - Progress: `value` can be left out while it's unknown, e.g. before an upload's size is: a short bar slides across, or the track is faintly filled for reduced motion.
@@ -165,6 +167,7 @@
 
 ### Fixed
 
+- An icon beside text in a field or Button, e.g. a Date's calendar, is no longer a pixel off it under a label: each is drawn on its own layer, on a whole pixel.
 - Form: a TableEditor, Table, List, Code, Viewer or Editor at its foot is rounded as the Dialog or Surface it's in is, so its focus outline isn't cut off at the corners. One with a hint or error under it keeps the Form's padding below that, where the hint sat against the edge.
 - Menu: its items don't submit the form they're in.
 - Code, CodeEditor: in Safari, their highlighting no longer colours text elsewhere on the page, e.g. the Sidebar's theme.
