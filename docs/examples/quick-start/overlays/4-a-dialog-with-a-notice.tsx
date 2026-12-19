@@ -51,6 +51,7 @@ export default function ADialogWithANotice() {
             return true;
           } catch (failure) {
             setFailed(`${(failure as Error).message} Try again in a moment.`);
+            return undefined;
           }
         }}
       >

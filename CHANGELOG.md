@@ -15,6 +15,7 @@
 
 - TableEditor: sorted by a heading, a column's `cell` and `rowActions` are given the row's index in `rows`, where they were given its place as shown, so a button could act on another row.
 - Sidebar: its `footer`, e.g. a Profile, alone, in a Button or opening a Menu, lines up with the items above it, expanded or collapsed.
+- Type-checks in apps with `noImplicitReturns` and `noFallthroughCasesInSwitch` on, e.g. Nitro's tsconfig, as its source is checked with theirs.
 
 ## 0.4.0 (2026-12-18)
 

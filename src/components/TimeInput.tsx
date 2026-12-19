@@ -74,6 +74,7 @@ export default function TimeInput(
       if (props.max && time > props.max) return words.timeUntil(props.max);
       if (props.step && (minutes(time) - (props.min ? minutes(props.min) : 0)) % props.step)
         return words.timeStep(props.step);
+      return undefined;
     },
     // made anew as its limits change, so what's typed is checked again against them
     validate = createMemo(() => {

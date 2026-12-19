@@ -339,6 +339,7 @@ const Emoji = Extension.create({
         const emoji = emojiOf?.(match[1]);
         if (!emoji) return null;
         state.tr.insertText(emoji, range.from, range.to);
+        return undefined;
       },
     }),
   ],

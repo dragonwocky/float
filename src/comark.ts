@@ -546,10 +546,9 @@ const readBlock = (node: Tree, components: EditorComponents): RichText | undefin
       return content ? { type: "blockquote", content } : undefined;
     }
     case "ul":
-      if (attrs.class === "contains-task-list" && only(attrs, "class"))
-        return readTasks(children, components);
-    // fallthrough
     case "ol": {
+      if (tag === "ul" && attrs.class === "contains-task-list" && only(attrs, "class"))
+        return readTasks(children, components);
       if (!only(attrs, ...(tag === "ol" ? ["start"] : []))) return;
       const items: RichText[] = [];
       for (const item of children) {

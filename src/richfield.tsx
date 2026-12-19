@@ -238,6 +238,7 @@ const aboutAt = (state: EditorState, components: EditorComponents): About | unde
     const node = $from.node(depth);
     if (components[node.type.name]) return { kind: "node", node, pos: $from.before(depth) };
   }
+  return undefined;
 };
 
 // whether the caret was put where it is by a click

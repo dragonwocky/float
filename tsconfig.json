@@ -4,6 +4,9 @@
     "moduleResolution": "bundler",
     "target": "esnext",
     "strict": true,
+    // as apps that use its source may have them on
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
     "noEmit": true,
     "skipLibCheck": true,
     "jsx": "preserve",
