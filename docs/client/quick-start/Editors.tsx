@@ -152,7 +152,7 @@ export default function Editors() {
         </Step>
         <Step
           title="Comark"
-          text="Its value is Comark, Markdown with components. Write its JSON as Comark, and read Comark as JSON, with [comark](/utilities/comark), and draw it with [Markdown](/reference/markdown)."
+          text="A RichEditor gives you its text as [Comark](https://comark.dev), which you can show with [Markdown](/reference/markdown). If you store TipTap's JSON instead, [comark](/utilities/comark) converts between the two."
         />
       </Part>
       <Part

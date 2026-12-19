@@ -71,7 +71,7 @@ Start each page with a [Title](/reference/title): its heading, the pages it's un
 
 ### Moving in code
 
-Go somewhere with \`navigate()\`, and keep what's chosen in a page in its URL with \`param\` and \`setParam\`, from the [router](/utilities/router).
+Go somewhere with \`navigate()\`, and keep what's chosen in a page in its URL with \`param\` and \`setParam\`, from the [router](/utilities/router). While a page has unsaved changes, \`beforeNavigate()\` asks before it's left.
 
 ## Within a page
 

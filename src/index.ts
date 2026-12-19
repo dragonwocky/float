@@ -110,7 +110,16 @@ export {
 export { default as SchemaFields, type CustomField } from "./components/SchemaFields";
 export { english, Locale, useLocale, type Words } from "./locale";
 export { duration } from "./motion";
-export { navigate, navigated, param, redirect, relative, route, setParam } from "./router";
+export {
+  beforeNavigate,
+  navigate,
+  navigated,
+  param,
+  redirect,
+  relative,
+  route,
+  setParam,
+} from "./router";
 export {
   getTheme,
   keepTheme,

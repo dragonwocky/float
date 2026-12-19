@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- TableEditor: `edited`, whether a row has changes to save, which keeps its `rowActions` shown.
+- Router: `beforeNavigate(message)` asks before the page is left, by a link, `navigate`, Back, closing or reloading, until the function it returns is called.
+
+### Fixed
+
+- TableEditor: sorted by a heading, a column's `cell` and `rowActions` are given the row's index in `rows`, where they were given its place as shown, so a button could act on another row.
+- Sidebar: its `footer`, e.g. a Profile, alone, in a Button or opening a Menu, lines up with the items above it, expanded or collapsed.
+
 ## 0.4.0 (2026-12-18)
 
 ### Breaking

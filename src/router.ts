@@ -9,20 +9,42 @@ const served: string = import.meta.env.BASE_URL,
 const relative = (href: string) =>
     href.startsWith("/") && !href.startsWith("//") ? base + href : href,
   within = (url: URL) => url.pathname === base || url.pathname.startsWith(`${base}/`),
-  // the page's url, as the app knows it: without the base
-  here = () => {
-    const url = new URL(location.href);
+  // a url as the app knows it: without the base
+  inApp = (href: URL | string) => {
+    const url = new URL(href);
     if (within(url)) url.pathname = url.pathname.slice(base.length) || "/";
     return url;
-  };
+  },
+  here = () => inApp(location.href);
 
 const [route, setRoute] = createSignal(here(), {
   // a new URL for the same place isn't a change, which would load the page's data again
   equals: (a, b) => a.href === b.href,
 });
 
+// the current history entry's place among the app's, to go back to it if leaving is refused
+let at: number = history.state?.at ?? 0;
+
 // identifies a history entry, e.g. for Page to find where it was scrolled to
-const entry = () => ({ entry: Math.random() });
+const entry = () => ({ entry: Math.random(), at });
+
+// asked before the page is left, e.g. while it has unsaved changes
+const asks = new Set<{ message: string }>(),
+  onUnload = (event: Event) => event.preventDefault(),
+  beforeNavigate = (message: string) => {
+    const ask = { message };
+    asks.add(ask);
+    addEventListener("beforeunload", onUnload);
+    return () => {
+      asks.delete(ask);
+      if (!asks.size) removeEventListener("beforeunload", onUnload);
+    };
+  },
+  // pages go by the path, so a #hash or a query parameter doesn't leave one; asked once for all
+  mayLeave = (pathname: string) => {
+    const [ask] = asks;
+    return !ask || pathname === route().pathname || confirm(ask.message);
+  };
 
 // to a url as the browser knows it
 const go = (dest: URL) => {
@@ -34,6 +56,8 @@ const go = (dest: URL) => {
     }
     if (dest.href === location.href) return;
     if (dest.origin === location.origin) {
+      if (!mayLeave(inApp(dest).pathname)) return;
+      at++;
       history.pushState(entry(), "", dest);
       dispatchEvent(new Event("popstate"));
     } else location.assign(dest);
@@ -68,7 +92,21 @@ const param = (name: string) => route().searchParams.get(name) ?? undefined,
 let changes = 0;
 const navigated = () => changes > 1;
 
-addEventListener("popstate", () => {
+// set while going back to a page that wasn't left, which isn't a navigation
+let returning = false;
+
+addEventListener("popstate", (event) => {
+  // the browser's own, e.g. Back, which has already changed the address
+  if (event.isTrusted) {
+    const to: number = history.state?.at ?? at + 1;
+    if (returning || (to !== at && !mayLeave(here().pathname))) {
+      event.stopImmediatePropagation();
+      returning = !returning;
+      if (returning) history.go(at - to);
+      return;
+    }
+    at = to;
+  }
   changes++;
   // the first, or one for a #hash, which the browser adds and scrolls to
   if (!history.state?.entry) history.replaceState(entry(), "");
@@ -93,4 +131,4 @@ document.addEventListener("click", (event) => {
   requestAnimationFrame(() => setTimeout(() => go(dest)));
 });
 
-export { route, navigate, navigated, param, redirect, relative, setParam };
+export { beforeNavigate, route, navigate, navigated, param, redirect, relative, setParam };

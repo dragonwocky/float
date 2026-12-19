@@ -604,7 +604,10 @@ export default function Sidebar(
             <SidebarIcon />
           </SidebarItem>
           <Show when={!bar()}>
-            <InSidebar value={collapsed}>{props.footer}</InSidebar>
+            {/* in line with the items above, but not a Menu's list, which opens over the page */}
+            <div class="flex flex-col gap-1 pl-4 empty:hidden [&>:not([popover])]:px-3">
+              <InSidebar value={collapsed}>{props.footer}</InSidebar>
+            </div>
           </Show>
         </div>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}

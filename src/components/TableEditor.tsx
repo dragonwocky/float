@@ -21,7 +21,10 @@ type EditorColumn<T> = {
   label: string;
   /** What a Sort names it by, if not its label. */
   key?: string;
-  /** A row's field, given a hidden label that says which row, e.g. "Price of item 2". */
+  /**
+   * A row's field, given a hidden label that says which row, e.g. "Price of item 2". Its index is
+   * in `rows`, however they're sorted.
+   */
   cell: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
   /** As a grid track, e.g. `"5rem"`, as each row is its own grid; without one, it shares what's left. */
   width?: string;
@@ -51,8 +54,8 @@ export default function TableEditor<T>(
     setRows: (rows: T[]) => void;
     /**
      * As a Table's: each with a `label` over it, for sighted users, and its `cell`, `(row:
-     * Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row's field, with a
-     * hidden label that says which row, e.g. "Price of item 2". A `width`, as a grid track, e.g.
+     * Accessor<T>, set: (row: T) => void, index: number) => JSX.Element`, a row's field, given its
+     * index in `rows`, however they're sorted, with a hidden label that says which row, e.g. "Price of item 2". A `width`, as a grid track, e.g.
      * "5rem" or "minmax(0, 2fr)", but not one sized by its fields, e.g. "auto", as each row is laid
      * out on its own; or it shares what's left. A `key` names it in a `Sort` in place of its label.
      * One given `sort(a, b)` has a heading that sorts the rows shown, not the array: ascending,
@@ -76,6 +79,8 @@ export default function TableEditor<T>(
      * Table, and always on touch.
      */
     rowActions?: (row: Accessor<T>, index: number) => JSX.Element;
+    /** Whether a row has changes to save, by its index in `rows`: its `rowActions` stay shown. */
+    edited?: (row: T, index: number) => boolean;
     /**
      * Rows can be selected with checkboxes, and these act on them: shown in the header, with how
      * many, in place of the headings. `selected` are indices in `rows`.
@@ -310,7 +315,8 @@ export default function TableEditor<T>(
                       // and so its classes are redrawn only as these flip, not as each drag step
                       // or selection changes every row
                       marks = createMemo(() => reorder.marks(shown)),
-                      ticked = createMemo(() => !!props.bulk && isChosen(at()));
+                      ticked = createMemo(() => !!props.bulk && isChosen(at())),
+                      edited = createMemo(() => !!props.edited?.(value(), at()));
                     return (
                       <li
                         {...reorder.row(at)}
@@ -357,20 +363,19 @@ export default function TableEditor<T>(
                           </span>
                         </Show>
                         <For each={props.columns} keyed={false}>
-                          {(column) => (
-                            <>{column().cell(value, (next) => set(at(), next), shown)}</>
-                          )}
+                          {(column) => <>{column().cell(value, (next) => set(at(), next), at())}</>}
                         </For>
-                        {/* shown on hover or focus, as in a table, and always on touch */}
+                        {/* shown on hover or focus, as in a table, and always on touch or edited */}
                         <span
                           ref={measure}
                           data-own
                           class={[
                             actionsClass,
-                            "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100",
+                            !edited()
+                              && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100",
                           ]}
                         >
-                          {props.rowActions?.(value, shown)}
+                          {props.rowActions?.(value, at())}
                         </span>
                       </li>
                     );

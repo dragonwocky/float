@@ -6,7 +6,7 @@ export default {
   summary:
     "Use `route()` to read the URL and `navigate()` to change it; Route and Page are built on them.\n\nPages go by the path, and Sections by the `#hash`. What's chosen within a page, e.g. a tab, goes in a query parameter of its own, with `param` and `setParam`, so several sit side by side.\n\nUnder Vite's `base`, write paths from the app's root: float adds the base to links and takes it off `route()`.",
   imports:
-    'import { navigate, param, redirect, route, relative, setParam } from "@dragonwocky/float";',
+    'import { beforeNavigate, navigate, param, redirect, route, relative, setParam } from "@dragonwocky/float";',
   exports: [
     {
       name: "route",
@@ -30,6 +30,12 @@ export default {
       name: "redirect",
       type: "(href: string) => void",
       description: "Goes to a URL in place of the current one, e.g. after a form is sent.",
+    },
+    {
+      name: "beforeNavigate",
+      type: "(message: string) => () => void",
+      description:
+        "Asks before the page is left, e.g. while it has unsaved changes, until the function it returns is called. Links, `navigate` and Back ask with `message`; closing or reloading the page asks in the browser's own words. `redirect` doesn't ask, so use it once the page is gone, e.g. deleted.",
     },
     {
       name: "param",
