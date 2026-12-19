@@ -86,12 +86,7 @@ export { default as Text, Inline } from "./components/Text";
 export { default as Textarea } from "./components/Textarea";
 export { default as TimeInput } from "./components/TimeInput";
 export { default as Title, type Crumb } from "./components/Title";
-export {
-  default as Toaster,
-  toast,
-  type ToastAction,
-  type ToastOptions,
-} from "./components/Toaster";
+export { toast, type ToastAction, type ToastOptions } from "./components/Toaster";
 export { default as Tooltip, hint } from "./components/Tooltip";
 export { default as Frame, View } from "./components/Frame";
 

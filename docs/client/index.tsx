@@ -13,7 +13,6 @@ import {
   SidebarItem,
   Stack,
   Title,
-  Toaster,
 } from "@dragonwocky/float";
 import { BookIcon } from "@solar-icons/solid-v2/bold/book";
 import { MagnifierIcon } from "@solar-icons/solid-v2/bold/magnifier";
@@ -44,7 +43,6 @@ render(
       >
         <Palette search={search} />
       </Modal>
-      <Toaster />
       <Sidebar
         brand={
           <Stack orientation="horizontal" gap="related" wrap={false}>

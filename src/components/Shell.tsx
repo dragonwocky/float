@@ -6,6 +6,7 @@ import { isShortcut } from "../shortcuts";
 import { toggleTheme } from "../theme";
 import type { Class } from "../types";
 import "../viewport";
+import Toaster from "./Toaster";
 
 const onKeydown = (event: KeyboardEvent) => {
   if (!isShortcut(event, "l", { mod: true, shift: true })) return;
@@ -17,8 +18,7 @@ const onKeydown = (event: KeyboardEvent) => {
 export default function Shell(
   props: ParentProps<{
     /**
-     * The Sidebar, then the Page, with anything rendered once, e.g. the Toaster and the app's
-     * search, a Modal.
+     * The Sidebar, then the Page, with anything rendered once, e.g. the app's search, a Modal.
      */
     children?: JSX.Element;
     /** For size and position. */
@@ -38,6 +38,7 @@ export default function Shell(
     >
       <Loader />
       {props.children}
+      <Toaster />
     </div>
   );
 }

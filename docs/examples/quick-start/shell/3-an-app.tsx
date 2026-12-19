@@ -11,7 +11,6 @@ import {
   Sidebar,
   SidebarItem,
   Title,
-  Toaster,
 } from "@dragonwocky/float";
 import { match, rank } from "@dragonwocky/psyche";
 import { FolderKanbanIcon } from "@solar-icons/solid-v2/bold/folder-kanban";
@@ -49,7 +48,6 @@ export default function AnApp() {
       >
         <Palette search={search} />
       </Modal>
-      <Toaster />
       <Sidebar
         footer={
           <Button href="#" class="w-full">

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Breaking
+
+- Toaster is rendered by the Shell, and no longer exported: remove `<Toaster />` from your app, as `toast()` works without it. Its `class` is gone.
+
 ### Added
 
 - TableEditor: `edited`, whether a row has changes to save, which keeps its `rowActions` shown.

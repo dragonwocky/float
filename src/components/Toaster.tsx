@@ -2,7 +2,7 @@ import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 
 import { useLocale } from "../locale";
 import { surfaceClass } from "../styles";
-import type { Class, Tone } from "../types";
+import type { Tone } from "../types";
 import Button from "./Button";
 import Dismiss from "./Dismiss";
 import { toneIcons } from "./Notice";
@@ -100,11 +100,8 @@ const toast = Object.assign(
   },
 );
 
-// where toasts appear: render once, in the app's shell
-export default function Toaster(props: {
-  /** On `<Toaster />`, its region, e.g. to move it. */
-  class?: Class;
-}) {
+// where toasts appear, rendered once, by the Shell
+export default function Toaster() {
   const words = useLocale();
   let $region: HTMLDivElement | undefined;
   createEffect(
@@ -130,10 +127,7 @@ export default function Toaster(props: {
         popover="manual"
         role="region"
         aria-label={words.notifications}
-        class={[
-          "inset-auto right-4 bottom-4 m-0 p-0 bg-transparent overflow-visible flex-col gap-2 open:flex w-90 max-w-[calc(100vw-2rem)]",
-          props.class,
-        ]}
+        class="inset-auto right-4 bottom-4 m-0 p-0 bg-transparent overflow-visible flex-col gap-2 open:flex w-90 max-w-[calc(100vw-2rem)]"
       >
         <For each={toasts()}>
           {(toast) => {
