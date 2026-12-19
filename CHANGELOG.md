@@ -7,6 +7,10 @@
 - TableEditor: `edited`, whether a row has changes to save, which keeps its `rowActions` shown.
 - Router: `beforeNavigate(message)` asks before the page is left, by a link, `navigate`, Back, closing or reloading, until the function it returns is called.
 
+### Changed
+
+- Title: when its breadcrumbs and title don't fit on one line, the breadcrumbs collapse into a menu before the title, opened from its "…" button, where they wrapped onto more lines.
+
 ### Fixed
 
 - TableEditor: sorted by a heading, a column's `cell` and `rowActions` are given the row's index in `rows`, where they were given its place as shown, so a button could act on another row.

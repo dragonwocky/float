@@ -1,12 +1,23 @@
+import { MenuDotsIcon } from "@solar-icons/solid-v2/bold/menu-dots";
 import { AltArrowRightIcon } from "@solar-icons/solid-v2/linear/alt-arrow-right";
 import type { JSX } from "@solidjs/web";
-import { createEffect, For, onSettled, Show, type ParentProps } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  For,
+  onCleanup,
+  onSettled,
+  Show,
+  type ParentProps,
+} from "solid-js";
 
 import { useLocale } from "../locale";
 import { navigated, route, relative } from "../router";
 import type { Class } from "../types";
+import Button from "./Button";
 import Heading from "./Heading";
 import Icon from "./Icon";
+import Menu, { MenuItems, MenuTrigger } from "./Menu";
 import Stack from "./Stack";
 import Text from "./Text";
 
@@ -28,7 +39,10 @@ export default function Title(
     children?: JSX.Element;
     /** The page's name. */
     title: string;
-    /** The pages it's under, outermost first, linked before it as breadcrumbs. */
+    /**
+     * The pages it's under, outermost first, linked before it as breadcrumbs; in a menu before it
+     * when they don't fit beside it on one line.
+     */
     parents?: Crumb[];
     /** What the page is for, in a sentence or two, under its heading. */
     description?: JSX.Element;
@@ -37,7 +51,14 @@ export default function Title(
   }>,
 ) {
   const words = useLocale();
-  let $title: HTMLDivElement | undefined;
+  let $title: HTMLDivElement | undefined, $full: HTMLDivElement | undefined;
+  // the trail's too wide for one line, so its parents are a menu before the title
+  const [collapsed, setCollapsed] = createSignal(false);
+  // as the space for it changes, or the trail's own size, e.g. as its fonts load
+  const observer = new ResizeObserver(() =>
+    setCollapsed(!!$full?.isConnected && !!$title && $full.offsetWidth > $title.clientWidth),
+  );
+  onCleanup(() => observer.disconnect());
   // the first on the page names it, so a Title further down, e.g. in an example, doesn't
   const first = () =>
     !!$title && document.querySelector("[role=main] h1") === $title.querySelector("h1");
@@ -59,13 +80,37 @@ export default function Title(
     <div class={props.class}>
       {/* as tall with actions as without, so titles don't move between pages */}
       <Stack orientation="horizontal" gap="group" justify="between" class="min-h-9">
-        <div ref={(el) => ($title = el)} class="min-w-0">
+        <div
+          ref={(el) => {
+            $title = el;
+            observer.observe(el);
+          }}
+          class="relative grow min-w-0"
+        >
           <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
             {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
             <nav aria-label={words.breadcrumbs} data-untrimmed>
               {/* wraps whole steps onto more lines, rather than squeezing them */}
               <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <For each={props.parents}>
+                <Show when={collapsed()}>
+                  {/* a crumb's line tall, so it's centred as the chevrons are, without its font,
+                    which its items would take */}
+                  <li class="flex items-center h-lh text-3xl">
+                    <Menu>
+                      <MenuTrigger size="small" label={words.breadcrumbs} class="text-fl-muted">
+                        <Icon>
+                          <MenuDotsIcon />
+                        </Icon>
+                      </MenuTrigger>
+                      <MenuItems>
+                        <For each={props.parents}>
+                          {(crumb) => <Button href={relative(crumb.href)}>{crumb.label}</Button>}
+                        </For>
+                      </MenuItems>
+                    </Menu>
+                  </li>
+                </Show>
+                <For each={collapsed() ? [] : props.parents}>
                   {(crumb, i) => (
                     <li class="flex items-start gap-2 min-w-0 max-w-full">
                       <Show when={i() > 0}>
@@ -96,6 +141,25 @@ export default function Title(
                 </li>
               </ol>
             </nav>
+            {/* the whole trail on one line, unseen, to tell whether it fits */}
+            <div
+              ref={(el) => {
+                $full = el;
+                observer.observe(el);
+              }}
+              aria-hidden="true"
+              class="invisible absolute top-0 left-0 flex gap-2 w-max whitespace-nowrap pointer-events-none"
+            >
+              <For each={props.parents}>
+                {(crumb) => (
+                  <>
+                    <span class={crumbClass}>{crumb.label}</span>
+                    <Chevron />
+                  </>
+                )}
+              </For>
+              <span class={crumbClass}>{props.title}</span>
+            </div>
           </Show>
         </div>
         {/* together on the right, however many there are */}
