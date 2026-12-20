@@ -182,7 +182,8 @@ const focusInvalid = (el: HTMLElement) => {
 
 type Validated = HTMLInputElement | HTMLTextAreaElement;
 
-// shown once it's left or its form submitted, not while first typing; the caller's error wins
+// sets a field's value and checks it. what's wrong is shown once it's left or its form submitted, not
+// while first typing; the caller's error wins
 function validation(
   props: { error?: string; validate?: (value: string) => string | undefined },
   value: () => string | undefined,
@@ -194,6 +195,10 @@ function validation(
     el.setCustomValidity(validate?.(el.value) ?? "");
     if (shown) setFound(el.validity.valid ? undefined : el.validationMessage);
   };
+  // not set beside {...control}, which would write it over what's typed as its error changes
+  createEffect(value, (given) => {
+    if ($el) $el.value = given ?? "";
+  });
   // also as the value is set from outside, or what validate reads changes, e.g. the names
   // already taken, so a form isn't submitted with one that's stale; worked out where it's tracked
   createEffect(

@@ -57,7 +57,6 @@ export default function Textarea(
             placeholder={props.placeholder}
             minlength={props.minlength}
             maxlength={props.maxlength}
-            value={props.value ?? ""}
             ref={valid.ref}
             onInput={(event) => {
               props.setValue?.(event.currentTarget.value);

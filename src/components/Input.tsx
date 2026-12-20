@@ -127,8 +127,6 @@ export default function Input(
             step={props.step}
             minlength={props.minlength}
             maxlength={props.maxlength}
-            // a colour's value can't be empty
-            value={props.value ?? (props.type === "color" ? "#000000" : "")}
             ref={(el) => {
               valid.ref(el);
               if (typeof props.ref === "function") props.ref(el);
