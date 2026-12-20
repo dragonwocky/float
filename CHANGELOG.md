@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Title: breadcrumbs collapsed into a menu no longer make the page scroll sideways, and a long title wraps beside the menu, where it dropped under it.
+
 ## 0.4.1 (2026-12-19)
 
 ### Breaking

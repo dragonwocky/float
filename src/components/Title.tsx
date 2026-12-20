@@ -90,8 +90,14 @@ export default function Title(
           <Show when={props.parents?.length} fallback={<Heading level={1}>{props.title}</Heading>}>
             {/* full line boxes, so each chevron centres on the first line of a title that wraps */}
             <nav aria-label={words.breadcrumbs} data-untrimmed>
-              {/* wraps whole steps onto more lines, rather than squeezing them */}
-              <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {/* wraps whole steps onto more lines, rather than squeezing them; collapsed, a long
+                title wraps beside the menu, not under it */}
+              <ol
+                class={[
+                  "flex gap-x-2 gap-y-1",
+                  collapsed() ? "items-start" : "flex-wrap items-center",
+                ]}
+              >
                 <Show when={collapsed()}>
                   {/* a crumb's line tall, so it's centred as the chevrons are, without its font,
                     which its items would take */}
@@ -141,24 +147,29 @@ export default function Title(
                 </li>
               </ol>
             </nav>
-            {/* the whole trail on one line, unseen, to tell whether it fits */}
+            {/* the whole trail on one line, unseen, to tell whether it fits; clipped, so the page
+              doesn't scroll to it */}
             <div
-              ref={(el) => {
-                $full = el;
-                observer.observe(el);
-              }}
               aria-hidden="true"
-              class="invisible absolute top-0 left-0 flex gap-2 w-max whitespace-nowrap pointer-events-none"
+              class="invisible absolute inset-0 overflow-clip pointer-events-none"
             >
-              <For each={props.parents}>
-                {(crumb) => (
-                  <>
-                    <span class={crumbClass}>{crumb.label}</span>
-                    <Chevron />
-                  </>
-                )}
-              </For>
-              <span class={crumbClass}>{props.title}</span>
+              <div
+                ref={(el) => {
+                  $full = el;
+                  observer.observe(el);
+                }}
+                class="flex gap-2 w-max whitespace-nowrap"
+              >
+                <For each={props.parents}>
+                  {(crumb) => (
+                    <>
+                      <span class={crumbClass}>{crumb.label}</span>
+                      <Chevron />
+                    </>
+                  )}
+                </For>
+                <span class={crumbClass}>{props.title}</span>
+              </div>
             </div>
           </Show>
         </div>
