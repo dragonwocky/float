@@ -6,6 +6,7 @@ import type { JSX } from "@solidjs/web";
 import { createSignal, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
+import { relative } from "../router";
 import { surfaceClass } from "../styles";
 import type { Class, Tone } from "../types";
 import Dismiss from "./Dismiss";
@@ -48,6 +49,8 @@ export default function Notice(
     tone?: Tone;
     /** The message in a few words. */
     title?: string;
+    /** Makes it a link, e.g. to what it's about, named by its `title`. */
+    href?: string;
     /**
      * With a close button, as a toast has, which hides it, e.g. for news that's read once.
      * @default false
@@ -82,6 +85,7 @@ export default function Notice(
           // its icon, title and close button in a row, its body under the title; a Table or Code
           // in it runs under the icon too, to its edges and its foot
           "group/notice grid items-start gap-x-3 gap-y-1 px-4 py-3 text-sm",
+          props.href && "relative",
           "has-[.bleed]:gap-y-3 has-[.bleed]:pb-0",
           icon() ? "grid-cols-[auto_1fr_auto]" : "grid-cols-[1fr_auto]",
           props.class,
@@ -90,7 +94,17 @@ export default function Notice(
         <Show when={icon()}>{toneIcons[(props.tone ?? "info") as Exclude<Tone, "neutral">]()}</Show>
         <Show when={props.title}>
           <p class="font-medium" data-bone="text">
-            {props.title}
+            {/* its link covers the notice */}
+            <Show when={props.href} fallback={props.title}>
+              {(href) => (
+                <a
+                  href={relative(href())}
+                  class="after:absolute after:inset-0 after:rounded-(--fl-inner) focus-visible:outline-none focus-visible:after:outline-2 after:outline-fl-accent"
+                >
+                  {props.title}
+                </a>
+              )}
+            </Show>
           </p>
         </Show>
         <div
@@ -111,7 +125,7 @@ export default function Notice(
               setDismissed(true);
               props.onDismiss?.();
             }}
-            class={["-mr-1.5 row-start-1", icon() ? "col-start-3" : "col-start-2"]}
+            class={["z-1 -mr-1.5 row-start-1", icon() ? "col-start-3" : "col-start-2"]}
           />
         </Show>
       </div>

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Notice: `href` makes it a link, named by its `title`.
+
 ### Fixed
 
 - Fields, secondary and danger Buttons have a solid fill, so what's behind them, e.g. a Canvas's dots, doesn't show through, and disabled ones match the page or surface they're on.
