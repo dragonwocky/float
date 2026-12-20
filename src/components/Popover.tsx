@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import {
   createContext,
+  createEffect,
   createUniqueId,
   useContext,
   type ComponentProps,
@@ -30,8 +31,8 @@ function Panel(
     anchor?: string;
     // what it slides in from; one with aria-expanded has it kept in step
     trigger: () => HTMLElement | undefined;
-    // opened and closed by its owner alone, not by a click outside or escape
-    manual?: boolean;
+    // given, it's opened and closed by this alone, not by a click outside or escape
+    open?: boolean;
     // a field's: at least as wide as it, and only ever above or below it
     dropdown?: boolean;
     // at its side, its top level with the anchor's, e.g. a submenu beside its item; or above it,
@@ -46,14 +47,24 @@ function Panel(
     class?: Class;
   }>,
 ) {
+  let $panel: HTMLElement | undefined;
+  createEffect(
+    () => props.open,
+    (open) => {
+      if (open === undefined || open === $panel?.matches(":popover-open")) return;
+      if (open) $panel?.showPopover();
+      else $panel?.hidePopover();
+    },
+  );
   return (
     <div
       ref={(el: HTMLElement) => {
+        $panel = el;
         props.ref?.(el);
         markSide(el, props.trigger);
       }}
       id={props.id}
-      popover={props.manual ? "manual" : "auto"}
+      popover={props.open === undefined ? "auto" : "manual"}
       role={props.role}
       aria-label={props["aria-label"]}
       aria-labelledby={props["aria-labelledby"]}

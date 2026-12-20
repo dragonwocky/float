@@ -84,11 +84,6 @@ export default function TagInput(
     // the next focus is the field's own doing, so it doesn't open the list
     quiet = false;
 
-  createEffect(shown, (shown) => {
-    if (!$panel || shown === $panel.matches(":popover-open")) return;
-    if (shown) $panel.showPopover();
-    else $panel.hidePopover();
-  });
   // braced, as scrolling returns a promise in some browsers, which isn't a cleanup
   createEffect(active, (i) => {
     $list?.children[i]?.scrollIntoView({ block: "nearest" });
@@ -204,7 +199,7 @@ export default function TagInput(
             // the field around the input and the chosen values, which it's anchored to
             anchor={`--${control.id}`}
             trigger={() => $panel?.parentElement ?? undefined}
-            manual
+            open={shown()}
             dropdown
             class="max-h-60 open:flex flex-col"
           >

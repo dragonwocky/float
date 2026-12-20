@@ -744,33 +744,13 @@ export default function RichField(props: {
     },
   );
   let $slash: HTMLElement | undefined;
-  createEffect(
-    () => matches().length > 0,
-    (shown) => {
-      if (!$slash || shown === $slash.matches(":popover-open")) return;
-      if (shown) $slash.showPopover();
-      else $slash.hidePopover();
-    },
-  );
   // formatting over selected text, while the text has focus
-  let $selected: HTMLElement | undefined;
   const selected = createMemo(
     () => !props.disabled && !!read((now) => now.isFocused && selectedAt(now.state)),
   );
-  createEffect(selected, (shown) => {
-    if (!$selected || shown === $selected.matches(":popover-open")) return;
-    if (shown) $selected.showPopover();
-    else $selected.hidePopover();
-  });
   // what the caret's in has its buttons below it, while the text has focus and nothing else is over it
-  let $about: HTMLElement | undefined;
-  createEffect(
+  const aboutShown = createMemo(
     () => !!read((now) => now.isFocused) && !!about() && !selected() && !matches().length,
-    (shown) => {
-      if (!$about || shown === $about.matches(":popover-open")) return;
-      if (shown) $about.showPopover();
-      else $about.hidePopover();
-    },
   );
   createEffect(at, (i) => {
     $slash?.querySelector(`#${slashId}-${i}`)?.scrollIntoView({ block: "nearest" });
@@ -889,7 +869,7 @@ export default function RichField(props: {
         id={`${slashId}-popup`}
         anchor={`--${slashId}`}
         trigger={() => $content.querySelector<HTMLElement>("[data-slash]") ?? undefined}
-        manual
+        open={matches().length > 0}
         class="min-w-56 max-h-80 open:flex flex-col"
       >
         <ScrollArea class="min-h-0">
@@ -917,11 +897,10 @@ export default function RichField(props: {
         </ScrollArea>
       </Panel>
       <Panel
-        ref={(el) => ($selected = el)}
         id={`${slashId}-selected-popup`}
         anchor={`--${slashId}-selected`}
         trigger={() => undefined}
-        manual
+        open={selected()}
         side="above"
       >
         {/* the text keeps its focus; the first group's line is clipped, as there's none before it */}
@@ -935,11 +914,10 @@ export default function RichField(props: {
         </div>
       </Panel>
       <Panel
-        ref={(el) => ($about = el)}
         id={`${slashId}-about-popup`}
         anchor={`--${slashId}-about`}
         trigger={() => undefined}
-        manual
+        open={aboutShown()}
       >
         {/* the text keeps its focus */}
         <div
