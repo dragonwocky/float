@@ -497,7 +497,7 @@ export default function Select(
                 onClick={() =>
                   setValues(allChosen() ? [] : options().map((option) => option.value))
                 }
-                class="shrink-0 w-full text-left px-[calc(var(--fl-list-pad)+var(--fl-option-pad))] py-2 border-t border-fl-border bg-fl-raised text-sm text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium"
+                class="shrink-0 w-full text-left px-[calc(var(--fl-list-pad)+var(--fl-option-pad))] py-2 border-t border-fl-border text-sm [text-box:normal] text-fl-muted cursor-pointer outline-none hover:text-fl-fg focus-visible:text-fl-fg focus-visible:font-medium"
               >
                 {allChosen() ? words.clearAll : words.selectAll}
               </button>

@@ -5,6 +5,7 @@
 ### Fixed
 
 - Fields, secondary and danger Buttons have a solid fill, so what's behind them, e.g. a Canvas's dots, doesn't show through, and disabled ones match the page or surface they're on.
+- Select: "Select all" and "Clear all" are as tall as they were, and don't cover the dropdown's corners.
 
 ## 0.4.2 (2026-12-20)
 
