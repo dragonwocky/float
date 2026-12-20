@@ -143,7 +143,7 @@ function SidebarItem(
           interestTrigger,
           bar()
             ? // over the theme's, so a touch on one is never the other's
-              ["pl-0 z-1", props.bar === "start" ? "-order-1" : "order-last"]
+              ["pl-0 z-1", props.bar !== "start" && "order-last"]
             : "pl-4",
           ((!props.children && collapsed()) || (bar() && !props.bar)) && "hidden",
           props.class,
@@ -604,8 +604,8 @@ export default function Sidebar(
             label={collapsed() ? words.expandSidebar : words.collapseSidebar}
             shortcut={[ctrl, "["]}
             onClick={toggleSidebar}
-            bar
-            class={bar() && "order-first!"}
+            bar="start"
+            class={bar() && "order-first"}
           >
             <SidebarIcon />
           </SidebarItem>
