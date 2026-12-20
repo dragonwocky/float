@@ -33,7 +33,9 @@ type EditorColumn<T> = {
 };
 
 const fieldsOf = (row: Element | null | undefined) => [
-    ...(row?.querySelectorAll<HTMLInputElement>("input:not([data-own] *), select, textarea") ?? []),
+    ...(row?.querySelectorAll<HTMLInputElement>(
+      "input:not([data-own] *), textarea, [role=combobox]",
+    ) ?? []),
   ],
   // where an index goes as a row moves from one place to another
   shift = (from: number, to: number) => (at: number) => {

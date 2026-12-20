@@ -413,7 +413,8 @@ function CanvasLayer(
         target = event.target as HTMLElement;
       // a field's arrows move its caret, and other modifiers are the browser's
       if (!arrow || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (target.matches("input, textarea, select, [contenteditable]")) return;
+      if (target.matches("input, textarea, [contenteditable], [role=combobox], [role=listbox]"))
+        return;
       event.preventDefault();
       const step = event.shiftKey ? DOTS * 4 : DOTS,
         $layer = event.currentTarget;

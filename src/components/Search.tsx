@@ -25,7 +25,9 @@ export default function Search(props: {
     // don't steal a typed "/" from other fields
     const typing =
       event.target instanceof Element
-      && event.target.closest("input, textarea, select, [contenteditable]");
+      && event.target.closest(
+        "input, textarea, [contenteditable], [role=combobox], [role=listbox]",
+      );
     if (typing || !isShortcut(event, "/")) return;
     event.preventDefault();
     $search?.focus();

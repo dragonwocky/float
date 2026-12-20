@@ -6,8 +6,13 @@
 
 - SidebarItem: `bar="start"` keeps it on the bar above the page on narrow windows beside the sidebar's toggle, rather than at the end.
 
+### Changed
+
+- Select: drawn the same in every browser, where those that can style a `<select>` had their own. It's a button over a listbox, so it isn't found by `select` in your styles or tests: use `[role=combobox]`.
+
 ### Fixed
 
+- Select: in browsers that can't style a `<select>`, Enter in its filter chooses the match for all that's typed, where it missed the last letter, its chosen value is read by screen readers, Home, End and Space work in its options, one without `setValue` can be changed, its form is given its first option when none is chosen, as is shown, and nothing when it's disabled.
 - Title: breadcrumbs collapsed into a menu no longer make the page scroll sideways, and a long title wraps beside the menu, where it dropped under it.
 - Sidebar: on narrow windows, the accent bar no longer covers the icon of a current link kept on the bar above the page, or slides down from it each time the sidebar's opened.
 - Button, Select, DateInput, DateRangeInput: disabled, they have a solid background, so what's behind them, e.g. a Canvas's dots, doesn't show through.

@@ -199,7 +199,7 @@ function createInlineForm(submit: () => (() => void) | undefined) {
           setRound((n) => n + 1);
           if (focused)
             requestAnimationFrame(() =>
-              $row?.querySelector<HTMLElement>("input, select, textarea")?.focus(),
+              $row?.querySelector<HTMLElement>("input, textarea, [role=combobox]")?.focus(),
             );
         }}
       />
@@ -208,7 +208,7 @@ function createInlineForm(submit: () => (() => void) | undefined) {
       $row = el;
       // as its fields are drawn, which in async content can be after it is
       const tie = () => {
-        for (const field of el.querySelectorAll("input, select, textarea, button"))
+        for (const field of el.querySelectorAll("input, textarea, button"))
           if (field.getAttribute("form") !== id) field.setAttribute("form", id);
       };
       queueMicrotask(tie);
