@@ -426,9 +426,13 @@ export default function Sidebar(
   // wins, as a group's links can all be current
   const placeBar = (slide: boolean, clicked?: Element) => {
     if (!$nav || !$bar) return;
-    const current =
-      clicked
-      ?? [...$nav.querySelectorAll("[aria-current=page]")].find((el) => el.getClientRects().length);
+    // none on the bar, where it'd cover a link's icon, nor anywhere to slide from as it's opened
+    const current = bar()
+      ? undefined
+      : (clicked
+        ?? [...$nav.querySelectorAll("[aria-current=page]")].find(
+          (el) => el.getClientRects().length,
+        ));
     $bar.hidden = !current;
     if (!current) return void (at = undefined);
     const nav = $nav.getBoundingClientRect(),
@@ -580,11 +584,7 @@ export default function Sidebar(
               ref={(el) => ($bar = el)}
               aria-hidden="true"
               hidden
-              class={[
-                "absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none",
-                // on the bar there's no room beside a link, so it'd cover its icon
-                bar() && "hidden",
-              ]}
+              class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
             />
           </nav>
         </ScrollArea>
