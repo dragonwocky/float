@@ -41,18 +41,20 @@ type ButtonVariant = "accent" | "secondary" | "ghost" | "danger";
 // small, 28px, fits in a field or a row; the default is a field's 40px
 type ButtonSize = "small";
 
-// a secondary Button's fill, which fields share
-const neutralFill = "bg-fl-fg/8 not-disabled:hover:bg-fl-fg/12";
+// a secondary Button's fill, which fields share. fills are mixed into what they're on, the page or a
+// surface, rather than see-through, so e.g. a Canvas's dots don't show through
+const neutralFill =
+  "bg-[color-mix(in_srgb,var(--color-fl-fg)_8%,var(--fl-ground,var(--fl-canvas)))] not-disabled:hover:bg-[color-mix(in_srgb,var(--color-fl-fg)_12%,var(--fl-ground,var(--fl-canvas)))]";
 
-// disabled, a filled one fades to half over a solid fill, so what's behind doesn't show through
+// disabled, a filled one fades to half
 const variants: Record<ButtonVariant, string> = {
   accent:
-    "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover disabled:bg-[color-mix(in_oklab,var(--color-fl-tint)_50%,var(--color-fl-raised))] disabled:text-fl-on-tint/50",
+    "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover disabled:bg-[color-mix(in_srgb,var(--color-fl-tint)_50%,var(--fl-ground,var(--fl-canvas)))] disabled:text-fl-on-tint/50",
   // its own text colour, as filled, not the muted of a field's suffix it can sit in
-  secondary: `${neutralFill} text-fl-fg disabled:bg-[color-mix(in_oklab,var(--color-fl-fg)_4%,var(--color-fl-raised))] disabled:text-fl-fg/50`,
+  secondary: `${neutralFill} text-fl-fg disabled:bg-[color-mix(in_srgb,var(--color-fl-fg)_4%,var(--fl-ground,var(--fl-canvas)))] disabled:text-fl-fg/50`,
   ghost: "not-disabled:hover:bg-fl-hover",
   danger:
-    "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18 disabled:bg-[color-mix(in_oklab,var(--color-fl-danger)_6%,var(--color-fl-raised))] disabled:text-fl-danger/50",
+    "bg-[color-mix(in_srgb,var(--color-fl-danger)_12%,var(--fl-ground,var(--fl-canvas)))] text-fl-danger not-disabled:hover:bg-[color-mix(in_srgb,var(--color-fl-danger)_18%,var(--fl-ground,var(--fl-canvas)))] disabled:bg-[color-mix(in_srgb,var(--color-fl-danger)_6%,var(--fl-ground,var(--fl-canvas)))] disabled:text-fl-danger/50",
 };
 
 // its own layer, which sits on a whole pixel, so an icon and text in it round together where
@@ -84,7 +86,7 @@ const dangerEdge = "border-fl-danger";
 const fieldInset = "px-[calc(var(--fl-inset)-1px)]";
 
 // around a button drawn as a field, which fades as it's disabled, as a Button's fill is then
-const disabledBacking = "rounded-md has-[>:disabled]:bg-fl-raised";
+const disabledBacking = "rounded-md has-[>:disabled]:bg-[var(--fl-ground,var(--fl-canvas))]";
 
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
@@ -93,7 +95,7 @@ const inputClass = (error?: string) => [
   "border focus-visible:-outline-offset-1",
   // a box around a disabled one doesn't hover
   neutralFill,
-  "has-[input:disabled]:hover:bg-fl-fg/8",
+  "has-[input:disabled]:hover:bg-[color-mix(in_srgb,var(--color-fl-fg)_8%,var(--fl-ground,var(--fl-canvas)))]",
   // the page has edges enough: one only for more contrast, or an error
   error ? [dangerEdge, "outline-fl-danger"] : "border-transparent contrast-more:border-fl-control",
   // has-, for a box drawn around one; of an input, as a select's disabled options are in it
@@ -117,7 +119,7 @@ const surfaceClass = (props: {
   inverse?: boolean;
   pad?: keyof typeof pads;
 }) => [
-  "surface rounded-lg bg-fl-raised [--fl-radius:var(--radius-lg)]",
+  "surface rounded-lg bg-fl-raised [--fl-ground:var(--fl-raised)] [--fl-radius:var(--radius-lg)]",
   // its own text colour, as what's inherited is the page's
   props.inverse && "inverse text-fl-fg",
   "[--fl-inner:max(0px,calc(var(--fl-radius)-var(--fl-pad)-var(--fl-edge)))]",

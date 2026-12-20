@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Fields, secondary and danger Buttons have a solid fill, so what's behind them, e.g. a Canvas's dots, doesn't show through, and disabled ones match the page or surface they're on.
+
 ## 0.4.2 (2026-12-20)
 
 ### Breaking

@@ -48,7 +48,7 @@ export default function DatePopup(
                 "flex items-center gap-2 w-full h-10 text-sm/5 text-left cursor-pointer",
                 fieldInset,
                 props.onClear && "pr-9",
-                "aria-expanded:bg-fl-selected",
+                "aria-expanded:bg-[color-mix(in_srgb,var(--color-fl-fg)_10%,var(--fl-ground,var(--fl-canvas)))]",
               ]}
             >
               <Icon>

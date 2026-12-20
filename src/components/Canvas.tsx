@@ -346,11 +346,10 @@ export default function Canvas(
           </ul>
         </div>
       </ScrollArea>
-      {/* on a solid backing, so the dots don't show through its buttons */}
       <ControlGroup
         label={words.zoom}
         orientation="vertical"
-        class="absolute bottom-4 right-4 z-20 rounded-md bg-fl-raised"
+        class="absolute bottom-4 right-4 z-20"
       >
         <Button
           variant="secondary"
