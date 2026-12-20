@@ -102,8 +102,11 @@ function SidebarItem(
     shortcut?: string[];
     /** Shown as current, e.g. for a page that isn't its `href`. */
     current?: boolean;
-    /** Kept on the bar above the page on narrow windows, e.g. search. */
-    bar?: boolean;
+    /**
+     * Kept on the bar above the page on narrow windows, e.g. search: at its end, or `"start"`,
+     * beside the sidebar's toggle.
+     */
+    bar?: boolean | "start";
   }>,
 ) {
   const Link = dynamic(() => ("href" in props ? "a" : "button")),
@@ -138,7 +141,10 @@ function SidebarItem(
         class={[
           "group relative block cursor-pointer text-left outline-none",
           interestTrigger,
-          bar() ? "pl-0" : "pl-4",
+          bar()
+            ? // over the theme's, so a touch on one is never the other's
+              ["pl-0 z-1", props.bar === "start" ? "-order-1" : "order-last"]
+            : "pl-4",
           ((!props.children && collapsed()) || (bar() && !props.bar)) && "hidden",
           props.class,
         ]}
@@ -494,7 +500,7 @@ export default function Sidebar(
         id={id}
         class={[
           "shrink-0 md:max-w-1/2 flex gap-1",
-          bar() ? "items-center px-2 py-1.5" : "flex-col",
+          bar() ? "items-center px-2 py-1.5 overflow-x-clip" : "flex-col",
           // one or the other: in tailwind's order, relative would win
           over()
             ? "fixed inset-y-0 left-0 z-2 max-w-[calc(100%-3rem)] bg-fl-canvas bg-(image:--fl-grain) shadow-lg ring ring-fl-border"
@@ -564,12 +570,8 @@ export default function Sidebar(
             }}
             aria-label={props.label ?? words.main}
             class={[
-              "relative flex gap-1",
-              // on the bar: the sidebar's toggle, then the theme's, then these, e.g. search, at the end
-              // and over the theme's, so a touch on one is never the other's
-              bar()
-                ? "items-center order-last min-w-0 overflow-x-clip z-1"
-                : "grow shrink-0 flex-col pr-2",
+              // on the bar, its links are placed around the sidebar's toggle and the theme's
+              bar() ? "contents" : "relative flex grow shrink-0 flex-col gap-1 pr-2",
             ]}
           >
             {props.children}
@@ -603,7 +605,7 @@ export default function Sidebar(
             shortcut={[ctrl, "["]}
             onClick={toggleSidebar}
             bar
-            class={bar() && "order-first"}
+            class={bar() && "order-first!"}
           >
             <SidebarIcon />
           </SidebarItem>

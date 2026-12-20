@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- SidebarItem: `bar="start"` keeps it on the bar above the page on narrow windows beside the sidebar's toggle, rather than at the end.
+
 ### Fixed
 
 - Title: breadcrumbs collapsed into a menu no longer make the page scroll sideways, and a long title wraps beside the menu, where it dropped under it.
