@@ -10,6 +10,7 @@
 
 - Title: breadcrumbs collapsed into a menu no longer make the page scroll sideways, and a long title wraps beside the menu, where it dropped under it.
 - Sidebar: on narrow windows, the accent bar no longer covers the icon of a current link kept on the bar above the page, or slides down from it each time the sidebar's opened.
+- Button, Select, DateInput, DateRangeInput: disabled, they have a solid background, so what's behind them, e.g. a Canvas's dots, doesn't show through.
 
 ## 0.4.1 (2026-12-19)
 

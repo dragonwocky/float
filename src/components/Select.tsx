@@ -16,6 +16,7 @@ import { togglePopover } from "../calendar";
 import { useLocale } from "../locale";
 import {
   activeRowClass,
+  disabledBacking,
   emptyClass,
   emptyTextClass,
   fieldInset,
@@ -620,6 +621,7 @@ export default function Select(
         <div
           class={[
             "relative max-w-full",
+            !props.trigger && disabledBacking,
             values() ? "row-start-2 col-start-1 grid" : props.trigger ? "w-full" : "w-fit",
           ]}
         >

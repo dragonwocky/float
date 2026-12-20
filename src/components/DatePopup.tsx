@@ -3,7 +3,7 @@ import { AltArrowDownIcon } from "@solar-icons/solid-v2/linear/alt-arrow-down";
 import { createUniqueId, omit, type ParentProps, Show } from "solid-js";
 
 import { togglePopover } from "../calendar";
-import { fieldInset, inputClass } from "../styles";
+import { disabledBacking, fieldInset, inputClass } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { type FieldProps } from "./Field";
@@ -31,7 +31,7 @@ export default function DatePopup(
     <>
       <Field {...omit(props, "children")}>
         {(control) => (
-          <div class="relative">
+          <div class={["relative", disabledBacking]}>
             <button
               {...control}
               ref={(el) => ($trigger = el)}

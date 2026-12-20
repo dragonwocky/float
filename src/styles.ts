@@ -44,12 +44,15 @@ type ButtonSize = "small";
 // a secondary Button's fill, which fields share
 const neutralFill = "bg-fl-fg/8 not-disabled:hover:bg-fl-fg/12";
 
+// disabled, a filled one fades to half over a solid fill, so what's behind doesn't show through
 const variants: Record<ButtonVariant, string> = {
-  accent: "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover",
+  accent:
+    "bg-fl-tint text-fl-on-tint not-disabled:hover:bg-fl-tint-hover disabled:bg-[color-mix(in_oklab,var(--color-fl-tint)_50%,var(--color-fl-raised))] disabled:text-fl-on-tint/50",
   // its own text colour, as filled, not the muted of a field's suffix it can sit in
-  secondary: `${neutralFill} text-fl-fg`,
+  secondary: `${neutralFill} text-fl-fg disabled:bg-[color-mix(in_oklab,var(--color-fl-fg)_4%,var(--color-fl-raised))] disabled:text-fl-fg/50`,
   ghost: "not-disabled:hover:bg-fl-hover",
-  danger: "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18",
+  danger:
+    "bg-fl-danger/12 text-fl-danger not-disabled:hover:bg-fl-danger/18 disabled:bg-[color-mix(in_oklab,var(--color-fl-danger)_6%,var(--color-fl-raised))] disabled:text-fl-danger/50",
 };
 
 // its own layer, which sits on a whole pixel, so an icon and text in it round together where
@@ -58,7 +61,8 @@ const snapped = "will-change-transform";
 
 // a ghost icon is muted until hovered, so a row of them stays quiet
 const buttonClass = (variant: ButtonVariant = "ghost", icon?: boolean, size?: ButtonSize) => [
-  "rounded-md cursor-pointer disabled:cursor-default disabled:opacity-50",
+  "rounded-md cursor-pointer disabled:cursor-default",
+  variant === "ghost" && "disabled:opacity-50",
   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-sm/4",
   // at least its size, however its text is wrapped and trimmed
   size === "small" ? (icon ? "p-1.5" : "min-h-7 px-3 py-1.5") : icon ? "p-3" : "min-h-10 px-4 py-3",
@@ -78,6 +82,9 @@ const dangerEdge = "border-fl-danger";
 
 // across a field, less its border, so its text starts at --fl-inset, as a table cell's does
 const fieldInset = "px-[calc(var(--fl-inset)-1px)]";
+
+// around a button drawn as a field, which fades as it's disabled, as a Button's fill is then
+const disabledBacking = "rounded-md has-[>:disabled]:bg-fl-raised";
 
 const inputClass = (error?: string) => [
   "rounded-md text-current placeholder:text-fl-subtle",
@@ -314,6 +321,7 @@ const bareFields = {
   fields: [
     "[&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:border-transparent [&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:bg-transparent",
     "[&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:ring-0 [&_:is([data-bone]:not(select,button,[type=checkbox]),[data-field])]:outline-none",
+    "[&_:has(>[data-field]:disabled)]:bg-transparent",
   ],
   row: [
     "ring-inset ring-fl-accent has-[input:focus,textarea:focus,[data-field]:focus-visible]:ring-2",
@@ -345,6 +353,7 @@ export {
   slideBetween,
   bleedClass,
   dangerEdge,
+  disabledBacking,
   menuItemClass,
   rowClass,
   activeRowClass,
