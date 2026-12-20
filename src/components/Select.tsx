@@ -19,7 +19,7 @@ import {
 } from "../styles";
 import type { Class } from "../types";
 import Clear from "./Clear";
-import Field, { described, type FieldProps } from "./Field";
+import Field, { described, type FieldProps, focusInvalid } from "./Field";
 import Icon from "./Icon";
 import { Panel } from "./Popover";
 import ScrollArea from "./ScrollArea";
@@ -91,6 +91,11 @@ export default function Select(
     placeholder?: string;
     /** Before its label, e.g. a filter icon that says what it picks. */
     icon?: () => JSX.Element;
+    /**
+     * Something must be chosen, other than an option whose value is empty, for its form to be
+     * submitted. Without a `placeholder`, its first option already is.
+     */
+    required?: boolean;
     /** Fades it to half. It's disabled when there are no options, too. */
     disabled?: boolean;
     /** The name submitted with a form. */
@@ -148,6 +153,10 @@ export default function Select(
         : (options().find((option) => option.value === value())
           ?? (!props.placeholder ? options()[0] : undefined)),
     ),
+    missing = () => !!props.required && (values() ? !chosen().length : !selected()?.value),
+    // once its form's been submitted without it
+    [refused, setRefused] = createSignal(false),
+    error = () => props.error ?? (refused() && missing() ? words.required : undefined),
     allChosen = () => chosen().length === options().length,
     // those the keys move through
     enabled = createMemo(() => options().filter((option) => !option.disabled && matches(option))),
@@ -279,6 +288,7 @@ export default function Select(
     <Field
       {...omit(props, "disabled")}
       id={id}
+      error={error()}
       class={["relative", values() && "grid", values() && "w-36 max-w-full", props.class]}
     >
       {() => (
@@ -303,8 +313,9 @@ export default function Select(
             aria-expanded="false"
             aria-controls={`${id}-list`}
             aria-keyshortcuts={props["aria-keyshortcuts"]}
-            aria-invalid={props.error ? "true" : undefined}
-            aria-describedby={described(id, props)}
+            aria-required={props.required ? "true" : undefined}
+            aria-invalid={error() ? "true" : undefined}
+            aria-describedby={described(id, { hint: props.hint, error: error() })}
             commandfor={`${id}-popover`}
             command="toggle-popover"
             onClick={() => togglePopover($popover)}
@@ -324,7 +335,7 @@ export default function Select(
               props.trigger
                 ? "w-full min-w-0 rounded-md not-disabled:hover:bg-fl-hover focus-visible:outline-2 outline-fl-accent"
                 : [
-                    inputClass(props.error),
+                    inputClass(error()),
                     fieldInset,
                     "h-10 min-w-32 py-2.25 pr-2 text-sm/5",
                     values() && "w-full",
@@ -352,6 +363,23 @@ export default function Select(
               </>
             )}
           </button>
+          {/* stops its form being submitted, as browsers don't check a button; just after it, so
+              focusInvalid knows it's focused */}
+          <Show when={props.required}>
+            <input
+              required
+              aria-hidden="true"
+              tabindex={-1}
+              disabled={props.disabled}
+              value={missing() ? "" : "chosen"}
+              onInvalid={(event) => {
+                event.preventDefault();
+                setRefused(true);
+                if ($button) focusInvalid($button);
+              }}
+              class="sr-only"
+            />
+          </Show>
           {/* what a form submits, as a select's name would */}
           <Show when={props.name}>
             <For each={values() ?? (selected() ? [selected()!.value] : [])}>

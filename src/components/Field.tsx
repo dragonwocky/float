@@ -174,6 +174,12 @@ function Error(props: ParentProps<{ id: string; class?: Class }>) {
   );
 }
 
+// as a form's refused, each field wrong in it asks in turn, and the first is focused; a Select's is
+// the button before the input that's checked
+const focusInvalid = (el: HTMLElement) => {
+  if (!document.activeElement?.matches(":invalid, [role=combobox]:has(+ :invalid)")) el.focus();
+};
+
 type Validated = HTMLInputElement | HTMLTextAreaElement;
 
 // shown once it's left or its form submitted, not while first typing; the caller's error wins
@@ -212,9 +218,19 @@ function validation(
       event.preventDefault();
       shown = true;
       check(event.currentTarget, props.validate);
-      if (!document.activeElement?.matches(":invalid")) event.currentTarget.focus();
+      focusInvalid(event.currentTarget);
     },
   };
 }
 
-export { Beside, described, Label, Notes, Optional, validation, type Control, type FieldProps };
+export {
+  Beside,
+  described,
+  focusInvalid,
+  Label,
+  Notes,
+  Optional,
+  validation,
+  type Control,
+  type FieldProps,
+};

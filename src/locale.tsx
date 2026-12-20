@@ -58,7 +58,8 @@ const english = {
   // Secret
   reveal: (label: string) => `Reveal ${label.toLowerCase()}`,
   hide: (label: string) => `Hide ${label.toLowerCase()}`,
-  // Select
+  // Select, and SchemaFields' before one's chosen
+  choose: "Choose one",
   filterOptions: "Filter options",
   typeToFilter: "Type to filter...",
   none: "None",

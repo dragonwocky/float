@@ -251,7 +251,13 @@ function FieldOf(
           </Stack>
         </Fieldset>
       ) : (
-        <Select {...shared()} options={options()} values={values()} setValues={set} />
+        <Select
+          {...shared()}
+          required={!spec.optional}
+          options={options()}
+          values={values()}
+          setValues={set}
+        />
       );
     }
     case "tags":
@@ -370,6 +376,8 @@ function Choice(props: FieldPropsOf<"choice"> & { choices: Option[] }) {
       options={
         props.spec.optional ? [{ value: "", label: words.none }, ...props.choices] : props.choices
       }
+      required={!props.spec.optional}
+      placeholder={props.spec.optional ? undefined : words.choose}
       value={value() ?? ""}
       setValue={set}
     />

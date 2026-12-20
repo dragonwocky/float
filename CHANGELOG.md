@@ -6,6 +6,9 @@
 
 - SidebarItem: `bar="start"` keeps it on the bar above the page on narrow windows beside the sidebar's toggle, rather than at the end.
 
+- Select: `required`, so its form isn't submitted until something's chosen. SchemaFields gives it to the Selects of fields that aren't optional.
+- Locale: `choose`, shown by a SchemaFields' Select before one's chosen.
+
 ### Changed
 
 - Select: drawn the same in every browser, where those that can style a `<select>` had their own. It's a button over a listbox, so it isn't found by `select` in your styles or tests: use `[role=combobox]`.
