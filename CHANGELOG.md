@@ -5,6 +5,7 @@
 ### Fixed
 
 - Title: breadcrumbs collapsed into a menu no longer make the page scroll sideways, and a long title wraps beside the menu, where it dropped under it.
+- Sidebar: on narrow windows, the accent bar no longer covers the icon of a current link kept on the bar above the page.
 
 ## 0.4.1 (2026-12-19)
 

@@ -578,7 +578,11 @@ export default function Sidebar(
               ref={(el) => ($bar = el)}
               aria-hidden="true"
               hidden
-              class="absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none"
+              class={[
+                "absolute top-0 left-0 w-1 rounded-lg bg-fl-accent pointer-events-none",
+                // on the bar there's no room beside a link, so it'd cover its icon
+                bar() && "hidden",
+              ]}
             />
           </nav>
         </ScrollArea>
