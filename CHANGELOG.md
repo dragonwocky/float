@@ -5,6 +5,7 @@
 ### Added
 
 - Notice: `href` makes it a link, named by its `title`.
+- TableEditor: a column's `static`, for what isn't a field, lines it up with the fields' text.
 
 ### Fixed
 

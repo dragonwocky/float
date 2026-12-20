@@ -26,6 +26,8 @@ type EditorColumn<T> = {
    * in `rows`, however they're sorted.
    */
   cell: (row: Accessor<T>, set: (row: T) => void, index: number) => JSX.Element;
+  /** For what isn't a field, e.g. a name or a Badge: in line with the fields' text. */
+  static?: boolean;
   /** As a grid track, e.g. `"5rem"`, as each row is its own grid; without one, it shares what's left. */
   width?: string;
   /** Makes its heading sort the rows shown by it, not the array; `true` when `setSort` sorts them instead. */
@@ -365,7 +367,17 @@ export default function TableEditor<T>(
                           </span>
                         </Show>
                         <For each={props.columns} keyed={false}>
-                          {(column) => <>{column().cell(value, (next) => set(at(), next), at())}</>}
+                          {(column) => {
+                            const cell = () =>
+                              column().cell(value, (next) => set(at(), next), at());
+                            return (
+                              <Show when={column().static} fallback={<>{cell()}</>}>
+                                <span class="flex items-center h-10 min-w-0 px-(--fl-inset)">
+                                  {cell()}
+                                </span>
+                              </Show>
+                            );
+                          }}
                         </For>
                         {/* shown on hover or focus, as in a table, and always on touch or edited */}
                         <span
