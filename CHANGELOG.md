@@ -13,6 +13,7 @@
 - Select: "Select all" and "Clear all" are as tall as they were, and don't cover the dropdown's corners.
 - Profile: collapsed in a Sidebar, it's as tall as it was, so the buttons above it don't move.
 - Badge: a link's is easier to tap.
+- TableEditor, ListEditor: only fields are drawn bare in their rows, so a Badge or Radios in one keeps its outline.
 
 ## 0.4.2 (2026-12-20)
 

@@ -321,8 +321,9 @@ const slideBetween = (row: HTMLElement, a: DOMRect | undefined, b: DOMRect | und
 // around them; the row draws their focus and error as its ring
 const bareFields = {
   fields: [
-    "[&_:is([data-bone]:not(button,[type=checkbox]),[data-field])]:border-transparent [&_:is([data-bone]:not(button,[type=checkbox]),[data-field])]:bg-transparent",
-    "[&_:is([data-bone]:not(button,[type=checkbox]),[data-field])]:ring-0 [&_:is([data-bone]:not(button,[type=checkbox]),[data-field])]:outline-none",
+    // doubled, to outweigh their hover and disabled fills
+    "[&_[data-field][data-field]]:border-transparent [&_[data-field][data-field]]:bg-transparent",
+    "[&_[data-field][data-field]]:ring-0 [&_[data-field][data-field]]:outline-none",
     "[&_:has(>[data-field]:disabled)]:bg-transparent",
   ],
   row: [

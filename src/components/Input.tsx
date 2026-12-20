@@ -114,6 +114,8 @@ export default function Input(
           <input
             {...control}
             data-bone={boxed() ? undefined : true}
+            // a field's box, drawn bare in an editor's row
+            data-field={boxed() ? undefined : ""}
             type={props.type}
             name={props.name}
             required={props.required}
@@ -183,6 +185,7 @@ export default function Input(
             {/* the box drawn around the input and what's beside it; a click anywhere types */}
             <div
               data-bone
+              data-field
               onClick={(event) =>
                 event.target === event.currentTarget
                 && event.currentTarget.querySelector("input")?.focus()
