@@ -27,7 +27,8 @@ export default function Badge(
       class={[
         "inline-flex items-center gap-1.5 min-h-5 px-2 rounded-full border border-fl-border",
         "text-xs font-medium text-fl-muted whitespace-nowrap",
-        props.href && "hover:bg-fl-hover hover:text-fl-fg",
+        // a larger area to tap
+        props.href && "relative after:absolute after:-inset-1 hover:bg-fl-hover hover:text-fl-fg",
         props.class,
       ]}
     >

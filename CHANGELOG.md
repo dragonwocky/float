@@ -7,6 +7,7 @@
 - Fields, secondary and danger Buttons have a solid fill, so what's behind them, e.g. a Canvas's dots, doesn't show through, and disabled ones match the page or surface they're on.
 - Select: "Select all" and "Clear all" are as tall as they were, and don't cover the dropdown's corners.
 - Profile: collapsed in a Sidebar, it's as tall as it was, so the buttons above it don't move.
+- Badge: a link's is easier to tap.
 
 ## 0.4.2 (2026-12-20)
 
