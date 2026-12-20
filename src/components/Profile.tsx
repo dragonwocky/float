@@ -16,14 +16,21 @@ export default function Profile(props: {
   /** For position. */
   class?: Class;
 }) {
-  // in the Sidebar, collapsed to a rail, only its picture shows, its words still read out
+  // in the Sidebar, collapsed to a rail, only its picture shows, its words still read out, and as
+  // tall, so what's above it stays where it was
   const collapsed = () => !!useContext(InSidebar)?.();
   return (
     <span class={["flex min-w-0 items-start gap-3 text-left text-sm text-fl-muted", props.class]}>
       {/* small, so it lines up with a Sidebar link's icon */}
       <Avatar name={props.name} picture={props.picture} size="small" />
       {/* untrimmed, so the name centres on the avatar and each line keeps its height */}
-      <span data-untrimmed class={["flex min-w-0 flex-col gap-1", collapsed() && "sr-only"]}>
+      <span
+        data-untrimmed
+        class={[
+          "flex min-w-0 flex-col gap-1",
+          collapsed() && "w-0 -ml-3 overflow-hidden opacity-0",
+        ]}
+      >
         <span class="block truncate font-medium">
           <span data-bone="text">{props.name}</span>
         </span>
