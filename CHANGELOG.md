@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Title: breadcrumbs collapsed into a menu link to the right place in an app with a base, which was put on them twice.
+
 ## 0.4.3 (2026-12-20)
 
 ### Added

@@ -110,7 +110,8 @@ export default function Title(
                       </MenuTrigger>
                       <MenuItems>
                         <For each={props.parents}>
-                          {(crumb) => <Button href={relative(crumb.href)}>{crumb.label}</Button>}
+                          {/* a Button puts the app's base on its href itself */}
+                          {(crumb) => <Button href={crumb.href}>{crumb.label}</Button>}
                         </For>
                       </MenuItems>
                     </Menu>
