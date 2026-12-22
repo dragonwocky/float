@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Notice: `size="large"` fills it with its tone, with its title as big as a heading, to be read at a glance, e.g. a scanner's result.
+
 ### Fixed
 
 - Title: breadcrumbs collapsed into a menu link to the right place in an app with a base, which was put on them twice.

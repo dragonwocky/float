@@ -37,6 +37,16 @@ const toneIcons: Record<Exclude<Tone, "neutral">, () => JSX.Element> = {
   ),
 };
 
+// a large one's fill. each status is dark enough to read on the canvas, or light enough in the dark
+// theme, so the canvas is as readable on it. it's important, as a card in a card is see-through
+const fills: Record<Tone, string> = {
+  neutral: "bg-fl-fg!",
+  info: "bg-fl-info!",
+  success: "bg-fl-success!",
+  warning: "bg-fl-warning!",
+  danger: "bg-fl-danger!",
+};
+
 // a message about a page or section, in place, for as long as it's true; drawn as a toast is
 export default function Notice(
   props: ParentProps<{
@@ -49,6 +59,11 @@ export default function Notice(
     tone?: Tone;
     /** The message in a few words. */
     title?: string;
+    /**
+     * Its title as big as a heading, filled with its tone, to be read at a glance from further away,
+     * e.g. what a scanner or kiosk just did. For words only: what's in it is all one colour.
+     */
+    size?: "large";
     /** Makes it a link, e.g. to what it's about, named by its `title`. */
     href?: string;
     /**
@@ -84,7 +99,15 @@ export default function Notice(
           surfaceClass({}),
           // its icon, title and close button in a row, its body under the title; a Table or Code
           // in it runs under the icon too, to its edges and its foot
-          "group/notice grid items-start gap-x-3 gap-y-1 px-4 py-3 text-sm",
+          "group/notice grid items-start",
+          props.size === "large"
+            ? [
+                "gap-x-4 gap-y-2 px-6 py-5 text-xl border-transparent! text-fl-canvas",
+                fills[props.tone ?? "info"],
+                // its icon, links and close button too, which are coloured to be read on the page
+                "**:text-current **:decoration-current **:outline-current **:after:outline-current",
+              ]
+            : "gap-x-3 gap-y-1 px-4 py-3 text-sm",
           props.href && "relative",
           "has-[.bleed]:gap-y-3 has-[.bleed]:pb-0",
           icon() ? "grid-cols-[auto_1fr_auto]" : "grid-cols-[1fr_auto]",
@@ -93,7 +116,12 @@ export default function Notice(
       >
         <Show when={icon()}>{toneIcons[(props.tone ?? "info") as Exclude<Tone, "neutral">]()}</Show>
         <Show when={props.title}>
-          <p class="font-medium" data-bone="text">
+          <p
+            class={
+              props.size === "large" ? "font-display font-semibold text-balance" : "font-medium"
+            }
+            data-bone="text"
+          >
             {/* its link covers the notice */}
             <Show when={props.href} fallback={props.title}>
               {(href) => (
@@ -110,7 +138,8 @@ export default function Notice(
         <div
           data-bleed
           class={[
-            "min-w-0 text-fl-muted [--fl-bleed:--spacing(4)]",
+            "min-w-0 [--fl-bleed:--spacing(4)]",
+            props.size === "large" ? "text-base" : "text-fl-muted",
             icon() ? "col-start-2" : "col-start-1",
             "group-has-[.bleed]/notice:col-span-full group-has-[.bleed]/notice:col-start-1",
           ]}
