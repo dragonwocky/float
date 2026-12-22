@@ -56,6 +56,12 @@ function ListRow(
     icon?: JSX.Element;
     /** After its text, e.g. a Badge or a date. */
     meta?: JSX.Element;
+    /**
+     * Runs its text onto more lines when it doesn't fit, with its `meta` kept whole beside it,
+     * rather than scrolling the List sideways, e.g. for names on a phone.
+     * @default false
+     */
+    wrap?: boolean;
   }>,
 ) {
   const nested = useContext(InListEditor),
@@ -65,12 +71,15 @@ function ListRow(
     meta = children(() => props.meta),
     interactive = () => "href" in props || "onClick" in props;
   return (
-    <Item class="grow min-w-0">
+    // a list is as wide as its widest row, which contained, a wrapping one has no say in
+    <Item class={["grow min-w-0", props.wrap && "contain-inline-size"]}>
       <El
         {...buttonProps(props)}
         data-interactive={interactive() ? "" : undefined}
         class={[
-          "flex items-center gap-3 w-full whitespace-nowrap py-2 text-sm text-left",
+          "flex items-center gap-3 w-full text-sm text-left",
+          // a line's text is trimmed to its capitals, so several need more room around them
+          props.wrap ? "py-3" : "py-2 whitespace-nowrap",
           tableClass.row,
           tableClass.inset,
           // the list's corners, inside its border, so outlines follow them
@@ -84,11 +93,18 @@ function ListRow(
         <Show when={props.icon}>
           <Icon tone="muted">{props.icon}</Icon>
         </Show>
-        <span class="grow">
+        <span class={["grow", props.wrap && "min-w-0 wrap-anywhere"]}>
           <span data-bone="text">{props.children}</span>
         </span>
         <Show when={meta()}>
-          <span class="ml-auto flex items-center gap-2 text-xs text-fl-muted">{meta()}</span>
+          <span
+            class={[
+              "ml-auto flex items-center gap-2 text-xs text-fl-muted",
+              props.wrap && "shrink-0 whitespace-nowrap",
+            ]}
+          >
+            {meta()}
+          </span>
         </Show>
       </El>
     </Item>

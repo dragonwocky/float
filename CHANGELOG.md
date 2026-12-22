@@ -5,6 +5,7 @@
 ### Added
 
 - Notice: `size="large"` fills it with its tone, with its title as big as a heading, to be read at a glance, e.g. a scanner's result.
+- ListRow: `wrap` runs its text onto more lines when it doesn't fit, rather than scrolling the List sideways.
 
 ### Fixed
 
