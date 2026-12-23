@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
+
 ## 0.4.4 (2026-12-23)
 
 ### Added

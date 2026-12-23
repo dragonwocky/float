@@ -8,10 +8,12 @@ import {
   createEffect,
   createSignal,
   createUniqueId,
+  flush,
   onCleanup,
   onSettled,
   Show,
   type ParentProps,
+  untrack,
 } from "solid-js";
 
 import { useLocale } from "../locale";
@@ -57,23 +59,33 @@ const RAIL = 72,
   [storedWidth, setStoredWidth] = createSignal(Number(stored.get("fl-sidebar-width")) || 224),
   // on a narrow window, whether it's open over the page, apart from either
   [opened, setOpened] = createSignal(false),
+  // still drawn over it, as it slides out
+  [leaving, setLeaving] = createSignal(false),
+  SLIDE = 200,
+  close = () =>
+    untrack(() => {
+      if (!opened()) return;
+      setLeaving(narrow() && !!duration(SLIDE));
+      setOpened(false);
+    }),
   // its width as it's dragged, until it's settled
   [dragged, setDragged] = createSignal<number>(),
   collapsed = () =>
-    dragged() === undefined && (narrow() ? !opened() : (own.collapsed ?? storedCollapsed)()),
+    dragged() === undefined
+    && (narrow() ? !opened() && !leaving() : (own.collapsed ?? storedCollapsed)()),
   width = () => dragged() ?? (own.width ?? storedWidth)(),
   // collapsed to a bar above the page, rather than a rail beside it
   bar = () => narrow() && collapsed(),
   // collapsed to a rail beside the page, too narrow for more than an icon, e.g. a brand's version
   railed = () => !narrow() && collapsed(),
   collapse = (to: boolean) => {
-    if (narrow()) return setOpened(!to);
+    if (narrow()) return to ? close() : void setOpened(true);
     const set = own.setCollapsed;
     if (set) return set(to);
     stored.set("fl-sidebar-collapsed", `${to}`);
     setStoredCollapsed(to);
   },
-  toggleSidebar = () => collapse(!collapsed()),
+  toggleSidebar = () => collapse(narrow() ? opened() : !collapsed()),
   // once a width is settled on, rather than on every move of a drag
   settle = (to: number) => {
     if (to >= MIN) {
@@ -353,13 +365,15 @@ export default function Sidebar(
     },
   };
   onCleanup(() => (own = {}));
-  const // open over the page, which it makes inert, as a dialog would
+  const // drawn over the page
     over = () => narrow() && !collapsed(),
+    // open over it, making it inert, as a dialog would, until it starts to slide out
+    modal = () => narrow() && opened(),
     id = createUniqueId(),
     tip = createUniqueId(),
     edge = () => `${collapsed() ? RAIL : width()}px`,
     onKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && over()) collapse(true);
+      if (event.key === "Escape" && modal()) collapse(true);
       if (isShortcut(event, "[", { mod: true }) && event.ctrlKey) {
         event.preventDefault();
         toggleSidebar();
@@ -369,7 +383,7 @@ export default function Sidebar(
     // dialogs and popovers opened over it are left open
     onClick = (event: MouseEvent) => {
       const target = event.target as Element;
-      if (over() && !$aside?.contains(target) && !target.closest("dialog, [popover]"))
+      if (modal() && !$aside?.contains(target) && !target.closest("dialog, [popover]"))
         collapse(true);
     },
     onResizeKeyDown = (event: KeyboardEvent) => {
@@ -416,7 +430,7 @@ export default function Sidebar(
     $aside?.querySelector("nav [aria-current=page]")?.scrollIntoView({ block: "nearest" });
   // closes over the page it's opened, and keeps the link to it in view
   createEffect(route, () => {
-    setOpened(false);
+    close();
     requestAnimationFrame(showCurrent);
   });
   // and to the section scrolled to
@@ -469,10 +483,32 @@ export default function Sidebar(
     };
   });
 
-  createEffect(over, (over) => {
+  let sliding: Animation | undefined;
+  createEffect(modal, (modal) => {
+    // from where it is, if it's turned back partway
+    const from = sliding && $aside && getComputedStyle($aside).translate,
+      ms = duration(SLIDE);
+    sliding?.cancel();
+    sliding = undefined;
+    if (modal) setLeaving(false);
+    if (!$aside || !ms || (!modal && !untrack(leaving))) return;
+    const slide = $aside.animate(
+      { translate: modal ? [from ?? "-100%", "0"] : [from ?? "0", "-100%"] },
+      { duration: ms, easing: "ease-out", fill: "both" },
+    );
+    sliding = slide;
+    slide.onfinish = () => {
+      setLeaving(false);
+      // it's the bar again before it's back in place
+      flush();
+      slide.cancel();
+      sliding = undefined;
+    };
+  });
+  createEffect(modal, (modal) => {
     for (const $el of $aside?.parentElement?.children ?? [])
       // not dialogs and popovers, which open over it
-      if ($el !== $aside && !$el.matches("dialog, [popover]")) ($el as HTMLElement).inert = over;
+      if ($el !== $aside && !$el.matches("dialog, [popover]")) ($el as HTMLElement).inert = modal;
   });
 
   onSettled(() => {
@@ -493,8 +529,8 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity",
-          !over() && "opacity-0 pointer-events-none",
+          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-200",
+          !modal() && "opacity-0 pointer-events-none",
         ]}
       />
       {/* holds the bar's place while it's open over the page, so the page doesn't move up */}
@@ -512,9 +548,9 @@ export default function Sidebar(
           props.class,
         ]}
         style={{ width: bar() ? undefined : edge(), "--edge": edge() }}
-        role={over() ? "dialog" : undefined}
-        aria-modal={over() ? "true" : undefined}
-        aria-label={over() ? words.sidebar : undefined}
+        role={modal() ? "dialog" : undefined}
+        aria-modal={modal() ? "true" : undefined}
+        aria-label={modal() ? words.sidebar : undefined}
       >
         {/* the brand and links scroll; on the bar, nothing does */}
         <ScrollArea
