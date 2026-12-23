@@ -6,6 +6,10 @@
 
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
 
+### Fixed
+
+- Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
+
 ## 0.4.4 (2026-12-23)
 
 ### Added

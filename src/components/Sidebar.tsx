@@ -61,7 +61,7 @@ const RAIL = 72,
   [opened, setOpened] = createSignal(false),
   // still drawn over it, as it slides out
   [leaving, setLeaving] = createSignal(false),
-  SLIDE = 120,
+  SLIDE = 90,
   close = () =>
     untrack(() => {
       if (!opened()) return;
@@ -529,7 +529,7 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-120",
+          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-90",
           !modal() && "opacity-0 pointer-events-none",
         ]}
       />
@@ -645,12 +645,16 @@ export default function Sidebar(
           >
             <SidebarIcon />
           </SidebarItem>
-          <Show when={!bar()}>
-            {/* in line with the items above, but not a Menu's list, which opens over the page */}
-            <div class="flex flex-col gap-1 pl-4 empty:hidden [&>:not([popover])]:px-3">
-              <InSidebar value={collapsed}>{props.footer}</InSidebar>
-            </div>
-          </Show>
+          {/* in line with the items above, but not a Menu's list, which opens over the page. hidden on
+            the bar, not removed, so it doesn't load again each time it's opened */}
+          <div
+            class={[
+              "flex-col gap-1 pl-4 empty:hidden [&>:not([popover])]:px-3",
+              bar() ? "hidden" : "flex",
+            ]}
+          >
+            <InSidebar value={collapsed}>{props.footer}</InSidebar>
+          </div>
         </div>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
         <div class="contents" style={{ "--edge": edge() }}>
