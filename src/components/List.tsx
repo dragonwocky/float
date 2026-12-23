@@ -102,8 +102,8 @@ function ListRow(
             "grow",
             // its first line is centred in a line's height, as an Icon is, where it's trimmed to its
             // capitals; untrimmed, its line is already that tall
-            props.wrap &&
-              "min-w-0 wrap-anywhere supports-[text-box:trim-both_cap_alphabetic]:py-[calc((--spacing(5)-1cap)/2)]",
+            props.wrap
+              && "min-w-0 wrap-anywhere supports-[text-box:trim-both_cap_alphabetic]:py-[calc((--spacing(5)-1cap)/2)]",
           ]}
         >
           <span data-bone="text">{props.children}</span>
