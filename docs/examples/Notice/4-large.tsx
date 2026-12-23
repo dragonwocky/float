@@ -4,6 +4,12 @@ import { Notice, Stack } from "@dragonwocky/float";
 export default function Large() {
   return (
     <Stack class="max-w-xl">
+      <Notice size="large" tone="neutral" title="Ready to scan">
+        Hold a ticket up to the camera.
+      </Notice>
+      <Notice size="large" title="Ticket for two">
+        Hand them two wristbands.
+      </Notice>
       <Notice size="large" tone="success" title="Ada Lovelace">
         Checked in
       </Notice>
