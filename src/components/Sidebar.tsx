@@ -302,6 +302,7 @@ function Theme(props: { class?: Class; scroll: () => HTMLDivElement | undefined 
       // drawn as an Item beside it
       trigger={(theme) => (
         <span
+          data-theme-icon
           class={[
             "flex items-center gap-3 min-w-0 w-full h-8 rounded-md text-sm font-medium",
             bar() ? "px-2" : "px-3",
@@ -519,6 +520,11 @@ export default function Sidebar(
       sliding = undefined;
     };
   });
+  // the bar's copy isn't drawn by solid, and the theme can be changed while it's shown
+  createEffect(
+    () => themes.find(({ value }) => value === theme())!.icon() as Element,
+    (icon) => $place?.querySelector("[data-theme-icon] svg")?.replaceWith(icon),
+  );
   createEffect(modal, (modal) => {
     for (const $el of $aside?.parentElement?.children ?? [])
       // not dialogs and popovers, which open over it
