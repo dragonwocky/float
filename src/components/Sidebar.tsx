@@ -61,7 +61,7 @@ const RAIL = 72,
   [opened, setOpened] = createSignal(false),
   // still drawn over it, as it slides out
   [leaving, setLeaving] = createSignal(false),
-  SLIDE = 200,
+  SLIDE = 120,
   close = () =>
     untrack(() => {
       if (!opened()) return;
@@ -529,7 +529,7 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-200",
+          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-120",
           !modal() && "opacity-0 pointer-events-none",
         ]}
       />
