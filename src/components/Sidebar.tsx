@@ -37,6 +37,8 @@ let own: {
   setCollapsed?: (collapsed: boolean) => void;
   width?: () => number;
   setWidth?: (width: number) => void;
+  // called before it opens over the page
+  opening?: () => void;
 } = {};
 
 // an icon link, between the sidebar's padding
@@ -79,7 +81,11 @@ const RAIL = 72,
   // collapsed to a rail beside the page, too narrow for more than an icon, e.g. a brand's version
   railed = () => !narrow() && collapsed(),
   collapse = (to: boolean) => {
-    if (narrow()) return to ? close() : void setOpened(true);
+    if (narrow()) {
+      if (to) return close();
+      own.opening?.();
+      return void setOpened(true);
+    }
     const set = own.setCollapsed;
     if (set) return set(to);
     stored.set("fl-sidebar-collapsed", `${to}`);
@@ -363,6 +369,13 @@ export default function Sidebar(
     get setWidth() {
       return props.setWidth;
     },
+    // a still copy of the bar, as it's the bar itself that opens
+    opening: () => {
+      if (!$aside || !$place || !bar()) return;
+      const copy = $aside.cloneNode(true) as HTMLElement;
+      for (const $el of [copy, ...copy.querySelectorAll("[id]")]) $el.removeAttribute("id");
+      $place.replaceChildren(copy);
+    },
   };
   onCleanup(() => (own = {}));
   const // drawn over the page
@@ -395,6 +408,7 @@ export default function Sidebar(
     };
 
   let $aside: HTMLElement | undefined,
+    $place: HTMLDivElement | undefined,
     $nav: HTMLElement | undefined,
     $scroll: HTMLDivElement | undefined,
     $bar: HTMLDivElement | undefined,
@@ -508,7 +522,8 @@ export default function Sidebar(
   createEffect(modal, (modal) => {
     for (const $el of $aside?.parentElement?.children ?? [])
       // not dialogs and popovers, which open over it
-      if ($el !== $aside && !$el.matches("dialog, [popover]")) ($el as HTMLElement).inert = modal;
+      if ($el !== $aside && $el !== $place && !$el.matches("dialog, [popover]"))
+        ($el as HTMLElement).inert = modal;
   });
 
   onSettled(() => {
@@ -533,8 +548,14 @@ export default function Sidebar(
           !modal() && "opacity-0 pointer-events-none",
         ]}
       />
-      {/* holds the bar's place while it's open over the page, so the page doesn't move up */}
-      <div aria-hidden="true" class={over() ? "shrink-0 h-11" : "hidden"} />
+      {/* holds the bar's place, and a copy of it, while it's open over the page, so nothing moves or
+          disappears; isolated, so the copy is under the backdrop */}
+      <div
+        ref={(el) => ($place = el)}
+        aria-hidden="true"
+        inert
+        class={over() ? "shrink-0 h-11 isolate" : "hidden"}
+      />
       <aside
         ref={(el) => ($aside = el)}
         id={id}

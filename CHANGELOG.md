@@ -9,6 +9,7 @@
 ### Fixed
 
 - Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
+- Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.
 
 ## 0.4.4 (2026-12-23)
 
