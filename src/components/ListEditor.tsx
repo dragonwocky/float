@@ -108,6 +108,8 @@ export default function ListEditor<T>(
                     {...reorder.row(at)}
                     class={[
                       "relative flex items-center",
+                      // a wrapped row's handle is on its first line, as its icon and meta are
+                      "has-data-wrap:items-start [&:has([data-wrap])>[data-handle]]:mt-0.5",
                       // as one, handle and all, when its row opens something
                       "has-data-interactive:hover:bg-fl-hover",
                       // only one row can't be moved, so it has no handle

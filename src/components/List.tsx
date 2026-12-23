@@ -72,14 +72,18 @@ function ListRow(
     interactive = () => "href" in props || "onClick" in props;
   return (
     // a list is as wide as its widest row, which contained, a wrapping one has no say in
-    <Item class={["grow min-w-0", props.wrap && "contain-inline-size"]}>
+    <Item
+      data-wrap={props.wrap ? "" : undefined}
+      class={["grow min-w-0", props.wrap && "contain-inline-size"]}
+    >
       <El
         {...buttonProps(props)}
         data-interactive={interactive() ? "" : undefined}
         class={[
-          "flex items-center gap-3 w-full text-sm text-left",
-          // a line's text is trimmed to its capitals, so several need more room around them
-          props.wrap ? "py-3" : "py-2 whitespace-nowrap",
+          "flex gap-3 w-full text-sm text-left",
+          // a line's text is trimmed to its capitals, so several need more room around them.
+          // wrapped, its icon and meta are on its first line, as far from the top as in any row
+          props.wrap ? "items-start py-3" : "items-center py-2 whitespace-nowrap",
           tableClass.row,
           tableClass.inset,
           // the list's corners, inside its border, so outlines follow them
@@ -93,14 +97,23 @@ function ListRow(
         <Show when={props.icon}>
           <Icon tone="muted">{props.icon}</Icon>
         </Show>
-        <span class={["grow", props.wrap && "min-w-0 wrap-anywhere"]}>
+        <span
+          class={[
+            "grow",
+            // its first line is centred in a line's height, as an Icon is, where it's trimmed to its
+            // capitals; untrimmed, its line is already that tall
+            props.wrap &&
+              "min-w-0 wrap-anywhere supports-[text-box:trim-both_cap_alphabetic]:py-[calc((--spacing(5)-1cap)/2)]",
+          ]}
+        >
           <span data-bone="text">{props.children}</span>
         </span>
         <Show when={meta()}>
           <span
             class={[
               "ml-auto flex items-center gap-2 text-xs text-fl-muted",
-              props.wrap && "shrink-0 whitespace-nowrap",
+              // a line of its text tall, as an Icon is, so a Badge is centred on its first line
+              props.wrap && "shrink-0 h-5 whitespace-nowrap",
             ]}
           >
             {meta()}
