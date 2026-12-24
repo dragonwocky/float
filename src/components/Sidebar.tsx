@@ -63,7 +63,9 @@ const RAIL = 72,
   [opened, setOpened] = createSignal(false),
   // still drawn over it, as it slides out
   [leaving, setLeaving] = createSignal(false),
-  SLIDE = 90,
+  // most of the way in the first third, then settling, so it's quick without a jolt
+  SLIDE = 220,
+  EASE = "cubic-bezier(0.32, 0.72, 0, 1)",
   close = () =>
     untrack(() => {
       if (!opened()) return;
@@ -509,7 +511,7 @@ export default function Sidebar(
     if (!$aside || !ms || (!modal && !untrack(leaving))) return;
     const slide = $aside.animate(
       { translate: modal ? [from ?? "-100%", "0"] : [from ?? "0", "-100%"] },
-      { duration: ms, easing: "ease-out", fill: "both" },
+      { duration: ms, easing: EASE, fill: "both" },
     );
     sliding = slide;
     slide.onfinish = () => {
@@ -550,7 +552,7 @@ export default function Sidebar(
       <div
         aria-hidden="true"
         class={[
-          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-90",
+          "md:hidden fixed inset-0 z-1 bg-fl-scrim transition-opacity duration-220 ease-[cubic-bezier(0.32,0.72,0,1)]",
           !modal() && "opacity-0 pointer-events-none",
         ]}
       />
