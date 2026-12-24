@@ -11,6 +11,8 @@
 - Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
 - Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.
 - Select: its options don't wrap where it's near the window's edge; its dropdown is as wide as the longest, and opens towards the side with room.
+- Code: in a Skeleton, its lines are drawn as bars, rather than an empty card.
+- Table: in a Skeleton, a cell with a Stack or Text in it is drawn, rather than left blank.
 
 ## 0.4.4 (2026-12-23)
 

@@ -135,14 +135,18 @@ export default function Code(
               onPointerLeave={warnings.hideSoon}
               class={[mono, codePadding(props)]}
             >
-              <code
-                ref={(el) => ($code = el)}
-                class={
-                  trailingNewline() && "after:block after:h-6 after:select-none after:content-['']"
-                }
-              >
-                {props.value}
-              </code>
+              {/* around the code, as only what's in a bone hides its highlights' colours */}
+              <span data-bone="text">
+                <code
+                  ref={(el) => ($code = el)}
+                  class={
+                    trailingNewline()
+                    && "after:block after:h-6 after:select-none after:content-['']"
+                  }
+                >
+                  {props.value}
+                </code>
+              </span>
             </pre>
           </ScrollArea>
         </Show>

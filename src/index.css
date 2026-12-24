@@ -350,7 +350,8 @@
 [data-skeleton] {
   &,
   & * {
-    color: transparent;
+    /* over inline colours too, e.g. a Code's line numbers */
+    color: transparent !important;
   }
   & ::placeholder {
     color: transparent;
@@ -365,6 +366,11 @@
   & [data-bone="text"] {
     border-radius: var(--radius-sm);
     box-decoration-break: clone;
+  }
+  /* a Stack or Text, e.g. in a Table's cell, as a block its size, as text's bars would miss it */
+  & [data-bone="text"]:has(> :is(div, p)) {
+    display: flow-root;
+    width: fit-content;
   }
   & [data-bone] * {
     visibility: hidden;
