@@ -84,7 +84,7 @@ function Panel(
             "mx-(--fl-list-pad) -my-(--fl-list-pad) [position-area:inline-end_span-block-end] [position-try-fallbacks:flip-inline,flip-block,flip-inline_flip-block]"
           : props.dropdown
             ? [
-                "my-1 min-w-[anchor-size(width)] [position-try-fallbacks:flip-block]",
+                "my-1 min-w-[anchor-size(width)] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
                 props.side === "above"
                   ? "[position-area:block-start_span-inline-end]"
                   : "[position-area:block-end_span-inline-end]",

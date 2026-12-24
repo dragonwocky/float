@@ -277,7 +277,7 @@ export default function Select(
       ]}
     >
       <Show when={option().icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
-      <span class="grow">{option().label}</span>
+      <span class="grow min-w-0 truncate">{option().label}</span>
       <Icon tone="accent" class={!isChosen(option()) && "invisible"}>
         <CheckIcon />
       </Icon>
@@ -421,7 +421,8 @@ export default function Select(
                 $button?.focus();
             }}
             // a column: the filter and select all stay put, and the options scroll between them
-            class={["max-h-80 open:flex flex-col", props.trigger && "min-w-48"]}
+            // as wide as its longest option, up to the window's width
+            class="max-h-80 open:flex flex-col w-max max-w-[calc(100vw-(--spacing(4)))]"
           >
             <Show when={searchable()}>
               <input
