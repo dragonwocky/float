@@ -15,6 +15,7 @@ import {
   groupHeadingClass,
   inputClass,
   listPad,
+  optionIcon,
   rowClass,
 } from "../styles";
 import type { Class } from "../types";
@@ -36,10 +37,6 @@ type Option = {
 // a letter, digit or symbol, not a shortcut
 const typing = (event: KeyboardEvent) =>
   event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey;
-
-// a line tall, so it centres on its label
-const optionIcon =
-  "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
 
 // a button over a listbox, as only some browsers let their own be styled and filtered
 // shortcut: move to a styled <select>, for its keyboard and mobile support, once browsers have it:

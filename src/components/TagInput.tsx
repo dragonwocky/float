@@ -1,12 +1,19 @@
 import { CloseIcon } from "@solar-icons/solid-v2/bold/close";
-import { createEffect, createMemo, createSignal, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 
 import { useLocale } from "../locale";
-import { activeRowClass, inputClass, listPad, rowClass } from "../styles";
+import { activeRowClass, inputClass, listPad, optionIcon, rowClass } from "../styles";
 import type { Class } from "../types";
 import Field, { type FieldProps } from "./Field";
 import { Panel } from "./Popover";
 import ScrollArea from "./ScrollArea";
+
+type Suggestion = {
+  value: string;
+  label: string;
+  icon?: () => JSX.Element;
+};
 
 // short values, typed in and shown as tags, e.g. labels or email addresses; each is added with
 // enter or a comma, or picked from suggestions that match what's typed
@@ -16,10 +23,15 @@ export default function TagInput(
     values: string[];
     /** Called as tags are added or removed. */
     setValues: (values: string[]) => void;
-    /** Listed under it as it's focused, filtered by what's typed. */
-    suggestions?: string[];
     /**
-     * Whether a suggestion matches what's typed, e.g. a fuzzy match.
+     * Listed under it as it's focused, filtered by what's typed. One that's shown as something other
+     * than its value is `{ value, label, icon }`, as its tag then is too.
+     */
+    suggestions?: (string | Suggestion)[];
+    /** Before each tag and suggestion that hasn't its own, e.g. what kind of thing they are. */
+    icon?: () => JSX.Element;
+    /**
+     * Whether a suggestion, by its label, matches what's typed, e.g. a fuzzy match.
      * @default contains, ignoring case
      */
     match?: (query: string, suggestion: string) => boolean;
@@ -42,14 +54,22 @@ export default function TagInput(
     [open, setOpen] = createSignal(false),
     // the suggestion the arrow keys are on, which enter adds; none, so enter adds what's typed
     [active, setActive] = createSignal(-1),
+    suggestions = createMemo(() =>
+      (props.suggestions ?? []).map((one): Suggestion =>
+        typeof one === "string" ? { value: one, label: one } : one,
+      ),
+    ),
+    // as its suggestion is shown, or itself if it was typed
+    shownAs = (value: string): Suggestion =>
+      suggestions().find((one) => one.value === value) ?? { value, label: value },
     matches = createMemo(() =>
-      (props.suggestions ?? []).filter(
-        (suggestion) =>
-          !props.values.includes(suggestion)
+      suggestions().filter(
+        ({ value, label }) =>
+          !props.values.includes(value)
           && (!text()
             || (props.match
-              ? props.match(text(), suggestion)
-              : suggestion.toLowerCase().includes(text().toLowerCase()))),
+              ? props.match(text(), label)
+              : label.toLowerCase().includes(text().toLowerCase()))),
       ),
     ),
     shown = () => open() && matches().length > 0,
@@ -60,17 +80,14 @@ export default function TagInput(
     // strict, what's typed is the suggestion it names, whatever its case, or nothing
     resolve = (value: string) =>
       props.strict
-        ? props.suggestions?.find((one) => one.toLowerCase() === value.toLowerCase())
+        ? suggestions().find((one) => one.label.toLowerCase() === value.toLowerCase())?.value
         : value,
-    // pasted lists are split on their commas; a value already there isn't added twice
-    add = (typed: string) => {
-      const added = typed
-        .split(",")
-        .map((value) => resolve(value.trim()))
-        .filter(
-          (value, i, all): value is string =>
-            !!value && !props.values.includes(value) && all.indexOf(value) === i,
-        );
+    // a value already there isn't added twice
+    put = (values: (string | undefined)[]) => {
+      const added = values.filter(
+        (value, i, all): value is string =>
+          !!value && !props.values.includes(value) && all.indexOf(value) === i,
+      );
       if (added.length) {
         props.setValues(props.single ? added.slice(-1) : [...props.values, ...added]);
         // chosen, so its list is out of the way of what's under it
@@ -79,6 +96,8 @@ export default function TagInput(
       setText("");
       setActive(-1);
     },
+    // pasted lists are split on their commas
+    add = (typed: string) => put(typed.split(",").map((value) => resolve(value.trim()))),
     remove = (value: string) => props.setValues(props.values.filter((one) => one !== value));
   let $input: HTMLInputElement | undefined,
     $panel: HTMLElement | undefined,
@@ -106,9 +125,9 @@ export default function TagInput(
       // otherwise it adds what's typed, rather than submitting
       event.preventDefault();
       // strict, the best match stands in for what's typed
-      const picked =
-        active() >= 0 ? matches()[active()] : props.strict && text() ? matches()[0] : text();
-      add(picked ?? "");
+      if (active() >= 0) put([matches()[active()]?.value]);
+      else if (props.strict) put([matches()[0]?.value]);
+      else add(text());
     } else if (event.key === "Escape" && shown()) {
       event.preventDefault();
       setOpen(false);
@@ -137,11 +156,18 @@ export default function TagInput(
                 data-bone
                 class="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-sm bg-fl-selected text-sm/5"
               >
-                {value}
+                <Show when={shownAs(value).icon ?? props.icon}>
+                  {(icon) => (
+                    <span class="flex items-center h-lh text-fl-muted [&>*]:size-3.5 [&>img]:rounded-full [&>img]:object-cover">
+                      {icon()()}
+                    </span>
+                  )}
+                </Show>
+                {shownAs(value).label}
                 <button
                   type="button"
                   disabled={props.disabled}
-                  aria-label={words.remove(value)}
+                  aria-label={words.remove(shownAs(value).label)}
                   // keeps focus in the field, so its list stays as it was
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={(event) => {
@@ -223,11 +249,14 @@ export default function TagInput(
                       aria-selected={active() === i() ? "true" : "false"}
                       // keeps focus in the field
                       onPointerDown={(event) => event.preventDefault()}
-                      onClick={() => add(suggestion)}
+                      onClick={() => put([suggestion.value])}
                       onPointerMove={() => setActive(i())}
                       class={[rowClass, active() === i() && activeRowClass]}
                     >
-                      <span class="truncate">{suggestion}</span>
+                      <Show when={suggestion.icon ?? props.icon}>
+                        {(icon) => <span class={optionIcon}>{icon()()}</span>}
+                      </Show>
+                      <span class="truncate">{suggestion.label}</span>
                     </li>
                   )}
                 </For>

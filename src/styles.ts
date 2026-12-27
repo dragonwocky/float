@@ -334,6 +334,10 @@ const bareFields = {
   ],
 };
 
+// before an option's label: a line tall, so it centres on its label
+const optionIcon =
+  "flex items-center shrink-0 h-lh text-fl-muted [&>svg]:size-4 [&>img]:size-4 [&>img]:rounded-full [&>img]:object-cover";
+
 export {
   bareFields,
   neutralFill,
@@ -361,6 +365,7 @@ export {
   rowClass,
   activeRowClass,
   listPad,
+  optionIcon,
   groupHeadingClass,
   filterClass,
   emptyClass,

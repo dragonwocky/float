@@ -11,6 +11,7 @@
 
 - Canvas: `arrangement` places its items again, and brings them into view, when it changes, and `near` is where a new one goes. The `Point` type is exported.
 - SecretInput: `suffix`, as on Input, goes before its button.
+- TagInput: `icon` goes before each tag and suggestion, and a suggestion can be `{ value, label, icon }`, as a Select's option, to be shown as something other than its value.
 - `pointerAt` is where a `contextmenu` event was, or nothing if a key opened it.
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
 
