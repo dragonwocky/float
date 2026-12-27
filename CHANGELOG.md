@@ -10,7 +10,7 @@
 ### Added
 
 - Canvas: `arrangement` places its items again, and brings them into view, when it changes, and `near` is where a new one goes. The `Point` type is exported.
-- SecretInput: `suffix`, as on Input, goes before its button.
+- SecretInput: `suffix`, as on Input, goes before its button, and `reveals` is what its button says it reveals, if not its label.
 - TagInput: `icon` goes before each tag and suggestion, and a suggestion can be `{ value, label, icon }`, as a Select's option, to be shown as something other than its value.
 - `pointerAt` is where a `contextmenu` event was, or nothing if a key opened it.
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
@@ -21,6 +21,7 @@
 - ContextMenu: opens with the pointer just inside its corner, rather than above it. By a key, it no longer covers what's focused when it opens upwards.
 - Input: its placeholder is as muted with a prefix or suffix as without.
 - Tooltip: always in the sans font, rather than its trigger's, e.g. a SecretInput's.
+- Secret, SecretInput: their button keeps the capitals of a name or acronym in its label, e.g. "Reveal API key", rather than lowercasing it all.
 - TagInput: with `single`, its list closes once there's a tag, rather than covering what's under it, and a click in it opens it again.
 - Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
 - Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.

@@ -2,6 +2,10 @@ import { createContext, useContext, type ParentProps } from "solid-js";
 
 import { checkWords } from "./schema";
 
+// a label's first letter in lowercase, unless it's an acronym's or a name's, e.g. "API key"
+const midSentence = (label: string) =>
+  label.replace(/^\p{Lu}(?!\p{Lu})/u, (letter) => letter.toLowerCase());
+
 // every word float shows or reads out itself, in English; an app sets its own with Locale
 const english = {
   // dates and file sizes are written in it, as a BCP 47 tag, e.g. "fr"; the browser's if unset
@@ -56,8 +60,8 @@ const english = {
   // Search
   clearSearch: "Clear search",
   // Secret
-  reveal: (label: string) => `Reveal ${label.toLowerCase()}`,
-  hide: (label: string) => `Hide ${label.toLowerCase()}`,
+  reveal: (label: string) => `Reveal ${midSentence(label)}`,
+  hide: (label: string) => `Hide ${midSentence(label)}`,
   // Select, and SchemaFields' before one's chosen
   choose: "Choose one",
   filterOptions: "Filter options",

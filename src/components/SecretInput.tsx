@@ -25,6 +25,8 @@ export default function SecretInput(
     revealed?: boolean;
     /** Called when its button is pressed. */
     setRevealed?: (revealed: boolean) => void;
+    /** What its button says it reveals or hides, e.g. a secret's name; its label by default. */
+    reveals?: string;
     /** As on Input, before its button, e.g. another that fills it in. */
     suffix?: JSX.Element;
     /** Submits the value with its form, even while it's hidden. */
@@ -83,7 +85,7 @@ export default function SecretInput(
               {suffix()}
               <Show when={reveal.toggles()}>
                 <RevealButton
-                  label={props.label}
+                  label={props.reveals ?? props.label}
                   revealed={reveal.revealed()}
                   onClick={reveal.toggle}
                 />
