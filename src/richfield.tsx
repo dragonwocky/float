@@ -59,7 +59,7 @@ import Menu, { MenuItems, MenuTrigger } from "./components/Menu";
 import { Panel } from "./components/Popover";
 import SchemaFields from "./components/SchemaFields";
 import ScrollArea from "./components/ScrollArea";
-import { useLocale } from "./locale";
+import { midSentence, useLocale } from "./locale";
 import { asComark, extensions, type EditorComponent, type EditorComponents } from "./rich";
 import { blank, type Schema } from "./schema";
 import { alt, mod } from "./shortcuts";
@@ -946,7 +946,7 @@ export default function RichField(props: {
                     </Button>
                     <Button
                       size="small"
-                      label={words.remove(words.link.toLowerCase())}
+                      label={words.remove(midSentence(words.link))}
                       onClick={() => chain().extendMarkRange("link").unsetLink().run()}
                     >
                       <Icon>
@@ -972,7 +972,7 @@ export default function RichField(props: {
                   </Show>
                   <Button
                     size="small"
-                    label={words.remove(label.toLowerCase())}
+                    label={words.remove(midSentence(label))}
                     onClick={() =>
                       chain()
                         .deleteRange({ from: found.pos, to: found.pos + found.node.nodeSize })

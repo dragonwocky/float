@@ -346,17 +346,11 @@ const Emoji = Extension.create({
   ],
 });
 
-// a column's line, and a cell's fill while its row or column is selected
-const editedCell = `${richClass.column} [&.selectedCell]:bg-fl-selected`,
-  tableFrame = [
-    richClass.block,
-    "overflow-x-auto",
-    surfaceClass({ table: true }),
-    richClass.tableEdge,
-  ]
-    .flat(9)
-    .filter(Boolean)
-    .join(" ");
+const // as text, for what isn't drawn by Solid
+  surface = surfaceClass({ table: true }).flat(9).filter(Boolean).join(" "),
+  // a column's line, and a cell's fill while its row or column is selected
+  editedCell = `${richClass.column} [&.selectedCell]:bg-fl-selected`,
+  tableFrame = `${richClass.block} overflow-x-auto ${surface} ${richClass.tableEdge}`;
 
 const base: Extensions = [
   StarterKit.configure({
@@ -864,10 +858,7 @@ function TableHandles(props: {
     }
     table.append(body);
     $picture = document.createElement("div");
-    $picture.className = `fixed top-0 -left-[200vw] ${surfaceClass({ table: true })
-      .flat(9)
-      .filter(Boolean)
-      .join(" ")}`;
+    $picture.className = `fixed top-0 -left-[200vw] ${surface}`;
     $picture.style.width = `${heads()[at].getBoundingClientRect().width}px`;
     $picture.append(table);
     document.body.append($picture);

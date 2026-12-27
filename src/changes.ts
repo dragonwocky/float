@@ -106,13 +106,9 @@ export const conflictsIn = (code: string): Conflict[] => {
   const lines = code.split("\n"),
     found: Conflict[] = [];
   for (let i = 0; i < lines.length; i++) {
-    const opens = lines[i].startsWith(OPEN),
-      stray = lines[i].startsWith(CLOSE);
-    if (!opens && !stray) continue;
-    if (stray) {
-      found.push({ open: -1, split: -1, close: i });
-      continue;
-    }
+    // a stray end
+    if (lines[i].startsWith(CLOSE)) found.push({ open: -1, split: -1, close: i });
+    if (!lines[i].startsWith(OPEN)) continue;
     let split = -1,
       close = -1,
       j = i + 1;
@@ -124,8 +120,7 @@ export const conflictsIn = (code: string): Conflict[] => {
       }
     }
     found.push({ open: i, split, close });
-    if (close >= 0) i = close;
-    else i = j - 1;
+    i = close >= 0 ? close : j - 1;
   }
   return found;
 };

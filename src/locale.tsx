@@ -21,7 +21,7 @@ const english = {
   // what schema's check says is wrong with a field
   ...checkWords,
   // SchemaFields' lists, each item by its number from 1, and a file field's stored files
-  addTo: (list: string) => `Add to ${list.toLowerCase()}`,
+  addTo: (list: string) => `Add to ${midSentence(list)}`,
   item: (n: number) => `Item ${n}`,
   removeItem: (n: number) => `Remove item ${n}`,
   ofItem: (field: string, n: number) => `${field} of item ${n}`,
@@ -69,7 +69,7 @@ const english = {
   none: "None",
   selectAll: "Select all",
   clearAll: "Clear all",
-  clear: (label: string) => `Clear ${label.toLowerCase()}`,
+  clear: (label: string) => `Clear ${midSentence(label)}`,
   // TagInput's tags, FileDrop's files
   remove: (name: string) => `Remove ${name}`,
   // FileDrop
@@ -84,7 +84,7 @@ const english = {
   nothingToShow: "Nothing to show.",
   // Table's sortable headings
   sortBy: (label: string, order?: "ascending" | "descending") =>
-    `Sort by ${label.toLowerCase()}${order ? `, ${order}` : ""}`,
+    `Sort by ${midSentence(label)}${order ? `, ${order}` : ""}`,
   // TableEditor, ListEditor, and a RichEditor table's handles for moveRow and moveColumn
   selectAllRows: "Select all rows",
   selected: (count: number) => `${count} selected`,
@@ -189,7 +189,7 @@ const english = {
   quoteDescription: "Words from somewhere else.",
   imageDescription: "A picture, uploaded or by its address.",
   dividerDescription: "A line between sections.",
-  edit: (name: string) => `Edit ${name.toLowerCase()}`,
+  edit: (name: string) => `Edit ${midSentence(name)}`,
   address: "Address",
   addressHint: "Leave it empty to remove the link.",
   addressInvalid: "Use a web or email address, or a path.",
@@ -233,4 +233,4 @@ function Locale(
   return <Context value={words}>{props.children}</Context>;
 }
 
-export { english, Locale, useLocale, type Words };
+export { english, Locale, midSentence, useLocale, type Words };

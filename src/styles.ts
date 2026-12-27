@@ -199,7 +199,6 @@ const filterClass =
   // in line with the options' text, past the list's padding and theirs
   "shrink-0 w-full px-[calc(var(--fl-list-pad)+var(--fl-option-pad))] py-3 bg-transparent border-b border-fl-border text-sm font-normal text-fl-fg outline-none placeholder:text-fl-subtle";
 
-// in place of rows, when there are none
 // room around what's shown in place of rows; what's in it is laid out by whoever gives it
 const emptyClass = "px-(--fl-inset) py-6",
   // what Float says itself when there's nothing, e.g. "Nothing to show"
@@ -251,8 +250,7 @@ const richGap = "not-first:mt-4 [text-box:normal]",
     ul: `list-disc ${richList}`,
     ol: `list-decimal ${richList}`,
     li: "not-first:mt-2 [text-box:normal]",
-    // a checkbox, then its text
-    // one in a task is under its text, so not first in its item
+    // a list in a task is under its text, so not first in its item
     tasks: "[text-box:normal] not-in-[li]:not-first:mt-4 in-[li]:mt-2",
     task: "flex items-start gap-2 not-first:mt-2 [text-box:normal] *:last:flex-1 *:last:min-w-0",
     // as a Checkbox's box, a line tall, so it centres on its first line
@@ -317,8 +315,8 @@ const slideBetween = (row: HTMLElement, a: DOMRect | undefined, b: DOMRect | und
 };
 
 // fields drawn bare in an editor's row, e.g. a TableEditor's, and boxes drawn as fields, e.g. a
-// Select's or a DateInput's, so their text lines up with what's
-// around them; the row draws their focus and error as its ring
+// Select's or a DateInput's, so their text lines up with what's around them; the row draws their
+// focus and error as its ring
 const bareFields = {
   fields: [
     // doubled, to outweigh their hover and disabled fills

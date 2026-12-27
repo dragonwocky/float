@@ -86,10 +86,15 @@ const described = (id: string, props: { hint?: string; error?: string }) =>
   [props.hint && `${id}-hint`, props.error && `${id}-error`].filter(Boolean).join(" ") || undefined;
 
 // a label beside its control, with its hint and error under it, as Field draws them under a field
-function Beside(props: ParentProps<{ id: string; hint?: string; error?: string }>) {
+function Beside(props: FieldProps & { id: string }) {
   return (
     <span class="flex flex-col gap-y-1.5">
-      {props.children}
+      <span class={props.hideLabel && "sr-only"}>
+        <span data-bone="text">{props.label}</span>
+        <Show when={props.optional}>
+          <Optional />
+        </Show>
+      </span>
       <Show when={props.hint}>
         <span id={`${props.id}-hint`} class="text-sm text-fl-muted">
           {props.hint}

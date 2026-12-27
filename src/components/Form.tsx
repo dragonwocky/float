@@ -56,7 +56,6 @@ export default function Form(
         }, 150);
       }}
     >
-      {/* its fields and text are groups of their own */}
       {/* a table last in it, with no actions, hint or error under it, runs to its bottom edge, whose
           line it shares */}
       <Stack

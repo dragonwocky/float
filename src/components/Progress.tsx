@@ -4,7 +4,7 @@ import Field, { type FieldProps } from "./Field";
 
 // how far along something is, e.g. an upload, drawn as a Slider's track, with its value
 // beside its label
-// read, not filled in, so without an error or optional
+// it's read, not filled in, so has no error or optional
 export default function Progress(
   props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
     /**

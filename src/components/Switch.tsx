@@ -1,8 +1,8 @@
-import { createUniqueId, Show } from "solid-js";
+import { createUniqueId } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
-import { Beside, described, Optional, type FieldProps } from "./Field";
+import { Beside, described, type FieldProps } from "./Field";
 
 // a setting that's on or off and takes effect at once; drawn by float, as only some
 // browsers draw a native switch
@@ -56,14 +56,7 @@ export default function Switch(
           ]}
         />
       </span>
-      <Beside id={id} hint={props.hint} error={props.error}>
-        <span class={props.hideLabel && "sr-only"}>
-          <span data-bone="text">{props.label}</span>
-          <Show when={props.optional}>
-            <Optional />
-          </Show>
-        </span>
-      </Beside>
+      <Beside {...props} id={id} />
     </label>
   );
 }

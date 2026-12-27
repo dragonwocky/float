@@ -148,9 +148,9 @@ export default function Input(
                   ]
                 : [
                     inputClass(valid.error()),
-                    // a colour's swatch fills it, so it isn't padded, and every swatch is the same size
                     // as tall whatever the type, as some native pickers are a pixel taller
                     "h-10",
+                    // a colour's swatch fills it, so it isn't padded
                     props.type === "color"
                       ? "w-16 cursor-pointer"
                       : ["w-full py-2.25 text-sm/5", fieldInset],

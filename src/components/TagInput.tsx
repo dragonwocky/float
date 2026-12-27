@@ -183,7 +183,10 @@ export default function TagInput(
                 >
                   <CloseIcon aria-hidden="true" class="size-3" />
                 </button>
-                <input type="hidden" name={props.name} value={value} />
+                {/* disabled too, so a form leaves it out, as it does any disabled field */}
+                <Show when={props.name}>
+                  <input type="hidden" name={props.name} value={value} disabled={props.disabled} />
+                </Show>
               </span>
             )}
           </For>

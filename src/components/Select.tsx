@@ -18,6 +18,7 @@ import {
   optionIcon,
   rowClass,
 } from "../styles";
+import { createTypeahead, printable } from "../typeahead";
 import type { Class } from "../types";
 import Clear from "./Clear";
 import Field, { described, type FieldProps, focusInvalid } from "./Field";
@@ -33,10 +34,6 @@ type Option = {
   // the heading it's listed under, with the others of its group, in the order each first appears
   group?: string;
 };
-
-// a letter, digit or symbol, not a shortcut
-const typing = (event: KeyboardEvent) =>
-  event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey;
 
 // a button over a listbox, as only some browsers let their own be styled and filtered
 // shortcut: move to a styled <select>, for its keyboard and mobile support, once browsers have it:
@@ -176,13 +173,14 @@ export default function Select(
       class="size-4 shrink-0 text-fl-subtle transition motion-reduce:transition-none group-aria-expanded:rotate-180"
     />
   );
+  const drawIcon = (icon: () => Option["icon"]) => (
+    <Show when={icon()}>{(draw) => <span class={optionIcon}>{draw()()}</span>}</Show>
+  );
   // a multi-select's choice: the first, and how many more
   const summary = () => (
     <>
-      <Show when={props.icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
-      <Show when={!allChosen() && chosen()[0]?.icon}>
-        {(icon) => <span class={optionIcon}>{icon()()}</span>}
-      </Show>
+      {drawIcon(() => props.icon)}
+      {drawIcon(() => (allChosen() ? undefined : chosen()[0]?.icon))}
       <span class="grow truncate text-left">
         {/* all of them is no choice */}
         {allChosen() ? props.placeholder : (chosen()[0]?.label ?? words.none)}
@@ -197,9 +195,7 @@ export default function Select(
   const [active, setActive] = createSignal<Option>();
   let $filter: HTMLInputElement | undefined,
     $button: HTMLButtonElement | undefined,
-    $popover: HTMLElement | undefined,
-    typed = "",
-    typedAt = 0;
+    $popover: HTMLElement | undefined;
   const optionId = (option: Option) => `${id}-option-${options().indexOf(option)}`,
     isChosen = (option: Option) =>
       values() ? values()!.includes(option.value) : option === selected(),
@@ -227,24 +223,15 @@ export default function Select(
       if (option.value !== value()) setValue(option.value);
       $popover?.hidePopover();
     },
-    // to the next option starting with what's typed, as browsers' own do
+    typeahead = createTypeahead((option: Option) => option.label),
     jump = (event: KeyboardEvent) => {
-      typed = event.timeStamp - typedAt > 500 ? event.key : typed + event.key;
-      typedAt = event.timeStamp;
-      const all = enabled(),
-        at = all.indexOf(active() ?? all.find(isChosen)!),
-        // a key again moves on; more of a word stays put while it still matches
-        from = typed.length === 1 ? at + 1 : Math.max(at, 0);
-      show(
-        [...all.slice(from), ...all.slice(0, from)].find((option) =>
-          option.label.toLowerCase().startsWith(typed.toLowerCase()),
-        ) ?? active(),
-      );
+      const all = enabled();
+      show(typeahead(all, all.indexOf(active() ?? all.find(isChosen)!), event) ?? active());
     },
     // arrows move through what's listed, enter or space chooses; escape and tab are the popover's. a
     // filter keeps the keys that edit its text
     onListKeyDown = (event: KeyboardEvent) => {
-      if (event.target !== $filter && typing(event)) jump(event);
+      if (event.target !== $filter && printable(event)) jump(event);
       else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         move(event.key === "ArrowDown" ? 1 : -1);
@@ -273,7 +260,7 @@ export default function Select(
         active() === option() && activeRowClass,
       ]}
     >
-      <Show when={option().icon}>{(icon) => <span class={optionIcon}>{icon()()}</span>}</Show>
+      {drawIcon(() => option().icon)}
       <span class="grow min-w-0 truncate">{option().label}</span>
       <Icon tone="accent" class={!isChosen(option()) && "invisible"}>
         <CheckIcon />
@@ -317,7 +304,7 @@ export default function Select(
             command="toggle-popover"
             onClick={() => togglePopover($popover)}
             onKeyDown={(event) => {
-              const types = typing(event);
+              const types = printable(event);
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && !types) return;
               if (!types) event.preventDefault();
               $popover?.showPopover();
@@ -347,12 +334,8 @@ export default function Select(
               summary()
             ) : (
               <>
-                <Show when={props.icon}>
-                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                </Show>
-                <Show when={selected()?.icon}>
-                  {(icon) => <span class={optionIcon}>{icon()()}</span>}
-                </Show>
+                {drawIcon(() => props.icon)}
+                {drawIcon(() => selected()?.icon)}
                 <span class={["grow min-w-0 truncate text-left", !selected() && "text-fl-subtle"]}>
                   {selected()?.label ?? (options().length ? props.placeholder : empty())}
                 </span>
@@ -417,8 +400,8 @@ export default function Select(
               )
                 $button?.focus();
             }}
-            // a column: the filter and select all stay put, and the options scroll between them
-            // as wide as its longest option, up to the window's width
+            // a column, so the filter and select all stay put as the options scroll between them; as
+            // wide as its longest option, up to the window's width
             class="max-h-80 open:flex flex-col w-max max-w-[calc(100vw-(--spacing(4)))]"
           >
             <Show when={searchable()}>

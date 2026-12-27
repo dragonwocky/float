@@ -48,8 +48,8 @@ export default function Tooltip(
       popover="hint"
       id={props.id}
       class={[
-        // the trigger is the implicit anchor; the margin keeps it from the window's edges
-        // wrapped past 240px, so a long one stays on a narrow screen
+        // the trigger is the implicit anchor; the margin keeps it from the window's edges; wrapped
+        // past 240px, so a long one stays on a narrow screen
         "inset-auto m-2 w-max max-w-60 overflow-visible text-pretty open:animate-fade-in",
         // open: only, so closed popovers keep the browser's display: none, and aren't
         // positioned again each time the page's layout changes

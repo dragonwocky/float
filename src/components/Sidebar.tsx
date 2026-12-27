@@ -52,9 +52,6 @@ const RAIL = 72,
   // when it's any narrower, it's a bar above the page, and opens over it
   wide = matchMedia("(min-width: 48rem)"),
   [narrow, setNarrow] = createSignal(!wide.matches),
-  // on a wide window, whether it's collapsed and how wide it is: the app's, given to Sidebar, or
-  // kept in the browser's storage
-
   [storedCollapsed, setStoredCollapsed] = createSignal(
     stored.get("fl-sidebar-collapsed") === "true",
   ),
@@ -686,7 +683,7 @@ export default function Sidebar(
           </div>
         </div>
         {/* a button, so it can have a tooltip; over the sidebar's edge to the page's */}
-        <div class="contents" style={{ "--edge": edge() }}>
+        <div class="contents">
           <button
             type="button"
             role="separator"

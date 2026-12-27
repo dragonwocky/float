@@ -103,33 +103,29 @@ test("blank gives each default, a group's own, an empty list, and null for the r
 });
 
 test("check finds empty required fields, and ones outside their min, max or pattern, by path", () => {
-  assert.deepEqual(check(post, { ...blank(post), items: [{ name: "", price: null }] }), {
-    title: "Fill this in.",
-    slug: "Fill this in.",
-    "seo.image": "Fill this in.",
-    "items.0.name": "Fill this in.",
-    "items.0.price": "Fill this in.",
+  // which rule each broke, in place of what's said of it
+  const words = {
+    required: "required",
+    tooShort: (min: number) => `min ${min}`,
+    tooLong: (max: number) => `max ${max}`,
+    tooLow: (min: number | string) => `from ${min}`,
+    tooHigh: (max: number | string) => `to ${max}`,
+    noMatch: "pattern",
+  };
+  assert.deepEqual(check(post, { ...blank(post), items: [{ name: "", price: null }] }, words), {
+    title: "required",
+    slug: "required",
+    "seo.image": "required",
+    "items.0.name": "required",
+    "items.0.price": "required",
   });
-  const errors = check(post, {
+  const wrong = {
     ...blank(post),
     title: "Hi",
     slug: "Not a slug",
     views: 101,
     seo: { image: "a.png" },
-  });
-  assert.equal(errors.title, "Use at least 3 characters.");
-  assert.equal(errors.slug, "Use the format asked for.");
-  assert.equal(errors.views, "Use 100 or less.");
-});
-
-test("check takes the words it's written in", () => {
-  const words = {
-    required: "Requis.",
-    tooShort: () => "",
-    tooLong: () => "",
-    tooLow: () => "",
-    tooHigh: () => "",
-    noMatch: "",
+    items: [{ name: "Tea", price: 4 }],
   };
-  assert.equal(check({ a: { type: "text", label: "A" } }, { a: null }, words).a, "Requis.");
+  assert.deepEqual(check(post, wrong, words), { title: "min 3", slug: "pattern", views: "to 100" });
 });

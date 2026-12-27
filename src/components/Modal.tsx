@@ -64,7 +64,8 @@ export default function Modal(
   let $modal: HTMLDialogElement | undefined,
     // a press inside, e.g. selecting text, released outside isn't a click outside
     pressedOutside = false;
-  const closed = (event: Event & { currentTarget: HTMLDialogElement; target: Element }) => {
+  // however it's closed, once, as the dialog says so itself
+  const onClose = (event: Event & { currentTarget: HTMLDialogElement; target: Element }) => {
     props.onClose?.(event);
     props.setOpen?.(false);
   };
@@ -94,14 +95,14 @@ export default function Modal(
       aria-describedby={props.describedBy}
       // closedby, where supported, also stops Escape's second press, which cancel can't
       closedby={props.dismissable === false ? "none" : undefined}
-      onClose={closed}
+      onClose={onClose}
       onCancel={(event) => props.dismissable === false && event.preventDefault()}
       onPointerDown={(event) => (pressedOutside = event.target === event.currentTarget)}
       onClick={(event) =>
         props.dismissable !== false
         && pressedOutside
         && event.target === event.currentTarget
-        && closed(event)
+        && event.currentTarget.close()
       }
       class={[
         // never scrolls, even to bring a focused option into view: what's in it shrinks to fit

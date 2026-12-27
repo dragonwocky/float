@@ -103,7 +103,7 @@ export default function SecretInput(
         ]}
       />
       <Show when={props.name}>
-        <input type="hidden" name={props.name} value={value()} />
+        <input type="hidden" name={props.name} value={value()} disabled={props.disabled} />
       </Show>
     </div>
   );

@@ -31,6 +31,7 @@ export { default as Field, type Control, type FieldProps } from "./components/Fi
 export { default as Fieldset } from "./components/Fieldset";
 export { default as FileDrop } from "./components/FileDrop";
 export { default as Form } from "./components/Form";
+export { default as Frame, View } from "./components/Frame";
 export { default as Heading } from "./components/Heading";
 export { default as Icon } from "./components/Icon";
 export { default as Input } from "./components/Input";
@@ -89,7 +90,6 @@ export { default as TimeInput } from "./components/TimeInput";
 export { default as Title, type Crumb } from "./components/Title";
 export { toast, type ToastAction, type ToastOptions } from "./components/Toaster";
 export { default as Tooltip, hint } from "./components/Tooltip";
-export { default as Frame, View } from "./components/Frame";
 
 export { splitDiff, splitMerge, type Split } from "./changes";
 export { fromComark, toComark, type RichText } from "./comark";

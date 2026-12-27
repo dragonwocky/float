@@ -50,12 +50,19 @@ type CustomField = {
   label: string;
 };
 
+// what SchemaFields is given for its fields, handed down to each
 type Shared = {
+  /** What's wrong, by each field's path, e.g. from `check`, or the app's own. */
   errors?: Record<string, string>;
+  /** A choice's options, by its path without items' numbers, e.g. `{ author: authors() }`. */
   options?: Record<string, Option[]>;
+  /** The app's own check of a text field, by its path, e.g. that a slug is free. */
   validate?: Record<string, (value: string) => string | undefined>;
+  /** A control of your own for a field, by its path, or for every field of a type. */
   fields?: Record<string, Component<CustomField>>;
+  /** Stores a file field's file and gives its address; a rich field's images, too. */
   upload?: (file: File) => Promise<string>;
+  /** A rich field's own components, as a RichEditor's. */
   components?: EditorComponents;
 };
 
@@ -82,18 +89,6 @@ export default function SchemaFields<S extends Schema>(
     value: ValueOf<S>;
     /** Called with the whole value as any field changes. */
     setValue: (value: ValueOf<S>) => void;
-    /** What's wrong, by each field's path, e.g. from `check`, or the app's own. */
-    errors?: Record<string, string>;
-    /** A choice's options, by its path without items' numbers, e.g. `{ author: authors() }`. */
-    options?: Record<string, Option[]>;
-    /** The app's own check of a text field, by its path, e.g. that a slug is free. */
-    validate?: Record<string, (value: string) => string | undefined>;
-    /** A control of your own for a field, by its path, or for every field of a type. */
-    fields?: Record<string, Component<CustomField>>;
-    /** Stores a file field's file and gives its address; a rich field's images, too. */
-    upload?: (file: File) => Promise<string>;
-    /** A rich field's own components, as a RichEditor's. */
-    components?: EditorComponents;
   },
 ) {
   return <Fields {...props} path="" />;
@@ -389,6 +384,13 @@ function FileField(props: FieldPropsOf<"file">) {
   const words = useLocale(),
     [files, setFiles] = createSignal<File[]>([]),
     [failed, setFailed] = createSignal(false),
+    // each file's address, so those kept as others are added or removed aren't stored again
+    addresses = new WeakMap<File, Promise<string>>(),
+    store = (file: File) => {
+      const address = addresses.get(file) ?? props.upload!(file);
+      addresses.set(file, address);
+      return address;
+    },
     stored = () =>
       [props.value]
         .flat()
@@ -412,10 +414,20 @@ function FileField(props: FieldPropsOf<"file">) {
         setFailed(false);
         if (!chosen.length) return props.setValue(null);
         try {
-          const addresses = await Promise.all(chosen.map(props.upload!));
-          props.setValue(props.spec.multiple ? addresses : addresses[0]);
+          const all = await Promise.all(
+            chosen.map((file) =>
+              store(file).catch((err) => {
+                // tried again as the files next change
+                addresses.delete(file);
+                throw err;
+              }),
+            ),
+          );
+          // others were chosen, or it was removed, while it uploaded
+          if (files() !== chosen) return;
+          props.setValue(props.spec.multiple ? all : all[0]);
         } catch {
-          setFailed(true);
+          if (files() === chosen) setFailed(true);
         }
       }}
     />

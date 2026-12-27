@@ -17,6 +17,12 @@
 
 ### Fixed
 
+- Select: a letter pressed again quickly moves on to the next option it starts, rather than staying put. Menu: so does a capital.
+- TagInput, SecretInput: disabled, they're left out of what their form submits, as any disabled field is.
+- Modal, Dialog: `onClose` is called once for a click outside, rather than twice.
+- SchemaFields: a file that finishes uploading after another was chosen in its place, or it was removed, is no longer kept.
+- SchemaFields: adding or removing one of several files uploads only those not uploaded yet, rather than all of them again.
+- Buttons that clear, sort by, add to or edit something keep the capitals of a name or acronym in its label, e.g. "Clear API key".
 - RichEditor: a table's row and column menus, long-pressed, open as by a pointer rather than a key.
 - ContextMenu: opens with the pointer just inside its corner, rather than above it. By a key, it no longer covers what's focused when it opens upwards.
 - Input: its placeholder is as muted with a prefix or suffix as without.
@@ -27,6 +33,7 @@
 - Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.
 - Select: its options don't wrap where it's near the window's edge; its dropdown is as wide as the longest, and opens towards the side with room.
 - Code: in a Skeleton, its lines are drawn as bars, rather than an empty card.
+- Table: an icon's Button in a cell is centred in its row, rather than sitting above its middle.
 - Table: in a Skeleton, a cell with a Stack or Text in it is drawn, rather than left blank.
 
 ## 0.4.4 (2026-12-23)

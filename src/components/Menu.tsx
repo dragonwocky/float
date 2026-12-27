@@ -2,6 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show, useContext, type ComponentProps, type ParentProps } from "solid-js";
 
 import { groupHeadingClass, listPad } from "../styles";
+import { createTypeahead, printable } from "../typeahead";
 import type { Class } from "../types";
 import Button from "./Button";
 import InMenu, { InMenuList, MenuContext } from "./InMenu";
@@ -42,10 +43,7 @@ const createMenu = (
     // where focus goes back to when it closes, without a trigger, e.g. a ContextMenu's
     $return: HTMLElement | undefined,
     // only keyboard opens move focus into the menu
-    byPointer = false,
-    // what's been typed to jump to an item, cleared after a pause
-    typed = "",
-    pause: ReturnType<typeof setTimeout> | undefined;
+    byPointer = false;
   // its own items, not those of a submenu in it
   const entries = () =>
       [...($menu?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter(
@@ -58,18 +56,7 @@ const createMenu = (
     },
     // once an item's chosen: the menus it's in too, which hide those open in them
     close = () => (options.parent ? options.parent.close() : back()),
-    // the next item from the focused one whose text starts with what's been typed
-    jump = (all: HTMLElement[], at: number, key: string) => {
-      clearTimeout(pause);
-      pause = setTimeout(() => (typed = ""), 500);
-      typed += key.toLowerCase();
-      // a key pressed again steps through the items it starts
-      const from = typed.length === 1 || typed === key.repeat(typed.length) ? at + 1 : at,
-        query = typed === key.repeat(typed.length) ? key.toLowerCase() : typed;
-      return [...all.slice(from), ...all.slice(0, from)].find((item) =>
-        item.textContent?.trim().toLowerCase().startsWith(query),
-      );
-    },
+    jump = createTypeahead((item: HTMLElement) => item.textContent ?? ""),
     onKeyDown = (event: KeyboardEvent) => {
       const all = entries(),
         at = all.indexOf(document.activeElement as HTMLElement),
@@ -94,26 +81,20 @@ const createMenu = (
         event.stopPropagation();
         return back();
       }
-      const printable =
-          event.key.length === 1
-          && event.key !== " "
-          && !event.ctrlKey
-          && !event.metaKey
-          && !event.altKey,
-        next = printable
-          ? jump(all, at, event.key)
-          : all[
-              {
-                Home: 0,
-                End: last,
-                ...(native
-                  ? {}
-                  : {
-                      [across() ? "ArrowRight" : "ArrowDown"]: at < last ? at + 1 : 0,
-                      [across() ? "ArrowLeft" : "ArrowUp"]: at > 0 ? at - 1 : last,
-                    }),
-              }[event.key] ?? -1
-            ];
+      const next = printable(event)
+        ? jump(all, at, event)
+        : all[
+            {
+              Home: 0,
+              End: last,
+              ...(native
+                ? {}
+                : {
+                    [across() ? "ArrowRight" : "ArrowDown"]: at < last ? at + 1 : 0,
+                    [across() ? "ArrowLeft" : "ArrowUp"]: at > 0 ? at - 1 : last,
+                  }),
+            }[event.key] ?? -1
+          ];
       if (!next) return;
       event.preventDefault();
       next.focus();

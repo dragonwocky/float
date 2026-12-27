@@ -207,6 +207,8 @@ export default function Table<T>(
                           // centred, so badges and buttons share the text's midline; on one line, as
                           // the table scrolls sideways instead
                           "h-11 py-3 align-middle whitespace-nowrap",
+                          // small, an icon's button fits the row
+                          "has-[>span>button[aria-label]]:py-2",
                           column.header && "font-medium",
                           column.align === "end" && "text-right",
                           tableClass.inset,
@@ -216,7 +218,18 @@ export default function Table<T>(
                       >
                         <Show
                           when={clickable() && at() === linkAt()}
-                          fallback={<span data-bone="text">{column.cell(row)}</span>}
+                          fallback={
+                            <span
+                              data-bone="text"
+                              // an icon has no text for its button to be lined up by
+                              class={[
+                                "has-[>button[aria-label]]:flex items-center gap-1",
+                                column.align === "end" && "justify-end",
+                              ]}
+                            >
+                              {column.cell(row)}
+                            </span>
+                          }
                         >
                           <Show
                             when={props.href}

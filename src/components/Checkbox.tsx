@@ -1,14 +1,12 @@
 // linear, as bold's tick and dash are filled shapes, which can't be stroked heavier
 import { CheckIcon } from "@solar-icons/solid-v2/linear/check";
 import { MinusIcon } from "@solar-icons/solid-v2/linear/minus";
-import { createUniqueId, Show } from "solid-js";
+import { createUniqueId } from "solid-js";
 
 import { checkClass, checkLabelClass } from "../styles";
 import type { Class } from "../types";
-import { Beside, described, Optional, type FieldProps } from "./Field";
+import { Beside, described, type FieldProps } from "./Field";
 
-// a native checkbox, restyled, with its label beside it, which toggles it too; the icon only
-// draws the tick
 // the box itself, as a task's in rich text is drawn too; Ticks come after it
 const boxClass = (error?: string) =>
   [
@@ -48,6 +46,8 @@ const Ticks = () => (
   </>
 );
 
+// a native checkbox, restyled, with its label beside it, which toggles it too; the icon only
+// draws the tick
 export default function Checkbox(
   // its hint is under its label, as an option's description is in Radios
   props: FieldProps & {
@@ -88,14 +88,7 @@ export default function Checkbox(
         />
         <Ticks />
       </span>
-      <Beside id={id} hint={props.hint} error={props.error}>
-        <span class={props.hideLabel && "sr-only"}>
-          <span data-bone="text">{props.label}</span>
-          <Show when={props.optional}>
-            <Optional />
-          </Show>
-        </span>
-      </Beside>
+      <Beside {...props} id={id} />
     </label>
   );
 }

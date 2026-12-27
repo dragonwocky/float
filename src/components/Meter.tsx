@@ -22,7 +22,7 @@ const fillOf = (props: {
 
 // a measure within a known range, e.g. disk use or a quota, which isn't progress: a native
 // meter, drawn as Progress is, with its value beside its label
-// read, not filled in, so without an error or optional
+// it's read, not filled in, so has no error or optional
 export default function Meter(
   props: Pick<FieldProps, "label" | "hideLabel" | "hint"> & {
     /** The measure. */
