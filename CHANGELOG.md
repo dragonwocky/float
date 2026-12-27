@@ -20,6 +20,7 @@
 - ContextMenu: opens with the pointer just inside its corner, rather than above it. By a key, it no longer covers what's focused when it opens upwards.
 - Input: its placeholder is as muted with a prefix or suffix as without.
 - Tooltip: always in the sans font, rather than its trigger's, e.g. a SecretInput's.
+- TagInput: with `single`, its list closes once there's a tag, rather than covering what's under it, and a click in it opens it again.
 - Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
 - Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.
 - Select: its options don't wrap where it's near the window's edge; its dropdown is as wide as the longest, and opens towards the side with room.

@@ -73,6 +73,8 @@ export default function TagInput(
         );
       if (added.length) {
         props.setValues(props.single ? added.slice(-1) : [...props.values, ...added]);
+        // chosen, so its list is out of the way of what's under it
+        if (props.single) setOpen(false);
       }
       setText("");
       setActive(-1);
@@ -186,6 +188,8 @@ export default function TagInput(
               event.currentTarget.value = "";
             }}
             onFocus={() => (quiet ? (quiet = false) : show())}
+            // closed while it's focused, e.g. once one's chosen
+            onClick={() => !open() && show()}
             onKeyDown={onKeyDown}
             onBlur={() => {
               setOpen(false);
