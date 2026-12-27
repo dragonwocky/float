@@ -1,8 +1,8 @@
-import { DangerCircleIcon } from "@solar-icons/solid-v2/bold/danger-circle";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, Show, type ParentProps } from "solid-js";
 
 import { useLocale } from "../locale";
+import { StatusIcon, statusLine } from "../status";
 import type { Class } from "../types";
 
 // what ties a control to its label, hint and error, spread onto it
@@ -169,11 +169,9 @@ function Error(props: ParentProps<{ id: string; class?: Class }>) {
     <p
       id={`${props.id}-error`}
       data-note
-      class={["flex items-baseline gap-1.5 text-sm text-fl-danger", props.class]}
+      class={[statusLine, "text-sm text-fl-danger", props.class]}
     >
-      {/* its circle, 20 of Solar's 24, from the first line's baseline to its capitals' tops, in
-          any font: the svg's bottom is on the baseline, then lowered past the circle's margin */}
-      <DangerCircleIcon aria-hidden="true" class="shrink-0 size-[1.2cap] relative top-[0.1cap]" />
+      <StatusIcon tone="danger" />
       <span>{props.children}</span>
     </p>
   );

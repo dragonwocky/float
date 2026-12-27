@@ -14,6 +14,8 @@
 - TagInput: `icon` goes before each tag and suggestion, and a suggestion can be `{ value, label, icon }`, as a Select's option, to be shown as something other than its value.
 - `pointerAt` is where a `contextmenu` event was, or nothing if a key opened it.
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
+- Text, Inline: a `danger`, `warning` or `info` one with `alert` starts with its tone's icon, as a field's error does.
+- Code, CodeEditor: each error, warning and info listed under the code starts with its icon.
 
 ### Fixed
 

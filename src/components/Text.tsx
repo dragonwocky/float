@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
-import type { ParentProps } from "solid-js";
+import { Show, type ParentProps } from "solid-js";
 
+import { isStatus, StatusIcon, statusLine } from "../status";
 import { textTones } from "../styles";
 import type { Class } from "../types";
 
@@ -16,12 +17,15 @@ type TextProps = ParentProps<{
   size?: "small" | "large";
   /**
    * Read out as it appears, by `role="alert"`: for an error shown after something fails, e.g. with
-   * `tone="danger"`.
+   * `tone="danger"`. A danger, warning or info one starts with its tone's icon.
    */
   alert?: boolean;
   /** Recommended for size and position only: its size and colour are what keep text consistent. */
   class?: Class;
 }>;
+
+// an alert's icon, if its tone has one
+const iconOf = (props: TextProps) => (props.alert && isStatus(props.tone) ? props.tone : undefined);
 
 const sizes = { small: "text-xs", large: "text-base" };
 
@@ -34,9 +38,11 @@ export default function Text(props: TextProps) {
         "max-w-prose text-pretty wrap-break-word",
         sizes[props.size!] ?? "text-sm",
         props.tone && textTones[props.tone],
+        iconOf(props) && statusLine,
         props.class,
       ]}
     >
+      <Show when={iconOf(props)}>{(tone) => <StatusIcon tone={tone()} />}</Show>
       <span data-bone="text">{props.children}</span>
     </p>
   );
@@ -48,10 +54,15 @@ export function Inline(props: TextProps) {
   return (
     <span
       role={props.alert ? "alert" : undefined}
-      data-bone="text"
-      class={[props.size && sizes[props.size], props.tone && textTones[props.tone], props.class]}
+      class={[
+        props.size && sizes[props.size],
+        props.tone && textTones[props.tone],
+        iconOf(props) && "inline-flex gap-1.5",
+        props.class,
+      ]}
     >
-      {props.children}
+      <Show when={iconOf(props)}>{(tone) => <StatusIcon tone={tone()} />}</Show>
+      <span data-bone="text">{props.children}</span>
     </span>
   );
 }

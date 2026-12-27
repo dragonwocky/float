@@ -3,6 +3,7 @@ import type { ShjLanguages } from "rangi";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 
 import { numbers, paint, type Mark } from "./highlight";
+import { StatusIcon, statusLine } from "./status";
 import { surfaceClass } from "./styles";
 
 // what Code and CodeEditor share: their gutter, warnings and dots
@@ -192,7 +193,14 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
       </div>
       <Show when={titles().length}>
         <ul id={hint} class="px-3 pb-3 text-xs">
-          <For each={titles()}>{(one) => <li class={tones[one.level]}>{one.line}</li>}</For>
+          <For each={titles()}>
+            {(one) => (
+              <li class={[statusLine, tones[one.level]]}>
+                <StatusIcon tone={one.level === "error" ? "danger" : one.level} />
+                <span>{one.line}</span>
+              </li>
+            )}
+          </For>
         </ul>
       </Show>
     </>
