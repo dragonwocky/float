@@ -49,6 +49,7 @@ import Select from "./components/Select";
 import Separator from "./components/Separator";
 import { paint } from "./highlight";
 import { useLocale } from "./locale";
+import { pointerAt } from "./pointer";
 import { createReorder, Grip, gripClass, steps, stepsAcross } from "./rows";
 import { read, type Schema } from "./schema";
 import { linkClass, richClass, surfaceClass } from "./styles";
@@ -970,7 +971,7 @@ function TableHandles(props: {
         event.preventDefault();
         if (!at() || open()) return;
         select(across, at()!.at);
-        menu.show(undefined, event.button === 2);
+        menu.show(undefined, !!pointerAt(event));
       }}
     >
       <Grip axis={across ? "y" : "x"} />

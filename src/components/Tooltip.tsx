@@ -63,7 +63,8 @@ export default function Tooltip(
         }[props.side ?? "bottom"],
         props.shortcut && "pr-1",
         surfaceClass({ overlay: true }),
-        "open:flex items-center gap-2 px-2 py-1 text-xs font-medium text-fl-fg",
+        // its own font, whatever its trigger's is, e.g. in a field of code
+        "open:flex items-center gap-2 px-2 py-1 font-sans text-xs font-medium text-fl-fg",
         // not over what its trigger opened, e.g. a Menu
         "[[aria-expanded=true]+&]:hidden!",
         props.class,

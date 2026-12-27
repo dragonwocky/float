@@ -14,16 +14,14 @@ import {
 } from "solid-js";
 
 import { useLocale } from "../locale";
-import { spread, type Box, type Point } from "../spread";
+import { arrange, type Box, type Point } from "../spread";
 import type { Class } from "../types";
 import Button from "./Button";
 import ControlGroup from "./ControlGroup";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 
-// between items
-const GAP = 64,
-  // around them all, to clear the controls floating over the canvas
+const // around them all, to clear the controls floating over the canvas
   EDGE = 96,
   // left of and above the items, if they don't fit in the canvas
   MARGIN = 40,
@@ -41,6 +39,8 @@ const Place = createContext<{
   // its place in the stacking order
   z: (id: string) => number;
   at: (id: string) => Point;
+  // its box's, unless it isn't shown
+  height: (id: string) => number | undefined;
   limit: (id: string, by: Point) => Point;
   move: (id: string, by: Point) => void;
 }>();
@@ -84,11 +84,26 @@ export default function Canvas(
     children?: JSX.Element;
     /** What it shows. */
     label: string;
-    /** Each item's size, which it places without overlaps. */
+    /**
+     * `{ id, width, height }`: each item's size, which it places without overlaps, and draws at
+     * least as tall. As they change,
+     * items already there stay where they are by their middles, and the view with them. Only those
+     * that a new or larger one would be over are pushed out of its way.
+     */
     boxes: Box[];
+    /**
+     * All items are placed again, and brought into view, when this changes, e.g. a count of the
+     * times they've been filtered.
+     */
+    arrangement?: unknown;
+    /**
+     * Where in the window a new item goes, e.g. where a ContextMenu that adds one was opened, with
+     * any others around it. Without it, they're as near the middle as is free.
+     */
+    near?: Point;
     /** Where items have been dragged to, to keep. */
     moved: Record<string, Point>;
-    /** Called when one is moved. */
+    /** Called when one is moved, or pushed or resized once it has been. */
     setMoved: (moved: Record<string, Point>) => void;
     /** For size and position. */
     class?: Class;
@@ -96,18 +111,41 @@ export default function Canvas(
 ) {
   const words = useLocale();
   let $canvas: HTMLDivElement | undefined,
+    $items: HTMLElement | undefined,
     from = { left: 0, top: 0 };
+  type Layout = {
+    arrangement: unknown;
+    // whether those there before were left where they were
+    kept: boolean;
+    boxes: Map<string, Box>;
+    at: Record<string, Point>;
+  };
+  // a point in the window, from the middle of the items
+  const toItems = ({ x, y }: Point) => {
+    const { left, top, width, height } = $items!.getBoundingClientRect();
+    return { x: (x - left - width / 2) / zoom(), y: (y - top - height / 2) / zoom() };
+  };
   // placed again when what's shown changes, but not when one's dragged
-  const placed = createMemo(() =>
-      spread(
-        props.boxes,
-        untrack(() => props.moved),
-        GAP,
-      ),
-    ),
+  const layout = createMemo<Layout>((last) => {
+      const { arrangement, boxes } = props,
+        // the first are brought into view
+        kept = !!last?.boxes.size && arrangement === last.arrangement;
+      return {
+        arrangement,
+        kept,
+        boxes: new Map(boxes.map((box) => [box.id, box])),
+        at: untrack(() =>
+          kept
+            ? arrange(boxes, props.moved, last, props.near && toItems(props.near))
+            : arrange(boxes, props.moved),
+        ),
+      };
+    }),
+    placed = () => layout().at,
     position = (id: string) => props.moved[id] ?? placed()[id],
     // found by id on every move of a drag
-    boxes = createMemo(() => new Map(props.boxes.map((box) => [box.id, box]))),
+    boxes = () => layout().boxes,
+    height = (id: string) => boxes().get(id)?.height,
     // 0,0 is the middle; it only grows to fit items, and never by dragging
     size = createMemo<{ width: number; height: number }>(
       (last = SIZE) => {
@@ -249,17 +287,10 @@ export default function Canvas(
         height: Math.max(...all.map((box) => box.y + box.height)) - y,
       };
     },
-    // centred, as the corner is empty; from the top left of them, if they don't fit
-    centre = (items: ReturnType<typeof bounds>, scale: number) => {
-      if (!items || !$canvas) return;
-      const { clientWidth, clientHeight } = $canvas;
-      $canvas.scrollTo(
-        items.x * scale - Math.max(MARGIN, (clientWidth - items.width * scale) / 2),
-        items.y * scale - Math.max(MARGIN, (clientHeight - items.height * scale) / 2),
-      );
-    },
-    // all of them in view and centred, at 100% or as near as they fit
-    fit = (items: ReturnType<typeof bounds>) => {
+    // all of them in view, at 100% or as near as they fit, and centred, as the corner is empty; from
+    // the top left of them, if they don't fit
+    fit = () => {
+      const items = untrack(bounds);
       if (!items || !$canvas) return;
       const { clientWidth, clientHeight } = $canvas,
         scale = Math.max(
@@ -272,16 +303,36 @@ export default function Canvas(
         );
       setZoom(scale);
       flush();
-      centre(items, scale);
+      $canvas.scrollTo(
+        items.x * scale - Math.max(MARGIN, (clientWidth - items.width * scale) / 2),
+        items.y * scale - Math.max(MARGIN, (clientHeight - items.height * scale) / 2),
+      );
     };
-  // starts with the items in view
+  // those that were dragged, and have been resized or pushed since
   createEffect(
-    () => {
-      placed();
-      return untrack(bounds);
+    () => layout().at,
+    (at) => {
+      const moved = untrack(() => props.moved),
+        now = Object.entries(at).filter(
+          ([id, { x, y }]) => moved[id] && (moved[id].x !== x || moved[id].y !== y),
+        );
+      if (now.length) props.setMoved({ ...moved, ...Object.fromEntries(now) });
     },
-    // after the effects run, as fit flushes the zoom before it scrolls, which it can't in one
-    (items) => queueMicrotask(() => fit(items)),
+  );
+  // starts with the items in view, and stays there while they're kept
+  createEffect(
+    () => ({ kept: layout().kept, size: size() }),
+    ({ kept, size }, last) => {
+      // after the effects run, as fit flushes the zoom before it scrolls, which it can't in one
+      if (!kept) return void queueMicrotask(fit);
+      if (!last || size === last.size) return;
+      // it grows around its middle, so what's in view moves by half of that
+      const scale = untrack(zoom) / 2;
+      $canvas?.scrollBy(
+        (size.width - last.size.width) * scale,
+        (size.height - last.size.height) * scale,
+      );
+    },
   );
   return (
     <div
@@ -329,6 +380,7 @@ export default function Canvas(
           {...handlers}
         >
           <ul
+            ref={(el) => ($items = el)}
             role="list"
             aria-label={props.label}
             // its own stacking context, so layers stay under the zoom controls
@@ -340,7 +392,7 @@ export default function Canvas(
               zoom: `${zoom()}`,
             }}
           >
-            <Place value={{ zoom, selected, grab, drop, z, at, limit, move }}>
+            <Place value={{ zoom, selected, grab, drop, z, at, height, limit, move }}>
               {props.children}
             </Place>
           </ul>
@@ -371,12 +423,7 @@ export default function Canvas(
             <MinusIcon />
           </Icon>
         </Button>
-        <Button
-          variant="secondary"
-          size="small"
-          label={words.zoomToFit}
-          onClick={() => fit(untrack(bounds))}
-        >
+        <Button variant="secondary" size="small" label={words.zoomToFit} onClick={fit}>
           <Icon>
             <FullScreenIcon />
           </Icon>
@@ -405,7 +452,7 @@ function CanvasLayer(
     class?: Class;
   }>,
 ) {
-  const { zoom, selected, grab, drop, z, at, limit, move } = useContext(Place),
+  const { zoom, selected, grab, drop, z, at, height, limit, move } = useContext(Place),
     place = () => at(props.id),
     onKeyDown = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {
       const arrow = arrows[event.key],
@@ -448,6 +495,8 @@ function CanvasLayer(
       style={{
         left: `${place().x}px`,
         top: `${place().y}px`,
+        // so its middle is where its box's is
+        "min-height": height(props.id) === undefined ? undefined : `${height(props.id)}px`,
         "z-index": z(props.id),
         translate: by() ? `${by()!.x}px ${by()!.y}px` : "none",
       }}

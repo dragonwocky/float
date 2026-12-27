@@ -187,7 +187,7 @@ const createMenu = (
         id={`${id}-menu`}
         anchor={`--${id}`}
         trigger={() => $trigger ?? options.point?.()}
-        side={beside ? "beside" : undefined}
+        side={beside ? "beside" : options.point ? "point" : undefined}
         onToggle={(open) => {
           if (open && !byPointer) entries()[0]?.focus();
           // closed by a click outside or Escape, without a trigger to go back to

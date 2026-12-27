@@ -164,7 +164,7 @@ function createWarnings(code: () => string, given: () => Marked[] | undefined) {
         onPointerLeave={hideSoon}
         class={[
           surfaceClass({ overlay: true }),
-          "inset-auto m-0 w-max max-w-xs overflow-visible open:animate-fade-in px-3 py-2 text-xs text-fl-fg",
+          "inset-auto m-0 w-max max-w-xs overflow-visible open:animate-fade-in px-3 py-2 font-sans text-xs text-fl-fg",
         ]}
       >
         <Show when={shown()}>

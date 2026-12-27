@@ -11,6 +11,7 @@ export {
 } from "./components/Button";
 export { default as Calendar } from "./components/Calendar";
 export { default as Canvas, CanvasLayer } from "./components/Canvas";
+export type { Point } from "./spread";
 export { default as Checkbox } from "./components/Checkbox";
 export { default as Code } from "./components/Code";
 export { default as CodeEditor, type Mark, type Warning } from "./components/CodeEditor";
@@ -105,6 +106,7 @@ export {
 export { default as SchemaFields, type CustomField } from "./components/SchemaFields";
 export { english, Locale, useLocale, type Words } from "./locale";
 export { duration } from "./motion";
+export { pointerAt } from "./pointer";
 export {
   beforeNavigate,
   navigate,

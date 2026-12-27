@@ -2,12 +2,22 @@
 
 ## Unreleased
 
+### Breaking
+
+- Canvas: its items, by their middles, and the view stay where they are as `boxes` change, rather than all being placed again. Only those that a new or larger one would be over are pushed out of its way. To place them all again, change `arrangement`.
+- CanvasLayer: at least as tall as its box, rather than only what it holds. Give a box its layer's own height if it had more.
+
 ### Added
 
+- Canvas: `arrangement` places its items again, and brings them into view, when it changes, and `near` is where a new one goes. The `Point` type is exported.
+- `pointerAt` is where a `contextmenu` event was, or nothing if a key opened it.
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
 
 ### Fixed
 
+- RichEditor: a table's row and column menus, long-pressed, open as by a pointer rather than a key.
+- ContextMenu: opens with the pointer just inside its corner, rather than above it. By a key, it no longer covers what's focused when it opens upwards.
+- Tooltip: always in the sans font, rather than its trigger's, e.g. a SecretInput's.
 - Sidebar: on narrow windows, its footer, e.g. a Profile, doesn't load again each time it's opened.
 - Sidebar: on narrow windows, the bar above the page stays in view behind it while it's open, rather than going blank.
 - Select: its options don't wrap where it's near the window's edge; its dropdown is as wide as the longest, and opens towards the side with room.

@@ -36,8 +36,9 @@ function Panel(
     // a field's: at least as wide as it, and only ever above or below it
     dropdown?: boolean;
     // at its side, its top level with the anchor's, e.g. a submenu beside its item; or above it,
-    // flipped below where there's no room, a dropdown's at its start and any other's centred
-    side?: "beside" | "above";
+    // flipped below where there's no room, a dropdown's at its start and any other's centred; or at
+    // a point, e.g. the pointer, with it just inside the panel's corner
+    side?: "beside" | "above" | "point";
     onToggle?: (open: boolean) => void;
     ref?: (el: HTMLElement) => void;
     role?: "dialog";
@@ -92,7 +93,10 @@ function Panel(
             : props.side === "above"
               ? // centred over it, e.g. over selected text, flipped below where there's no room
                 "my-1.5 [position-area:block-start] [position-try-fallbacks:flip-block]"
-              : "my-1 [position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+              : [
+                  props.side === "point" ? "-mx-1 -my-1" : "my-1",
+                  "[position-area:block-end_span-inline-end] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+                ],
         popupMotion,
         props.class,
       ]}

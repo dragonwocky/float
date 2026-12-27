@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { createContext, useContext, type ParentProps } from "solid-js";
 
+import { pointerAt } from "../pointer";
 import type { Class } from "../types";
 import { MenuContext } from "./InMenu";
 import { createMenu, MenuItems } from "./Menu";
@@ -20,22 +21,22 @@ export default function ContextMenu(props: {
     open = (event: MouseEvent) => {
       event.preventDefault();
       // a key opens it under what's focused, and moves focus into it, as a Menu's does
-      const pointer =
-          event.button === 2
-          || ["mouse", "pen", "touch"].includes((event as PointerEvent).pointerType),
+      const pointer = pointerAt(event),
         from = document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
         rect = (event.target as HTMLElement).getBoundingClientRect();
       // set here, not through a signal, so it's moved before it opens there; then
       // corrected by where it lands, as a transformed ancestor moves what's fixed in it
-      const x = pointer ? event.clientX : rect.left,
-        y = pointer ? event.clientY : rect.bottom,
+      const x = pointer ? pointer.x : rect.left + 4,
+        // around what's focused, so it's clear of it above or below, as its corner goes over a point
+        y = pointer ? pointer.y : rect.top - 8,
         $at = $point!;
       $at.style.left = `${x}px`;
       $at.style.top = `${y}px`;
+      $at.style.height = pointer ? "0" : `${rect.height + 16}px`;
       const landed = $at.getBoundingClientRect();
       $at.style.left = `${2 * x - landed.left}px`;
       $at.style.top = `${2 * y - landed.top}px`;
-      menu.show(from, pointer);
+      menu.show(from, !!pointer);
     };
   return (
     <MenuContext value={menu}>
