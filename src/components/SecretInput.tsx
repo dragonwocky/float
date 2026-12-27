@@ -1,4 +1,5 @@
-import { createSignal, Show, untrack } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { children, createSignal, Show, untrack } from "solid-js";
 
 import { createReveal, MASK, RevealButton } from "../reveal";
 import type { Class } from "../types";
@@ -24,6 +25,8 @@ export default function SecretInput(
     revealed?: boolean;
     /** Called when its button is pressed. */
     setRevealed?: (revealed: boolean) => void;
+    /** As on Input, before its button, e.g. another that fills it in. */
+    suffix?: JSX.Element;
     /** Submits the value with its form, even while it's hidden. */
     name?: string;
     /** Must be filled in; checked by the browser. */
@@ -38,7 +41,8 @@ export default function SecretInput(
     class?: Class;
   },
 ) {
-  const reveal = createReveal(props),
+  const suffix = children(() => props.suffix),
+    reveal = createReveal(props),
     [typed, setTyped] = createSignal(untrack(() => props.value) ?? ""),
     value = () => (props.setValue ? (props.value ?? "") : typed()),
     [focused, setFocused] = createSignal(false),
@@ -74,12 +78,17 @@ export default function SecretInput(
         autocomplete="off"
         spellcheck={false}
         suffix={
-          reveal.toggles() ? (
-            <RevealButton
-              label={props.label}
-              revealed={reveal.revealed()}
-              onClick={reveal.toggle}
-            />
+          suffix() || reveal.toggles() ? (
+            <>
+              {suffix()}
+              <Show when={reveal.toggles()}>
+                <RevealButton
+                  label={props.label}
+                  revealed={reveal.revealed()}
+                  onClick={reveal.toggle}
+                />
+              </Show>
+            </>
           ) : undefined
         }
         class={[

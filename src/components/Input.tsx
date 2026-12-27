@@ -143,7 +143,7 @@ export default function Input(
             class={
               boxed()
                 ? [
-                    "grow min-w-0 h-full bg-transparent outline-none",
+                    "grow min-w-0 h-full bg-transparent outline-none placeholder:text-fl-subtle",
                     props.type === "number" && noStepper,
                   ]
                 : [
