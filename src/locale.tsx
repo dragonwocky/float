@@ -2,9 +2,10 @@ import { createContext, useContext, type ParentProps } from "solid-js";
 
 import { checkWords } from "./schema";
 
-// a label's first letter in lowercase, unless it's an acronym's or a name's, e.g. "API key"
+// a label's first letter in lowercase, unless its first word has another capital or a digit, as an
+// acronym or name can, e.g. "API key", "GitHub token" or "S3 key"
 const midSentence = (label: string) =>
-  label.replace(/^\p{Lu}(?!\p{Lu})/u, (letter) => letter.toLowerCase());
+  label.replace(/^\p{Lu}(?!\S*[\p{Lu}\d])/u, (letter) => letter.toLowerCase());
 
 // every word float shows or reads out itself, in English; an app sets its own with Locale
 const english = {
