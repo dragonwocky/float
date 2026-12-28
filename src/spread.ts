@@ -95,7 +95,7 @@ const arrange = (
   for (const box of boxes) {
     const was = last.boxes.get(box.id);
     if (!was) continue;
-    // its middle stays put
+    // its left edge stays put, and the middle of its height
     const { x, y } = at[box.id];
     at[box.id] = { x, y: y + (was.height - box.height) / 2 };
     if (box.width > was.width || box.height > was.height) grown.push(box);

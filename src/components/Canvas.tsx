@@ -86,9 +86,9 @@ export default function Canvas(
     label: string;
     /**
      * `{ id, width, height }`: each item's size, which it places without overlaps, and draws at
-     * least as tall. As they change, items already there stay where they are by their middles, and
-     * the view with them. Only those that a new or larger one would be over are pushed out of its
-     * way.
+     * least as tall. As they change, items already there stay where they are, by their left
+     * edges and the middles of their heights, and the view with them. Only those that a new or
+     * larger one would be over are pushed out of its way.
      */
     boxes: Box[];
     /**

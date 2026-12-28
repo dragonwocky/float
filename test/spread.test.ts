@@ -25,9 +25,9 @@ test("leaves boxes where they were, or have been moved to since, even over each 
   });
 });
 
-test("a resized box keeps its middle", () => {
+test("a resized box keeps its left edge, and the middle of its height", () => {
   const last = was([box("a", 80)], { a: { x: 5, y: 100 } });
-  assert.deepEqual(arrange([box("a", 40)], {}, last), { a: { x: 5, y: 120 } });
+  assert.deepEqual(arrange([{ ...box("a", 40), width: 50 }], {}, last), { a: { x: 5, y: 120 } });
 });
 
 test("puts a new box at a point, even if one by its id was moved, and others beside it", () => {

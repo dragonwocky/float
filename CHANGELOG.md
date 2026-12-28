@@ -4,7 +4,7 @@
 
 ### Breaking
 
-- Canvas: its items, by their middles, and the view stay where they are as `boxes` change, rather than all being placed again. Only those that a new or larger one would be over are pushed out of its way. To place them all again, change `arrangement`.
+- Canvas: its items, by their left edges and the middles of their heights, and the view stay where they are as `boxes` change, rather than all being placed again. Only those that a new or larger one would be over are pushed out of its way. To place them all again, change `arrangement`.
 - CanvasLayer: at least as tall as its box, rather than only what it holds. Give a box its layer's own height if it had more.
 - Canvas: `setMoved` is also called when an item that was dragged is pushed or resized, not only as one is dragged.
 
@@ -26,7 +26,7 @@
 - Modal, Dialog: `onClose` is called once for a click outside, rather than twice.
 - SchemaFields: a file that finishes uploading after another was chosen in its place, or it was removed, is no longer kept.
 - SchemaFields: adding or removing one of several files uploads only those not uploaded yet, rather than all of them again.
-- Buttons that clear, sort by, add to, edit, remove, reveal or hide something keep the capitals of a name or acronym in its label, e.g. "Clear API key", rather than lowercasing it all.
+- Buttons that clear, sort by, add to, edit, remove, reveal or hide something keep the capitals of a name or acronym in its label, e.g. "Clear API key" or "Reveal GitHub token", rather than lowercasing it all.
 - RichEditor: a table's row and column menus, long-pressed, open as by a pointer rather than a key.
 - ContextMenu: opens with the pointer just inside its corner, rather than above it. By a key, it no longer covers what's focused when it opens upwards.
 - Input: its placeholder is as muted with a prefix or suffix as without.
