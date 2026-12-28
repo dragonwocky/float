@@ -15,6 +15,7 @@
 - `pointerAt` is where a `contextmenu` event was, or nothing if a key opened it.
 - Sidebar: on narrow windows, it slides in over the page as it's opened, and back out as it's closed, unless reduced motion is asked for.
 - Text, Inline: a `danger`, `warning` or `info` one with `alert` starts with its tone's icon, as a field's error does.
+- Button: `tooltip` says more about it on hover or focus, without changing its name.
 - Code, CodeEditor: each error, warning and info listed under the code starts with its icon.
 
 ### Fixed

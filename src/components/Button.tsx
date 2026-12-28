@@ -38,6 +38,8 @@ export default function Button(
      * Makes it only an icon, its children, named by this, e.g. "Delete", which its tooltip shows.
      */
     label?: string;
+    /** More about it, shown in a tooltip, e.g. "Last saved at 10:42". It keeps its own name. */
+    tooltip?: string;
     /** Makes it a toggle, announced as pressed or not. */
     pressed?: boolean;
     /** The current of a set, e.g. a page's number, drawn as a pressed one is. */
@@ -58,7 +60,9 @@ export default function Button(
     // in a Menu's list, its shortcut's keys are at its end, as an entry's are, rather than in a
     // tooltip
     tipped = () =>
-      props.label !== undefined || (props.shortcut !== undefined && (!item || across())),
+      props.label !== undefined
+      || props.tooltip !== undefined
+      || (props.shortcut !== undefined && (!item || across())),
     // a toggle among a Menu's items is ticked, rather than pressed
     checkable = () => item && props.pressed !== undefined,
     // among a row of a Menu's items, e.g. a toolbar's
@@ -76,6 +80,7 @@ export default function Button(
         }
         data-bone
         aria-label={props.label}
+        aria-describedby={props.tooltip === undefined ? undefined : tip}
         aria-pressed={
           props.pressed === undefined || checkable() ? undefined : props.pressed ? "true" : "false"
         }
@@ -145,7 +150,7 @@ export default function Button(
       </Button>
       <Show when={tipped()}>
         <Tooltip id={tip} shortcut={props.shortcut}>
-          {props.label}
+          {props.tooltip ?? props.label}
         </Tooltip>
       </Show>
     </>
