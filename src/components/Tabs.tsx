@@ -151,9 +151,8 @@ export default function Tabs(props: {
                 role="tabpanel"
                 id={panelId(tab)}
                 aria-labelledby={tabId(tab)}
-                // found by the browser's find in page, which opens its tab
-                hidden={!chosen(tab) ? "until-found" : undefined}
-                onBeforeMatch={() => choose(tab.id)}
+                // not "until-found": Chromium 159 crashes as a Menu or a Select opens beside one
+                hidden={!chosen(tab)}
               >
                 <Show when={opened().has(tab.id)} fallback={tab.skeleton?.()}>
                   <Loading fallback={tab.skeleton?.()}>{tab.content()}</Loading>

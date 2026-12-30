@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Tabs: a tab that's been left no longer crashes Chromium 159 as a Menu's items or a Select's options open. The browser's find in page only looks in the open tab now, rather than opening the one that has it.
+
 ## 0.4.5 (2026-12-28)
 
 ### Breaking
